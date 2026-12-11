@@ -1,18 +1,15 @@
 # ROLE1-TRUTH-SPEC: truth for role-1 key bytes 12-15
 
-Status: SPEC, stage 1d, revision 3 after the independent stage-1 review of 2026-12-05
-(`examples/dec05/m1-capture/spec-reviews/role1-review-stage1.txt`), the stage-1b re-review (`role1-rereview-stage1b.json`),
-the cross-spec consistency report (`consistency-stage1b.json`), the Mythos reply of 2026-12-05
-(`docs/consult/mythos-specs-reply-2026-12-05.md`, advice, decides nothing) and the interface contract v2 (items C-1 to
-C-13) fixed by the orchestrator, the stage-1c re-review (`role1-rereview-stage1c.json`), the stage-1c contract check
-(`contract-check-stage1c.json`, findings G1 to G19) and the stage-1d decisions D3-1 to D3-11 of the orchestrator; written before any
-registered capture data exists.
-For freezing by a commit that precedes the first registered block being analysed. Stage 2 implements it as
-`examples/dec05/m1-capture/role1_audit.py` plus tests (3.13, 6.10); this document is the contract and the implementation
-may not choose anything this document fixes. Choices that belong to the owner or to Mythos are applied here with the
-recommended option, marked inline as [PENDING DECISION <id>: owner|Mythos|both] at the first point of use, and listed with
-question, recommendation, cost of each option and dependencies in the table "Pending decisions" in section 11; a frozen
-spec has that table empty.
+Status: SPEC, freeze commit candidate (2026-12-09; pending owner freeze sign-off: after stage-1 review and
+re-reviews in `examples/dec05/m1-capture/spec-reviews/`, interface contract v2 (C-1 to C-13), stage-1d
+decisions D3-1 to D3-11, Mythos reply (`docs/consult/mythos-specs-reply-2026-12-05.md`), owner decision
+"All recommended" recorded 2026-12-06 in `docs/M1-owner-decisions-2026-12-06.md`, numbered amendments A-1 to
+A-8 committed at `b117845b` in `docs/M1-amendments-2026-12-06.md`, all stage-2 units accepted, and
+`receiver_m8.py` pinned by `update_pins.py`). This freeze precedes any registered block being decoded or
+analysed; zero registered capture data has been analysed. Stage 2 implements this spec in
+`examples/dec05/m1-capture/role1_audit.py` plus tests (3.13, 6.10, with clarifications settled in 11.2). Earlier
+stage-1 pending choices were marked inline and resolved as `[DECIDED <id>: owner, all recommended, 2026-12-06]`;
+the "Pending decisions" table in section 11 is empty at freeze (contract C-13).
 
 Names fixed by the orchestrator. "Accepted" means live-accepted (1.2: the top key only, rule LA). The margin strata are M8HI
 (accepted, non-idle, margin8 >= ACCEPT_MARGIN = 5.0) and M8LO (accepted, non-idle, margin8 < 5.0); stage 1 called them S5
@@ -46,19 +43,19 @@ this spec cites the fixtures and no session scratch file.
 
 | # | Decision | Fixed value |
 |---|---|---|
-| D1 | Primary truth source | A1: CRC-16 of text records re-assembled from the keys as used (section 3); one CRC trial per record and no key search [PENDING DECISION R6: Mythos]. Reference-free. A CRC-valid record (status V) is independent of the solver language model and of the codec. W and Uc use the language model (localisation, 3.7) and are not independent of it. |
-| D2 | Secondary sources | A2 dictionary confirm (status D): weak, supplementary, never in the headline [PENDING DECISION R2: Mythos]. B near-fill refutation (status NF): in the headline as a failure, and it takes precedence over D (3.4). |
-| D3 | Diagnostics, never in a bound | Tier C codec syntax gate on role-1 words (with a pre-fixed flag rule and withdrawal threshold, 4.3) [PENDING DECISION R10: owner], optional Tier D reference labels, the margin itself. |
+| D1 | Primary truth source | A1: CRC-16 of text records re-assembled from the keys as used (section 3); one CRC trial per record and no key search [DECIDED R6: owner, all recommended, 2026-12-06]. Reference-free. A CRC-valid record (status V) is independent of the solver language model and of the codec. W and Uc use the language model (localisation, 3.7) and are not independent of it. |
+| D2 | Secondary sources | A2 dictionary confirm (status D): weak, supplementary, never in the headline [DECIDED R2: owner, all recommended, 2026-12-06]. B near-fill refutation (status NF): in the headline as a failure, and it takes precedence over D (3.4). |
+| D3 | Diagnostics, never in a bound | Tier C codec syntax gate on role-1 words (with a pre-fixed flag rule and withdrawal threshold, 4.3) [DECIDED R10: owner, all recommended, 2026-12-06], optional Tier D reference labels, the margin itself. |
 | D4 | Rejected as truth | Two-receiver agreement, key-schedule structure, consecutive-group continuity, UTF-16 validity, near-match of blocks. |
-| D5 | What is audited, and what the receiver does | Live-accepted non-idle groups with M8 >= 5.0 (M8HI) [PENDING DECISION R7: both], per capture and frequency, keys exactly as the replay used them; accepted means the TOP candidate passed the isolated per-candidate role-0 audit (rule LA, 1.2; alternative-candidate rescues are a separate reported line, never accepted, never audited) [PENDING DECISION A14: owner]. M8LO is reported (counts and role-1 exposure) and never carries a claim; idle groups are their own row. Role-1 fill and role-2 and role-3 solved slots must be gated by M8 >= 5.0 or idle provenance (rule RF, 1.5; the role-1 use set M8-usable) [PENDING DECISION X3: both]; the shipped receiver as built does not do that; the conformance is the wrapper module receiver_m8.py (contract C-3, no pinned file edited) and the headline sentence says which receiver the report describes [PENDING DECISION R5: owner]. |
-| D6 | Headline | The CRC-only count: V groups plus failing groups (n_crc = V + F_cons); the dictionary count D stays out of the headline [PENDING DECISION R2: Mythos]. One-sided exact Clopper-Pearson 95 % upper bound on the failing fraction of audited groups at GROUP level, H_g = u(F_cons, n_crc), on the conservative failure count F_cons, with the adjudicated bound A_g beside it [PENDING DECISION R1: owner]. Printed beside every bound: the audit coverage, the correlation caveat (the same text occurs under several group alignments), the cluster-level sensitivity line H_c over N_c texts, the D and Uc counts and shares of audited groups, and the supplementary bound that includes D. Unit: per capture and frequency, all measured blocks of session-manifest.json in one call [PENDING DECISION A2: owner]. |
-| D7 | Wording tiers | By group count n_crc and audit coverage (n_crc / accepted M8HI), tested on unrounded values: bounded (n_crc >= 299 and coverage >= 0.80), partial (59 <= n_crc <= 298, or n_crc >= 299 with coverage < 0.80), not measured (n_crc < 59, zero accepted groups, or a gate, control or input failure) [PENDING DECISION R1: owner]. These replace the cluster-level tiers of revision 1 (change log below). |
+| D5 | What is audited, and what the receiver does | Live-accepted non-idle groups with M8 >= 5.0 (M8HI) [DECIDED R7: owner, all recommended, 2026-12-06], per capture and frequency, keys exactly as the replay used them; accepted means the TOP candidate passed the isolated per-candidate role-0 audit (rule LA, 1.2; alternative-candidate rescues are a separate reported line, never accepted, never audited) [DECIDED A14: owner, all recommended, 2026-12-06]. M8LO is reported (counts and role-1 exposure) and never carries a claim; idle groups are their own row. Role-1 fill and role-2 and role-3 solved slots must be gated by M8 >= 5.0 or idle provenance (rule RF, 1.5; the role-1 use set M8-usable) [DECIDED X3: owner, all recommended, 2026-12-06]; the shipped receiver as built does not do that; the conformance is the wrapper module receiver_m8.py (contract C-3, no pinned file edited) and the headline sentence says which receiver the report describes [DECIDED R5: owner, all recommended, 2026-12-06]. |
+| D6 | Headline | The CRC-only count: V groups plus failing groups (n_crc = V + F_cons); the dictionary count D stays out of the headline [DECIDED R2: owner, all recommended, 2026-12-06]. One-sided exact Clopper-Pearson 95 % upper bound on the failing fraction of audited groups at GROUP level, H_g = u(F_cons, n_crc), on the conservative failure count F_cons, with the adjudicated bound A_g beside it [DECIDED R1: owner, all recommended, 2026-12-06]. Printed beside every bound: the audit coverage, the correlation caveat (the same text occurs under several group alignments), the cluster-level sensitivity line H_c over N_c texts, the D and Uc counts and shares of audited groups, and the supplementary bound that includes D. Unit: per capture and frequency, all measured blocks of session-manifest.json in one call [DECIDED A2: owner, all recommended, 2026-12-06]. |
+| D7 | Wording tiers | By group count n_crc and audit coverage (n_crc / accepted M8HI), tested on unrounded values: bounded (n_crc >= 299 and coverage >= 0.80), partial (59 <= n_crc <= 298, or n_crc >= 299 with coverage < 0.80), not measured (n_crc < 59, zero accepted groups, or a gate, control or input failure) [DECIDED R1: owner, all recommended, 2026-12-06]. These replace the cluster-level tiers of revision 1 (change log below). |
 | D8 | Controls and gates | Planted-error control (seed 20261205, 60 planted per frequency, at least 30, spacing more than 4 counters; sizes fixed from development data, listed with R10); grammar-validity gate (3.10); cluster-invariance gate (3.11), which withdraws only the cluster-level sensitivity line. Any planted group left V or D invalidates the audit. |
-| D9 | Read-out | The report states no pass of its own. The pre-committed read-out rule RR (6.9) turns the report into one fixed sentence per frequency [PENDING DECISION R3: owner]. RR is a report sentence only: it does not change the policy table of protocol section 1 until the owner amends the protocol, and LISTEN arm S plays role-1 fill in M8-usable groups whatever the RR result (contract C-8) [PENDING DECISION X4: owner]. |
+| D9 | Read-out | The report states no pass of its own. The pre-committed read-out rule RR (6.9) turns the report into one fixed sentence per frequency [DECIDED R3: owner, all recommended, 2026-12-06]. RR is a report sentence only: it does not change the policy table of protocol section 1 until the owner amends the protocol, and LISTEN arm S plays role-1 fill in M8-usable groups whatever the RR result (contract C-8) [DECIDED X4: owner, all recommended, 2026-12-06]. |
 | D10 | Honest fallback | Section 6.6, four fixed statements (FB1 to FB4). |
 | D11 | Rounding | One rule everywhere: a printed percentage is 100 x value rounded UP to two decimals, ceil(v x 10000 - 1e-9) / 100. Every test (tiers, gates, withdrawal, RR) uses the unrounded value. |
-| D12 | Role-0 transform codec gate | Section 4.5: the protocol section 7 "codec-gate audit" of role-0 frames, owned by this spec (ANALYSIS-SPEC 3.6 points here), per frequency, report only, no bound [PENDING DECISION X1: owner]. |
-| D13 | Refusal granularity | Per frequency-block (3.1, decision D3-3): a frequency-block whose report.json entry has valid=false or partial=true contributes nothing and is listed NOT MEASURED with block id and reasons; the other blocks of the same frequency are summed and the frequency line states n of m blocks measured; other frequencies are unaffected; every committed block is listed either way (no omission after the numbers are seen) [PENDING DECISION A2: owner]. |
+| D12 | Role-0 transform codec gate | Section 4.5: the protocol section 7 "codec-gate audit" of role-0 frames, owned by this spec (ANALYSIS-SPEC 3.6 points here), per frequency, report only, no bound [DECIDED X1: owner, all recommended, 2026-12-06]. |
+| D13 | Refusal granularity | Per frequency-block (3.1, decision D3-3): a frequency-block whose report.json entry has valid=false or partial=true contributes nothing and is listed NOT MEASURED with block id and reasons; the other blocks of the same frequency are summed and the frequency line states n of m blocks measured; other frequencies are unaffected; every committed block is listed either way (no omission after the numbers are seen) [DECIDED A2: owner, all recommended, 2026-12-06]. |
 
 Finding that shaped D6 and D7. The distinct carousel texts saturate, and the stage-1 cluster id counted every text
 twice: header byte 0 bit 7 toggles on every carousel repeat (0x05 and 0x85). With the corrected id (3.3) the CRC
@@ -120,7 +117,7 @@ its rows that concern this spec.
   (or idle provenance). M05 = `margin_bytes0_11` = minimum over columns 0-5. M8 = `margin` = minimum over all eight
   columns, saved by the solver. M8 <= M05 always. The replay saves both as `margin5` and `margin8` in
   `keys_<kHz>.npz` (3.1).
-* Live acceptance, rule LA (contract C-3) [PENDING DECISION A14: owner]: a group is accepted only if the TOP candidate passes the
+* Live acceptance, rule LA (contract C-3) [DECIDED A14: owner, all recommended, 2026-12-06]: a group is accepted only if the TOP candidate passes the
   isolated per-candidate role-0 audit and margin5 >= ACCEPT_MARGIN (or idle provenance); there is no alternative-candidate fallback
   and no neighbour pass. The keys file carries, exactly as ANALYSIS-SPEC 6.2 and 3.6 item 4 write them (decision D3-1): `choice`
   int16 in {0, -1} (0: the top candidate passed the isolated audit; -1: it failed), `alt_choice` int16 (offline: the first
@@ -185,7 +182,7 @@ CRC-verified in one of the three (44407189), dictionary-confirmed in one (444068
 an M8LO group). So the audit input is always the keys as used (rule 3.1), never a re-solve.
 Stage 1 compared five recordings with a history-carrying prototype and found two groups; that comparison is dropped.
 
-Wording of the audit claim (contract C-10; used verbatim here and in ANALYSIS-SPEC 3.6) [PENDING DECISION A5: both].
+Wording of the audit claim (contract C-10; used verbatim here and in ANALYSIS-SPEC 3.6) [DECIDED A5: owner, all recommended, 2026-12-06].
 Outputs say isolated per-candidate role-0 audit. The 0.17 percent bound of protocol 7 (0 errors in 1,782 labelled
 sealed-TEST groups) was measured with the batch harness (shared decoder state, alternative-candidate fallback, neighbour
 pass); the live gate is a different decision function; on 757 development groups it differs on 1; no bound is claimed for
@@ -206,7 +203,7 @@ overlap with the 1,782 sealed-TEST groups is not verified.
 
 ### 1.5 Role-1 fill rule RF and the receiver as built
 
-Rule RF (protocol section 7, instantiated; contract C-3) [PENDING DECISION X3: both]: the role-1 fill, the committer and
+Rule RF (protocol section 7, instantiated; contract C-3) [DECIDED X3: owner, all recommended, 2026-12-06]: the role-1 fill, the committer and
 role-1 pseudo-hidden truth use `ks[11..15]` of a group only if the group is accepted AND margin8 >= ACCEPT_MARGIN (5.0), or
 has idle provenance (margin8 = +inf): the group is M8-usable (1.2). In every other accepted group (M8LO) every role-1 fill
 slot AND every role-2 and role-3 SOLVED slot of the group is concealed, because the hidden-role LSF solver finds the role-2
@@ -227,7 +224,7 @@ and the top-key-only acceptance LA of 1.2); no pinned file (`keyed_listen.py`, `
 is committed before the freeze commit and one script regenerates the pin tables of ANALYSIS-SPEC 6.5, the pin
 set of LISTEN-SESSION-SPEC (the receiver_m8.py pin row is in its 3.5) and 3.12 of this spec, and `pins.json`, in that commit; the
 copies of the pin tables are generated by that one pin script at the freeze (contract C-3). This is a dated receiver change (2026-12-05, stage 1c) that
-makes the receiver conform to protocol section 7; it is conformance, not a policy change [PENDING DECISION R5: owner].
+makes the receiver conform to protocol section 7; it is conformance, not a policy change [DECIDED R5: owner, all recommended, 2026-12-06].
 Gating the inputs in the wrapper is not a change to listener v3 (the frozen v3 and `models/` are untouched). Whether v3
 reads `ks[11..15]` by another path: yes, the hidden-role LSF solver does (answered by the LISTEN-SESSION-SPEC re-review),
 which is why the role-2 and role-3 solved slots are gated too. Development figures made with the loose fill (the Dec-4
@@ -272,10 +269,10 @@ Per frequency, one call over the whole session at that frequency. The blocks are
 `examples/dec05/m1-capture/results/session/session-manifest.json` (the manifest of the capture session; it is not the
 listen-manifest.json of the listening session) = {version: 1, spec_sha256, blocks: [{block_id, manifest_sha256, report_sha256}]},
 sorted by (UTC date of B0, B0) and committed before aggregate_blocks, this audit and the LISTEN generator run (contract C-2;
-ANALYSIS-SPEC 4.9) [PENDING DECISION A2: owner]. Every committed block manifest enters the audit and no block can be left out after
+ANALYSIS-SPEC 4.9) [DECIDED A2: owner, all recommended, 2026-12-06]. Every committed block manifest enters the audit and no block can be left out after
 its numbers are seen; every output states which blocks entered and lists every other block with its reasons. The audit reads, for
 each block, exactly the report named in session-manifest.json: a second report of a block (attempt 2 of the re-analysis after the
-3 h stop, ANALYSIS-SPEC 6.4) is never read and enters nothing [PENDING DECISION A15: owner]. The audit stops with the refusal
+3 h stop, ANALYSIS-SPEC 6.4) is never read and enters nothing [DECIDED A15: owner, all recommended, 2026-12-06]. The audit stops with the refusal
 `block_not_in_manifest` (exit 2) on a block directory that is not in session-manifest.json, or on a frequency in the
 `report.json` of a block that the manifest of that block does not list (session-manifest.json carries no frequency: the
 frequencies of a block are read from its block manifest, ANALYSIS-SPEC 4.9 item 0), and with
@@ -292,7 +289,7 @@ Per-block validity (contract C-1) and refusal granularity (decision D3-3; the sa
 LAMBDA_MS: 0, ACCEPT_MARGIN: 5.0}, pins, canary, frequencies: {<kHz>: {valid: bool, reasons: [str], partial: bool, stage: str,
 outputs: {file: sha256}, checks: {}, totals: {}}}}. The audit reads the constants from report.json, asserts them equal to the values
 above and equal across blocks, and asserts ACCEPT_MARGIN equal to the value imported from `scripts/group_text_keys.py` and to 5.0
-(refusal `constants_mismatch`, exit 2). A frequency-block whose report.json entry has valid=false or partial=true contributes nothing and is listed NOT MEASURED with block id and reasons; the other blocks of the same frequency are summed and the frequency line states n of m blocks measured; other frequencies are unaffected; every committed block is listed either way (no omission after the numbers are seen) [PENDING DECISION A2: owner]. The reasons are valid_false (valid=false) and partial (partial=true, the 3 h stop of ANALYSIS-SPEC 6.4).
+(refusal `constants_mismatch`, exit 2). A frequency-block whose report.json entry has valid=false or partial=true contributes nothing and is listed NOT MEASURED with block id and reasons; the other blocks of the same frequency are summed and the frequency line states n of m blocks measured; other frequencies are unaffected; every committed block is listed either way (no omission after the numbers are seen) [DECIDED A2: owner, all recommended, 2026-12-06]. The reasons are valid_false (valid=false) and partial (partial=true, the 3 h stop of ANALYSIS-SPEC 6.4).
 In the line n of m blocks measured (`blocks_measured` {n, m}, 3.8), m is the number of blocks of session-manifest.json whose block manifest
 lists the frequency and n is the number of those that are measured for it (valid=true, partial=false and none of the reasons listed
 below); a block whose manifest does not list the frequency is absent for it (below), not a missing block, and is in neither n nor m.
@@ -514,7 +511,7 @@ records (incomplete excluded) over all accepted groups of the frequency. The gat
 are printed, localisation is skipped, and no failure count, bound or tier is published (a high crc_fail share would
 otherwise be read as key failures, or explained away, at the analyst's discretion after seeing the data). The numbers
 were fixed from development data before any registered data: crc_ok share 98.84 % (423 of 428 parsed), 99.59 % (241
-of 242) and 98.42 % (124 of 126); crc_fail share 1.17 %, 0.42 %, 1.59 % [PENDING DECISION R10: owner].
+of 242) and 98.42 % (124 of 126); crc_fail share 1.17 %, 0.42 %, 1.59 % [DECIDED R10: owner, all recommended, 2026-12-06].
 
 ### 3.11 Cluster-invariance gate and evaluation order
 
@@ -526,7 +523,7 @@ cluster id and stand; the headline sentence then carries "Cluster-level sensitiv
 <ids> ids for <texts> texts); groups of one text are not independent." This is not FB2: the frequency is measured. The line
 "ids <ids>, texts <texts>" is printed in T9 on every capture. FEASIBILITY: with the masked id 108 ids for 107 texts (dev0448),
 92 for 92 (dev1246), 78 for 78 (Dec-4 merged); the stage-1 id (no mask) gives 213, 173 and 100 ids for the same texts and
-fails the gate on all three [PENDING DECISION R10: owner].
+fails the gate on all three [DECIDED R10: owner, all recommended, 2026-12-06].
 
 Evaluation order: (0) pins, interpreter, session-manifest.json, per-block validity and constants (3.1, 3.12); (1) inputs, padding;
 (2) block table and records; (3) grammar gate; (4) invariance gate; (5) statuses with localisation; (6) planted control;
@@ -554,6 +551,7 @@ commit (1.5, contract C-3); if they ever differ, ANALYSIS-SPEC 6.5 governs and t
 | scripts/group_store.py | 43d2658100adfe4e7a715f9b4253d497ffea2796f53cf16fd9625aa6f8dade55 | pin only: produced the replay keys |
 | scripts/keyed_listen.py | 6572edd3eabed863379211e28a82b24bf550a7f40e6efd6e665360a22e60d6a7 | pin only: the receiver whose stream 4.3 mirrors |
 | examples/dec05/m1-capture/mode_mix.py | 74d2c14ec72fcea1abd5f0d52adccfdbd989a8c6b7535cddd91a103240d522f3 | pin only: labels of the replay output |
+| examples/dec05/m1-capture/receiver_m8.py | 2718b57387e9e35a81605e5bfac1ad142b558fee3b305b935ce3f01fa0cee6f5 | pin only: M8 gate wrapper (rule RF, ANALYSIS-SPEC 3.12); required for --rf-gate gated |
 | work/evs_traced/EVS_dec_traced | 7d3027dbee47b36ac668b0adadbdf449086929be3055db3a0461df1b06f834ce | run: the traced decoder (4.3, 4.5); NOT a hard pin of ANALYSIS-SPEC 6.5: checked by this audit alone (refusal traced_decoder_changed) |
 
 
@@ -563,7 +561,7 @@ table of ANALYSIS-SPEC 6.5, to the pin set of LISTEN-SESSION-SPEC (its row is in
 freeze commit; until it is there `--rf-gate gated` is refused. Interpreter: `work/venv311/bin/python`, Python 3.11 (major and
 minor), numpy 1.26.4 and scipy 1.13.1 (the interpreter pin of ANALYSIS-SPEC 6.3 and 6.10; reason `interpreter_mismatch`). Determinism
 is as in ANALYSIS-SPEC 6.3: no random number except the seeded generators of 4.1 and 4.2, PYTHONHASHSEED=0,
-OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=1, all iteration over sorted keys. Schedule (contract C-11) [PENDING DECISION X7: owner]: the audit
+OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=1, all iteration over sorted keys. Schedule (contract C-11) [DECIDED X7: owner, all recommended, 2026-12-06]: the audit
 runs after the analysis outputs of every block of the session exist, hence after the recorders of those blocks have
 stopped (a block is analysed only after the recorders of every later block of the session have stopped or after it is packed;
 the owner schedule packs night 1 before the night-2 analysis), under `nice -n 10` with at most 2 heavy processes; its outputs are a few MB per frequency (the status table is about
@@ -653,16 +651,16 @@ variant_index the position in (right, ks11, ks12, ks13, ks14, ks15, col6, col7, 
 wrong-key variant and one for the right key, one decoder call per draw, `tierc_power.json`). Operating characteristics of the rule (binomial, rounded UP, `derived.json`): at a true rate of 0.4 %
 the false-withdrawal probability is 0.78 % at n = 100, 0.03 % at n = 300 and 0.01 % at n = 759; at 2 % it is 32.34 %, 39.37 %
 and 45.06 %; at 5 % it is 88.18 %, 99.35 % and 100.00 % (exactly 99.9986 %); if a fraction f of the tested groups violated P1 the
-2.0 percent limit is crossed at f = 5.05 % [PENDING DECISION R10: owner]. The rule withdraws a sentence only; it never
+2.0 percent limit is crossed at f = 5.05 % [DECIDED R10: owner, all recommended, 2026-12-06]. The rule withdraws a sentence only; it never
 changes a count.
 
 ### 4.4 Tier D reference labels (optional)
 
 Only if a reference stream is aligned for the capture (`examples/dec05/reflabel`, run exactly as its README states):
 report agree and disagree counts for `ks[11], ks[12]` per frequency. No bound, no wording beyond the counts
-[PENDING DECISION R9: owner].
+[DECIDED R9: owner, all recommended, 2026-12-06].
 
-### 4.5 Role-0 transform codec gate (protocol section 7 codec-gate audit; report only) [PENDING DECISION X1: owner]
+### 4.5 Role-0 transform codec gate (protocol section 7 codec-gate audit; report only) [DECIDED X1: owner, all recommended, 2026-12-06]
 
 Protocol section 7: "in transform groups, the exact TCX20/HQ termination checks on role-0 frames test `ks[0..10]` directly, per
 group, no latency - run as an audit". The deliverable is owned by this spec (ANALYSIS-SPEC 3.6 points here; contract C-9).
@@ -804,7 +802,7 @@ called the headline.
   of ANALYSIS-SPEC 4.4 (the three music labels together in `labels_<kHz>.json`, registered in plan section 3), non-edge
   windows only (ANALYSIS-SPEC 1.4 excludes edge windows from every row); the tier wording applies to the subset on its
   own n_crc and coverage, and carries the caption `label_caveat` of ANALYSIS-SPEC 4.4 verbatim in the same table cell as the figure
-  [PENDING DECISION A4: Mythos]: "Music figures cover well-received music only: windows with at least 2,000 received words, in programmes with at least
+  [DECIDED A4: owner, all recommended, 2026-12-06]: "Music figures cover well-received music only: windows with at least 2,000 received words, in programmes with at least
   two such windows. Music heard through weaker reception is not in this row; N of M music windows qualified." Here N =
   windows_qualified and M = windows_total as ANALYSIS-SPEC 4.4 counts them: windows_total = the non-edge windows of the frequency
   whose transform share, unrounded as `mode_mix` label() computes it, is at least 0.50 over their held words, whatever their word
@@ -821,7 +819,7 @@ called the headline.
   `rescue_field_mismatch`, 1.2), conflicts (the rows of `units_<kHz>.npz` with in_time true and held false: the units the replay
   dropped by its conflict rule, ANALYSIS-SPEC 3.3; expected 0), the prov versus margin8 check, the rescue count, the
   mixed-receiver count (1.2), the V count as the count of groups whose role-0 key `ks[0..10]` has a CRC witness (a CRC-valid record
-  certifies all 16 key bytes; no change of the protocol claim) [PENDING DECISION R11: owner] and the field `role0_audit_wording`
+  certifies all 16 key bytes; no change of the protocol claim) [DECIDED R11: owner, all recommended, 2026-12-06] and the field `role0_audit_wording`
   (1.4, contract C-10).
 * T10 Per-night companion (no bound): per frequency and per night (the UTC date of the start of the manifest block
   that contains the group time T(c)): blocks, accepted M8HI, V, D, W, U, Uc, NF, N, n_crc, the clusters seen that night (distinct cluster ids over the V and F_cons groups of M8HI, the population of N_c, whose group time
@@ -836,7 +834,7 @@ called the headline.
 
 Evaluated on M8HI, per capture and frequency over the pooled measured blocks (3.1), and separately for the music subset (T8), on the group count n_crc and the audit
 coverage n_crc / accepted (3.6), tested on unrounded values and in integers (coverage >= 0.80 iff 5 n_crc >= 4 accepted)
-[PENDING DECISION R1: owner].
+[DECIDED R1: owner, all recommended, 2026-12-06].
 
 * Bounded: n_crc >= 299 and coverage >= 0.80.
 * Partial: 59 <= n_crc <= 298, or n_crc >= 299 with coverage < 0.80.
@@ -930,7 +928,7 @@ stage-2 conformance test of rule RF to have passed, with its id and sha256 print
 * W7 Development numbers (section 7) may only appear in a sentence that begins "Feasibility on development data
   (not evidence for this capture):".
 * W8 The report states a pass, a ceiling or "default-on is supported" only through the fixed RR sentence of 6.9
-  [PENDING DECISION R3: owner]; without an approved RR it states none of them.
+  [DECIDED R3: owner, all recommended, 2026-12-06]; without an approved RR it states none of them.
 * W9 A bound is said to cover "checked groups" (the CRC population n_crc of 3.6); "audited groups" is reserved for the larger set
   of 3.4 that includes D; the phrases "of all accepted groups" and "of all groups" are forbidden for a bound.
 * W10 The 0.17 percent bound of protocol section 7 is never quoted without the batch-harness wording of 1.4 (contract C-10).
@@ -980,7 +978,7 @@ per accepted group each (a few seconds per thousand groups). FEASIBILITY (`runti
 (67 pairs, Dec-4 merged), 33.1 s (85 pairs, dev1246), 0.39 to 0.42 s per pair; role-0 gate 9 s (dev0448), 5 s (dev1246), 5 s
 (Dec-4 merged); on a 4-core shared host, one core.
 
-### 6.9 Pre-committed read-out rule RR [PENDING DECISION R3: owner]
+### 6.9 Pre-committed read-out rule RR [DECIDED R3: owner, all recommended, 2026-12-06]
 
 Applied mechanically per capture and frequency after the gates; the first line that matches is the result and is
 printed as one fixed sentence under the headline. Thresholds are fixed here and may be changed only by a numbered
@@ -997,7 +995,7 @@ amendment before the first registered block is analysed. The cluster-level line 
 * RR2 Else: "The audit does not contradict default-on role-1 fill from M8HI groups at <freq> kHz: F = <F>, H_g = <h> %
   over <n_crc> groups (tier <tier>). This is not a bound-based pass."
 
-RR is a report sentence only (contract C-8) [PENDING DECISION X4: owner]: it does not change the policy table of protocol
+RR is a report sentence only (contract C-8) [DECIDED X4: owner, all recommended, 2026-12-06]: it does not change the policy table of protocol
 section 1, the receiver or any LISTEN arm until the owner amends the protocol; LISTEN arm S plays role-1 fill in M8-usable
 groups whatever RR says (LISTEN-SESSION-SPEC reads `rr_result` and `rr_sentence` from `role1_truth_<kHz>.json` for its own
 report only). RR switches role-1 fill neither on nor off; it states what the audit supports. RR covers role-1 fill under rule RF; while rf_gate is
@@ -1208,7 +1206,7 @@ and the adjudicated count exist.
   (2.17 %) words, of which 18, 15 and 30 sit in M8LO W groups; they also hold 62 and 64, 117 and 116, 160 and 160 role-2 and
   role-3 ACELP words (the upper bound of the solved slots that rule RF conceals). A live CRC gate on role-1 fill would have
   dropped 12.32, 6.16 and 19.54 percent of the M8HI words (V and D kept) or 19.34, 11.42 and 41.61 percent (V only), and removed
-  0 observed adjudicated M8HI failures (not recommended [PENDING DECISION R8: owner]).
+  0 observed adjudicated M8HI failures (not recommended [DECIDED R8: owner, all recommended, 2026-12-06]).
 * Loss simulation: 6.8.
 
 ### 7.5 Further checks of revision 2
@@ -1288,20 +1286,20 @@ recommendation applied in the text.
   text as separate trials, so it is the optimistic reading if failures follow the text (dev rows: H_g 0.86 to 2.63 % against H_c
   4.44 to 7.86 %). Cost of cluster level (revision 1): its bounded tier needs 299 distinct texts, unreachable on a carousel of 78
   to 105 texts, so the best wording could only be "partial". Recommendation: group-level headline, group-level tiers
-  (299 and 59 as group counts, coverage 0.80), cluster sensitivity printed [PENDING DECISION R1: owner]. Whether a longer capture
+  (299 and 59 as group counts, coverage 0.80), cluster sensitivity printed [DECIDED R1: owner, all recommended, 2026-12-06]. Whether a longer capture
   brings new texts is unmeasured; T10 measures it.
-* Q2 Ceiling for default-on role-1 fill. Applied: the pre-committed rule RR (6.9) instead of "none" [PENDING DECISION R3: owner];
-  it is a report sentence only (contract C-8) [PENDING DECISION X4: owner]. A ceiling at zero failures needs 149 groups for 2 %
+* Q2 Ceiling for default-on role-1 fill. Applied: the pre-committed rule RR (6.9) instead of "none" [DECIDED R3: owner, all recommended, 2026-12-06];
+  it is a report sentence only (contract C-8) [DECIDED X4: owner, all recommended, 2026-12-06]. A ceiling at zero failures needs 149 groups for 2 %
   and 299 for 1 % at group level, which the lossless development rows reach (983 and 554 groups) and the Dec-4 merged pair
   (293) does not.
-* Q3 M8 >= 5.0 versus lower. Keep 5.0 [PENDING DECISION R7: both] (the same question as ANALYSIS-SPEC A6). Cost: 1.70 % (dev0448),
+* Q3 M8 >= 5.0 versus lower. Keep 5.0 [DECIDED R7: owner, all recommended, 2026-12-06] (the same question as ANALYSIS-SPEC A6). Cost: 1.70 % (dev0448),
   1.93 % (dev1246), 2.18 % (Dec-4 merged) of accepted groups are M8LO and lose role-1 use under rule RF. At M8 < 5 the audit finds
   8 wrong of 34 audited and right keys exist at 2.5-5 (16 right, 0 wrong, too few to bound). Lowering to 2.5 would need 299
   groups in that band to bound.
 * Q4 (Mythos) Is a single CRC-16 trial per record acceptable given the earlier caution about CRC-16 confirming keys under
   many trials? The audit measures one decision, no search; worst case 2^-15 per record per wrong group, planted control
   0 of 180 passes, dictionary mechanism 0.18 to 1.23 % conditional on a wrong key, and the pre-fixed grammar gate (3.10)
-  now stops a collapsing record grammar from being read either way [PENDING DECISION R6: Mythos]. Cost of refusing: none
+  now stops a collapsing record grammar from being read either way [DECIDED R6: owner, all recommended, 2026-12-06]. Cost of refusing: none
   for role-1 use (nothing else gives a bound); the report would be descriptive only.
 * Q5 (owner and Mythos) Role-0 escape and the transfer of the sealed-TEST bound. Stage 1 reported group 44406886 (Dec-4 edo
   220757 and the merged pair) as a probable role-0 key error (NF, wrong `ks[0..1]`). It is the history artefact of the batch audit
@@ -1316,15 +1314,15 @@ recommendation applied in the text.
   figure (0 errors in 1,782 labelled on sealed TEST, bound about 0.17 %, "history-free") transfers to the isolated live gate:
   it does not, it is quoted only as measured with the batch harness (shared decoder state, alternative-candidate fallback,
   neighbour pass; the 1,782 are not stratified by family; the text model was trained on general Korean text plus the two DEV
-  captures; overlap with the 1,782 sealed-TEST groups is not verified) [PENDING DECISION A5: both] (merged with ANALYSIS-SPEC A5, which was R4 of revision 1). A related free by-product: a
+  captures; overlap with the 1,782 sealed-TEST groups is not verified) [DECIDED A5: owner, all recommended, 2026-12-06] (merged with ANALYSIS-SPEC A5, which was R4 of revision 1). A related free by-product: a
   CRC-valid record certifies all 16 key bytes including `ks[0..10]`, so the V count is also a count of role-0 keys with a CRC
-  witness [PENDING DECISION R11: owner].
-* Q6 Live CRC gating of role-1 fill inside the replay. Not recommended [PENDING DECISION R8: owner]: it would drop
+  witness [DECIDED R11: owner, all recommended, 2026-12-06].
+* Q6 Live CRC gating of role-1 fill inside the replay. Not recommended [DECIDED R8: owner, all recommended, 2026-12-06]: it would drop
   6.16 to 19.54 percent of the M8HI role-1 ACELP words if V and D groups are kept, 11.42 to 41.61 percent if only V
   groups are kept (7.4), it needs later data units that the causal path does not have, and it would have removed 0
   observed adjudicated M8HI failures. Cost of declining: none.
 * Q7 Optional reflabel run (Tier D) if streams are up. Recommendation: no new work; weakest source and covers
-  `ks[11], ks[12]` only [PENDING DECISION R9: owner].
+  `ks[11], ks[12]` only [DECIDED R9: owner, all recommended, 2026-12-06].
 * Q8 Grammar drift on a new capture. Answered by 3.10: a changed record grammar that makes crc_ok fall below 90 percent
   of parsed records, or below 30 records, gives grammar-unverified and no failure count; the numbers are in R10.
 * Q9 Mythos extras, answered in the text: the margin field is the solver's `margin` as saved (margin8, 1.2) and not a recomputation;
@@ -1333,7 +1331,7 @@ recommendation applied in the text.
   are not part of the live rule (1.2, 1.4); "audited" requires that the CRC span include key bytes 12-15 (3.4).
 * Q10 Refusal granularity (A2). Applied: per frequency-block, one identical sentence in the three specs (3.1): an invalid or partial
   block contributes nothing and is listed, the other blocks of the frequency are summed, the line says n of m blocks measured
-  [PENDING DECISION A2: owner]. Cost: a frequency of fewer blocks than another; the alternative, voiding the whole frequency, is simpler
+  [DECIDED A2: owner, all recommended, 2026-12-06]. Cost: a frequency of fewer blocks than another; the alternative, voiding the whole frequency, is simpler
   and cannot mix them but discards measured blocks (row A2).
 * Q11 Departures from frozen text. This spec changes no word of the protocol or the plan; the rows of the Departures table of
   ANALYSIS-SPEC 8.5 that concern it are listed in 11.1 with the amendment requests A-1 and A-2, which the owner commits before any
@@ -1370,37 +1368,18 @@ recommendation applied in the text.
 
 ## 11. Pending decisions
 
-Every row is applied in the text with the recommended option and marked [PENDING DECISION <id>: who] at its first point of use
-(contract C-13); this table is the only list. "Who" is the person whose answer is needed: owner, Mythos, or both. Mythos
-answers are folded in by the orchestrator. R1 to R11 are the decisions of this spec (R4 of revision 1 is merged into A5; R7 is the
-same question as ANALYSIS-SPEC A6 and has the same who, both); A2, A4, A5, A14, A15, X1, X3, X4 and X7 are the cross-spec ids, with the
-same question as in ANALYSIS-SPEC section 8.5 where that spec holds the row. Id namespaces (contract C-13): a bare R-number or A-number
-in running text is a pending decision; refusals of the ANALYSIS driver are written refusal R3, checks check C1, arrival tiers tier A1,
-items of the interface contract C-1 to C-13 and amendment requests A-1, A-2 with the hyphen (11.1). A frozen spec has this table empty.
+Table empty at freeze per contract C-13. All stage-1 pending decisions (R1-R11 and cross-spec A2, A4, A5, A14,
+A15, X1, X3, X4, X7) were decided on 2026-12-06 ("All recommended", `docs/M1-owner-decisions-2026-12-06.md`;
+numbered amendments A-1 and A-2 committed at `b117845b` in `docs/M1-amendments-2026-12-06.md`). Id namespaces
+(contract C-13): refusals of the ANALYSIS driver are written `refusal R3`, checks `check C1`, arrival tiers
+`tier A1`, contract items `C-1` to `C-13`, and amendment requests `A-1`, `A-2` with the hyphen (11.1).
 
 | Id | Who | Question | Recommendation (applied) | Cost of each option | Depends on |
 |---|---|---|---|---|---|
-| R1 | owner | Headline unit and tier thresholds: group-level headline and tiers (299 and 59 as group counts, audit coverage 0.80) with the cluster level as sensitivity line, keep the cluster-level headline and tiers of revision 1, or lower the cluster bounded threshold | Group level, with the cluster line and the correlation caveat CAV beside every bound. It is a spec-level choice, not an amendment of frozen text (the tiers appear in neither the protocol nor the plan, 11.1): written in 5.1 and committed with the freeze, before any registered block is analysed, stating that the cluster-level bounded tier was unreachable and that the reviewer found it. T10 measures whether other nights carry other texts | Option table below | R2, R3, R10, A2 |
-| R2 | Mythos | May the dictionary confirm D enter the headline, or only the CRC-only count V + F_cons | No: D stays supplementary with its share beside every bound | With D the Dec-4 merged group bound falls from 2.63 % to 1.93 % while D is 26.94 % of audited groups with a false-confirm mechanism of 0.18 to 1.23 % conditional on a wrong key; dev0448 and dev1246 change by 0.03 and 0.04 points (1.07 to 1.04, 0.86 to 0.82) | none |
-| R3 | owner | Decision rule for default-on role-1 fill: no rule, RR on the conservative group bound, RR on the adjudicated bound, or a positive acceptance at 1 % | RR as written in 6.9 (F >= 1, H_g > 2.00 percent or FB4 gives the report sentence RR1, otherwise RR2, RR0 when not measured; a report sentence only, the audit changes no policy and no LISTEN arm) | (a) No rule (stage 1): the read-out stays post hoc. (b) RR on H_g <= 2.00 %: dev rows RR2, RR2, RR1 (Dec-4 merged 2.63 %: three Uc groups beside two M8LO W groups). (c) RR on A_g <= 2.00 %: all three RR2 (0.31, 0.55, 1.03 %) but relies on the language model for Uc. (d) Positive acceptance H_g <= 1.00 %: needs 299 groups at zero failures; dev1246 only (0.86 %), dev0448 1.07 % fails. Facts of the chosen rule (decision D3-8): (1) the protocol section 1 policy row for role-1 fill is unchanged until the owner amends it, because RR is a report sentence only and LISTEN arm S plays fill whatever RR says (X4); a policy that follows a result would need a numbered amendment of protocol section 1; (2) RR1 fires with no failure at all for 59 <= n_crc <= 148 (u(0, 148) = 2.0038 %, u(0, 149) = 1.9905 %, fixture `derived.json` key `rr_zero_failure_boundary`) while RR0 below 59 reads not measured, so the sentence is not monotone in the evidence; (3) grammar_unverified and every other not-measured outcome is RR0 and leaves the policy unchanged; the criterion F >= 1 also depends on PLAUS (3.7) | R1, X4 |
-| A5 | both | Does the 0.17 percent sealed-TEST bound of protocol section 7 (0 errors in 1,782 labelled, "history-free") transfer to the live gate (rule LA, isolated per-candidate audit)? Merged with R4 of revision 1 and with ANALYSIS-SPEC A5 | Do not transfer: quote it only as measured with the batch harness (wording of 1.4, contract C-10), with no bound claimed for the live gate until a registered capture measures one. The sentence says 1 for the same-input comparison; on the live causal context 3 of the 552 merged Dec-4 groups differ in key (1.4) | Re-run cost: one pass of the sealed TEST labels through the isolated audit (not done here; sealed data are not touched by this spec). Without it the Dec-4 evidence is one group (44406886) whose status depends on the harness | A14 |
-| R5 | owner | Is rule RF (role-1 fill and role-2 and role-3 solved slots used only in M8-usable groups: accepted with margin8 >= 5.0, or idle) a conformance requirement of M1, and who builds the wrapper receiver_m8.py (no pinned file edited) | Yes: protocol section 7 already requires it, so conformance is not an amendment. Owner of the change: the orchestrator (stage 2). Until done the report prints the as_built sentence | Doing it: M8LO groups (1.70 to 2.18 percent of accepted groups on the development rows) lose role-1 fill and their solved slots. Not doing it: role-1 words from M8LO groups (2.07 to 2.64 percent of ACELP role-1 words) stay outside every bound and 8 of 34 audited M8LO keys are wrong | X3 |
-| R6 | Mythos | Is a single CRC-16 trial per record acceptable evidence (no key search, worst case 2^-15 per record per wrong group) | Yes, with the grammar gate 3.10 and the planted control as written | Refusing: the report is descriptive only; nothing else gives a bound | none |
-| R7 | both | Keep M8_MIN = 5.0 or lower it (the same question as ANALYSIS-SPEC A6) | Keep 5.0 | Lowering to 2.5 returns 16 audited right keys and 0 wrong in 2.5-5 but needs 299 groups in that band to bound; M8LO is 1.70 to 2.18 percent of accepted groups | R5, X3 (ANALYSIS-SPEC A6 feeds R5, LISTEN-SESSION-SPEC L8 and X3) |
-| R8 | owner | Live CRC gating of role-1 fill inside the replay | No | Gating drops 6.16 to 19.54 percent (V and D kept) or 11.42 to 41.61 percent (V only) of M8HI role-1 words, needs later units, removed 0 observed adjudicated failures | R5 |
-| R9 | owner | Run the optional Tier D reference labels | No new work | Weakest source: covers `ks[11], ks[12]` only, 2.6 percent failure rate on Dec-4 labels | none |
-| R10 | owner | The pre-fixed gate numbers and fixed sizes: grammar gate (90 percent of parsed, at least 30 crc_ok), cluster-invariance gate (ratio at most 1.10, withdraws the cluster line only), PLAUS = -10, Tier C withdrawal (above 2.0 percent among V groups, n >= 100) and flag rule (ACELP at least 2 flagged role-1 frames, TCX20 at least 1, tested = at least 3 role-1 words of the family), planted-control sizes (60 planted, at least 30, spacing more than 4 counters) and the single rounding rule UP at two decimals (D11) | Keep as written | Development values: crc_ok share 98.42 to 99.59 % (124 to 423 records), ids/texts 1.01, 1.00, 1.00, Tier C false alarm 0.40 % pooled (1.12 % on dev0448 alone). Tighter limits risk withdrawing on noise at small n (false-withdrawal probability 0.78 % at n = 100 for a true 0.4 %); looser limits risk reading a collapse as keys; every one of these numbers was fixed from development data before any registered data, so changing one after registered data are seen would be a post-data choice | R1 |
-| R11 | owner | May the V count be reported as a count of CRC-witnessed role-0 keys too (a CRC-valid record certifies `ks[0..10]`) | Report the count in T9, no change of protocol claim | None beyond reading the line | none |
-| A2 | owner | Which blocks enter the M1 aggregate; the definition of a session and a night and of cross-block aggregation (3.1; ANALYSIS-SPEC 4.9); the consequence of a frequency-block with valid=false or partial=true; the per-frequency reading of the condition 5 counts | As 3.1 and ANALYSIS-SPEC 4.9: session-manifest.json lists every committed block manifest (no omission); a frequency-block with valid=false or partial=true contributes nothing and is listed NOT MEASURED with block id and reasons while the other blocks of the frequency are summed (n of m blocks measured) and other frequencies are unaffected; night counts per frequency over measured frequency-blocks, no pooled reading | Other definitions (one block per audit; a night as evening to morning across midnight) change the nights count and which blocks pool. Cost of the per-block rule: one invalid or partial block removes its share of a frequency's evidence while the others enter the bound, so two frequencies can rest on different numbers of blocks (the line n of m blocks measured says so). Voiding the whole frequency when any block is invalid or partial (the stage-1c alternative, ROLE1 revision 2) prints nothing for that frequency, is simpler and cannot mix them, but discards measured blocks. Leaving a block or a not-measured frequency-block out after seeing numbers would be a post-data selection | ANALYSIS-SPEC A2, LISTEN-SESSION-SPEC L13, T10 |
-| A4 | Mythos | Honest wording of the music rows: the music subset is conditional on windows recognisable as music (T8) | The caption label_caveat of ANALYSIS-SPEC 4.4 verbatim in the T8 cell, with N of M music windows qualified (windows_qualified of windows_total) in the same cell; the tier of the subset on its own n_crc and coverage | Any other wording changes no number; a headline without the caveat would overstate music | ANALYSIS-SPEC A4 |
-| A14 | owner | Live accept rule: only the TOP candidate may be accepted, after the isolated per-candidate role-0 audit and margin5 >= 5.0 (rule LA), or the batch rule that accepts the first audit-passing candidate whatever its rank | LA; rescues are counted and listed, never accepted, never audited | LA costs 0 of 757 accepts on Dec-4 (ANALYSIS-SPEC 3.6: 9 top-audit failures, 5 with a passing alternative, all margin5 < 5.0, rescue 0) and keeps the key the margin was measured on; the fallback would accept an alternative whose margin belongs to another key, which no bound covers | A5 |
-| A15 | owner | May a frequency-block that stopped partial at the 3 h wall (ANALYSIS-SPEC 6.4) be re-analysed, how often, and may the second report replace the first | Once, on an otherwise idle machine, and only if partial=true is the only failure of its report; both reports are published and the second never replaces the first; this audit reads the report named in session-manifest.json only (3.1) and a second report enters nothing | No re-run: a partial frequency-block stays NOT MEASURED and a wall-clock event that depends on machine load costs that block's numbers for the frequency. One re-run: a number of the second run is published but counted nowhere unless the owner amends. Letting the second replace the first would repair a load-dependent event after the numbers were seen (post-data selection) and needs a numbered amendment | A2, A7 (ANALYSIS-SPEC) |
-| X1 | owner | Who owns the plan and protocol deliverables no spec covers: the protocol 7 role-0 codec-gate audit, the condition-1 count of slots with no named rule, the role-0-as-hidden truth runner, and the protocol 3 3-point clause (a reported metric, not a gate) | This spec, section 4.5, for the role-0 codec gate (report only, no bound); the other three named in ANALYSIS-SPEC 0.6 as stage-2 pieces owned by the orchestrator, the 3-point clause as a report line that reads not measured when no estimator-alone number exists | New code and tests (a few seconds per thousand groups per set, about 3 minutes in all); without an owner the M1 report lacks a protocol 7 deliverable, two plan rows and a protocol 3 metric line. The 4.5 gate is zero by construction among accepted groups (they passed the isolated audit), so the informative line is the audit failures by codec family (row audit_failed of T11; Dec-4 merged: 4 groups, 8 ACELP frames flagged, no transform frame); whether that satisfies the protocol 7 sentence run as an audit is part of this decision, and a different audit (for example the transform checks on every candidate of every group, or on rescues) would be new code on a different population. The gate sees `ks[0..4]` and hardly `ks[5..10]` (7.5) | ANALYSIS-SPEC X1 |
-| X3 | both | Scope of the M8 gate: role-1 fill slots only, or also the role-2 and role-3 solved slots built from them | Gate both (rule RF, 1.5), in receiver_m8.py without editing a pinned file | More slots concealed in M8LO groups (T3 prints the role-2 and role-3 ACELP words as the upper bound); gating role-1 only leaves solved slots that rest on unchecked bytes | R5, R7, LISTEN-SESSION-SPEC L8, ANALYSIS-SPEC X3 |
-| X4 | owner | Does the read-out rule RR change the shipped policy or LISTEN arm S | RR is a report sentence only; arm S keeps role-1 fill in M8-usable groups and the session line prints the RR sentence beside it (contract C-8) | The Dec-4 merged row fires RR1 (2.63 percent) while LISTEN measures fill on; the alternative builds arm S with fill off and runs this audit before the kit | R3, ANALYSIS-SPEC X4 |
-| X7 | owner | Disk and schedule (contract C-11): this audit runs after the analysis outputs of every block of the session exist; a block is analysed only after the recorders of every later block have stopped or after it is packed; night 1 is packed before the night-2 analysis | As ANALYSIS-SPEC 6.4 and its row X7 (free-space refusal on OUT is refusal R9 of the ANALYSIS driver; the schedule packs night 1 first); this audit needs no free-disk refusal of its own (a few MB per frequency) and runs under nice -n 10 | Without the schedule the disk can fill during a night-2 recording (ANALYSIS-SPEC row X7: 10.6 GB remain after both blocks are analysed); the schedule costs the owner a packing step between the nights | A7 (ANALYSIS-SPEC) |
 
-R1 options on the three development rows (`derived.json`, `r1_options_tier_per_row`; zero-failure floor from section 5):
+None (table empty at freeze per contract C-13).
+
+Historical benchmark of the decided R1 option table on the three development rows (`derived.json`, `r1_options_tier_per_row`; zero-failure floor from section 5):
 
 | Option | Level | Bounded | Partial | Tier of dev0448 / dev1246 / Dec-4 merged | Zero-failure floor | Cost |
 |---|---|---|---|---|---|---|
@@ -1418,9 +1397,9 @@ outside ASCII are written as -> for the arrow, >= for the greater-or-equal sign 
 
 | row | frozen sentence (document, section) | applied here (where) | amendment |
 |---|---|---|---|
-| A5 | protocol 7: "Bound: **0 errors in the 1,782 labelled** of 2,272 accepted on sealed TEST -> one-sided 95 % bound **~0.17 %**." | The bound is quoted only as measured with the batch harness, with the wording of 1.4 (contract C-10); no bound is claimed for the live gate (row A5) | A-1 |
-| A14 | protocol 7: "The frozen per-group gate (`group_text_keys.py`, `ACCEPT_MARGIN=5.0`) is **per-group and history-free**, so batch and live make the same decisions." | Rule LA (1.2): only the top candidate may be accepted, after the isolated per-candidate role-0 audit and margin5 >= 5.0, no alternative fallback; batch and live differ by design (row A14) | A-2 |
-| X3 | protocol 7: "M1 **reports their accuracy separately**, and **requires the full eight-column margin wherever role-1 bytes are used** (the role-1 fill, the committer, role-1 pseudo-hidden truth)." | Rule RF (1.5): role-1 fill and the role-2 and role-3 solved slots built from it are used only in M8-usable groups, by the wrapper receiver_m8.py; idle-provenance groups have no margin (margin +inf by the module, accepted without one) and are M8-usable by contract C-4, which reads the sentence as requiring a margin where one exists; 0 idle groups on the Dec-4 pair; if the owner reads it literally, idle groups are concealed for role-1 fill and the wrapper test T21 of ANALYSIS-SPEC changes one line | none: conformance on that reading (owner reading, pending decision X3), a dated receiver change |
+| A5 | protocol 7: "Bound: **0 errors in the 1,782 labelled** of 2,272 accepted on sealed TEST -> one-sided 95 % bound **~0.17 %**." | The bound is quoted only as measured with the batch harness, with the wording of 1.4 (contract C-10); no bound is claimed for the live gate (row A5) | A-1 (commit b117845b) |
+| A14 | protocol 7: "The frozen per-group gate (`group_text_keys.py`, `ACCEPT_MARGIN=5.0`) is **per-group and history-free**, so batch and live make the same decisions." | Rule LA (1.2): only the top candidate may be accepted, after the isolated per-candidate role-0 audit and margin5 >= 5.0, no alternative fallback; batch and live differ by design (row A14) | A-2 (commit b117845b) |
+| X3 | protocol 7: "M1 **reports their accuracy separately**, and **requires the full eight-column margin wherever role-1 bytes are used** (the role-1 fill, the committer, role-1 pseudo-hidden truth)." | Rule RF (1.5): role-1 fill and the role-2 and role-3 solved slots built from it are used only in M8-usable groups, by the wrapper receiver_m8.py; idle-provenance groups have no margin (margin +inf by the module, accepted without one) and are M8-usable by contract C-4, which reads the sentence as requiring a margin where one exists; 0 idle groups on the Dec-4 pair; if the owner reads it literally, idle groups are concealed for role-1 fill and the wrapper test T21 of ANALYSIS-SPEC changes one line | none: conformance on that reading (decided: owner, all recommended, 2026-12-06), a dated receiver change |
 | R1 | no frozen text: the tiers 299 and 59 and the coverage floor 0.80 appear in neither the protocol nor the plan | 5.1 and the change log of revision 2: group-level tiers, cluster line kept as sensitivity, committed with the freeze before any registered block is analysed | none: spec-level choice made before the freeze |
 | X1 | protocol 7: "**Codec-gate audit:** in transform groups, the exact TCX20/HQ termination checks on role-0 frames test `ks[0..10]` directly, per group, no latency - run as an audit." | 4.5: the gate is run and reported (report only, no bound); it is zero by construction among accepted groups and its informative line is the audit failures by codec family; whether that satisfies the sentence is the owner's reading in row X1 | none stated: no departure unless the owner reads the sentence as requiring a gate that can fail, which would be a new amendment request |
 | R3 | protocol 1, policy table row for role 1 ACELP / inactive, keyed: "**fill** from the role-0 neighbour, j0-j4 exact, + gain bits where solved (v3)" | Rule RR (6.9) is a report sentence only; the policy row is unchanged until the owner amends it (contract C-8) | none: no departure |
@@ -1429,3 +1408,10 @@ Rows X1 and R3 are local no-departure notes of this spec and are not in the tabl
 and is not an amendment. The amendment requests A-1 and A-2 are written down and committed by
 the owner, with those of the other two specs, before any registered block is opened; until then the applied option is the pending
 decision named in its row, with the recommended choice applied.
+
+### 11.2 Stage-2 implementation clarifications (settled at freeze, 2026-12-09)
+
+The following stage-2 review clarifications (`spec-reviews/stage2-steps1-3-review.md` #16-18, `stage2-step6-review.md` #1-17) are settled at freeze and implemented in `role1_audit.py`:
+1. `3.1` sidecars & conditional columns: "`labels_<kHz>.json` exists" tests for `labels_<kHz>.json` in the block output directory containing `groups_<kHz>.csv`; a sidecar `frequency_khz` mismatch raises `manifest_mismatch` (exit 2) and a cutoff mismatch raises `constants_mismatch` (exit 2); cross-block constant/cutoff checks run and report detail before single-block checks; `units_<kHz>.json` uses the exact schema of ANALYSIS-SPEC 8.6.
+2. `3.8`, `3.12`, `3.13` refusals & outputs: run-level refusals include `session_manifest_missing`, `session_manifest_malformed`, and `rf_gate_refused`, and write `role1_refusal.json` alone (exit 2); `--selftest` returns exit `0` when every check passes, exit `1` on mismatch, exit `2` on pre-flight refusal, and exit `3` on internal error without writing under `results/`; non-refused runs always write `role1_manifest.json` and `runtime.json` alongside per-frequency outputs: a not-measured frequency before localisation (no measured blocks -> per-block `'<block_id>:<reason>'` reasons, `counter_overlap`, `zero_accepted`, `grammar_unverified`) writes `role1_truth_<kHz>.json` (`measured: false`, `reasons`, `fb_statement`) and `role1_report_<kHz>.txt` with no `status_<kHz>.csv`, whereas post-localisation not-measured outcomes (`planted_control_failed`, `planted_control_incomplete`, `tier_not_measured`) also write `status_<kHz>.csv` alongside `role1_truth_<kHz>.json` (`measured: false`, null `bounds`, `tier_c: null`, `fb_statement` FB3/FB2) and `role1_report_<kHz>.txt`; `rescue` exposes `{count, list, choice_minus1}` where `rescue.list` entries contain `{accepted, alt_choice, choice, counter, margin5, margin8}`.
+3. `4.5`, `6.5`, `6.6`, `7.5`: `role0_gate` stratum rows include `groups_no_transform_word` and `no_transform_e8f7_words`, covering role-0 present `0xE8-0xF7` words in untested groups; wrong-byte draws in `7.5` / `TS19` redraw until different from `ks[j]`; `TEMPLATES['P1S']` (`role1_audit.py`), section 6.5, and `results/spec-evidence/role1/sentences_dev.json` all use `"This CRC-verifies the 16-byte key of the <V> verified groups, which contains bytes 12-15."` (`\d+ verified groups` is exempt under W1); `role1_audit.py` emits `FB3` for `planted_control_failed` (the historical stage-1d fixture `sentences_dev.json` still records `"FB2"` on `dev0448_planted_control_failed`, as noted in `stage2-step6-review.md` #2/#8).

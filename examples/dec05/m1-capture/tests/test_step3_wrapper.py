@@ -753,9 +753,9 @@ def _table_rows(spec_name, start_pat, end_pat):
 
 
 PIN_TABLES = {
-    'ANALYSIS-SPEC 6.5 hard pins': ('ANALYSIS-SPEC.md', r'^Hard pins \(six files', r'^INFO only', 6),
+    'ANALYSIS-SPEC 6.5 hard pins': ('ANALYSIS-SPEC.md', r'^Hard pins \(seven files', r'^INFO only', 7),
     'LISTEN-SESSION-SPEC 3.1': ('LISTEN-SESSION-SPEC.md', r'^3\.1 Stage-1 pins', r'^3\.2 ', 21),
-    'LISTEN-SESSION-SPEC 3.5': ('LISTEN-SESSION-SPEC.md', r'^3\.5 Import closure', r'^3\.6 ', 8),
+    'LISTEN-SESSION-SPEC 3.5': ('LISTEN-SESSION-SPEC.md', r'^3\.5 Import closure', r'^3\.6 ', 9),
 }
 PIN_ROWS = [(name, f, h) for name, (spec, a, b, n) in PIN_TABLES.items() for f, h in _table_rows(spec, a, b)]
 
@@ -774,23 +774,24 @@ def test_T21_hash_of_every_pinned_file_is_unchanged(table, path, sha):
 
 
 def test_T21_no_pin_for_the_wrapper_is_written_here():
-    """The pin row of receiver_m8.py stays empty until the freeze pin script fills it: this build wrote no sha256 for the
-    wrapper in any spec table or in pins.json. If the pin script has filled a row, it must equal the file (so the test stays
-    true after the freeze)."""
+    """Post-freeze check: receiver_m8.py is pinned in all three spec tables and in pins.json with the exact hash
+    of the file, not_yet_pinned is empty, and receiver_m8.py itself still has no file-write call."""
     mine = rm.module_sha256()
     for spec in ('ANALYSIS-SPEC.md', 'ROLE1-TRUTH-SPEC.md', 'LISTEN-SESSION-SPEC.md'):
         text = (M1 / spec).read_text()
+        found = []
         for line in text.splitlines():
             if line.lstrip().startswith('|') and 'receiver_m8.py' in line.split('|')[1]:
                 m = re.search(r'\b([0-9a-f]{64})\b', line)
-                if m:
-                    assert m.group(1) == mine, '%s carries a pin for receiver_m8.py that differs from the file' % spec
+                assert m, '%s row for receiver_m8.py lacks a 64-hex digest' % spec
+                assert m.group(1) == mine, '%s carries a pin for receiver_m8.py that differs from the file' % spec
+                found.append(m.group(1))
+        assert found, '%s is missing receiver_m8.py pin row' % spec
     import json
     pins = json.loads((S.FIX_LISTEN / 'pins.json').read_text())
-    assert all(p['file'] != 'examples/dec05/m1-capture/receiver_m8.py' for p in pins['pins'])      # no row in the pin list
-    for entry in ([pins['not_yet_pinned']] if isinstance(pins['not_yet_pinned'], dict) else pins['not_yet_pinned']):
-        if entry['file'].endswith('receiver_m8.py'):
-            assert 'sha256' not in entry or entry['sha256'] == mine      # the row is empty until the pin script fills it
+    wrapper_rows = [p for p in pins['pins'] if p['file'] == 'examples/dec05/m1-capture/receiver_m8.py']
+    assert len(wrapper_rows) == 1 and wrapper_rows[0]['sha256'] == mine
+    assert pins['not_yet_pinned'] == []
     # the module never writes anything: its source has no file-write call
     src = (M1 / 'receiver_m8.py').read_text()
     assert not re.search(r'\bopen\(|write_text|write_bytes|np\.save', src)

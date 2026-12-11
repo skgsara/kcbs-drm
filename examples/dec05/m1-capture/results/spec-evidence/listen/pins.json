@@ -1,5 +1,5 @@
 {
- "head": "461bb952f03fc5211c7dc0d94e547ee8cdcd8ab7",
+ "head": "e5f6b5abfe22292bfdc5f9ef9258276d800e59b2",
  "pins": [
   {
    "file": "scripts/keyed_listen.py",
@@ -301,6 +301,13 @@
    "group": "estimator_import_closure",
    "unchanged_vs_fa025fda": null,
    "unchanged_vs_stage1c": true
+  },
+  {
+   "file": "examples/dec05/m1-capture/receiver_m8.py",
+   "sha256": "2718b57387e9e35a81605e5bfac1ad142b558fee3b305b935ce3f01fa0cee6f5",
+   "group": "wrapper_freeze",
+   "unchanged_vs_fa025fda": null,
+   "unchanged_vs_stage1c": null
   }
  ],
  "evs_c_tree": {
@@ -339,9 +346,5 @@
   "PYTHONHASHSEED": "0",
   "nice": "10"
  },
- "not_yet_pinned": {
-  "file": "examples/dec05/m1-capture/receiver_m8.py",
-  "exists": false,
-  "reason": "stage-2 deliverable of the ANALYSIS spec (3.12); the one pin script fills its row in 3.5 and here when the file exists (freeze commit)"
- }
+ "not_yet_pinned": []
 }

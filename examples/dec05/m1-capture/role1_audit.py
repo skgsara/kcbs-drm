@@ -78,7 +78,7 @@ TRACED_SHA256 = '7d3027dbee47b36ac668b0adadbdf449086929be3055db3a0461df1b06f834c
 # The receiver_m8.py row of the pin table is added by the pin script at the freeze commit (3.12); until it is there
 # --rf-gate gated is refused.
 RECEIVER_M8_PATH = 'examples/dec05/m1-capture/receiver_m8.py'
-RECEIVER_M8_SHA256 = None
+RECEIVER_M8_SHA256 = '2718b57387e9e35a81605e5bfac1ad142b558fee3b305b935ce3f01fa0cee6f5'
 
 # Section 3.12 and ANALYSIS-SPEC 6.3 / 6.10: the pinned interpreter.
 PINNED_INTERPRETER = {'python_major_minor': (3, 11), 'numpy': '1.26.4', 'scipy': '1.13.1'}

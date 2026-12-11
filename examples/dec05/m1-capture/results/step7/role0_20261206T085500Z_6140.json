@@ -1,0 +1,229 @@
+{
+ "runs": [
+  {
+   "calibration": null,
+   "constants": {
+    "active_floor_dbfs": -60.0,
+    "arms": [
+     "exact",
+     "conceal",
+     "randomfill_0",
+     "randomfill_1",
+     "randomfill_2",
+     "randomfill_3",
+     "randomfill_4",
+     "randomfill_5",
+     "randomfill_6",
+     "randomfill_7",
+     "randomfill_8",
+     "randomfill_9"
+    ],
+    "classes": [
+     "tcx20",
+     "hq",
+     "acelp",
+     "other"
+    ],
+    "draws": 3,
+    "erasure_percent": [
+     0,
+     2,
+     5,
+     10,
+     25,
+     50,
+     75
+    ],
+    "frame": 640,
+    "rate_hz": 32000,
+    "seed": [
+     20261205,
+     1,
+     "draw",
+     "sum of the code points of the run name"
+    ]
+   },
+   "decoder_sha256": "3e81f98289a5083dbacb93ffb23524519974d5a68083f31d0d823c05ede60872",
+   "measured": true,
+   "name": "20261206T085500Z-6140",
+   "role0_words": {
+    "acelp": 47174,
+    "hq": 25589,
+    "other": 446,
+    "tcx20": 32946
+   },
+   "rows": [
+    {
+     "cls": "tcx20",
+     "draw": 0,
+     "eq_esr_db": null,
+     "eq_lsd_hi": null,
+     "eq_lsd_lo": null,
+     "esr_db": -167.20296125230018,
+     "lsd_hi": 0.0,
+     "lsd_lo": 0.0,
+     "n": 32904,
+     "strategy": "exact"
+    },
+    {
+     "cls": "hq",
+     "draw": 0,
+     "eq_esr_db": null,
+     "eq_lsd_hi": null,
+     "eq_lsd_lo": null,
+     "esr_db": -167.400945439416,
+     "lsd_hi": 0.0,
+     "lsd_lo": 0.0,
+     "n": 24439,
+     "strategy": "exact"
+    },
+    {
+     "cls": "acelp",
+     "draw": 0,
+     "eq_esr_db": null,
+     "eq_lsd_hi": null,
+     "eq_lsd_lo": null,
+     "esr_db": -163.9102377638196,
+     "lsd_hi": 0.0,
+     "lsd_lo": 0.0,
+     "n": 41245,
+     "strategy": "exact"
+    },
+    {
+     "cls": "other",
+     "draw": 0,
+     "eq_esr_db": null,
+     "eq_lsd_hi": null,
+     "eq_lsd_lo": null,
+     "esr_db": -143.7867627635497,
+     "lsd_hi": 0.0,
+     "lsd_lo": 0.0,
+     "n": 433,
+     "strategy": "exact"
+    },
+    {
+     "cls": "tcx20",
+     "draw": 0,
+     "eq_esr_db": null,
+     "eq_lsd_hi": null,
+     "eq_lsd_lo": null,
+     "esr_db": 0.0,
+     "lsd_hi": 39.82954702855377,
+     "lsd_lo": 70.30650948573408,
+     "n": 32904,
+     "strategy": "conceal"
+    },
+    {
+     "cls": "hq",
+     "draw": 0,
+     "eq_esr_db": null,
+     "eq_lsd_hi": null,
+     "eq_lsd_lo": null,
+     "esr_db": 0.0,
+     "lsd_hi": 47.91531099573627,
+     "lsd_lo": 75.40624839650134,
+     "n": 24439,
+     "strategy": "conceal"
+    },
+    {
+     "cls": "acelp",
+     "draw": 0,
+     "eq_esr_db": null,
+     "eq_lsd_hi": null,
+     "eq_lsd_lo": null,
+     "esr_db": 0.0,
+     "lsd_hi": 34.84439579851938,
+     "lsd_lo": 59.05209044815224,
+     "n": 41245,
+     "strategy": "conceal"
+    },
+    {
+     "cls": "other",
+     "draw": 0,
+     "eq_esr_db": null,
+     "eq_lsd_hi": null,
+     "eq_lsd_lo": null,
+     "esr_db": 0.0,
+     "lsd_hi": 15.446927777419061,
+     "lsd_lo": 64.2665837314084,
+     "n": 433,
+     "strategy": "conceal"
+    }
+   ],
+   "summary": {
+    "acelp": {
+     "conceal": {
+      "draws": 1,
+      "eq_lsd_lo": null,
+      "esr_db": 0.0,
+      "lsd_hi": 34.84439579851938,
+      "lsd_lo": 59.05209044815224,
+      "n": 41245
+     },
+     "exact": {
+      "draws": 1,
+      "eq_lsd_lo": null,
+      "esr_db": -163.9102377638196,
+      "lsd_hi": 0.0,
+      "lsd_lo": 0.0,
+      "n": 41245
+     }
+    },
+    "hq": {
+     "conceal": {
+      "draws": 1,
+      "eq_lsd_lo": null,
+      "esr_db": 0.0,
+      "lsd_hi": 47.91531099573627,
+      "lsd_lo": 75.40624839650134,
+      "n": 24439
+     },
+     "exact": {
+      "draws": 1,
+      "eq_lsd_lo": null,
+      "esr_db": -167.400945439416,
+      "lsd_hi": 0.0,
+      "lsd_lo": 0.0,
+      "n": 24439
+     }
+    },
+    "other": {
+     "conceal": {
+      "draws": 1,
+      "eq_lsd_lo": null,
+      "esr_db": 0.0,
+      "lsd_hi": 15.446927777419061,
+      "lsd_lo": 64.2665837314084,
+      "n": 433
+     },
+     "exact": {
+      "draws": 1,
+      "eq_lsd_lo": null,
+      "esr_db": -143.7867627635497,
+      "lsd_hi": 0.0,
+      "lsd_lo": 0.0,
+      "n": 433
+     }
+    },
+    "tcx20": {
+     "conceal": {
+      "draws": 1,
+      "eq_lsd_lo": null,
+      "esr_db": 0.0,
+      "lsd_hi": 39.82954702855377,
+      "lsd_lo": 70.30650948573408,
+      "n": 32904
+     },
+     "exact": {
+      "draws": 1,
+      "eq_lsd_lo": null,
+      "esr_db": -167.20296125230018,
+      "lsd_hi": 0.0,
+      "lsd_lo": 0.0,
+      "n": 32904
+     }
+    }
+   }
+  }
+ ]
+}

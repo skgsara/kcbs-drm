@@ -65,25 +65,38 @@ class Programme:
         return len(self.L)
 
 
-def programme_from_table(block_id, frequency_khz, prog, ref):
+def programme_from_table(block_id, frequency_khz, prog, ref, exclude_exact=None, exclude_chosen=None):
     """The Programme of one labels entry {start_utc, windows, minutes, label} over the block reference ref (6.1 to 6.4)."""
     c_lo, c_hi = LI.programme_counter_span(prog['start_utc'], prog['windows'])
     elig = G.eligible_windows(ref.table, c_lo, c_hi)
+    if exclude_exact or exclude_chosen:
+        from .listen_constants import MIN_SEP
+        ex_set = {int(c) for c in (exclude_exact or ())}
+        ch_tup = tuple(int(c) for c in (exclude_chosen or ()))
+        elig = [
+            w for w in elig
+            if int(w.c0) not in ex_set and all(abs(int(w.c0) - ch) >= MIN_SEP for ch in ch_tup)
+        ]
     return Programme(block_id, int(frequency_khz), prog['start_utc'], prog['label'], prog['minutes'], int(prog['windows']), c_lo,
                      c_hi, len(elig), G.selectable(elig), ref)
 
 
-def programmes_of(inputs):
+def programmes_of(inputs, exclude_by_prog=None):
     """(programmes of the valid frequency-blocks in input order, programmes of refused frequency-blocks as dicts, K).
     Input order: the blocks of listen-manifest.json in their order, the frequencies ascending, the programmes of labels_<kHz>.json
     in file order. K = the number of music programmes in the labels files of the blocks of listen-manifest.json, refused
     frequency-blocks included (6.5 step 7); a refused block whose labels file cannot be read counts for none."""
     progs, invalid = [], []
+    excl = exclude_by_prog or {}
     for fb in inputs.freq_blocks:
         if fb.measured:
             ref = BlockRef(fb.table, fb.first_counter, fb.last_counter, fb.admitted_counters)
             for p in fb.programmes:
-                progs.append(programme_from_table(fb.block_id, fb.frequency_khz, p, ref))
+                pe = excl.get((fb.block_id, int(fb.frequency_khz), p['start_utc']), {})
+                progs.append(programme_from_table(
+                    fb.block_id, fb.frequency_khz, p, ref,
+                    exclude_exact=pe.get('exact'), exclude_chosen=pe.get('chosen'),
+                ))
         else:
             for p in fb.programmes:
                 invalid.append({'block_id': fb.block_id, 'frequency_khz': fb.frequency_khz, 'start_utc': p['start_utc'],
@@ -235,9 +248,9 @@ def check_pass1(p1):
         raise NotMeasured(p1.total, 'pass1')
 
 
-def run_pass1(inputs):
+def run_pass1(inputs, exclude_by_prog=None):
     """Pass 1 on a ListenInputs: programmes, allocation, pool, flo_index, spans. Does not stop (see check_pass1)."""
-    progs, invalid, k_total = programmes_of(inputs)
+    progs, invalid, k_total = programmes_of(inputs, exclude_by_prog=exclude_by_prog)
     return build_pass1(progs, invalid, k_total)
 
 

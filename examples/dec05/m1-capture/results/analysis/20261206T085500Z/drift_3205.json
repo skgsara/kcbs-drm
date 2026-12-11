@@ -1,0 +1,8181 @@
+{
+ "bins": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  7.5,
+  10,
+  15,
+  20,
+  30,
+  40,
+  50,
+  60
+ ],
+ "block": {
+  "S1_idle": 0,
+  "S1_m8": 5903,
+  "S1_m8hi": 5903,
+  "Waf": [
+   4435,
+   4683,
+   5342,
+   60
+  ],
+  "Wkeyed": [
+   187577,
+   77354,
+   98542,
+   1387
+  ],
+  "Wmf": [
+   20982,
+   5909,
+   7549,
+   60
+  ],
+  "Wrx": [
+   212994,
+   87946,
+   111433,
+   1507
+  ],
+  "accepted": 6081,
+  "alt_pass": 131,
+  "audit_fail": 242,
+  "choice_hist": [
+   6656,
+   49,
+   23,
+   13,
+   17,
+   29,
+   111
+  ],
+  "flags": [
+   {
+    "df": 13,
+    "direction": null,
+    "frequency": 3205,
+    "n": 6898,
+    "p": 1.073368469257808e-55,
+    "rule": "F3",
+    "statistic": 296.8951606373095,
+    "window": "block"
+   }
+  ],
+  "hist5": [
+   350,
+   129,
+   158,
+   71,
+   109,
+   345,
+   231,
+   810,
+   992,
+   868,
+   454,
+   1796,
+   585,
+   0
+  ],
+  "hist8": [
+   395,
+   174,
+   151,
+   120,
+   155,
+   428,
+   350,
+   1592,
+   1931,
+   1087,
+   371,
+   144,
+   0,
+   0
+  ],
+  "idle": 0,
+  "margin_fail": 575,
+  "mixed_receiver": 31,
+  "n": 6898,
+  "prev_rate": 0.8163235720498695,
+  "prev_used": 5631,
+  "rate": 0.8815598724267903,
+  "rescue": 0,
+  "share20": 1602,
+  "tests": {
+   "F1": {
+    "direction": "low",
+    "flag": false,
+    "floor_met": false,
+    "p": 6.354099500366912e-07,
+    "statistic": 0.8815598724267903
+   },
+   "F2": {
+    "direction": "low",
+    "flag": false,
+    "floor_met": false,
+    "p": 0.0006247460402594327,
+    "statistic": 0.23224122934183822
+   },
+   "F3": {
+    "df": 13,
+    "direction": null,
+    "flag": true,
+    "p": 1.073368469257808e-55,
+    "statistic": 296.8951606373095,
+    "tested": true
+   },
+   "insufficient": false
+  },
+  "windows": 72,
+  "word_classes": [
+   {
+    "Waf": 4435,
+    "Wkeyed": 187577,
+    "Wmf": 20982,
+    "Wrx": 212994,
+    "accept": {
+     "den": 212994,
+     "num": 187577,
+     "value": 0.8806680000375597
+    },
+    "audit_fail_share": {
+     "den": 212994,
+     "num": 4435,
+     "value": 0.02082218278449158
+    },
+    "class": "ACELP",
+    "margin_fail_share": {
+     "den": 212994,
+     "num": 20982,
+     "value": 0.09850981717794867
+    }
+   },
+   {
+    "Waf": 4683,
+    "Wkeyed": 77354,
+    "Wmf": 5909,
+    "Wrx": 87946,
+    "accept": {
+     "den": 87946,
+     "num": 77354,
+     "value": 0.8795624587815251
+    },
+    "audit_fail_share": {
+     "den": 87946,
+     "num": 4683,
+     "value": 0.05324858435858368
+    },
+    "class": "HQ",
+    "margin_fail_share": {
+     "den": 87946,
+     "num": 5909,
+     "value": 0.06718895685989129
+    }
+   },
+   {
+    "Waf": 5342,
+    "Wkeyed": 98542,
+    "Wmf": 7549,
+    "Wrx": 111433,
+    "accept": {
+     "den": 111433,
+     "num": 98542,
+     "value": 0.8843161361535631
+    },
+    "audit_fail_share": {
+     "den": 111433,
+     "num": 5342,
+     "value": 0.04793912036829306
+    },
+    "class": "TCX20",
+    "margin_fail_share": {
+     "den": 111433,
+     "num": 7549,
+     "value": 0.06774474347814381
+    }
+   },
+   {
+    "Waf": 60,
+    "Wkeyed": 1387,
+    "Wmf": 60,
+    "Wrx": 1507,
+    "accept": {
+     "den": 1507,
+     "num": 1387,
+     "value": 0.920371599203716
+    },
+    "audit_fail_share": {
+     "den": 1507,
+     "num": 60,
+     "value": 0.039814200398142006
+    },
+    "class": "other",
+    "margin_fail_share": {
+     "den": 1507,
+     "num": 60,
+     "value": 0.039814200398142006
+    }
+   }
+  ]
+ },
+ "drift_windows": [
+  {
+   "S1_idle": 0,
+   "S1_m8": 147,
+   "S1_m8hi": 147,
+   "Waf": [
+    60,
+    78,
+    102,
+    0
+   ],
+   "Wkeyed": [
+    4438,
+    2958,
+    1127,
+    657
+   ],
+   "Wmf": [
+    849,
+    88,
+    23,
+    0
+   ],
+   "Wrx": [
+    5347,
+    3124,
+    1252,
+    657
+   ],
+   "accepted": 153,
+   "alt_pass": 1,
+   "audit_fail": 4,
+   "choice_hist": [
+    169,
+    0,
+    0,
+    1,
+    0,
+    0,
+    3
+   ],
+   "edge": true,
+   "flags": [],
+   "hist5": [
+    10,
+    2,
+    4,
+    1,
+    3,
+    15,
+    7,
+    18,
+    19,
+    22,
+    15,
+    42,
+    15,
+    0
+   ],
+   "hist8": [
+    11,
+    2,
+    4,
+    4,
+    5,
+    17,
+    12,
+    39,
+    44,
+    26,
+    8,
+    1,
+    0,
+    0
+   ],
+   "idle": 0,
+   "labels": {
+    "speech": 1
+   },
+   "margin_fail": 16,
+   "mixed_receiver": 2,
+   "n": 173,
+   "prev_rate": 0.838150289017341,
+   "prev_used": 145,
+   "rate": 0.884393063583815,
+   "rescue": 0,
+   "share20": 35,
+   "start_utc": "2026-12-06T08:00:00Z",
+   "tests": null,
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 1665,
+   "S1_m8hi": 1665,
+   "Waf": [
+    1059,
+    1464,
+    1437,
+    0
+   ],
+   "Wkeyed": [
+    41749,
+    27138,
+    33953,
+    0
+   ],
+   "Wmf": [
+    4448,
+    1954,
+    2478,
+    0
+   ],
+   "Wrx": [
+    47256,
+    30556,
+    37868,
+    0
+   ],
+   "accepted": 1714,
+   "alt_pass": 38,
+   "audit_fail": 66,
+   "choice_hist": [
+    1862,
+    11,
+    7,
+    4,
+    5,
+    11,
+    28
+   ],
+   "edge": false,
+   "flags": [
+    {
+     "df": 13,
+     "direction": null,
+     "frequency": 3205,
+     "n": 1928,
+     "p": 4.201245647338756e-11,
+     "rule": "F3",
+     "statistic": 76.90371937926984,
+     "window": "2026-12-06T09:00:00Z"
+    }
+   ],
+   "hist5": [
+    91,
+    38,
+    35,
+    20,
+    30,
+    100,
+    64,
+    218,
+    298,
+    241,
+    120,
+    499,
+    174,
+    0
+   ],
+   "hist8": [
+    102,
+    51,
+    35,
+    30,
+    45,
+    117,
+    95,
+    438,
+    550,
+    318,
+    105,
+    42,
+    0,
+    0
+   ],
+   "idle": 0,
+   "labels": {
+    "music-HQ-heavy": 1,
+    "music-TCX-heavy": 3,
+    "music-mixed": 2,
+    "speech": 5,
+    "too-few-words": 1
+   },
+   "margin_fail": 148,
+   "mixed_receiver": 5,
+   "n": 1928,
+   "prev_rate": 0.9004149377593361,
+   "prev_used": 1736,
+   "rate": 0.8890041493775933,
+   "rescue": 0,
+   "share20": 465,
+   "start_utc": "2026-12-06T09:00:00Z",
+   "tests": {
+    "F1": {
+     "direction": "low",
+     "flag": false,
+     "floor_met": false,
+     "p": 0.11076832203070798,
+     "statistic": 0.8890041493775933
+    },
+    "F2": {
+     "direction": "low",
+     "flag": false,
+     "floor_met": false,
+     "p": 0.385490056217253,
+     "statistic": 0.2411825726141079
+    },
+    "F3": {
+     "df": 13,
+     "direction": null,
+     "flag": true,
+     "p": 4.201245647338756e-11,
+     "statistic": 76.90371937926984,
+     "tested": true
+    },
+    "insufficient": false
+   },
+   "windows": 12
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 2037,
+   "S1_m8hi": 2037,
+   "Waf": [
+    1666,
+    1393,
+    1801,
+    0
+   ],
+   "Wkeyed": [
+    73588,
+    23611,
+    28921,
+    0
+   ],
+   "Wmf": [
+    8087,
+    1646,
+    3047,
+    0
+   ],
+   "Wrx": [
+    83341,
+    26650,
+    33769,
+    0
+   ],
+   "accepted": 2102,
+   "alt_pass": 43,
+   "audit_fail": 81,
+   "choice_hist": [
+    2315,
+    19,
+    9,
+    3,
+    5,
+    7,
+    38
+   ],
+   "edge": false,
+   "flags": [
+    {
+     "df": 13,
+     "direction": null,
+     "frequency": 3205,
+     "n": 2396,
+     "p": 4.443450330458977e-18,
+     "rule": "F3",
+     "statistic": 113.17964635308506,
+     "window": "2026-12-06T10:00:00Z"
+    }
+   ],
+   "hist5": [
+    113,
+    48,
+    63,
+    27,
+    43,
+    114,
+    86,
+    281,
+    337,
+    296,
+    159,
+    626,
+    203,
+    0
+   ],
+   "hist8": [
+    131,
+    65,
+    60,
+    44,
+    59,
+    149,
+    122,
+    549,
+    663,
+    364,
+    136,
+    54,
+    0,
+    0
+   ],
+   "idle": 0,
+   "labels": {
+    "music-TCX-heavy": 3,
+    "music-mixed": 2,
+    "speech": 7
+   },
+   "margin_fail": 213,
+   "mixed_receiver": 7,
+   "n": 2396,
+   "prev_rate": 0.8664440734557596,
+   "prev_used": 2076,
+   "rate": 0.8772954924874792,
+   "rescue": 0,
+   "share20": 554,
+   "start_utc": "2026-12-06T10:00:00Z",
+   "tests": {
+    "F1": {
+     "direction": "low",
+     "flag": false,
+     "floor_met": false,
+     "p": 0.0003039300059616799,
+     "statistic": 0.8772954924874792
+    },
+    "F2": {
+     "direction": "low",
+     "flag": false,
+     "floor_met": false,
+     "p": 0.03373786281363263,
+     "statistic": 0.23121869782971619
+    },
+    "F3": {
+     "df": 13,
+     "direction": null,
+     "flag": true,
+     "p": 4.443450330458977e-18,
+     "statistic": 113.17964635308506,
+     "tested": true
+    },
+    "insufficient": false
+   },
+   "windows": 12
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 249,
+   "S1_m8hi": 249,
+   "Waf": [
+    300,
+    82,
+    218,
+    0
+   ],
+   "Wkeyed": [
+    10519,
+    1584,
+    3497,
+    0
+   ],
+   "Wmf": [
+    1260,
+    6,
+    114,
+    0
+   ],
+   "Wrx": [
+    12079,
+    1672,
+    3829,
+    0
+   ],
+   "accepted": 260,
+   "alt_pass": 6,
+   "audit_fail": 10,
+   "choice_hist": [
+    283,
+    4,
+    0,
+    0,
+    1,
+    1,
+    4
+   ],
+   "edge": false,
+   "flags": [],
+   "hist5": [
+    20,
+    4,
+    6,
+    2,
+    1,
+    18,
+    8,
+    35,
+    47,
+    33,
+    23,
+    73,
+    23,
+    0
+   ],
+   "hist8": [
+    22,
+    8,
+    5,
+    5,
+    4,
+    20,
+    16,
+    58,
+    95,
+    43,
+    11,
+    6,
+    0,
+    0
+   ],
+   "idle": 0,
+   "labels": {
+    "music-TCX-heavy": 1,
+    "music-mixed": 1,
+    "speech": 2,
+    "too-few-words": 8
+   },
+   "margin_fail": 23,
+   "mixed_receiver": 3,
+   "n": 293,
+   "prev_rate": 0.5119453924914675,
+   "prev_used": 150,
+   "rate": 0.8873720136518771,
+   "rescue": 0,
+   "share20": 60,
+   "start_utc": "2026-12-06T11:00:00Z",
+   "tests": {
+    "F1": {
+     "direction": "low",
+     "flag": false,
+     "floor_met": false,
+     "p": 0.4370458174300901,
+     "statistic": 0.8873720136518771
+    },
+    "F2": {
+     "direction": "low",
+     "flag": false,
+     "floor_met": false,
+     "p": 0.07925633541926697,
+     "statistic": 0.20477815699658702
+    },
+    "F3": {
+     "df": 10,
+     "direction": null,
+     "flag": false,
+     "p": 0.009302065622536947,
+     "statistic": 23.418759017335347,
+     "tested": true
+    },
+    "insufficient": false
+   },
+   "windows": 12
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 920,
+   "S1_m8hi": 920,
+   "Waf": [
+    686,
+    815,
+    599,
+    0
+   ],
+   "Wkeyed": [
+    37888,
+    10501,
+    8272,
+    159
+   ],
+   "Wmf": [
+    4737,
+    796,
+    527,
+    0
+   ],
+   "Wrx": [
+    43311,
+    12112,
+    9398,
+    159
+   ],
+   "accepted": 947,
+   "alt_pass": 19,
+   "audit_fail": 35,
+   "choice_hist": [
+    1048,
+    5,
+    2,
+    3,
+    3,
+    6,
+    16
+   ],
+   "edge": false,
+   "flags": [
+    {
+     "df": 11,
+     "direction": null,
+     "frequency": 3205,
+     "n": 1083,
+     "p": 5.922885815066032e-07,
+     "rule": "F3",
+     "statistic": 50.13346160311782,
+     "window": "2026-12-06T12:00:00Z"
+    }
+   ],
+   "hist5": [
+    62,
+    18,
+    28,
+    10,
+    18,
+    54,
+    38,
+    133,
+    156,
+    130,
+    74,
+    273,
+    89,
+    0
+   ],
+   "hist8": [
+    70,
+    23,
+    25,
+    21,
+    24,
+    64,
+    58,
+    250,
+    296,
+    173,
+    57,
+    22,
+    0,
+    0
+   ],
+   "idle": 0,
+   "labels": {
+    "music-HQ-heavy": 3,
+    "music-TCX-heavy": 2,
+    "speech": 7
+   },
+   "margin_fail": 101,
+   "mixed_receiver": 9,
+   "n": 1083,
+   "prev_rate": 0.6731301939058172,
+   "prev_used": 729,
+   "rate": 0.8744228993536473,
+   "rescue": 0,
+   "share20": 252,
+   "start_utc": "2026-12-06T12:00:00Z",
+   "tests": {
+    "F1": {
+     "direction": "low",
+     "flag": false,
+     "floor_met": false,
+     "p": 0.006194296832748702,
+     "statistic": 0.8744228993536473
+    },
+    "F2": {
+     "direction": "low",
+     "flag": false,
+     "floor_met": false,
+     "p": 0.19426292419875987,
+     "statistic": 0.23268698060941828
+    },
+    "F3": {
+     "df": 11,
+     "direction": null,
+     "flag": true,
+     "p": 5.922885815066032e-07,
+     "statistic": 50.13346160311782,
+     "tested": true
+    },
+    "insufficient": false
+   },
+   "windows": 12
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 885,
+   "S1_m8hi": 885,
+   "Waf": [
+    664,
+    851,
+    1185,
+    60
+   ],
+   "Wkeyed": [
+    19395,
+    11562,
+    22772,
+    571
+   ],
+   "Wmf": [
+    1601,
+    1419,
+    1360,
+    60
+   ],
+   "Wrx": [
+    21660,
+    13832,
+    25317,
+    691
+   ],
+   "accepted": 905,
+   "alt_pass": 24,
+   "audit_fail": 46,
+   "choice_hist": [
+    979,
+    10,
+    5,
+    2,
+    3,
+    4,
+    22
+   ],
+   "edge": false,
+   "flags": [
+    {
+     "df": 11,
+     "direction": null,
+     "frequency": 3205,
+     "n": 1025,
+     "p": 2.9404751759160347e-06,
+     "rule": "F3",
+     "statistic": 46.23323675133858,
+     "window": "2026-12-06T13:00:00Z"
+    }
+   ],
+   "hist5": [
+    54,
+    19,
+    22,
+    11,
+    14,
+    44,
+    28,
+    125,
+    135,
+    146,
+    63,
+    283,
+    81,
+    0
+   ],
+   "hist8": [
+    59,
+    25,
+    22,
+    16,
+    18,
+    61,
+    47,
+    258,
+    283,
+    163,
+    54,
+    19,
+    0,
+    0
+   ],
+   "idle": 0,
+   "labels": {
+    "music-TCX-heavy": 4,
+    "music-mixed": 3,
+    "speech": 3,
+    "too-few-words": 2
+   },
+   "margin_fail": 74,
+   "mixed_receiver": 5,
+   "n": 1025,
+   "prev_rate": 0.775609756097561,
+   "prev_used": 795,
+   "rate": 0.8829268292682927,
+   "rescue": 0,
+   "share20": 236,
+   "start_utc": "2026-12-06T13:00:00Z",
+   "tests": {
+    "F1": {
+     "direction": "low",
+     "flag": false,
+     "floor_met": false,
+     "p": 0.07642092045977156,
+     "statistic": 0.8829268292682927
+    },
+    "F2": {
+     "direction": "low",
+     "flag": false,
+     "floor_met": false,
+     "p": 0.1491308465249057,
+     "statistic": 0.2302439024390244
+    },
+    "F3": {
+     "df": 11,
+     "direction": null,
+     "flag": true,
+     "p": 2.9404751759160347e-06,
+     "statistic": 46.23323675133858,
+     "tested": true
+    },
+    "insufficient": false
+   },
+   "windows": 12
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": true,
+   "flags": [],
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "labels": {
+    "too-few-words": 11
+   },
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T14:00:00Z",
+   "tests": null,
+   "windows": 11
+  }
+ ],
+ "flags": [
+  {
+   "df": 13,
+   "direction": null,
+   "frequency": 3205,
+   "n": 1928,
+   "p": 4.201245647338756e-11,
+   "rule": "F3",
+   "statistic": 76.90371937926984,
+   "window": "2026-12-06T09:00:00Z"
+  },
+  {
+   "df": 13,
+   "direction": null,
+   "frequency": 3205,
+   "n": 2396,
+   "p": 4.443450330458977e-18,
+   "rule": "F3",
+   "statistic": 113.17964635308506,
+   "window": "2026-12-06T10:00:00Z"
+  },
+  {
+   "df": 11,
+   "direction": null,
+   "frequency": 3205,
+   "n": 1083,
+   "p": 5.922885815066032e-07,
+   "rule": "F3",
+   "statistic": 50.13346160311782,
+   "window": "2026-12-06T12:00:00Z"
+  },
+  {
+   "df": 11,
+   "direction": null,
+   "frequency": 3205,
+   "n": 1025,
+   "p": 2.9404751759160347e-06,
+   "rule": "F3",
+   "statistic": 46.23323675133858,
+   "window": "2026-12-06T13:00:00Z"
+  },
+  {
+   "df": 13,
+   "direction": null,
+   "frequency": 3205,
+   "n": 6898,
+   "p": 1.073368469257808e-55,
+   "rule": "F3",
+   "statistic": 296.8951606373095,
+   "window": "block"
+  }
+ ],
+ "label_classes": {
+  "music-HQ-heavy": {
+   "S1_idle": 0,
+   "S1_m8": 313,
+   "S1_m8hi": 313,
+   "Waf": [
+    75,
+    917,
+    268,
+    0
+   ],
+   "Wkeyed": [
+    2287,
+    11767,
+    5146,
+    0
+   ],
+   "Wmf": [
+    320,
+    1079,
+    161,
+    0
+   ],
+   "Wrx": [
+    2682,
+    13763,
+    5575,
+    0
+   ],
+   "accepted": 320,
+   "alt_pass": 10,
+   "audit_fail": 21,
+   "choice_hist": [
+    346,
+    3,
+    1,
+    2,
+    1,
+    3,
+    11
+   ],
+   "hist5": [
+    21,
+    4,
+    9,
+    7,
+    6,
+    14,
+    9,
+    41,
+    54,
+    50,
+    20,
+    102,
+    30,
+    0
+   ],
+   "hist8": [
+    25,
+    4,
+    9,
+    9,
+    7,
+    19,
+    19,
+    81,
+    97,
+    69,
+    22,
+    6,
+    0,
+    0
+   ],
+   "idle": 0,
+   "insufficient": false,
+   "margin_fail": 26,
+   "mixed_receiver": 5,
+   "n": 367,
+   "prev_rate": 0.7384196185286104,
+   "prev_used": 271,
+   "rate": 0.8719346049046321,
+   "rescue": 0,
+   "share20": 97,
+   "windows": 4,
+   "word_classes": [
+    {
+     "Waf": 75,
+     "Wkeyed": 2287,
+     "Wmf": 320,
+     "Wrx": 2682,
+     "accept": {
+      "den": 2682,
+      "num": 2287,
+      "value": 0.8527218493661447
+     },
+     "audit_fail_share": {
+      "den": 2682,
+      "num": 75,
+      "value": 0.02796420581655481
+     },
+     "class": "ACELP",
+     "margin_fail_share": {
+      "den": 2682,
+      "num": 320,
+      "value": 0.11931394481730052
+     }
+    },
+    {
+     "Waf": 917,
+     "Wkeyed": 11767,
+     "Wmf": 1079,
+     "Wrx": 13763,
+     "accept": {
+      "den": 13763,
+      "num": 11767,
+      "value": 0.8549734796192691
+     },
+     "audit_fail_share": {
+      "den": 13763,
+      "num": 917,
+      "value": 0.06662791542541598
+     },
+     "class": "HQ",
+     "margin_fail_share": {
+      "den": 13763,
+      "num": 1079,
+      "value": 0.07839860495531498
+     }
+    },
+    {
+     "Waf": 268,
+     "Wkeyed": 5146,
+     "Wmf": 161,
+     "Wrx": 5575,
+     "accept": {
+      "den": 5575,
+      "num": 5146,
+      "value": 0.92304932735426
+     },
+     "audit_fail_share": {
+      "den": 5575,
+      "num": 268,
+      "value": 0.048071748878923765
+     },
+     "class": "TCX20",
+     "margin_fail_share": {
+      "den": 5575,
+      "num": 161,
+      "value": 0.028878923766816143
+     }
+    },
+    {
+     "Waf": 0,
+     "Wkeyed": 0,
+     "Wmf": 0,
+     "Wrx": 0,
+     "accept": {
+      "den": 0,
+      "num": 0,
+      "value": null
+     },
+     "audit_fail_share": {
+      "den": 0,
+      "num": 0,
+      "value": null
+     },
+     "class": "other",
+     "margin_fail_share": {
+      "den": 0,
+      "num": 0,
+      "value": null
+     }
+    }
+   ]
+  },
+  "music-TCX-heavy": {
+   "S1_idle": 0,
+   "S1_m8": 1358,
+   "S1_m8hi": 1358,
+   "Waf": [
+    359,
+    1315,
+    2346,
+    0
+   ],
+   "Wkeyed": [
+    14680,
+    20706,
+    48254,
+    0
+   ],
+   "Wmf": [
+    1272,
+    1576,
+    3512,
+    0
+   ],
+   "Wrx": [
+    16311,
+    23597,
+    54112,
+    0
+   ],
+   "accepted": 1394,
+   "alt_pass": 33,
+   "audit_fail": 67,
+   "choice_hist": [
+    1500,
+    8,
+    7,
+    2,
+    3,
+    13,
+    34
+   ],
+   "hist5": [
+    76,
+    27,
+    35,
+    12,
+    23,
+    82,
+    63,
+    170,
+    211,
+    216,
+    100,
+    420,
+    132,
+    0
+   ],
+   "hist8": [
+    84,
+    37,
+    34,
+    20,
+    34,
+    101,
+    88,
+    354,
+    431,
+    251,
+    97,
+    36,
+    0,
+    0
+   ],
+   "idle": 0,
+   "insufficient": false,
+   "margin_fail": 106,
+   "mixed_receiver": 5,
+   "n": 1567,
+   "prev_rate": 0.799617102744097,
+   "prev_used": 1253,
+   "rate": 0.8895979578813018,
+   "rescue": 0,
+   "share20": 384,
+   "windows": 13,
+   "word_classes": [
+    {
+     "Waf": 359,
+     "Wkeyed": 14680,
+     "Wmf": 1272,
+     "Wrx": 16311,
+     "accept": {
+      "den": 16311,
+      "num": 14680,
+      "value": 0.9000061308319539
+     },
+     "audit_fail_share": {
+      "den": 16311,
+      "num": 359,
+      "value": 0.022009686714487157
+     },
+     "class": "ACELP",
+     "margin_fail_share": {
+      "den": 16311,
+      "num": 1272,
+      "value": 0.07798418245355895
+     }
+    },
+    {
+     "Waf": 1315,
+     "Wkeyed": 20706,
+     "Wmf": 1576,
+     "Wrx": 23597,
+     "accept": {
+      "den": 23597,
+      "num": 20706,
+      "value": 0.8774844259863542
+     },
+     "audit_fail_share": {
+      "den": 23597,
+      "num": 1315,
+      "value": 0.05572742297749714
+     },
+     "class": "HQ",
+     "margin_fail_share": {
+      "den": 23597,
+      "num": 1576,
+      "value": 0.06678815103614866
+     }
+    },
+    {
+     "Waf": 2346,
+     "Wkeyed": 48254,
+     "Wmf": 3512,
+     "Wrx": 54112,
+     "accept": {
+      "den": 54112,
+      "num": 48254,
+      "value": 0.8917430514488468
+     },
+     "audit_fail_share": {
+      "den": 54112,
+      "num": 2346,
+      "value": 0.04335452395032525
+     },
+     "class": "TCX20",
+     "margin_fail_share": {
+      "den": 54112,
+      "num": 3512,
+      "value": 0.06490242460082792
+     }
+    },
+    {
+     "Waf": 0,
+     "Wkeyed": 0,
+     "Wmf": 0,
+     "Wrx": 0,
+     "accept": {
+      "den": 0,
+      "num": 0,
+      "value": null
+     },
+     "audit_fail_share": {
+      "den": 0,
+      "num": 0,
+      "value": null
+     },
+     "class": "other",
+     "margin_fail_share": {
+      "den": 0,
+      "num": 0,
+      "value": null
+     }
+    }
+   ]
+  },
+  "music-mixed": {
+   "S1_idle": 0,
+   "S1_m8": 967,
+   "S1_m8hi": 967,
+   "Waf": [
+    302,
+    1375,
+    1683,
+    0
+   ],
+   "Wkeyed": [
+    4929,
+    27092,
+    27679,
+    0
+   ],
+   "Wmf": [
+    935,
+    1908,
+    2257,
+    0
+   ],
+   "Wrx": [
+    6166,
+    30375,
+    31619,
+    0
+   ],
+   "accepted": 995,
+   "alt_pass": 20,
+   "audit_fail": 56,
+   "choice_hist": [
+    1080,
+    7,
+    5,
+    2,
+    2,
+    4,
+    36
+   ],
+   "hist5": [
+    62,
+    25,
+    22,
+    16,
+    16,
+    59,
+    36,
+    141,
+    153,
+    141,
+    74,
+    294,
+    97,
+    0
+   ],
+   "hist8": [
+    70,
+    30,
+    23,
+    22,
+    24,
+    75,
+    54,
+    270,
+    305,
+    180,
+    60,
+    23,
+    0,
+    0
+   ],
+   "idle": 0,
+   "insufficient": false,
+   "margin_fail": 85,
+   "mixed_receiver": 4,
+   "n": 1136,
+   "prev_rate": 0.8133802816901409,
+   "prev_used": 924,
+   "rate": 0.8758802816901409,
+   "rescue": 0,
+   "share20": 263,
+   "windows": 8,
+   "word_classes": [
+    {
+     "Waf": 302,
+     "Wkeyed": 4929,
+     "Wmf": 935,
+     "Wrx": 6166,
+     "accept": {
+      "den": 6166,
+      "num": 4929,
+      "value": 0.7993837171586118
+     },
+     "audit_fail_share": {
+      "den": 6166,
+      "num": 302,
+      "value": 0.04897826792085631
+     },
+     "class": "ACELP",
+     "margin_fail_share": {
+      "den": 6166,
+      "num": 935,
+      "value": 0.15163801492053194
+     }
+    },
+    {
+     "Waf": 1375,
+     "Wkeyed": 27092,
+     "Wmf": 1908,
+     "Wrx": 30375,
+     "accept": {
+      "den": 30375,
+      "num": 27092,
+      "value": 0.8919176954732511
+     },
+     "audit_fail_share": {
+      "den": 30375,
+      "num": 1375,
+      "value": 0.04526748971193416
+     },
+     "class": "HQ",
+     "margin_fail_share": {
+      "den": 30375,
+      "num": 1908,
+      "value": 0.06281481481481481
+     }
+    },
+    {
+     "Waf": 1683,
+     "Wkeyed": 27679,
+     "Wmf": 2257,
+     "Wrx": 31619,
+     "accept": {
+      "den": 31619,
+      "num": 27679,
+      "value": 0.8753913786014738
+     },
+     "audit_fail_share": {
+      "den": 31619,
+      "num": 1683,
+      "value": 0.05322748980043645
+     },
+     "class": "TCX20",
+     "margin_fail_share": {
+      "den": 31619,
+      "num": 2257,
+      "value": 0.07138113159808976
+     }
+    },
+    {
+     "Waf": 0,
+     "Wkeyed": 0,
+     "Wmf": 0,
+     "Wrx": 0,
+     "accept": {
+      "den": 0,
+      "num": 0,
+      "value": null
+     },
+     "audit_fail_share": {
+      "den": 0,
+      "num": 0,
+      "value": null
+     },
+     "class": "other",
+     "margin_fail_share": {
+      "den": 0,
+      "num": 0,
+      "value": null
+     }
+    }
+   ]
+  },
+  "speech": {
+   "S1_idle": 0,
+   "S1_m8": 3202,
+   "S1_m8hi": 3202,
+   "Waf": [
+    3699,
+    1076,
+    925,
+    60
+   ],
+   "Wkeyed": [
+    163679,
+    17359,
+    15995,
+    1387
+   ],
+   "Wmf": [
+    18420,
+    1277,
+    1543,
+    60
+   ],
+   "Wrx": [
+    185798,
+    19712,
+    18463,
+    1507
+   ],
+   "accepted": 3307,
+   "alt_pass": 68,
+   "audit_fail": 96,
+   "choice_hist": [
+    3662,
+    31,
+    10,
+    7,
+    11,
+    9,
+    28
+   ],
+   "hist5": [
+    188,
+    73,
+    92,
+    35,
+    63,
+    186,
+    123,
+    446,
+    559,
+    456,
+    253,
+    966,
+    318,
+    0
+   ],
+   "hist8": [
+    213,
+    101,
+    85,
+    68,
+    89,
+    229,
+    189,
+    863,
+    1071,
+    582,
+    191,
+    77,
+    0,
+    0
+   ],
+   "idle": 0,
+   "insufficient": false,
+   "margin_fail": 355,
+   "mixed_receiver": 17,
+   "n": 3758,
+   "prev_rate": 0.8382118147951038,
+   "prev_used": 3150,
+   "rate": 0.879989356040447,
+   "rescue": 0,
+   "share20": 850,
+   "windows": 25,
+   "word_classes": [
+    {
+     "Waf": 3699,
+     "Wkeyed": 163679,
+     "Wmf": 18420,
+     "Wrx": 185798,
+     "accept": {
+      "den": 185798,
+      "num": 163679,
+      "value": 0.8809513557734744
+     },
+     "audit_fail_share": {
+      "den": 185798,
+      "num": 3699,
+      "value": 0.01990871807016222
+     },
+     "class": "ACELP",
+     "margin_fail_share": {
+      "den": 185798,
+      "num": 18420,
+      "value": 0.09913992615636336
+     }
+    },
+    {
+     "Waf": 1076,
+     "Wkeyed": 17359,
+     "Wmf": 1277,
+     "Wrx": 19712,
+     "accept": {
+      "den": 19712,
+      "num": 17359,
+      "value": 0.8806310876623377
+     },
+     "audit_fail_share": {
+      "den": 19712,
+      "num": 1076,
+      "value": 0.05458603896103896
+     },
+     "class": "HQ",
+     "margin_fail_share": {
+      "den": 19712,
+      "num": 1277,
+      "value": 0.06478287337662338
+     }
+    },
+    {
+     "Waf": 925,
+     "Wkeyed": 15995,
+     "Wmf": 1543,
+     "Wrx": 18463,
+     "accept": {
+      "den": 18463,
+      "num": 15995,
+      "value": 0.8663272490927801
+     },
+     "audit_fail_share": {
+      "den": 18463,
+      "num": 925,
+      "value": 0.050100200400801605
+     },
+     "class": "TCX20",
+     "margin_fail_share": {
+      "den": 18463,
+      "num": 1543,
+      "value": 0.08357255050641824
+     }
+    },
+    {
+     "Waf": 60,
+     "Wkeyed": 1387,
+     "Wmf": 60,
+     "Wrx": 1507,
+     "accept": {
+      "den": 1507,
+      "num": 1387,
+      "value": 0.920371599203716
+     },
+     "audit_fail_share": {
+      "den": 1507,
+      "num": 60,
+      "value": 0.039814200398142006
+     },
+     "class": "other",
+     "margin_fail_share": {
+      "den": 1507,
+      "num": 60,
+      "value": 0.039814200398142006
+     }
+    }
+   ]
+  },
+  "too-few-words": {
+   "S1_idle": 0,
+   "S1_m8": 63,
+   "S1_m8hi": 63,
+   "Waf": [
+    0,
+    0,
+    120,
+    0
+   ],
+   "Wkeyed": [
+    2002,
+    430,
+    1468,
+    0
+   ],
+   "Wmf": [
+    35,
+    69,
+    76,
+    0
+   ],
+   "Wrx": [
+    2037,
+    499,
+    1664,
+    0
+   ],
+   "accepted": 65,
+   "alt_pass": 0,
+   "audit_fail": 2,
+   "choice_hist": [
+    68,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   "hist5": [
+    3,
+    0,
+    0,
+    1,
+    1,
+    4,
+    0,
+    12,
+    15,
+    5,
+    7,
+    14,
+    8,
+    0
+   ],
+   "hist8": [
+    3,
+    2,
+    0,
+    1,
+    1,
+    4,
+    0,
+    24,
+    27,
+    5,
+    1,
+    2,
+    0,
+    0
+   ],
+   "idle": 0,
+   "insufficient": true,
+   "margin_fail": 3,
+   "mixed_receiver": 0,
+   "n": 70,
+   "prev_rate": 0.4714285714285714,
+   "prev_used": 33,
+   "rate": 0.9285714285714286,
+   "rescue": 0,
+   "share20": 8,
+   "windows": 22,
+   "word_classes": [
+    {
+     "Waf": 0,
+     "Wkeyed": 2002,
+     "Wmf": 35,
+     "Wrx": 2037,
+     "accept": {
+      "den": 2037,
+      "num": 2002,
+      "value": 0.9828178694158075
+     },
+     "audit_fail_share": {
+      "den": 2037,
+      "num": 0,
+      "value": 0.0
+     },
+     "class": "ACELP",
+     "margin_fail_share": {
+      "den": 2037,
+      "num": 35,
+      "value": 0.01718213058419244
+     }
+    },
+    {
+     "Waf": 0,
+     "Wkeyed": 430,
+     "Wmf": 69,
+     "Wrx": 499,
+     "accept": {
+      "den": 499,
+      "num": 430,
+      "value": 0.8617234468937875
+     },
+     "audit_fail_share": {
+      "den": 499,
+      "num": 0,
+      "value": 0.0
+     },
+     "class": "HQ",
+     "margin_fail_share": {
+      "den": 499,
+      "num": 69,
+      "value": 0.13827655310621242
+     }
+    },
+    {
+     "Waf": 120,
+     "Wkeyed": 1468,
+     "Wmf": 76,
+     "Wrx": 1664,
+     "accept": {
+      "den": 1664,
+      "num": 1468,
+      "value": 0.8822115384615384
+     },
+     "audit_fail_share": {
+      "den": 1664,
+      "num": 120,
+      "value": 0.07211538461538461
+     },
+     "class": "TCX20",
+     "margin_fail_share": {
+      "den": 1664,
+      "num": 76,
+      "value": 0.04567307692307692
+     }
+    },
+    {
+     "Waf": 0,
+     "Wkeyed": 0,
+     "Wmf": 0,
+     "Wrx": 0,
+     "accept": {
+      "den": 0,
+      "num": 0,
+      "value": null
+     },
+     "audit_fail_share": {
+      "den": 0,
+      "num": 0,
+      "value": null
+     },
+     "class": "other",
+     "margin_fail_share": {
+      "den": 0,
+      "num": 0,
+      "value": null
+     }
+    }
+   ]
+  }
+ },
+ "reasons": [],
+ "ref": {
+  "N_MIN": 100,
+  "P_REF_ACCEPT": 0.9,
+  "P_REF_SHARE20": 0.25,
+  "REF_HIST5": [
+   19,
+   8,
+   8,
+   2,
+   9,
+   24,
+   19,
+   88,
+   75,
+   69,
+   32,
+   137,
+   60,
+   2
+  ],
+  "p_flag": 0.001,
+  "q_denominator": 559,
+  "share20_margin": 20.0
+ },
+ "valid": true,
+ "windows": [
+  {
+   "S1_idle": 0,
+   "S1_m8": 147,
+   "S1_m8hi": 147,
+   "Waf": [
+    60,
+    78,
+    102,
+    0
+   ],
+   "Wkeyed": [
+    4438,
+    2958,
+    1127,
+    657
+   ],
+   "Wmf": [
+    849,
+    88,
+    23,
+    0
+   ],
+   "Wrx": [
+    5347,
+    3124,
+    1252,
+    657
+   ],
+   "accepted": 153,
+   "alt_pass": 1,
+   "audit_fail": 4,
+   "choice_hist": [
+    169,
+    0,
+    0,
+    1,
+    0,
+    0,
+    3
+   ],
+   "edge": false,
+   "hist5": [
+    10,
+    2,
+    4,
+    1,
+    3,
+    15,
+    7,
+    18,
+    19,
+    22,
+    15,
+    42,
+    15,
+    0
+   ],
+   "hist8": [
+    11,
+    2,
+    4,
+    4,
+    5,
+    17,
+    12,
+    39,
+    44,
+    26,
+    8,
+    1,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 16,
+   "mixed_receiver": 2,
+   "n": 173,
+   "prev_rate": 0.838150289017341,
+   "prev_used": 145,
+   "rate": 0.884393063583815,
+   "rescue": 0,
+   "share20": 35,
+   "start_utc": "2026-12-06T08:55:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 20,
+   "S1_m8hi": 20,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    1152,
+    37,
+    11,
+    0
+   ],
+   "Wmf": [
+    120,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    1272,
+    37,
+    11,
+    0
+   ],
+   "accepted": 20,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    22,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    2,
+    5,
+    1,
+    1,
+    5,
+    5,
+    0
+   ],
+   "hist8": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    4,
+    11,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 2,
+   "mixed_receiver": 1,
+   "n": 22,
+   "prev_rate": 0.6363636363636364,
+   "prev_used": 14,
+   "rate": 0.9090909090909091,
+   "rescue": 0,
+   "share20": 3,
+   "start_utc": "2026-12-06T09:00:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 17,
+   "S1_m8hi": 17,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    669,
+    141,
+    210,
+    0
+   ],
+   "Wmf": [
+    35,
+    6,
+    19,
+    0
+   ],
+   "Wrx": [
+    704,
+    147,
+    229,
+    0
+   ],
+   "accepted": 17,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    18,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    5,
+    2,
+    3,
+    3,
+    3,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    3,
+    10,
+    2,
+    0,
+    1,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 1,
+   "mixed_receiver": 0,
+   "n": 18,
+   "prev_rate": 0.4444444444444444,
+   "prev_used": 8,
+   "rate": 0.9444444444444444,
+   "rescue": 0,
+   "share20": 3,
+   "start_utc": "2026-12-06T09:05:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 84,
+   "S1_m8hi": 84,
+   "Waf": [
+    4,
+    95,
+    141,
+    0
+   ],
+   "Wkeyed": [
+    167,
+    1438,
+    3555,
+    0
+   ],
+   "Wmf": [
+    25,
+    108,
+    287,
+    0
+   ],
+   "Wrx": [
+    196,
+    1641,
+    3983,
+    0
+   ],
+   "accepted": 86,
+   "alt_pass": 1,
+   "audit_fail": 4,
+   "choice_hist": [
+    93,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3
+   ],
+   "edge": false,
+   "hist5": [
+    6,
+    1,
+    3,
+    0,
+    1,
+    9,
+    5,
+    8,
+    11,
+    12,
+    11,
+    23,
+    7,
+    0
+   ],
+   "hist8": [
+    6,
+    1,
+    3,
+    1,
+    2,
+    11,
+    7,
+    18,
+    25,
+    16,
+    5,
+    2,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-TCX-heavy",
+   "margin_fail": 7,
+   "mixed_receiver": 0,
+   "n": 97,
+   "prev_rate": 0.7628865979381443,
+   "prev_used": 74,
+   "rate": 0.8865979381443299,
+   "rescue": 0,
+   "share20": 23,
+   "start_utc": "2026-12-06T09:10:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 137,
+   "S1_m8hi": 137,
+   "Waf": [
+    43,
+    328,
+    169,
+    0
+   ],
+   "Wkeyed": [
+    969,
+    4523,
+    2848,
+    0
+   ],
+   "Wmf": [
+    85,
+    479,
+    96,
+    0
+   ],
+   "Wrx": [
+    1097,
+    5330,
+    3113,
+    0
+   ],
+   "accepted": 139,
+   "alt_pass": 4,
+   "audit_fail": 9,
+   "choice_hist": [
+    150,
+    0,
+    0,
+    0,
+    1,
+    3,
+    5
+   ],
+   "edge": false,
+   "hist5": [
+    7,
+    2,
+    4,
+    4,
+    3,
+    7,
+    4,
+    20,
+    22,
+    22,
+    8,
+    42,
+    14,
+    0
+   ],
+   "hist8": [
+    9,
+    2,
+    4,
+    4,
+    3,
+    10,
+    11,
+    36,
+    38,
+    30,
+    9,
+    3,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-HQ-heavy",
+   "margin_fail": 11,
+   "mixed_receiver": 1,
+   "n": 159,
+   "prev_rate": 0.8553459119496856,
+   "prev_used": 136,
+   "rate": 0.8742138364779874,
+   "rescue": 0,
+   "share20": 42,
+   "start_utc": "2026-12-06T09:15:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 181,
+   "S1_m8hi": 181,
+   "Waf": [
+    3,
+    165,
+    252,
+    0
+   ],
+   "Wkeyed": [
+    447,
+    3140,
+    7813,
+    0
+   ],
+   "Wmf": [
+    61,
+    491,
+    708,
+    0
+   ],
+   "Wrx": [
+    511,
+    3796,
+    8773,
+    0
+   ],
+   "accepted": 190,
+   "alt_pass": 4,
+   "audit_fail": 7,
+   "choice_hist": [
+    211,
+    0,
+    1,
+    0,
+    1,
+    2,
+    3
+   ],
+   "edge": false,
+   "hist5": [
+    12,
+    7,
+    1,
+    3,
+    5,
+    11,
+    10,
+    25,
+    29,
+    22,
+    16,
+    56,
+    21,
+    0
+   ],
+   "hist8": [
+    13,
+    11,
+    2,
+    4,
+    7,
+    12,
+    11,
+    49,
+    58,
+    32,
+    12,
+    7,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-TCX-heavy",
+   "margin_fail": 21,
+   "mixed_receiver": 1,
+   "n": 218,
+   "prev_rate": 0.8899082568807339,
+   "prev_used": 194,
+   "rate": 0.8715596330275229,
+   "rescue": 0,
+   "share20": 51,
+   "start_utc": "2026-12-06T09:20:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 186,
+   "S1_m8hi": 186,
+   "Waf": [
+    9,
+    185,
+    346,
+    0
+   ],
+   "Wkeyed": [
+    469,
+    5429,
+    5562,
+    0
+   ],
+   "Wmf": [
+    0,
+    256,
+    524,
+    0
+   ],
+   "Wrx": [
+    478,
+    5870,
+    6432,
+    0
+   ],
+   "accepted": 191,
+   "alt_pass": 2,
+   "audit_fail": 9,
+   "choice_hist": [
+    204,
+    0,
+    1,
+    1,
+    0,
+    0,
+    7
+   ],
+   "edge": false,
+   "hist5": [
+    11,
+    4,
+    2,
+    1,
+    4,
+    12,
+    6,
+    24,
+    38,
+    27,
+    13,
+    54,
+    17,
+    0
+   ],
+   "hist8": [
+    11,
+    4,
+    2,
+    4,
+    6,
+    12,
+    10,
+    52,
+    64,
+    32,
+    12,
+    4,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-mixed",
+   "margin_fail": 13,
+   "mixed_receiver": 0,
+   "n": 213,
+   "prev_rate": 0.8685446009389671,
+   "prev_used": 185,
+   "rate": 0.8967136150234741,
+   "rescue": 0,
+   "share20": 48,
+   "start_utc": "2026-12-06T09:25:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 128,
+   "S1_m8hi": 128,
+   "Waf": [
+    60,
+    106,
+    134,
+    0
+   ],
+   "Wkeyed": [
+    1322,
+    1954,
+    4524,
+    0
+   ],
+   "Wmf": [
+    60,
+    48,
+    132,
+    0
+   ],
+   "Wrx": [
+    1442,
+    2108,
+    4790,
+    0
+   ],
+   "accepted": 130,
+   "alt_pass": 3,
+   "audit_fail": 5,
+   "choice_hist": [
+    134,
+    1,
+    0,
+    0,
+    0,
+    2,
+    2
+   ],
+   "edge": false,
+   "hist5": [
+    2,
+    3,
+    3,
+    1,
+    0,
+    3,
+    4,
+    17,
+    27,
+    21,
+    8,
+    36,
+    14,
+    0
+   ],
+   "hist8": [
+    3,
+    3,
+    3,
+    2,
+    0,
+    4,
+    8,
+    35,
+    42,
+    27,
+    10,
+    2,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-TCX-heavy",
+   "margin_fail": 4,
+   "mixed_receiver": 0,
+   "n": 139,
+   "prev_rate": 0.8273381294964028,
+   "prev_used": 115,
+   "rate": 0.935251798561151,
+   "rescue": 0,
+   "share20": 39,
+   "start_utc": "2026-12-06T09:30:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 99,
+   "S1_m8hi": 99,
+   "Waf": [
+    0,
+    128,
+    112,
+    0
+   ],
+   "Wkeyed": [
+    287,
+    3046,
+    2667,
+    0
+   ],
+   "Wmf": [
+    182,
+    39,
+    139,
+    0
+   ],
+   "Wrx": [
+    469,
+    3213,
+    2918,
+    0
+   ],
+   "accepted": 100,
+   "alt_pass": 0,
+   "audit_fail": 4,
+   "choice_hist": [
+    106,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4
+   ],
+   "edge": false,
+   "hist5": [
+    4,
+    3,
+    0,
+    2,
+    1,
+    10,
+    6,
+    11,
+    15,
+    12,
+    6,
+    30,
+    10,
+    0
+   ],
+   "hist8": [
+    5,
+    3,
+    0,
+    2,
+    1,
+    12,
+    5,
+    28,
+    28,
+    21,
+    3,
+    2,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-mixed",
+   "margin_fail": 6,
+   "mixed_receiver": 0,
+   "n": 110,
+   "prev_rate": 0.7454545454545455,
+   "prev_used": 82,
+   "rate": 0.9090909090909091,
+   "rescue": 0,
+   "share20": 26,
+   "start_utc": "2026-12-06T09:35:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 213,
+   "S1_m8hi": 213,
+   "Waf": [
+    254,
+    26,
+    80,
+    0
+   ],
+   "Wkeyed": [
+    9366,
+    1525,
+    2369,
+    0
+   ],
+   "Wmf": [
+    799,
+    83,
+    378,
+    0
+   ],
+   "Wrx": [
+    10419,
+    1634,
+    2827,
+    0
+   ],
+   "accepted": 221,
+   "alt_pass": 5,
+   "audit_fail": 6,
+   "choice_hist": [
+    242,
+    1,
+    1,
+    1,
+    0,
+    2,
+    1
+   ],
+   "edge": false,
+   "hist5": [
+    13,
+    5,
+    4,
+    1,
+    4,
+    13,
+    7,
+    27,
+    40,
+    32,
+    13,
+    66,
+    23,
+    0
+   ],
+   "hist8": [
+    14,
+    8,
+    4,
+    1,
+    8,
+    11,
+    11,
+    58,
+    76,
+    39,
+    13,
+    5,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 21,
+   "mixed_receiver": 0,
+   "n": 248,
+   "prev_rate": 0.9919354838709677,
+   "prev_used": 246,
+   "rate": 0.8911290322580645,
+   "rescue": 0,
+   "share20": 57,
+   "start_utc": "2026-12-06T09:40:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 216,
+   "S1_m8hi": 216,
+   "Waf": [
+    297,
+    130,
+    113,
+    0
+   ],
+   "Wkeyed": [
+    7473,
+    3342,
+    2505,
+    0
+   ],
+   "Wmf": [
+    768,
+    105,
+    147,
+    0
+   ],
+   "Wrx": [
+    8538,
+    3577,
+    2765,
+    0
+   ],
+   "accepted": 222,
+   "alt_pass": 8,
+   "audit_fail": 9,
+   "choice_hist": [
+    239,
+    3,
+    3,
+    0,
+    1,
+    1,
+    1
+   ],
+   "edge": false,
+   "hist5": [
+    11,
+    5,
+    7,
+    1,
+    2,
+    10,
+    8,
+    28,
+    39,
+    37,
+    16,
+    64,
+    20,
+    0
+   ],
+   "hist8": [
+    13,
+    6,
+    6,
+    5,
+    2,
+    15,
+    13,
+    54,
+    74,
+    42,
+    14,
+    4,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 17,
+   "mixed_receiver": 0,
+   "n": 248,
+   "prev_rate": 0.9919354838709677,
+   "prev_used": 246,
+   "rate": 0.8951612903225806,
+   "rescue": 0,
+   "share20": 60,
+   "start_utc": "2026-12-06T09:45:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 185,
+   "S1_m8hi": 185,
+   "Waf": [
+    250,
+    244,
+    46,
+    0
+   ],
+   "Wkeyed": [
+    9013,
+    1841,
+    546,
+    0
+   ],
+   "Wmf": [
+    873,
+    339,
+    48,
+    0
+   ],
+   "Wrx": [
+    10136,
+    2424,
+    640,
+    0
+   ],
+   "accepted": 190,
+   "alt_pass": 9,
+   "audit_fail": 9,
+   "choice_hist": [
+    211,
+    5,
+    1,
+    2,
+    1,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    10,
+    2,
+    7,
+    5,
+    6,
+    9,
+    5,
+    31,
+    28,
+    28,
+    15,
+    54,
+    20,
+    0
+   ],
+   "hist8": [
+    12,
+    4,
+    7,
+    4,
+    8,
+    13,
+    8,
+    56,
+    51,
+    38,
+    15,
+    4,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 21,
+   "mixed_receiver": 1,
+   "n": 220,
+   "prev_rate": 0.9454545454545454,
+   "prev_used": 208,
+   "rate": 0.8636363636363636,
+   "rescue": 0,
+   "share20": 57,
+   "start_utc": "2026-12-06T09:50:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 199,
+   "S1_m8hi": 199,
+   "Waf": [
+    139,
+    57,
+    44,
+    0
+   ],
+   "Wkeyed": [
+    10415,
+    722,
+    1343,
+    0
+   ],
+   "Wmf": [
+    1440,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    11994,
+    779,
+    1387,
+    0
+   ],
+   "accepted": 208,
+   "alt_pass": 2,
+   "audit_fail": 4,
+   "choice_hist": [
+    232,
+    1,
+    0,
+    0,
+    1,
+    0,
+    2
+   ],
+   "edge": false,
+   "hist5": [
+    14,
+    6,
+    4,
+    2,
+    2,
+    15,
+    9,
+    24,
+    39,
+    25,
+    10,
+    66,
+    20,
+    0
+   ],
+   "hist8": [
+    15,
+    9,
+    4,
+    3,
+    6,
+    14,
+    11,
+    45,
+    73,
+    38,
+    11,
+    7,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 24,
+   "mixed_receiver": 1,
+   "n": 236,
+   "prev_rate": 0.9661016949152542,
+   "prev_used": 228,
+   "rate": 0.8813559322033898,
+   "rescue": 0,
+   "share20": 56,
+   "start_utc": "2026-12-06T09:55:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 211,
+   "S1_m8hi": 211,
+   "Waf": [
+    395,
+    119,
+    26,
+    0
+   ],
+   "Wkeyed": [
+    10863,
+    1231,
+    866,
+    0
+   ],
+   "Wmf": [
+    902,
+    190,
+    168,
+    0
+   ],
+   "Wrx": [
+    12160,
+    1540,
+    1060,
+    0
+   ],
+   "accepted": 216,
+   "alt_pass": 6,
+   "audit_fail": 9,
+   "choice_hist": [
+    237,
+    4,
+    0,
+    1,
+    0,
+    1,
+    3
+   ],
+   "edge": false,
+   "hist5": [
+    11,
+    6,
+    8,
+    1,
+    4,
+    12,
+    8,
+    24,
+    39,
+    32,
+    19,
+    62,
+    20,
+    0
+   ],
+   "hist8": [
+    13,
+    7,
+    7,
+    5,
+    3,
+    17,
+    12,
+    56,
+    72,
+    37,
+    14,
+    3,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 21,
+   "mixed_receiver": 0,
+   "n": 246,
+   "prev_rate": 0.9878048780487805,
+   "prev_used": 243,
+   "rate": 0.8780487804878049,
+   "rescue": 0,
+   "share20": 54,
+   "start_utc": "2026-12-06T10:00:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 191,
+   "S1_m8hi": 191,
+   "Waf": [
+    114,
+    113,
+    193,
+    0
+   ],
+   "Wkeyed": [
+    8334,
+    1278,
+    2208,
+    0
+   ],
+   "Wmf": [
+    1003,
+    111,
+    206,
+    0
+   ],
+   "Wrx": [
+    9451,
+    1502,
+    2607,
+    0
+   ],
+   "accepted": 197,
+   "alt_pass": 5,
+   "audit_fail": 7,
+   "choice_hist": [
+    219,
+    2,
+    0,
+    0,
+    2,
+    1,
+    2
+   ],
+   "edge": false,
+   "hist5": [
+    11,
+    2,
+    6,
+    3,
+    7,
+    9,
+    4,
+    34,
+    25,
+    29,
+    15,
+    60,
+    21,
+    0
+   ],
+   "hist8": [
+    12,
+    4,
+    6,
+    5,
+    8,
+    15,
+    9,
+    61,
+    52,
+    33,
+    15,
+    6,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 22,
+   "mixed_receiver": 3,
+   "n": 226,
+   "prev_rate": 0.9469026548672567,
+   "prev_used": 214,
+   "rate": 0.8716814159292036,
+   "rescue": 0,
+   "share20": 54,
+   "start_utc": "2026-12-06T10:05:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 151,
+   "S1_m8hi": 151,
+   "Waf": [
+    0,
+    159,
+    261,
+    0
+   ],
+   "Wkeyed": [
+    251,
+    3307,
+    5862,
+    0
+   ],
+   "Wmf": [
+    0,
+    269,
+    751,
+    0
+   ],
+   "Wrx": [
+    251,
+    3735,
+    6874,
+    0
+   ],
+   "accepted": 157,
+   "alt_pass": 3,
+   "audit_fail": 7,
+   "choice_hist": [
+    174,
+    1,
+    2,
+    0,
+    0,
+    0,
+    4
+   ],
+   "edge": false,
+   "hist5": [
+    11,
+    5,
+    4,
+    2,
+    2,
+    9,
+    9,
+    19,
+    25,
+    20,
+    13,
+    46,
+    16,
+    0
+   ],
+   "hist8": [
+    12,
+    8,
+    4,
+    2,
+    4,
+    9,
+    8,
+    36,
+    56,
+    29,
+    7,
+    6,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-TCX-heavy",
+   "margin_fail": 17,
+   "mixed_receiver": 0,
+   "n": 181,
+   "prev_rate": 0.8895027624309392,
+   "prev_used": 161,
+   "rate": 0.8674033149171271,
+   "rescue": 0,
+   "share20": 42,
+   "start_utc": "2026-12-06T10:10:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 165,
+   "S1_m8hi": 165,
+   "Waf": [
+    75,
+    188,
+    457,
+    0
+   ],
+   "Wkeyed": [
+    379,
+    3886,
+    5935,
+    0
+   ],
+   "Wmf": [
+    10,
+    315,
+    335,
+    0
+   ],
+   "Wrx": [
+    464,
+    4389,
+    6727,
+    0
+   ],
+   "accepted": 170,
+   "alt_pass": 5,
+   "audit_fail": 12,
+   "choice_hist": [
+    181,
+    2,
+    2,
+    0,
+    0,
+    1,
+    7
+   ],
+   "edge": false,
+   "hist5": [
+    12,
+    2,
+    6,
+    1,
+    2,
+    10,
+    9,
+    17,
+    27,
+    30,
+    14,
+    51,
+    12,
+    0
+   ],
+   "hist8": [
+    14,
+    2,
+    5,
+    4,
+    3,
+    11,
+    13,
+    38,
+    53,
+    30,
+    18,
+    2,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-TCX-heavy",
+   "margin_fail": 11,
+   "mixed_receiver": 0,
+   "n": 193,
+   "prev_rate": 0.8704663212435233,
+   "prev_used": 168,
+   "rate": 0.8808290155440415,
+   "rescue": 0,
+   "share20": 50,
+   "start_utc": "2026-12-06T10:15:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 179,
+   "S1_m8hi": 179,
+   "Waf": [
+    60,
+    227,
+    493,
+    0
+   ],
+   "Wkeyed": [
+    630,
+    4840,
+    5570,
+    0
+   ],
+   "Wmf": [
+    232,
+    286,
+    502,
+    0
+   ],
+   "Wrx": [
+    922,
+    5353,
+    6565,
+    0
+   ],
+   "accepted": 184,
+   "alt_pass": 4,
+   "audit_fail": 13,
+   "choice_hist": [
+    201,
+    1,
+    1,
+    0,
+    0,
+    2,
+    9
+   ],
+   "edge": false,
+   "hist5": [
+    10,
+    5,
+    4,
+    5,
+    6,
+    10,
+    4,
+    32,
+    27,
+    25,
+    16,
+    50,
+    20,
+    0
+   ],
+   "hist8": [
+    12,
+    6,
+    5,
+    5,
+    7,
+    16,
+    10,
+    49,
+    53,
+    34,
+    12,
+    5,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-mixed",
+   "margin_fail": 17,
+   "mixed_receiver": 0,
+   "n": 214,
+   "prev_rate": 0.9065420560747663,
+   "prev_used": 194,
+   "rate": 0.8598130841121495,
+   "rescue": 0,
+   "share20": 51,
+   "start_utc": "2026-12-06T10:20:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 191,
+   "S1_m8hi": 191,
+   "Waf": [
+    0,
+    303,
+    237,
+    0
+   ],
+   "Wkeyed": [
+    141,
+    6938,
+    4861,
+    0
+   ],
+   "Wmf": [
+    1,
+    468,
+    611,
+    0
+   ],
+   "Wrx": [
+    142,
+    7709,
+    5709,
+    0
+   ],
+   "accepted": 199,
+   "alt_pass": 4,
+   "audit_fail": 9,
+   "choice_hist": [
+    217,
+    0,
+    2,
+    1,
+    1,
+    0,
+    5
+   ],
+   "edge": false,
+   "hist5": [
+    9,
+    8,
+    6,
+    2,
+    2,
+    10,
+    10,
+    30,
+    31,
+    23,
+    10,
+    64,
+    21,
+    0
+   ],
+   "hist8": [
+    10,
+    11,
+    6,
+    3,
+    5,
+    11,
+    11,
+    59,
+    64,
+    31,
+    8,
+    7,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-mixed",
+   "margin_fail": 18,
+   "mixed_receiver": 0,
+   "n": 226,
+   "prev_rate": 0.9247787610619469,
+   "prev_used": 209,
+   "rate": 0.8805309734513275,
+   "rescue": 0,
+   "share20": 46,
+   "start_utc": "2026-12-06T10:25:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 137,
+   "S1_m8hi": 137,
+   "Waf": [
+    120,
+    170,
+    70,
+    0
+   ],
+   "Wkeyed": [
+    3252,
+    2040,
+    3168,
+    0
+   ],
+   "Wmf": [
+    420,
+    4,
+    116,
+    0
+   ],
+   "Wrx": [
+    3792,
+    2214,
+    3354,
+    0
+   ],
+   "accepted": 141,
+   "alt_pass": 4,
+   "audit_fail": 6,
+   "choice_hist": [
+    150,
+    1,
+    1,
+    1,
+    1,
+    0,
+    2
+   ],
+   "edge": false,
+   "hist5": [
+    9,
+    0,
+    4,
+    0,
+    2,
+    13,
+    9,
+    14,
+    19,
+    20,
+    10,
+    45,
+    11,
+    0
+   ],
+   "hist8": [
+    10,
+    0,
+    4,
+    1,
+    4,
+    16,
+    11,
+    31,
+    42,
+    24,
+    10,
+    3,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-TCX-heavy",
+   "margin_fail": 9,
+   "mixed_receiver": 0,
+   "n": 156,
+   "prev_rate": 0.7115384615384616,
+   "prev_used": 111,
+   "rate": 0.9038461538461539,
+   "rescue": 0,
+   "share20": 37,
+   "start_utc": "2026-12-06T10:30:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 166,
+   "S1_m8hi": 166,
+   "Waf": [
+    180,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    10199,
+    1,
+    0,
+    0
+   ],
+   "Wmf": [
+    1440,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    11819,
+    1,
+    0,
+    0
+   ],
+   "accepted": 170,
+   "alt_pass": 1,
+   "audit_fail": 3,
+   "choice_hist": [
+    194,
+    1,
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   "edge": false,
+   "hist5": [
+    10,
+    2,
+    5,
+    4,
+    6,
+    6,
+    6,
+    25,
+    28,
+    22,
+    16,
+    49,
+    18,
+    0
+   ],
+   "hist8": [
+    12,
+    3,
+    4,
+    5,
+    7,
+    13,
+    10,
+    44,
+    55,
+    29,
+    11,
+    4,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 24,
+   "mixed_receiver": 3,
+   "n": 197,
+   "prev_rate": 0.817258883248731,
+   "prev_used": 161,
+   "rate": 0.8629441624365483,
+   "rescue": 0,
+   "share20": 44,
+   "start_utc": "2026-12-06T10:35:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 186,
+   "S1_m8hi": 186,
+   "Waf": [
+    295,
+    1,
+    4,
+    0
+   ],
+   "Wkeyed": [
+    11697,
+    3,
+    0,
+    0
+   ],
+   "Wmf": [
+    1319,
+    1,
+    0,
+    0
+   ],
+   "Wrx": [
+    13311,
+    5,
+    4,
+    0
+   ],
+   "accepted": 195,
+   "alt_pass": 4,
+   "audit_fail": 5,
+   "choice_hist": [
+    217,
+    3,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "edge": false,
+   "hist5": [
+    9,
+    8,
+    5,
+    3,
+    2,
+    11,
+    9,
+    30,
+    31,
+    24,
+    15,
+    53,
+    22,
+    0
+   ],
+   "hist8": [
+    10,
+    12,
+    5,
+    4,
+    5,
+    11,
+    8,
+    55,
+    61,
+    34,
+    11,
+    6,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 22,
+   "mixed_receiver": 1,
+   "n": 222,
+   "prev_rate": 0.9099099099099099,
+   "prev_used": 202,
+   "rate": 0.8783783783783784,
+   "rescue": 0,
+   "share20": 51,
+   "start_utc": "2026-12-06T10:40:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 176,
+   "S1_m8hi": 176,
+   "Waf": [
+    120,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    10919,
+    1,
+    0,
+    0
+   ],
+   "Wmf": [
+    1200,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    12239,
+    1,
+    0,
+    0
+   ],
+   "accepted": 182,
+   "alt_pass": 2,
+   "audit_fail": 2,
+   "choice_hist": [
+    202,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    10,
+    3,
+    5,
+    1,
+    3,
+    13,
+    7,
+    18,
+    36,
+    25,
+    12,
+    55,
+    16,
+    0
+   ],
+   "hist8": [
+    12,
+    3,
+    4,
+    4,
+    5,
+    14,
+    12,
+    45,
+    61,
+    30,
+    11,
+    3,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 20,
+   "mixed_receiver": 0,
+   "n": 204,
+   "prev_rate": 0.8382352941176471,
+   "prev_used": 171,
+   "rate": 0.8921568627450981,
+   "rescue": 0,
+   "share20": 44,
+   "start_utc": "2026-12-06T10:45:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 155,
+   "S1_m8hi": 155,
+   "Waf": [
+    300,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    9479,
+    1,
+    0,
+    0
+   ],
+   "Wmf": [
+    1020,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    10799,
+    1,
+    0,
+    0
+   ],
+   "accepted": 158,
+   "alt_pass": 4,
+   "audit_fail": 5,
+   "choice_hist": [
+    175,
+    3,
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "edge": false,
+   "hist5": [
+    6,
+    4,
+    6,
+    3,
+    3,
+    6,
+    6,
+    19,
+    23,
+    30,
+    11,
+    48,
+    15,
+    0
+   ],
+   "hist8": [
+    8,
+    5,
+    6,
+    2,
+    4,
+    10,
+    12,
+    41,
+    46,
+    32,
+    10,
+    4,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 17,
+   "mixed_receiver": 0,
+   "n": 180,
+   "prev_rate": 0.8,
+   "prev_used": 144,
+   "rate": 0.8777777777777778,
+   "rescue": 0,
+   "share20": 46,
+   "start_utc": "2026-12-06T10:50:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 129,
+   "S1_m8hi": 129,
+   "Waf": [
+    7,
+    113,
+    60,
+    0
+   ],
+   "Wkeyed": [
+    7444,
+    85,
+    451,
+    0
+   ],
+   "Wmf": [
+    540,
+    2,
+    358,
+    0
+   ],
+   "Wrx": [
+    7991,
+    200,
+    869,
+    0
+   ],
+   "accepted": 133,
+   "alt_pass": 1,
+   "audit_fail": 3,
+   "choice_hist": [
+    148,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2
+   ],
+   "edge": false,
+   "hist5": [
+    5,
+    3,
+    4,
+    2,
+    4,
+    5,
+    5,
+    19,
+    26,
+    16,
+    8,
+    43,
+    11,
+    0
+   ],
+   "hist8": [
+    6,
+    4,
+    4,
+    4,
+    4,
+    6,
+    6,
+    34,
+    48,
+    21,
+    9,
+    5,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 15,
+   "mixed_receiver": 0,
+   "n": 151,
+   "prev_rate": 0.6490066225165563,
+   "prev_used": 98,
+   "rate": 0.8807947019867549,
+   "rescue": 0,
+   "share20": 35,
+   "start_utc": "2026-12-06T10:55:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 108,
+   "S1_m8hi": 108,
+   "Waf": [
+    60,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    6470,
+    273,
+    37,
+    0
+   ],
+   "Wmf": [
+    600,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    7130,
+    273,
+    37,
+    0
+   ],
+   "accepted": 113,
+   "alt_pass": 1,
+   "audit_fail": 1,
+   "choice_hist": [
+    123,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    7,
+    2,
+    2,
+    0,
+    0,
+    8,
+    6,
+    16,
+    18,
+    14,
+    7,
+    30,
+    14,
+    0
+   ],
+   "hist8": [
+    7,
+    3,
+    2,
+    3,
+    1,
+    7,
+    8,
+    30,
+    41,
+    15,
+    3,
+    4,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 10,
+   "mixed_receiver": 0,
+   "n": 124,
+   "prev_rate": 0.5806451612903226,
+   "prev_used": 72,
+   "rate": 0.9112903225806451,
+   "rescue": 0,
+   "share20": 22,
+   "start_utc": "2026-12-06T11:00:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 35,
+   "S1_m8hi": 35,
+   "Waf": [
+    120,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    2160,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    240,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    2520,
+    0,
+    0,
+    0
+   ],
+   "accepted": 36,
+   "alt_pass": 2,
+   "audit_fail": 2,
+   "choice_hist": [
+    40,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    3,
+    1,
+    2,
+    0,
+    0,
+    3,
+    0,
+    2,
+    8,
+    5,
+    5,
+    11,
+    2,
+    0
+   ],
+   "hist8": [
+    4,
+    2,
+    1,
+    0,
+    0,
+    3,
+    2,
+    3,
+    18,
+    6,
+    2,
+    1,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 4,
+   "mixed_receiver": 0,
+   "n": 42,
+   "prev_rate": 0.38095238095238093,
+   "prev_used": 16,
+   "rate": 0.8571428571428571,
+   "rescue": 0,
+   "share20": 9,
+   "start_utc": "2026-12-06T11:05:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T11:10:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 1,
+   "S1_m8hi": 1,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    59,
+    1,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    59,
+    1,
+    0
+   ],
+   "accepted": 1,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 1,
+   "prev_rate": 0.0,
+   "prev_used": 0,
+   "rate": 1.0,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T11:15:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 4,
+   "S1_m8hi": 4,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    240,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    240,
+    0,
+    0,
+    0
+   ],
+   "accepted": 4,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 4,
+   "prev_rate": 0.5,
+   "prev_used": 2,
+   "rate": 1.0,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T11:20:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T11:25:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T11:30:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T11:35:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T11:40:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 13,
+   "S1_m8hi": 13,
+   "Waf": [
+    0,
+    0,
+    120,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    900,
+    0
+   ],
+   "Wmf": [
+    0,
+    3,
+    57,
+    0
+   ],
+   "Wrx": [
+    0,
+    3,
+    1077,
+    0
+   ],
+   "accepted": 15,
+   "alt_pass": 0,
+   "audit_fail": 2,
+   "choice_hist": [
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   "edge": false,
+   "hist5": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    2,
+    4,
+    0,
+    2,
+    3,
+    2,
+    0
+   ],
+   "hist8": [
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    6,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 1,
+   "mixed_receiver": 0,
+   "n": 18,
+   "prev_rate": 0.5555555555555556,
+   "prev_used": 10,
+   "rate": 0.8333333333333334,
+   "rescue": 0,
+   "share20": 2,
+   "start_utc": "2026-12-06T11:45:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 22,
+   "S1_m8hi": 22,
+   "Waf": [
+    0,
+    41,
+    79,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    217,
+    1163,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    258,
+    1242,
+    0
+   ],
+   "accepted": 23,
+   "alt_pass": 1,
+   "audit_fail": 2,
+   "choice_hist": [
+    23,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "edge": false,
+   "hist5": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    7,
+    3,
+    3,
+    7,
+    0,
+    0
+   ],
+   "hist8": [
+    2,
+    0,
+    0,
+    0,
+    1,
+    3,
+    2,
+    3,
+    8,
+    5,
+    1,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-TCX-heavy",
+   "margin_fail": 0,
+   "mixed_receiver": 1,
+   "n": 25,
+   "prev_rate": 0.16,
+   "prev_used": 4,
+   "rate": 0.92,
+   "rescue": 0,
+   "share20": 6,
+   "start_utc": "2026-12-06T11:50:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 66,
+   "S1_m8hi": 66,
+   "Waf": [
+    120,
+    41,
+    19,
+    0
+   ],
+   "Wkeyed": [
+    1649,
+    1035,
+    1396,
+    0
+   ],
+   "Wmf": [
+    420,
+    3,
+    57,
+    0
+   ],
+   "Wrx": [
+    2189,
+    1079,
+    1472,
+    0
+   ],
+   "accepted": 68,
+   "alt_pass": 2,
+   "audit_fail": 3,
+   "choice_hist": [
+    76,
+    2,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "edge": false,
+   "hist5": [
+    5,
+    1,
+    2,
+    2,
+    1,
+    4,
+    2,
+    11,
+    10,
+    11,
+    5,
+    20,
+    5,
+    0
+   ],
+   "hist8": [
+    6,
+    1,
+    2,
+    2,
+    2,
+    6,
+    4,
+    15,
+    20,
+    16,
+    5,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-mixed",
+   "margin_fail": 8,
+   "mixed_receiver": 2,
+   "n": 79,
+   "prev_rate": 0.5822784810126582,
+   "prev_used": 46,
+   "rate": 0.8607594936708861,
+   "rescue": 0,
+   "share20": 21,
+   "start_utc": "2026-12-06T11:55:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 59,
+   "S1_m8hi": 59,
+   "Waf": [
+    60,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    3584,
+    13,
+    3,
+    0
+   ],
+   "Wmf": [
+    478,
+    0,
+    2,
+    0
+   ],
+   "Wrx": [
+    4122,
+    13,
+    5,
+    0
+   ],
+   "accepted": 60,
+   "alt_pass": 0,
+   "audit_fail": 1,
+   "choice_hist": [
+    68,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "edge": false,
+   "hist5": [
+    3,
+    3,
+    1,
+    0,
+    2,
+    2,
+    2,
+    8,
+    16,
+    6,
+    3,
+    15,
+    8,
+    0
+   ],
+   "hist8": [
+    4,
+    2,
+    1,
+    0,
+    3,
+    4,
+    2,
+    16,
+    26,
+    7,
+    2,
+    2,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 8,
+   "mixed_receiver": 0,
+   "n": 69,
+   "prev_rate": 0.4057971014492754,
+   "prev_used": 28,
+   "rate": 0.8695652173913043,
+   "rescue": 0,
+   "share20": 11,
+   "start_utc": "2026-12-06T12:00:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 95,
+   "S1_m8hi": 95,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    5940,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    719,
+    0,
+    1,
+    0
+   ],
+   "Wrx": [
+    6659,
+    0,
+    1,
+    0
+   ],
+   "accepted": 99,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    111,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    5,
+    2,
+    3,
+    0,
+    2,
+    11,
+    6,
+    13,
+    16,
+    12,
+    9,
+    26,
+    6,
+    0
+   ],
+   "hist8": [
+    5,
+    2,
+    3,
+    3,
+    3,
+    11,
+    10,
+    22,
+    29,
+    18,
+    3,
+    2,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 12,
+   "mixed_receiver": 1,
+   "n": 111,
+   "prev_rate": 0.7477477477477478,
+   "prev_used": 83,
+   "rate": 0.8918918918918919,
+   "rescue": 0,
+   "share20": 23,
+   "start_utc": "2026-12-06T12:05:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 23,
+   "S1_m8hi": 23,
+   "Waf": [
+    60,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    1212,
+    2,
+    7,
+    159
+   ],
+   "Wmf": [
+    180,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    1452,
+    2,
+    7,
+    159
+   ],
+   "accepted": 23,
+   "alt_pass": 1,
+   "audit_fail": 1,
+   "choice_hist": [
+    26,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    3,
+    0,
+    1,
+    0,
+    0,
+    2,
+    0,
+    5,
+    3,
+    5,
+    1,
+    5,
+    2,
+    0
+   ],
+   "hist8": [
+    3,
+    0,
+    1,
+    0,
+    0,
+    2,
+    1,
+    9,
+    3,
+    6,
+    1,
+    1,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 3,
+   "mixed_receiver": 0,
+   "n": 27,
+   "prev_rate": 0.5185185185185185,
+   "prev_used": 14,
+   "rate": 0.8518518518518519,
+   "rescue": 0,
+   "share20": 8,
+   "start_utc": "2026-12-06T12:10:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 64,
+   "S1_m8hi": 64,
+   "Waf": [
+    120,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    4019,
+    0,
+    1,
+    0
+   ],
+   "Wmf": [
+    540,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    4679,
+    0,
+    1,
+    0
+   ],
+   "accepted": 67,
+   "alt_pass": 2,
+   "audit_fail": 2,
+   "choice_hist": [
+    76,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    5,
+    1,
+    2,
+    1,
+    2,
+    2,
+    3,
+    13,
+    8,
+    9,
+    8,
+    18,
+    6,
+    0
+   ],
+   "hist8": [
+    5,
+    2,
+    2,
+    2,
+    3,
+    4,
+    3,
+    20,
+    20,
+    12,
+    4,
+    1,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 9,
+   "mixed_receiver": 1,
+   "n": 78,
+   "prev_rate": 0.5384615384615384,
+   "prev_used": 42,
+   "rate": 0.8589743589743589,
+   "rescue": 0,
+   "share20": 17,
+   "start_utc": "2026-12-06T12:15:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 104,
+   "S1_m8hi": 104,
+   "Waf": [
+    120,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    6290,
+    0,
+    10,
+    0
+   ],
+   "Wmf": [
+    478,
+    0,
+    2,
+    0
+   ],
+   "Wrx": [
+    6888,
+    0,
+    12,
+    0
+   ],
+   "accepted": 105,
+   "alt_pass": 2,
+   "audit_fail": 2,
+   "choice_hist": [
+    113,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    7,
+    0,
+    2,
+    0,
+    1,
+    5,
+    5,
+    12,
+    20,
+    15,
+    7,
+    31,
+    10,
+    0
+   ],
+   "hist8": [
+    8,
+    0,
+    1,
+    1,
+    1,
+    6,
+    9,
+    28,
+    38,
+    18,
+    3,
+    2,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 8,
+   "mixed_receiver": 2,
+   "n": 115,
+   "prev_rate": 0.6695652173913044,
+   "prev_used": 77,
+   "rate": 0.9130434782608695,
+   "rescue": 0,
+   "share20": 23,
+   "start_utc": "2026-12-06T12:20:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 68,
+   "S1_m8hi": 68,
+   "Waf": [
+    6,
+    63,
+    231,
+    0
+   ],
+   "Wkeyed": [
+    2246,
+    433,
+    1461,
+    0
+   ],
+   "Wmf": [
+    180,
+    25,
+    335,
+    0
+   ],
+   "Wrx": [
+    2432,
+    521,
+    2027,
+    0
+   ],
+   "accepted": 69,
+   "alt_pass": 3,
+   "audit_fail": 5,
+   "choice_hist": [
+    78,
+    0,
+    0,
+    0,
+    0,
+    3,
+    2
+   ],
+   "edge": false,
+   "hist5": [
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    4,
+    14,
+    6,
+    13,
+    4,
+    20,
+    6,
+    0
+   ],
+   "hist8": [
+    4,
+    4,
+    2,
+    4,
+    1,
+    3,
+    5,
+    20,
+    18,
+    13,
+    7,
+    2,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-TCX-heavy",
+   "margin_fail": 9,
+   "mixed_receiver": 0,
+   "n": 83,
+   "prev_rate": 0.5783132530120482,
+   "prev_used": 48,
+   "rate": 0.8313253012048193,
+   "rescue": 0,
+   "share20": 22,
+   "start_utc": "2026-12-06T12:25:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 135,
+   "S1_m8hi": 135,
+   "Waf": [
+    23,
+    150,
+    187,
+    0
+   ],
+   "Wkeyed": [
+    2946,
+    1784,
+    3550,
+    0
+   ],
+   "Wmf": [
+    310,
+    125,
+    105,
+    0
+   ],
+   "Wrx": [
+    3279,
+    2059,
+    3842,
+    0
+   ],
+   "accepted": 138,
+   "alt_pass": 2,
+   "audit_fail": 6,
+   "choice_hist": [
+    147,
+    0,
+    0,
+    0,
+    1,
+    1,
+    4
+   ],
+   "edge": false,
+   "hist5": [
+    6,
+    1,
+    3,
+    2,
+    3,
+    10,
+    4,
+    19,
+    18,
+    21,
+    6,
+    42,
+    18,
+    0
+   ],
+   "hist8": [
+    7,
+    2,
+    3,
+    1,
+    5,
+    11,
+    6,
+    42,
+    37,
+    23,
+    11,
+    5,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-TCX-heavy",
+   "margin_fail": 9,
+   "mixed_receiver": 0,
+   "n": 153,
+   "prev_rate": 0.8235294117647058,
+   "prev_used": 126,
+   "rate": 0.9019607843137255,
+   "rescue": 0,
+   "share20": 39,
+   "start_utc": "2026-12-06T12:30:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 110,
+   "S1_m8hi": 110,
+   "Waf": [
+    120,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    6619,
+    307,
+    94,
+    0
+   ],
+   "Wmf": [
+    957,
+    3,
+    0,
+    0
+   ],
+   "Wrx": [
+    7696,
+    310,
+    94,
+    0
+   ],
+   "accepted": 117,
+   "alt_pass": 2,
+   "audit_fail": 2,
+   "choice_hist": [
+    133,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    11,
+    2,
+    3,
+    0,
+    2,
+    7,
+    6,
+    15,
+    21,
+    15,
+    11,
+    32,
+    10,
+    0
+   ],
+   "hist8": [
+    11,
+    5,
+    3,
+    3,
+    3,
+    5,
+    9,
+    25,
+    38,
+    22,
+    8,
+    3,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 16,
+   "mixed_receiver": 0,
+   "n": 135,
+   "prev_rate": 0.7481481481481481,
+   "prev_used": 101,
+   "rate": 0.8666666666666667,
+   "rescue": 0,
+   "share20": 33,
+   "start_utc": "2026-12-06T12:35:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 77,
+   "S1_m8hi": 77,
+   "Waf": [
+    0,
+    107,
+    13,
+    0
+   ],
+   "Wkeyed": [
+    688,
+    3414,
+    698,
+    0
+   ],
+   "Wmf": [
+    175,
+    185,
+    0,
+    0
+   ],
+   "Wrx": [
+    863,
+    3706,
+    711,
+    0
+   ],
+   "accepted": 80,
+   "alt_pass": 1,
+   "audit_fail": 2,
+   "choice_hist": [
+    86,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "edge": false,
+   "hist5": [
+    5,
+    0,
+    0,
+    2,
+    1,
+    3,
+    1,
+    11,
+    12,
+    12,
+    6,
+    27,
+    8,
+    0
+   ],
+   "hist8": [
+    6,
+    0,
+    0,
+    4,
+    1,
+    3,
+    2,
+    23,
+    24,
+    17,
+    6,
+    2,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-HQ-heavy",
+   "margin_fail": 6,
+   "mixed_receiver": 2,
+   "n": 88,
+   "prev_rate": 0.5681818181818182,
+   "prev_used": 50,
+   "rate": 0.9090909090909091,
+   "rescue": 0,
+   "share20": 25,
+   "start_utc": "2026-12-06T12:40:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 17,
+   "S1_m8hi": 17,
+   "Waf": [
+    32,
+    260,
+    8,
+    0
+   ],
+   "Wkeyed": [
+    284,
+    767,
+    29,
+    0
+   ],
+   "Wmf": [
+    0,
+    300,
+    0,
+    0
+   ],
+   "Wrx": [
+    316,
+    1327,
+    37,
+    0
+   ],
+   "accepted": 18,
+   "alt_pass": 4,
+   "audit_fail": 5,
+   "choice_hist": [
+    23,
+    3,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "edge": false,
+   "hist5": [
+    4,
+    1,
+    2,
+    1,
+    2,
+    0,
+    3,
+    1,
+    3,
+    2,
+    3,
+    6,
+    0,
+    0
+   ],
+   "hist8": [
+    5,
+    1,
+    2,
+    1,
+    2,
+    3,
+    2,
+    2,
+    6,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-HQ-heavy",
+   "margin_fail": 5,
+   "mixed_receiver": 1,
+   "n": 28,
+   "prev_rate": 0.5714285714285714,
+   "prev_used": 16,
+   "rate": 0.6428571428571429,
+   "rescue": 0,
+   "share20": 4,
+   "start_utc": "2026-12-06T12:45:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 82,
+   "S1_m8hi": 82,
+   "Waf": [
+    0,
+    222,
+    78,
+    0
+   ],
+   "Wkeyed": [
+    346,
+    3063,
+    1571,
+    0
+   ],
+   "Wmf": [
+    60,
+    115,
+    65,
+    0
+   ],
+   "Wrx": [
+    406,
+    3400,
+    1714,
+    0
+   ],
+   "accepted": 83,
+   "alt_pass": 1,
+   "audit_fail": 5,
+   "choice_hist": [
+    87,
+    0,
+    1,
+    0,
+    0,
+    0,
+    4
+   ],
+   "edge": false,
+   "hist5": [
+    5,
+    1,
+    3,
+    0,
+    0,
+    4,
+    1,
+    9,
+    17,
+    14,
+    3,
+    27,
+    8,
+    0
+   ],
+   "hist8": [
+    5,
+    1,
+    3,
+    0,
+    1,
+    3,
+    4,
+    20,
+    29,
+    18,
+    7,
+    1,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-HQ-heavy",
+   "margin_fail": 4,
+   "mixed_receiver": 1,
+   "n": 92,
+   "prev_rate": 0.75,
+   "prev_used": 69,
+   "rate": 0.9021739130434783,
+   "rescue": 0,
+   "share20": 26,
+   "start_utc": "2026-12-06T12:50:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 86,
+   "S1_m8hi": 86,
+   "Waf": [
+    145,
+    13,
+    82,
+    0
+   ],
+   "Wkeyed": [
+    3714,
+    718,
+    848,
+    0
+   ],
+   "Wmf": [
+    660,
+    43,
+    17,
+    0
+   ],
+   "Wrx": [
+    4519,
+    774,
+    947,
+    0
+   ],
+   "accepted": 88,
+   "alt_pass": 1,
+   "audit_fail": 4,
+   "choice_hist": [
+    100,
+    0,
+    1,
+    0,
+    0,
+    0,
+    3
+   ],
+   "edge": false,
+   "hist5": [
+    5,
+    4,
+    5,
+    1,
+    1,
+    6,
+    3,
+    13,
+    16,
+    6,
+    13,
+    24,
+    7,
+    0
+   ],
+   "hist8": [
+    7,
+    4,
+    4,
+    2,
+    1,
+    9,
+    5,
+    23,
+    28,
+    15,
+    5,
+    1,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 12,
+   "mixed_receiver": 1,
+   "n": 104,
+   "prev_rate": 0.7211538461538461,
+   "prev_used": 75,
+   "rate": 0.8461538461538461,
+   "rescue": 0,
+   "share20": 21,
+   "start_utc": "2026-12-06T12:55:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 76,
+   "S1_m8hi": 76,
+   "Waf": [
+    180,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    4513,
+    49,
+    58,
+    0
+   ],
+   "Wmf": [
+    300,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    4993,
+    49,
+    58,
+    0
+   ],
+   "accepted": 77,
+   "alt_pass": 3,
+   "audit_fail": 3,
+   "choice_hist": [
+    82,
+    1,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    3,
+    2,
+    1,
+    0,
+    2,
+    2,
+    4,
+    10,
+    10,
+    14,
+    3,
+    27,
+    7,
+    0
+   ],
+   "hist8": [
+    3,
+    2,
+    1,
+    1,
+    2,
+    5,
+    4,
+    21,
+    22,
+    15,
+    8,
+    1,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 5,
+   "mixed_receiver": 0,
+   "n": 85,
+   "prev_rate": 0.7058823529411765,
+   "prev_used": 60,
+   "rate": 0.9058823529411765,
+   "rescue": 0,
+   "share20": 24,
+   "start_utc": "2026-12-06T13:00:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 18,
+   "S1_m8hi": 18,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    1080,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    1080,
+    0,
+    0,
+    0
+   ],
+   "accepted": 18,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    18,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    4,
+    4,
+    0,
+    1,
+    4,
+    3,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    8,
+    7,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 18,
+   "prev_rate": 0.5,
+   "prev_used": 9,
+   "rate": 1.0,
+   "rescue": 0,
+   "share20": 1,
+   "start_utc": "2026-12-06T13:05:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 22,
+   "S1_m8hi": 22,
+   "Waf": [
+    41,
+    24,
+    55,
+    0
+   ],
+   "Wkeyed": [
+    171,
+    474,
+    675,
+    0
+   ],
+   "Wmf": [
+    23,
+    135,
+    22,
+    0
+   ],
+   "Wrx": [
+    235,
+    633,
+    752,
+    0
+   ],
+   "accepted": 22,
+   "alt_pass": 1,
+   "audit_fail": 2,
+   "choice_hist": [
+    25,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "edge": false,
+   "hist5": [
+    3,
+    1,
+    1,
+    0,
+    0,
+    0,
+    2,
+    1,
+    2,
+    6,
+    4,
+    7,
+    0,
+    0
+   ],
+   "hist8": [
+    3,
+    1,
+    1,
+    0,
+    0,
+    1,
+    2,
+    5,
+    5,
+    6,
+    2,
+    1,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-mixed",
+   "margin_fail": 3,
+   "mixed_receiver": 1,
+   "n": 27,
+   "prev_rate": 0.5185185185185185,
+   "prev_used": 14,
+   "rate": 0.8148148148148148,
+   "rescue": 0,
+   "share20": 9,
+   "start_utc": "2026-12-06T13:10:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 122,
+   "S1_m8hi": 122,
+   "Waf": [
+    63,
+    227,
+    310,
+    0
+   ],
+   "Wkeyed": [
+    307,
+    3192,
+    3941,
+    0
+   ],
+   "Wmf": [
+    71,
+    277,
+    192,
+    0
+   ],
+   "Wrx": [
+    441,
+    3696,
+    4443,
+    0
+   ],
+   "accepted": 124,
+   "alt_pass": 5,
+   "audit_fail": 10,
+   "choice_hist": [
+    133,
+    2,
+    1,
+    0,
+    1,
+    1,
+    5
+   ],
+   "edge": false,
+   "hist5": [
+    11,
+    1,
+    3,
+    3,
+    1,
+    7,
+    2,
+    22,
+    12,
+    19,
+    11,
+    35,
+    16,
+    0
+   ],
+   "hist8": [
+    12,
+    1,
+    4,
+    2,
+    2,
+    11,
+    5,
+    34,
+    37,
+    24,
+    9,
+    2,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-mixed",
+   "margin_fail": 9,
+   "mixed_receiver": 1,
+   "n": 143,
+   "prev_rate": 0.7132867132867133,
+   "prev_used": 102,
+   "rate": 0.8671328671328671,
+   "rescue": 0,
+   "share20": 35,
+   "start_utc": "2026-12-06T13:15:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 40,
+   "S1_m8hi": 40,
+   "Waf": [
+    14,
+    46,
+    60,
+    0
+   ],
+   "Wkeyed": [
+    111,
+    691,
+    1598,
+    0
+   ],
+   "Wmf": [
+    31,
+    67,
+    142,
+    0
+   ],
+   "Wrx": [
+    156,
+    804,
+    1800,
+    0
+   ],
+   "accepted": 40,
+   "alt_pass": 1,
+   "audit_fail": 2,
+   "choice_hist": [
+    44,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "edge": false,
+   "hist5": [
+    1,
+    0,
+    3,
+    0,
+    2,
+    2,
+    0,
+    5,
+    6,
+    6,
+    0,
+    15,
+    6,
+    0
+   ],
+   "hist8": [
+    1,
+    0,
+    3,
+    0,
+    2,
+    3,
+    1,
+    15,
+    16,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-TCX-heavy",
+   "margin_fail": 4,
+   "mixed_receiver": 3,
+   "n": 46,
+   "prev_rate": 0.5434782608695652,
+   "prev_used": 25,
+   "rate": 0.8695652173913043,
+   "rescue": 0,
+   "share20": 5,
+   "start_utc": "2026-12-06T13:20:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 102,
+   "S1_m8hi": 102,
+   "Waf": [
+    9,
+    240,
+    111,
+    0
+   ],
+   "Wkeyed": [
+    1275,
+    2138,
+    3007,
+    0
+   ],
+   "Wmf": [
+    6,
+    444,
+    210,
+    0
+   ],
+   "Wrx": [
+    1290,
+    2822,
+    3328,
+    0
+   ],
+   "accepted": 107,
+   "alt_pass": 2,
+   "audit_fail": 6,
+   "choice_hist": [
+    118,
+    1,
+    0,
+    0,
+    0,
+    1,
+    4
+   ],
+   "edge": false,
+   "hist5": [
+    9,
+    2,
+    4,
+    1,
+    1,
+    6,
+    4,
+    10,
+    18,
+    18,
+    9,
+    34,
+    8,
+    0
+   ],
+   "hist8": [
+    11,
+    3,
+    3,
+    4,
+    1,
+    6,
+    7,
+    28,
+    34,
+    16,
+    9,
+    2,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-mixed",
+   "margin_fail": 11,
+   "mixed_receiver": 0,
+   "n": 124,
+   "prev_rate": 0.7419354838709677,
+   "prev_used": 92,
+   "rate": 0.8629032258064516,
+   "rescue": 0,
+   "share20": 27,
+   "start_utc": "2026-12-06T13:25:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 81,
+   "S1_m8hi": 81,
+   "Waf": [
+    117,
+    79,
+    104,
+    60
+   ],
+   "Wkeyed": [
+    2619,
+    769,
+    1021,
+    571
+   ],
+   "Wmf": [
+    252,
+    68,
+    40,
+    60
+   ],
+   "Wrx": [
+    2988,
+    916,
+    1165,
+    691
+   ],
+   "accepted": 83,
+   "alt_pass": 2,
+   "audit_fail": 6,
+   "choice_hist": [
+    90,
+    1,
+    1,
+    0,
+    0,
+    0,
+    4
+   ],
+   "edge": false,
+   "hist5": [
+    4,
+    1,
+    3,
+    3,
+    2,
+    3,
+    0,
+    15,
+    16,
+    12,
+    8,
+    21,
+    8,
+    0
+   ],
+   "hist8": [
+    5,
+    2,
+    3,
+    3,
+    2,
+    5,
+    4,
+    22,
+    27,
+    18,
+    4,
+    1,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 7,
+   "mixed_receiver": 0,
+   "n": 96,
+   "prev_rate": 0.875,
+   "prev_used": 84,
+   "rate": 0.8645833333333334,
+   "rescue": 0,
+   "share20": 23,
+   "start_utc": "2026-12-06T13:30:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 167,
+   "S1_m8hi": 167,
+   "Waf": [
+    186,
+    103,
+    71,
+    0
+   ],
+   "Wkeyed": [
+    5747,
+    2203,
+    2490,
+    0
+   ],
+   "Wmf": [
+    743,
+    244,
+    153,
+    0
+   ],
+   "Wrx": [
+    6676,
+    2550,
+    2714,
+    0
+   ],
+   "accepted": 174,
+   "alt_pass": 4,
+   "audit_fail": 6,
+   "choice_hist": [
+    193,
+    1,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "edge": false,
+   "hist5": [
+    11,
+    7,
+    2,
+    3,
+    2,
+    10,
+    7,
+    25,
+    29,
+    20,
+    12,
+    59,
+    12,
+    0
+   ],
+   "hist8": [
+    12,
+    10,
+    2,
+    4,
+    4,
+    10,
+    8,
+    52,
+    57,
+    30,
+    5,
+    5,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "speech",
+   "margin_fail": 19,
+   "mixed_receiver": 0,
+   "n": 199,
+   "prev_rate": 0.8944723618090452,
+   "prev_used": 178,
+   "rate": 0.8743718592964824,
+   "rescue": 0,
+   "share20": 40,
+   "start_utc": "2026-12-06T13:35:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 144,
+   "S1_m8hi": 144,
+   "Waf": [
+    54,
+    132,
+    354,
+    0
+   ],
+   "Wkeyed": [
+    2453,
+    608,
+    5699,
+    0
+   ],
+   "Wmf": [
+    60,
+    57,
+    423,
+    0
+   ],
+   "Wrx": [
+    2567,
+    797,
+    6476,
+    0
+   ],
+   "accepted": 146,
+   "alt_pass": 4,
+   "audit_fail": 9,
+   "choice_hist": [
+    155,
+    2,
+    1,
+    1,
+    0,
+    0,
+    5
+   ],
+   "edge": false,
+   "hist5": [
+    10,
+    2,
+    4,
+    0,
+    2,
+    8,
+    6,
+    16,
+    24,
+    26,
+    9,
+    44,
+    13,
+    0
+   ],
+   "hist8": [
+    10,
+    3,
+    4,
+    0,
+    3,
+    12,
+    12,
+    33,
+    46,
+    26,
+    11,
+    4,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-TCX-heavy",
+   "margin_fail": 9,
+   "mixed_receiver": 0,
+   "n": 164,
+   "prev_rate": 0.8963414634146342,
+   "prev_used": 147,
+   "rate": 0.8902439024390244,
+   "rescue": 0,
+   "share20": 41,
+   "start_utc": "2026-12-06T13:40:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 71,
+   "S1_m8hi": 71,
+   "Waf": [
+    0,
+    0,
+    120,
+    0
+   ],
+   "Wkeyed": [
+    178,
+    811,
+    3331,
+    0
+   ],
+   "Wmf": [
+    55,
+    67,
+    118,
+    0
+   ],
+   "Wrx": [
+    233,
+    878,
+    3569,
+    0
+   ],
+   "accepted": 72,
+   "alt_pass": 2,
+   "audit_fail": 2,
+   "choice_hist": [
+    76,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    2,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1,
+    12,
+    8,
+    15,
+    4,
+    23,
+    7,
+    0
+   ],
+   "hist8": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    4,
+    1,
+    25,
+    20,
+    16,
+    3,
+    2,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-TCX-heavy",
+   "margin_fail": 4,
+   "mixed_receiver": 0,
+   "n": 78,
+   "prev_rate": 0.717948717948718,
+   "prev_used": 56,
+   "rate": 0.9230769230769231,
+   "rescue": 0,
+   "share20": 21,
+   "start_utc": "2026-12-06T13:45:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 10,
+   "S1_m8hi": 10,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    13,
+    230,
+    357,
+    0
+   ],
+   "Wmf": [
+    0,
+    60,
+    0,
+    0
+   ],
+   "Wrx": [
+    13,
+    290,
+    357,
+    0
+   ],
+   "accepted": 10,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    11,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    3,
+    2,
+    3,
+    0,
+    2,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    6,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 1,
+   "mixed_receiver": 0,
+   "n": 11,
+   "prev_rate": 0.36363636363636365,
+   "prev_used": 4,
+   "rate": 0.9090909090909091,
+   "rescue": 0,
+   "share20": 2,
+   "start_utc": "2026-12-06T13:50:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 32,
+   "S1_m8hi": 32,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    928,
+    397,
+    595,
+    0
+   ],
+   "Wmf": [
+    60,
+    0,
+    60,
+    0
+   ],
+   "Wrx": [
+    988,
+    397,
+    655,
+    0
+   ],
+   "accepted": 32,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    34,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    4,
+    7,
+    2,
+    12,
+    1,
+    0
+   ],
+   "hist8": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    2,
+    3,
+    9,
+    10,
+    5,
+    2,
+    1,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "music-TCX-heavy",
+   "margin_fail": 2,
+   "mixed_receiver": 0,
+   "n": 34,
+   "prev_rate": 0.7058823529411765,
+   "prev_used": 24,
+   "rate": 0.9411764705882353,
+   "rescue": 0,
+   "share20": 8,
+   "start_utc": "2026-12-06T13:55:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T14:00:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T14:05:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T14:10:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T14:15:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T14:20:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T14:25:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T14:30:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T14:35:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T14:40:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T14:45:00Z",
+   "windows": 1
+  },
+  {
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "Waf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wkeyed": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "accepted": 0,
+   "alt_pass": 0,
+   "audit_fail": 0,
+   "choice_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "edge": false,
+   "hist5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hist8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0,
+   "label": "too-few-words",
+   "margin_fail": 0,
+   "mixed_receiver": 0,
+   "n": 0,
+   "prev_rate": null,
+   "prev_used": 0,
+   "rate": null,
+   "rescue": 0,
+   "share20": 0,
+   "start_utc": "2026-12-06T14:50:00Z",
+   "windows": 1
+  }
+ ]
+}

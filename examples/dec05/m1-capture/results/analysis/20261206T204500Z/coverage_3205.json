@@ -1,0 +1,11281 @@
+{
+ "frequency_khz": 3205,
+ "label_classes": {
+  "music-HQ-heavy": {
+   "N1": {
+    "ci95": [
+     0.29575928962667947,
+     0.3642562626214881
+    ],
+    "den": 750,
+    "num": 247,
+    "value": 0.3293333333333333
+   },
+   "N1_hat": [
+    {
+     "bias": -0.05162766202560811,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.44520193731711505
+    },
+    {
+     "bias": 0.1875810539481913,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.2947838144672706
+    },
+    {
+     "bias": -0.11969322932095718,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.29076469257322163
+    },
+    {
+     "bias": -0.016260162601626018,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.0
+    }
+   ],
+   "N1_late": {
+    "den": 750,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 750,
+    "num": 247,
+    "value": 0.3293333333333333
+   },
+   "N1_site": {
+    "edo": {
+     "den": 750,
+     "num": 247,
+     "value": 0.3293333333333333
+    },
+    "jl1edu": {
+     "den": 750,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 2250,
+    "num": 864,
+    "value": 0.384
+   },
+   "N2": {
+    "ci95": [
+     0.8588783473054464,
+     0.9367472207590661
+    ],
+    "den": 247,
+    "num": 223,
+    "value": 0.902834008097166
+   },
+   "N2_m8": {
+    "den": 247,
+    "num": 214,
+    "value": 0.8663967611336032
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 4946,
+     "num": 4614,
+     "value": 0.9328750505458957
+    },
+    {
+     "class": "HQ",
+     "den": 6744,
+     "num": 5982,
+     "value": 0.8870106761565836
+    },
+    {
+     "class": "TCX20",
+     "den": 3130,
+     "num": 2784,
+     "value": 0.8894568690095846
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 223,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 214,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 678,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 696,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 223,
+    "S2": 24,
+    "S3": 0,
+    "S4": 0,
+    "S5": 89,
+    "S6": 414,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 214,
+   "S1_m8hi": 214,
+   "S1_m8lo": 9,
+   "S2_audit_fail": 9,
+   "S2_margin_fail": 15,
+   "airtime_groups": 750,
+   "label_caveat": "Music figures cover well-received music only: windows with at least 2,000 received words, in programmes with at least two such windows. Music heard through weaker reception is not in this row; 2 of 15 music windows qualified.",
+   "mixed_receiver": 0,
+   "music_qualified": {
+    "m": 15,
+    "n": 2
+   },
+   "rescue": 0,
+   "windows": 3,
+   "words": {
+    "E3": 696,
+    "E3_8": 678,
+    "R0": [
+     1153,
+     1500,
+     692,
+     0
+    ],
+    "R1": [
+     1153,
+     1496,
+     696,
+     0
+    ],
+    "R1_8": [
+     1138,
+     1394,
+     678,
+     0
+    ],
+    "R23": [
+     2308,
+     2986,
+     1396,
+     0
+    ],
+    "R23_8": [
+     2278,
+     2783,
+     1359,
+     0
+    ],
+    "Waf": [
+     120,
+     255,
+     165,
+     0
+    ],
+    "Wany": [
+     5894,
+     7402,
+     3944,
+     40
+    ],
+    "Wkeyed": [
+     4614,
+     5982,
+     2784,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     212,
+     507,
+     181,
+     0
+    ],
+    "Wpart": [
+     948,
+     658,
+     814,
+     40
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     4946,
+     6744,
+     3130,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  "music-TCX-heavy": {
+   "N1": {
+    "ci95": [
+     0.22017685429556566,
+     0.29871191251055196
+    ],
+    "den": 500,
+    "num": 129,
+    "value": 0.258
+   },
+   "N1_hat": [
+    {
+     "bias": 0.025193798449612403,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.28
+    },
+    {
+     "bias": 0.08839631782945737,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.26324535340472965
+    },
+    {
+     "bias": -0.11359011627906977,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.2545530597879911
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 500,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 492,
+    "num": 129,
+    "value": 0.2621951219512195
+   },
+   "N1_site": {
+    "edo": {
+     "den": 500,
+     "num": 114,
+     "value": 0.228
+    },
+    "jl1edu": {
+     "den": 500,
+     "num": 21,
+     "value": 0.042
+    }
+   },
+   "N1_unit": {
+    "den": 1500,
+    "num": 419,
+    "value": 0.2793333333333333
+   },
+   "N2": {
+    "ci95": [
+     0.8246166765003833,
+     0.939382780495607
+    ],
+    "den": 129,
+    "num": 115,
+    "value": 0.8914728682170543
+   },
+   "N2_m8": {
+    "den": 129,
+    "num": 111,
+    "value": 0.8604651162790697
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 195,
+     "num": 134,
+     "value": 0.6871794871794872
+    },
+    {
+     "class": "HQ",
+     "den": 2595,
+     "num": 2354,
+     "value": 0.9071290944123314
+    },
+    {
+     "class": "TCX20",
+     "den": 4950,
+     "num": 4412,
+     "value": 0.8913131313131313
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 115,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 111,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 1069,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 1105,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 115,
+    "S2": 14,
+    "S3": 0,
+    "S4": 0,
+    "S5": 28,
+    "S6": 335,
+    "S7": 8
+   },
+   "S1_idle": 0,
+   "S1_m8": 111,
+   "S1_m8hi": 111,
+   "S1_m8lo": 4,
+   "S2_audit_fail": 8,
+   "S2_margin_fail": 6,
+   "airtime_groups": 500,
+   "label_caveat": "Music figures cover well-received music only: windows with at least 2,000 received words, in programmes with at least two such windows. Music heard through weaker reception is not in this row; 2 of 15 music windows qualified.",
+   "mixed_receiver": 0,
+   "music_qualified": {
+    "m": 15,
+    "n": 2
+   },
+   "rescue": 0,
+   "windows": 2,
+   "words": {
+    "E3": 1105,
+    "E3_8": 1069,
+    "R0": [
+     33,
+     597,
+     1095,
+     0
+    ],
+    "R1": [
+     33,
+     587,
+     1105,
+     0
+    ],
+    "R1_8": [
+     33,
+     563,
+     1069,
+     0
+    ],
+    "R23": [
+     68,
+     1170,
+     2212,
+     0
+    ],
+    "R23_8": [
+     68,
+     1129,
+     2133,
+     0
+    ],
+    "Waf": [
+     61,
+     62,
+     357,
+     0
+    ],
+    "Wany": [
+     195,
+     2753,
+     5432,
+     0
+    ],
+    "Wkeyed": [
+     134,
+     2354,
+     4412,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     179,
+     181,
+     0
+    ],
+    "Wpart": [
+     0,
+     158,
+     482,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     195,
+     2595,
+     4950,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  "music-mixed": {
+   "N1": {
+    "ci95": [
+     0.40673787941246636,
+     0.4790479851160221
+    ],
+    "den": 750,
+    "num": 332,
+    "value": 0.44266666666666665
+   },
+   "N1_hat": [
+    {
+     "bias": 0.04872887777525195,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.5036417388440826
+    },
+    {
+     "bias": -0.005506933393953171,
+     "class": "HQ",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.44148937293880225
+    },
+    {
+     "bias": -0.04322194438129878,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.4156668894779302
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 750,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 750,
+    "num": 332,
+    "value": 0.44266666666666665
+   },
+   "N1_site": {
+    "edo": {
+     "den": 750,
+     "num": 291,
+     "value": 0.388
+    },
+    "jl1edu": {
+     "den": 750,
+     "num": 57,
+     "value": 0.076
+    }
+   },
+   "N1_unit": {
+    "den": 2250,
+    "num": 1208,
+    "value": 0.5368888888888889
+   },
+   "N2": {
+    "ci95": [
+     0.8496689686802679,
+     0.9203076311209908
+    ],
+    "den": 332,
+    "num": 295,
+    "value": 0.8885542168674698
+   },
+   "N2_m8": {
+    "den": 332,
+    "num": 286,
+    "value": 0.8614457831325302
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 4156,
+     "num": 3611,
+     "value": 0.8688642925890279
+    },
+    {
+     "class": "HQ",
+     "den": 8361,
+     "num": 7430,
+     "value": 0.8886496830522664
+    },
+    {
+     "class": "TCX20",
+     "den": 7403,
+     "num": 6659,
+     "value": 0.8995002026205592
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 295,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 286,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 1626,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 1662,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 295,
+    "S2": 37,
+    "S3": 0,
+    "S4": 0,
+    "S5": 155,
+    "S6": 263,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 286,
+   "S1_m8hi": 286,
+   "S1_m8lo": 9,
+   "S2_audit_fail": 14,
+   "S2_margin_fail": 23,
+   "airtime_groups": 750,
+   "label_caveat": "Music figures cover well-received music only: windows with at least 2,000 received words, in programmes with at least two such windows. Music heard through weaker reception is not in this row; 2 of 15 music windows qualified.",
+   "mixed_receiver": 0,
+   "music_qualified": {
+    "m": 15,
+    "n": 2
+   },
+   "rescue": 0,
+   "windows": 3,
+   "words": {
+    "E3": 1662,
+    "E3_8": 1626,
+    "R0": [
+     902,
+     1866,
+     1657,
+     0
+    ],
+    "R1": [
+     905,
+     1858,
+     1662,
+     0
+    ],
+    "R1_8": [
+     866,
+     1798,
+     1626,
+     0
+    ],
+    "R23": [
+     1804,
+     3706,
+     3340,
+     0
+    ],
+    "R23_8": [
+     1729,
+     3580,
+     3271,
+     0
+    ],
+    "Waf": [
+     135,
+     345,
+     360,
+     0
+    ],
+    "Wany": [
+     4834,
+     10164,
+     9162,
+     0
+    ],
+    "Wkeyed": [
+     3611,
+     7430,
+     6659,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     410,
+     586,
+     384,
+     0
+    ],
+    "Wpart": [
+     678,
+     1803,
+     1759,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     4156,
+     8361,
+     7403,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  "speech": {
+   "N1": {
+    "ci95": [
+     0.36192833635185917,
+     0.39697399863240546
+    ],
+    "den": 3000,
+    "num": 1138,
+    "value": 0.37933333333333336
+   },
+   "N1_hat": [
+    {
+     "bias": 0.09446223832239399,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.41472041820250777
+    },
+    {
+     "bias": -0.039525005081118565,
+     "class": "HQ",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.27442035462190983
+    },
+    {
+     "bias": -0.027288834690290878,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.3257313500995164
+    },
+    {
+     "bias": -0.02764839855098454,
+     "class": "other",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.19390120921535872
+    }
+   ],
+   "N1_late": {
+    "den": 3000,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 2957,
+    "num": 1138,
+    "value": 0.3848495096381468
+   },
+   "N1_site": {
+    "edo": {
+     "den": 3000,
+     "num": 1062,
+     "value": 0.354
+    },
+    "jl1edu": {
+     "den": 3000,
+     "num": 187,
+     "value": 0.06233333333333333
+    }
+   },
+   "N1_unit": {
+    "den": 9000,
+    "num": 3904,
+    "value": 0.43377777777777776
+   },
+   "N2": {
+    "ci95": [
+     0.8903563455327946,
+     0.9247198729523637
+    ],
+    "den": 1138,
+    "num": 1034,
+    "value": 0.9086115992970123
+   },
+   "N2_m8": {
+    "den": 1138,
+    "num": 1008,
+    "value": 0.8857644991212654
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 56141,
+     "num": 50833,
+     "value": 0.9054523432072816
+    },
+    {
+     "class": "HQ",
+     "den": 4819,
+     "num": 4605,
+     "value": 0.9555924465656775
+    },
+    {
+     "class": "TCX20",
+     "den": 5118,
+     "num": 4640,
+     "value": 0.9066041422430637
+    },
+    {
+     "class": "other",
+     "den": 2202,
+     "num": 1962,
+     "value": 0.8910081743869209
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 1034,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 1008,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 1146,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 1161,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 1034,
+    "S2": 104,
+    "S3": 0,
+    "S4": 0,
+    "S5": 377,
+    "S6": 1442,
+    "S7": 43
+   },
+   "S1_idle": 0,
+   "S1_m8": 1008,
+   "S1_m8hi": 1008,
+   "S1_m8lo": 26,
+   "S2_audit_fail": 32,
+   "S2_margin_fail": 72,
+   "airtime_groups": 3000,
+   "label_caveat": "",
+   "mixed_receiver": 2,
+   "rescue": 0,
+   "windows": 12,
+   "words": {
+    "E3": 1161,
+    "E3_8": 1146,
+    "R0": [
+     12707,
+     1155,
+     1156,
+     492
+    ],
+    "R1": [
+     12699,
+     1158,
+     1161,
+     492
+    ],
+    "R1_8": [
+     12366,
+     1145,
+     1146,
+     463
+    ],
+    "R23": [
+     25427,
+     2292,
+     2323,
+     978
+    ],
+    "R23_8": [
+     24758,
+     2269,
+     2292,
+     921
+    ],
+    "Waf": [
+     1187,
+     165,
+     448,
+     120
+    ],
+    "Wany": [
+     63273,
+     5898,
+     6120,
+     2789
+    ],
+    "Wkeyed": [
+     50833,
+     4605,
+     4640,
+     1962
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     4121,
+     49,
+     30,
+     120
+    ],
+    "Wpart": [
+     7132,
+     1079,
+     1002,
+     587
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     56141,
+     4819,
+     5118,
+     2202
+    ],
+    "other_e8_f7": 26
+   }
+  },
+  "too-few-words": {
+   "N1": {
+    "ci95": [
+     0.026642784704293317,
+     0.037087887429672214
+    ],
+    "den": 4500,
+    "num": 142,
+    "value": 0.03155555555555556
+   },
+   "N1_hat": [
+    {
+     "bias": -0.06885340563882403,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.04395562192865179
+    },
+    {
+     "bias": 0.01696856719640481,
+     "class": "HQ",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.05694555663150423
+    },
+    {
+     "bias": 0.05188483844241922,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.03936442176136026
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 4500,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 4454,
+    "num": 142,
+    "value": 0.03188145487202514
+   },
+   "N1_site": {
+    "edo": {
+     "den": 4500,
+     "num": 127,
+     "value": 0.02822222222222222
+    },
+    "jl1edu": {
+     "den": 4500,
+     "num": 15,
+     "value": 0.0033333333333333335
+    }
+   },
+   "N1_unit": {
+    "den": 13500,
+    "num": 613,
+    "value": 0.04540740740740741
+   },
+   "N2": {
+    "ci95": [
+     0.8570361328549853,
+     0.9555703101517634
+    ],
+    "den": 142,
+    "num": 130,
+    "value": 0.9154929577464789
+   },
+   "N2_m8": {
+    "den": 142,
+    "num": 127,
+    "value": 0.8943661971830986
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 4252,
+     "num": 3832,
+     "value": 0.9012229539040452
+    },
+    {
+     "class": "HQ",
+     "den": 1295,
+     "num": 1165,
+     "value": 0.8996138996138996
+    },
+    {
+     "class": "TCX20",
+     "den": 2973,
+     "num": 2803,
+     "value": 0.9428187016481668
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 130,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 127,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 692,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 699,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 130,
+    "S2": 12,
+    "S3": 0,
+    "S4": 0,
+    "S5": 159,
+    "S6": 4153,
+    "S7": 46
+   },
+   "S1_idle": 0,
+   "S1_m8": 127,
+   "S1_m8hi": 127,
+   "S1_m8lo": 3,
+   "S2_audit_fail": 5,
+   "S2_margin_fail": 7,
+   "airtime_groups": 4500,
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "windows": 18,
+   "words": {
+    "E3": 699,
+    "E3_8": 692,
+    "R0": [
+     958,
+     296,
+     696,
+     0
+    ],
+    "R1": [
+     958,
+     293,
+     699,
+     0
+    ],
+    "R1_8": [
+     928,
+     285,
+     692,
+     0
+    ],
+    "R23": [
+     1916,
+     576,
+     1408,
+     0
+    ],
+    "R23_8": [
+     1856,
+     560,
+     1394,
+     0
+    ],
+    "Waf": [
+     180,
+     62,
+     58,
+     0
+    ],
+    "Wany": [
+     6376,
+     1800,
+     4084,
+     0
+    ],
+    "Wkeyed": [
+     3832,
+     1165,
+     2803,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     240,
+     68,
+     112,
+     0
+    ],
+    "Wpart": [
+     2124,
+     505,
+     1111,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     4252,
+     1295,
+     2973,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  }
+ },
+ "music": {
+  "N1": {
+   "ci95": [
+    0.3330188041243134,
+    0.37541010115110474
+   ],
+   "den": 2000,
+   "num": 708,
+   "value": 0.354
+  },
+  "N1_hat": [
+   {
+    "bias": -0.002669953355193276,
+    "class": "ACELP",
+    "imputed": true,
+    "reason": null,
+    "reliable": true,
+    "value": 0.46350834328138935
+   },
+   {
+    "bias": 0.05985467756584923,
+    "class": "HQ",
+    "imputed": true,
+    "reason": "bias",
+    "reliable": false,
+    "value": 0.3425341848724937
+   },
+   {
+    "bias": -0.051735132930002,
+    "class": "TCX20",
+    "imputed": true,
+    "reason": "bias",
+    "reliable": false,
+    "value": 0.32242479661805595
+   },
+   {
+    "bias": -0.005449591280653951,
+    "class": "other",
+    "imputed": true,
+    "reason": "few_words",
+    "reliable": false,
+    "value": 0.0
+   }
+  ],
+  "N1_late": {
+   "den": 2000,
+   "num": 0,
+   "value": 0.0
+  },
+  "N1_rec": {
+   "den": 1992,
+   "num": 708,
+   "value": 0.35542168674698793
+  },
+  "N1_site": {
+   "edo": {
+    "den": 2000,
+    "num": 652,
+    "value": 0.326
+   },
+   "jl1edu": {
+    "den": 2000,
+    "num": 78,
+    "value": 0.039
+   }
+  },
+  "N1_unit": {
+   "den": 6000,
+   "num": 2491,
+   "value": 0.4151666666666667
+  },
+  "N2": {
+   "ci95": [
+    0.8690274907945412,
+    0.9157623960382606
+   ],
+   "den": 708,
+   "num": 633,
+   "value": 0.8940677966101694
+  },
+  "N2_m8": {
+   "den": 708,
+   "num": 611,
+   "value": 0.8629943502824858
+  },
+  "N2_words": [
+   {
+    "class": "ACELP",
+    "den": 9297,
+    "num": 8359,
+    "value": 0.8991072388942669
+   },
+   {
+    "class": "HQ",
+    "den": 17700,
+    "num": 15766,
+    "value": 0.8907344632768361
+   },
+   {
+    "class": "TCX20",
+    "den": 15483,
+    "num": 13855,
+    "value": 0.8948524187818898
+   },
+   {
+    "class": "other",
+    "den": 0,
+    "num": 0,
+    "value": null
+   }
+  ],
+  "N3_committer": {
+   "committer": "off",
+   "group": {
+    "den": 633,
+    "num": 0,
+    "value": 0.0
+   },
+   "m8_group": {
+    "den": 611,
+    "num": 0,
+    "value": 0.0
+   },
+   "m8_word": {
+    "den": 3373,
+    "num": 0,
+    "value": 0.0
+   },
+   "word": {
+    "den": 3463,
+    "num": 0,
+    "value": 0.0
+   }
+  },
+  "N3_solved": "not_measured",
+  "S": {
+   "S1": 633,
+   "S2": 75,
+   "S3": 0,
+   "S4": 0,
+   "S5": 272,
+   "S6": 1012,
+   "S7": 8
+  },
+  "S1_idle": 0,
+  "S1_m8": 611,
+  "S1_m8hi": 611,
+  "S1_m8lo": 22,
+  "S2_audit_fail": 31,
+  "S2_margin_fail": 44,
+  "airtime_groups": 2000,
+  "label_caveat": "Music figures cover well-received music only: windows with at least 2,000 received words, in programmes with at least two such windows. Music heard through weaker reception is not in this row; 2 of 15 music windows qualified.",
+  "mixed_receiver": 0,
+  "music_qualified": {
+   "m": 15,
+   "n": 2
+  },
+  "rescue": 0,
+  "windows": 8,
+  "words": {
+   "E3": 3463,
+   "E3_8": 3373,
+   "R0": [
+    2088,
+    3963,
+    3444,
+    0
+   ],
+   "R1": [
+    2091,
+    3941,
+    3463,
+    0
+   ],
+   "R1_8": [
+    2037,
+    3755,
+    3373,
+    0
+   ],
+   "R23": [
+    4180,
+    7862,
+    6948,
+    0
+   ],
+   "R23_8": [
+    4075,
+    7492,
+    6763,
+    0
+   ],
+   "Waf": [
+    316,
+    662,
+    882,
+    0
+   ],
+   "Wany": [
+    10923,
+    20319,
+    18538,
+    40
+   ],
+   "Wkeyed": [
+    8359,
+    15766,
+    13855,
+    0
+   ],
+   "Wlate": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    622,
+    1272,
+    746,
+    0
+   ],
+   "Wpart": [
+    1626,
+    2619,
+    3055,
+    40
+   ],
+   "Wresc": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    9297,
+    17700,
+    15483,
+    0
+   ],
+   "other_e8_f7": 0
+  }
+ },
+ "programmes": [
+  {
+   "N1": {
+    "ci95": [
+     0.47919316393755457,
+     0.56852149702998
+    ],
+    "den": 500,
+    "num": 262,
+    "value": 0.524
+   },
+   "N1_hat": [
+    {
+     "bias": 0.03951527507783731,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.5297094686703908
+    },
+    {
+     "bias": -0.001379340318935407,
+     "class": "HQ",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.5260663191400579
+    },
+    {
+     "bias": -0.0381359347589019,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.5175118223071411
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 500,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 500,
+    "num": 262,
+    "value": 0.524
+   },
+   "N1_site": {
+    "edo": {
+     "den": 500,
+     "num": 232,
+     "value": 0.464
+    },
+    "jl1edu": {
+     "den": 500,
+     "num": 41,
+     "value": 0.082
+    }
+   },
+   "N1_unit": {
+    "den": 1500,
+    "num": 947,
+    "value": 0.6313333333333333
+   },
+   "N2": {
+    "ci95": [
+     0.8405871500140345,
+     0.9213971412326342
+    ],
+    "den": 262,
+    "num": 232,
+    "value": 0.8854961832061069
+   },
+   "N2_m8": {
+    "den": 262,
+    "num": 225,
+    "value": 0.8587786259541985
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 3814,
+     "num": 3283,
+     "value": 0.8607760880964866
+    },
+    {
+     "class": "HQ",
+     "den": 6569,
+     "num": 5793,
+     "value": 0.8818693865124068
+    },
+    {
+     "class": "TCX20",
+     "den": 5337,
+     "num": 4844,
+     "value": 0.9076260071201049
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 232,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 225,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 1191,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 1210,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 232,
+    "S2": 30,
+    "S3": 0,
+    "S4": 0,
+    "S5": 111,
+    "S6": 127,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 225,
+   "S1_m8hi": 225,
+   "S1_m8lo": 7,
+   "S2_audit_fail": 11,
+   "S2_margin_fail": 19,
+   "airtime_groups": 500,
+   "hq_share_of_transform": 0.547,
+   "label": "music-mixed",
+   "label_caveat": "Music figures cover well-received music only: windows with at least 2,000 received words, in programmes with at least two such windows. Music heard through weaker reception is not in this row; 2 of 15 music windows qualified.",
+   "minutes": 10.0,
+   "mixed_receiver": 0,
+   "music_qualified": {
+    "m": 15,
+    "n": 2
+   },
+   "rescue": 0,
+   "start_utc": "2026-12-06T20:50:00Z",
+   "windows": 2,
+   "words": {
+    "E3": 1210,
+    "E3_8": 1191,
+    "R0": [
+     818,
+     1457,
+     1205,
+     0
+    ],
+    "R1": [
+     823,
+     1447,
+     1210,
+     0
+    ],
+    "R1_8": [
+     784,
+     1400,
+     1191,
+     0
+    ],
+    "R23": [
+     1642,
+     2889,
+     2429,
+     0
+    ],
+    "R23_8": [
+     1567,
+     2790,
+     2393,
+     0
+    ],
+    "Waf": [
+     135,
+     286,
+     239,
+     0
+    ],
+    "Wany": [
+     4468,
+     7919,
+     6553,
+     0
+    ],
+    "Wkeyed": [
+     3283,
+     5793,
+     4844,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     396,
+     490,
+     254,
+     0
+    ],
+    "Wpart": [
+     654,
+     1350,
+     1216,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     3814,
+     6569,
+     5337,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  }
+ ],
+ "reasons": [],
+ "span": {
+  "b0_ms": 1796589900000,
+  "b1_ms": 1796601300000,
+  "end_utc": "2026-12-06T23:55:00Z",
+  "start_utc": "2026-12-06T20:45:00Z"
+ },
+ "spec_sha256": "f36e243b693a0ee8b1e78019bbb98a7dfb1ab149a2a337d774b99818f686d4d4",
+ "total": {
+  "N1": {
+   "ci95": [
+    0.20112070368101564,
+    0.21758424656530384
+   ],
+   "den": 9500,
+   "num": 1988,
+   "value": 0.20926315789473685
+  },
+  "N1_hat": [
+   {
+    "bias": 0.06308695082371625,
+    "class": "ACELP",
+    "imputed": true,
+    "reason": "bias",
+    "reliable": false,
+    "value": 0.2763693649271993
+   },
+   {
+    "bias": -0.0016452161243322,
+    "class": "HQ",
+    "imputed": true,
+    "reason": null,
+    "reliable": true,
+    "value": 0.25891721432331327
+   },
+   {
+    "bias": -0.04987376365472529,
+    "class": "TCX20",
+    "imputed": true,
+    "reason": null,
+    "reliable": true,
+    "value": 0.16928305124942297
+   },
+   {
+    "bias": -0.011567971044658757,
+    "class": "other",
+    "imputed": true,
+    "reason": null,
+    "reliable": true,
+    "value": 0.18975835179735917
+   }
+  ],
+  "N1_late": {
+   "den": 9500,
+   "num": 0,
+   "value": 0.0
+  },
+  "N1_rec": {
+   "den": 9403,
+   "num": 1988,
+   "value": 0.211421886631926
+  },
+  "N1_site": {
+   "edo": {
+    "den": 9500,
+    "num": 1841,
+    "value": 0.19378947368421054
+   },
+   "jl1edu": {
+    "den": 9500,
+    "num": 280,
+    "value": 0.029473684210526315
+   }
+  },
+  "N1_unit": {
+   "den": 28500,
+   "num": 7008,
+   "value": 0.24589473684210525
+  },
+  "N2": {
+   "ci95": [
+    0.8901154309586317,
+    0.916526430393517
+   ],
+   "den": 1988,
+   "num": 1797,
+   "value": 0.9039235412474849
+  },
+  "N2_m8": {
+   "den": 1988,
+   "num": 1746,
+   "value": 0.8782696177062375
+  },
+  "N2_words": [
+   {
+    "class": "ACELP",
+    "den": 69690,
+    "num": 63024,
+    "value": 0.9043478260869565
+   },
+   {
+    "class": "HQ",
+    "den": 23814,
+    "num": 21536,
+    "value": 0.9043419837070631
+   },
+   {
+    "class": "TCX20",
+    "den": 23574,
+    "num": 21298,
+    "value": 0.9034529566471536
+   },
+   {
+    "class": "other",
+    "den": 2202,
+    "num": 1962,
+    "value": 0.8910081743869209
+   }
+  ],
+  "N3_committer": {
+   "committer": "off",
+   "group": {
+    "den": 1797,
+    "num": 0,
+    "value": 0.0
+   },
+   "m8_group": {
+    "den": 1746,
+    "num": 0,
+    "value": 0.0
+   },
+   "m8_word": {
+    "den": 5211,
+    "num": 0,
+    "value": 0.0
+   },
+   "word": {
+    "den": 5323,
+    "num": 0,
+    "value": 0.0
+   }
+  },
+  "N3_solved": "not_measured",
+  "S": {
+   "S1": 1797,
+   "S2": 191,
+   "S3": 0,
+   "S4": 0,
+   "S5": 808,
+   "S6": 6607,
+   "S7": 97
+  },
+  "S1_idle": 0,
+  "S1_m8": 1746,
+  "S1_m8hi": 1746,
+  "S1_m8lo": 51,
+  "S2_audit_fail": 68,
+  "S2_margin_fail": 123,
+  "airtime_groups": 9500,
+  "label_caveat": "",
+  "mixed_receiver": 2,
+  "rescue": 0,
+  "windows": 38,
+  "words": {
+   "E3": 5323,
+   "E3_8": 5211,
+   "R0": [
+    15753,
+    5414,
+    5296,
+    492
+   ],
+   "R1": [
+    15748,
+    5392,
+    5323,
+    492
+   ],
+   "R1_8": [
+    15331,
+    5185,
+    5211,
+    463
+   ],
+   "R23": [
+    31523,
+    10730,
+    10679,
+    978
+   ],
+   "R23_8": [
+    30689,
+    10321,
+    10449,
+    921
+   ],
+   "Waf": [
+    1683,
+    889,
+    1388,
+    120
+   ],
+   "Wany": [
+    80572,
+    28017,
+    28742,
+    2829
+   ],
+   "Wkeyed": [
+    63024,
+    21536,
+    21298,
+    1962
+   ],
+   "Wlate": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wmf": [
+    4983,
+    1389,
+    888,
+    120
+   ],
+   "Wpart": [
+    10882,
+    4203,
+    5168,
+    627
+   ],
+   "Wresc": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "Wrx": [
+    69690,
+    23814,
+    23574,
+    2202
+   ],
+   "other_e8_f7": 26
+  }
+ },
+ "valid": true,
+ "windows": [
+  {
+   "N1": {
+    "ci95": [
+     0.18842644738383382,
+     0.29785183581116437
+    ],
+    "den": 250,
+    "num": 60,
+    "value": 0.24
+   },
+   "N1_hat": [
+    {
+     "bias": 0.0,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": 0.10753831417624521,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.24999955466488533
+    },
+    {
+     "bias": -0.10753831417624521,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.2344206733755746
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 242,
+    "num": 60,
+    "value": 0.24793388429752067
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 45,
+     "value": 0.18
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 21,
+     "value": 0.084
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 209,
+    "value": 0.2786666666666667
+   },
+   "N2": {
+    "ci95": [
+     0.7742838468543517,
+     0.951785158128658
+    ],
+    "den": 60,
+    "num": 53,
+    "value": 0.8833333333333333
+   },
+   "N2_m8": {
+    "den": 60,
+    "num": 51,
+    "value": 0.85
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "HQ",
+     "den": 1343,
+     "num": 1203,
+     "value": 0.8957557706626954
+    },
+    {
+     "class": "TCX20",
+     "den": 2257,
+     "num": 1977,
+     "value": 0.8759415152857776
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 53,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 51,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 470,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 496,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 53,
+    "S2": 7,
+    "S3": 0,
+    "S4": 0,
+    "S5": 26,
+    "S6": 156,
+    "S7": 8
+   },
+   "S1_idle": 0,
+   "S1_m8": 51,
+   "S1_m8hi": 51,
+   "S1_m8lo": 2,
+   "S2_audit_fail": 3,
+   "S2_margin_fail": 4,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 60,
+    "units": 185
+   },
+   "label": "music-TCX-heavy",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T20:45:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 496,
+    "E3_8": 470,
+    "R0": [
+     0,
+     306,
+     489,
+     0
+    ],
+    "R1": [
+     0,
+     299,
+     496,
+     0
+    ],
+    "R1_8": [
+     0,
+     295,
+     470,
+     0
+    ],
+    "R23": [
+     0,
+     598,
+     992,
+     0
+    ],
+    "R23_8": [
+     0,
+     591,
+     939,
+     0
+    ],
+    "Waf": [
+     0,
+     56,
+     124,
+     0
+    ],
+    "Wany": [
+     0,
+     1497,
+     2683,
+     0
+    ],
+    "Wkeyed": [
+     0,
+     1203,
+     1977,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     84,
+     156,
+     0
+    ],
+    "Wpart": [
+     0,
+     154,
+     426,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     0,
+     1343,
+     2257,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.46808461290825465,
+     0.5951477364077494
+    ],
+    "den": 250,
+    "num": 133,
+    "value": 0.532
+   },
+   "N1_hat": [
+    {
+     "bias": 0.00046992481203007516,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.5332244897959184
+    },
+    {
+     "bias": 0.06582080200501253,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.5439471974004874
+    },
+    {
+     "bias": -0.06629072681704261,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.5185130890052356
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 133,
+    "value": 0.532
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 133,
+     "value": 0.532
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 483,
+    "value": 0.644
+   },
+   "N2": {
+    "ci95": [
+     0.8032517738247866,
+     0.9237446973438371
+    ],
+    "den": 133,
+    "num": 116,
+    "value": 0.8721804511278195
+   },
+   "N2_m8": {
+    "den": 133,
+    "num": 112,
+    "value": 0.8421052631578947
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 284,
+     "num": 257,
+     "value": 0.9049295774647887
+    },
+    {
+     "class": "HQ",
+     "den": 4159,
+     "num": 3532,
+     "value": 0.8492426063957682
+    },
+    {
+     "class": "TCX20",
+     "den": 3537,
+     "num": 3171,
+     "value": 0.8965224766751484
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 116,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 112,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 775,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 794,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 116,
+    "S2": 17,
+    "S3": 0,
+    "S4": 0,
+    "S5": 58,
+    "S6": 59,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 112,
+   "S1_m8hi": 112,
+   "S1_m8lo": 4,
+   "S2_audit_fail": 7,
+   "S2_margin_fail": 10,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 133,
+    "units": 444
+   },
+   "label": "music-mixed",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T20:50:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 794,
+    "E3_8": 775,
+    "R0": [
+     64,
+     884,
+     792,
+     0
+    ],
+    "R1": [
+     67,
+     879,
+     794,
+     0
+    ],
+    "R1_8": [
+     60,
+     845,
+     775,
+     0
+    ],
+    "R23": [
+     126,
+     1769,
+     1585,
+     0
+    ],
+    "R23_8": [
+     114,
+     1697,
+     1549,
+     0
+    ],
+    "Waf": [
+     15,
+     239,
+     166,
+     0
+    ],
+    "Wany": [
+     343,
+     4924,
+     4393,
+     0
+    ],
+    "Wkeyed": [
+     257,
+     3532,
+     3171,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     12,
+     388,
+     200,
+     0
+    ],
+    "Wpart": [
+     59,
+     765,
+     856,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     284,
+     4159,
+     3537,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.45218216543494216,
+     0.579434032461376
+    ],
+    "den": 250,
+    "num": 129,
+    "value": 0.516
+   },
+   "N1_hat": [
+    {
+     "bias": 0.06970871505755227,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.5294286868686868
+    },
+    {
+     "bias": -0.06850062082620222,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.49782526432943797
+    },
+    {
+     "bias": -0.0012080942313500453,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.5155555555555555
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 129,
+    "value": 0.516
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 99,
+     "value": 0.396
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 41,
+     "value": 0.164
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 464,
+    "value": 0.6186666666666667
+   },
+   "N2": {
+    "ci95": [
+     0.8338372487783063,
+     0.9452413373579114
+    ],
+    "den": 129,
+    "num": 116,
+    "value": 0.8992248062015504
+   },
+   "N2_m8": {
+    "den": 129,
+    "num": 113,
+    "value": 0.875968992248062
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 3530,
+     "num": 3026,
+     "value": 0.8572237960339943
+    },
+    {
+     "class": "HQ",
+     "den": 2410,
+     "num": 2261,
+     "value": 0.9381742738589212
+    },
+    {
+     "class": "TCX20",
+     "den": 1800,
+     "num": 1673,
+     "value": 0.9294444444444444
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 116,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 113,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 416,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 416,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 116,
+    "S2": 13,
+    "S3": 0,
+    "S4": 0,
+    "S5": 53,
+    "S6": 68,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 113,
+   "S1_m8hi": 113,
+   "S1_m8lo": 3,
+   "S2_audit_fail": 4,
+   "S2_margin_fail": 9,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 129,
+    "units": 417
+   },
+   "label": "music-mixed",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T20:55:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 416,
+    "E3_8": 416,
+    "R0": [
+     754,
+     573,
+     413,
+     0
+    ],
+    "R1": [
+     756,
+     568,
+     416,
+     0
+    ],
+    "R1_8": [
+     724,
+     555,
+     416,
+     0
+    ],
+    "R23": [
+     1516,
+     1120,
+     844,
+     0
+    ],
+    "R23_8": [
+     1453,
+     1093,
+     844,
+     0
+    ],
+    "Waf": [
+     120,
+     47,
+     73,
+     0
+    ],
+    "Wany": [
+     4125,
+     2995,
+     2160,
+     0
+    ],
+    "Wkeyed": [
+     3026,
+     2261,
+     1673,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     384,
+     102,
+     54,
+     0
+    ],
+    "Wpart": [
+     595,
+     585,
+     360,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     3530,
+     2410,
+     1800,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.11683337575795344,
+     0.2114376354551896
+    ],
+    "den": 250,
+    "num": 40,
+    "value": 0.16
+   },
+   "N1_hat": [
+    {
+     "bias": -0.08166666666666667,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.158078431372549
+    },
+    {
+     "bias": 0.02875,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.18533333333333332
+    },
+    {
+     "bias": 0.05291666666666667,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.18533333333333332
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 241,
+    "num": 40,
+    "value": 0.16597510373443983
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 40,
+     "value": 0.16
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 5,
+     "value": 0.02
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 139,
+    "value": 0.18533333333333332
+   },
+   "N2": {
+    "ci95": [
+     0.796135251267101,
+     0.9842578201489585
+    ],
+    "den": 40,
+    "num": 37,
+    "value": 0.925
+   },
+   "N2_m8": {
+    "den": 40,
+    "num": 36,
+    "value": 0.9
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 2204,
+     "num": 2104,
+     "value": 0.9546279491833031
+    },
+    {
+     "class": "HQ",
+     "den": 69,
+     "num": 69,
+     "value": 1.0
+    },
+    {
+     "class": "TCX20",
+     "den": 127,
+     "num": 47,
+     "value": 0.3700787401574803
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 37,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 36,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 12,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 12,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 37,
+    "S2": 3,
+    "S3": 0,
+    "S4": 0,
+    "S5": 17,
+    "S6": 184,
+    "S7": 9
+   },
+   "S1_idle": 0,
+   "S1_m8": 36,
+   "S1_m8hi": 36,
+   "S1_m8lo": 1,
+   "S2_audit_fail": 1,
+   "S2_margin_fail": 2,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 40,
+    "units": 122
+   },
+   "label": "speech",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T21:00:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 12,
+    "E3_8": 12,
+    "R0": [
+     526,
+     17,
+     12,
+     0
+    ],
+    "R1": [
+     526,
+     17,
+     12,
+     0
+    ],
+    "R1_8": [
+     511,
+     17,
+     12,
+     0
+    ],
+    "R23": [
+     1052,
+     35,
+     23,
+     0
+    ],
+    "R23_8": [
+     1022,
+     35,
+     23,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     60,
+     0
+    ],
+    "Wany": [
+     2584,
+     69,
+     127,
+     0
+    ],
+    "Wkeyed": [
+     2104,
+     69,
+     47,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     100,
+     0,
+     20,
+     0
+    ],
+    "Wpart": [
+     380,
+     0,
+     0,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     2204,
+     69,
+     127,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.04322745952168849,
+     0.11140562957901473
+    ],
+    "den": 250,
+    "num": 18,
+    "value": 0.072
+   },
+   "N1_hat": [
+    {
+     "bias": -0.003703703703703704,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.07193314763231198
+    },
+    {
+     "bias": 0.000925925925925926,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.096
+    },
+    {
+     "bias": 0.002777777777777778,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.096
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 18,
+    "value": 0.072
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 11,
+     "value": 0.044
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 7,
+     "value": 0.028
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 72,
+    "value": 0.096
+   },
+   "N2": {
+    "ci95": [
+     0.6528795613913279,
+     0.9862487843356355
+    ],
+    "den": 18,
+    "num": 16,
+    "value": 0.8888888888888888
+   },
+   "N2_m8": {
+    "den": 18,
+    "num": 16,
+    "value": 0.8888888888888888
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 1076,
+     "num": 956,
+     "value": 0.8884758364312267
+    },
+    {
+     "class": "HQ",
+     "den": 1,
+     "num": 1,
+     "value": 1.0
+    },
+    {
+     "class": "TCX20",
+     "den": 3,
+     "num": 3,
+     "value": 1.0
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 16,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 16,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 16,
+    "S2": 2,
+    "S3": 0,
+    "S4": 0,
+    "S5": 15,
+    "S6": 217,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 16,
+   "S1_m8hi": 16,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 2,
+   "S2_margin_fail": 0,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 18,
+    "units": 56
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T21:05:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 0,
+    "E3_8": 0,
+    "R0": [
+     239,
+     0,
+     1,
+     0
+    ],
+    "R1": [
+     239,
+     1,
+     0,
+     0
+    ],
+    "R1_8": [
+     239,
+     1,
+     0,
+     0
+    ],
+    "R23": [
+     478,
+     0,
+     2,
+     0
+    ],
+    "R23_8": [
+     478,
+     0,
+     2,
+     0
+    ],
+    "Waf": [
+     120,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     1436,
+     1,
+     3,
+     0
+    ],
+    "Wkeyed": [
+     956,
+     1,
+     3,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     360,
+     0,
+     0,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     1076,
+     1,
+     3,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.019345498505264534,
+     0.0723293554903805
+    ],
+    "den": 250,
+    "num": 10,
+    "value": 0.04
+   },
+   "N1_hat": [
+    {
+     "bias": 0.002,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.040036396724294813
+    },
+    {
+     "bias": 0.0,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": -0.002,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.0
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 10,
+    "value": 0.04
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 2,
+     "value": 0.008
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 8,
+     "value": 0.032
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 55,
+    "value": 0.07333333333333333
+   },
+   "N2": {
+    "ci95": [
+     0.5549838829718046,
+     0.9974714214555382
+    ],
+    "den": 10,
+    "num": 9,
+    "value": 0.9
+   },
+   "N2_m8": {
+    "den": 10,
+    "num": 8,
+    "value": 0.8
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 600,
+     "num": 540,
+     "value": 0.9
+    },
+    {
+     "class": "HQ",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "TCX20",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 9,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 8,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 9,
+    "S2": 1,
+    "S3": 0,
+    "S4": 0,
+    "S5": 25,
+    "S6": 215,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 8,
+   "S1_m8hi": 8,
+   "S1_m8lo": 1,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 1,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 10,
+    "units": 30
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T21:10:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 0,
+    "E3_8": 0,
+    "R0": [
+     135,
+     0,
+     0,
+     0
+    ],
+    "R1": [
+     135,
+     0,
+     0,
+     0
+    ],
+    "R1_8": [
+     120,
+     0,
+     0,
+     0
+    ],
+    "R23": [
+     270,
+     0,
+     0,
+     0
+    ],
+    "R23_8": [
+     240,
+     0,
+     0,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     1099,
+     0,
+     1,
+     0
+    ],
+    "Wkeyed": [
+     540,
+     0,
+     0,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     60,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     499,
+     0,
+     1,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     600,
+     0,
+     0,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.013914611548743822,
+     0.062076697374870406
+    ],
+    "den": 250,
+    "num": 8,
+    "value": 0.032
+   },
+   "N1_hat": [
+    {
+     "bias": 0.0,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.032
+    },
+    {
+     "bias": 0.0,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": 0.0,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 8,
+    "value": 0.032
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 8,
+     "value": 0.032
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 31,
+    "value": 0.04133333333333333
+   },
+   "N2": {
+    "ci95": [
+     0.4734903291247935,
+     0.9968402764687481
+    ],
+    "den": 8,
+    "num": 7,
+    "value": 0.875
+   },
+   "N2_m8": {
+    "den": 8,
+    "num": 7,
+    "value": 0.875
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 480,
+     "num": 420,
+     "value": 0.875
+    },
+    {
+     "class": "HQ",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "TCX20",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 7,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 7,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 7,
+    "S2": 1,
+    "S3": 0,
+    "S4": 0,
+    "S5": 5,
+    "S6": 237,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 7,
+   "S1_m8hi": 7,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 1,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 8,
+    "units": 28
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T21:15:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 0,
+    "E3_8": 0,
+    "R0": [
+     105,
+     0,
+     0,
+     0
+    ],
+    "R1": [
+     105,
+     0,
+     0,
+     0
+    ],
+    "R1_8": [
+     105,
+     0,
+     0,
+     0
+    ],
+    "R23": [
+     210,
+     0,
+     0,
+     0
+    ],
+    "R23_8": [
+     210,
+     0,
+     0,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     620,
+     0,
+     0,
+     0
+    ],
+    "Wkeyed": [
+     420,
+     0,
+     0,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     60,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     140,
+     0,
+     0,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     480,
+     0,
+     0,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.3542227727207889,
+     0.47979328821048817
+    ],
+    "den": 250,
+    "num": 104,
+    "value": 0.416
+   },
+   "N1_hat": [
+    {
+     "bias": -0.004632867132867133,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.41562327854286985
+    },
+    {
+     "bias": -0.021867715617715618,
+     "class": "HQ",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.4059177162048699
+    },
+    {
+     "bias": 0.02650058275058275,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.42131871345029237
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 241,
+    "num": 104,
+    "value": 0.4315352697095436
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 97,
+     "value": 0.388
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 14,
+     "value": 0.056
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 356,
+    "value": 0.4746666666666667
+   },
+   "N2": {
+    "ci95": [
+     0.8662286468746709,
+     0.9725124809759538
+    ],
+    "den": 104,
+    "num": 97,
+    "value": 0.9326923076923077
+   },
+   "N2_m8": {
+    "den": 104,
+    "num": 94,
+    "value": 0.9038461538461539
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 3942,
+     "num": 3637,
+     "value": 0.9226281075596144
+    },
+    {
+     "class": "HQ",
+     "den": 679,
+     "num": 663,
+     "value": 0.9764359351988218
+    },
+    {
+     "class": "TCX20",
+     "den": 1619,
+     "num": 1520,
+     "value": 0.938851142680667
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 97,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 94,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 380,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 382,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 97,
+    "S2": 7,
+    "S3": 0,
+    "S4": 0,
+    "S5": 34,
+    "S6": 103,
+    "S7": 9
+   },
+   "S1_idle": 0,
+   "S1_m8": 94,
+   "S1_m8hi": 94,
+   "S1_m8lo": 3,
+   "S2_audit_fail": 4,
+   "S2_margin_fail": 3,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 104,
+    "units": 330
+   },
+   "label": "speech",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T21:20:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 382,
+    "E3_8": 380,
+    "R0": [
+     911,
+     165,
+     379,
+     0
+    ],
+    "R1": [
+     910,
+     163,
+     382,
+     0
+    ],
+    "R1_8": [
+     870,
+     160,
+     380,
+     0
+    ],
+    "R23": [
+     1816,
+     335,
+     759,
+     0
+    ],
+    "R23_8": [
+     1736,
+     329,
+     755,
+     0
+    ],
+    "Waf": [
+     125,
+     16,
+     99,
+     0
+    ],
+    "Wany": [
+     4502,
+     794,
+     1824,
+     0
+    ],
+    "Wkeyed": [
+     3637,
+     663,
+     1520,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     180,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     560,
+     115,
+     205,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     3942,
+     679,
+     1619,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.22525015530959605,
+     0.3400504863001391
+    ],
+    "den": 250,
+    "num": 70,
+    "value": 0.28
+   },
+   "N1_hat": [
+    {
+     "bias": 0.057899159663865545,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.3251803278688525
+    },
+    {
+     "bias": -0.017450980392156864,
+     "class": "HQ",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.27777995545657014
+    },
+    {
+     "bias": -0.040448179271708684,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.27557224990417784
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 70,
+    "value": 0.28
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 59,
+     "value": 0.236
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 16,
+     "value": 0.064
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 261,
+    "value": 0.348
+   },
+   "N2": {
+    "ci95": [
+     0.8047543474583375,
+     0.9588402984164153
+    ],
+    "den": 70,
+    "num": 63,
+    "value": 0.9
+   },
+   "N2_m8": {
+    "den": 70,
+    "num": 61,
+    "value": 0.8714285714285714
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 342,
+     "num": 328,
+     "value": 0.9590643274853801
+    },
+    {
+     "class": "HQ",
+     "den": 1792,
+     "num": 1637,
+     "value": 0.9135044642857143
+    },
+    {
+     "class": "TCX20",
+     "den": 2066,
+     "num": 1815,
+     "value": 0.8785091965150048
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 63,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 61,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 435,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 452,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 63,
+    "S2": 7,
+    "S3": 0,
+    "S4": 0,
+    "S5": 44,
+    "S6": 136,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 61,
+   "S1_m8hi": 61,
+   "S1_m8lo": 2,
+   "S2_audit_fail": 3,
+   "S2_margin_fail": 4,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 70,
+    "units": 218
+   },
+   "label": "music-mixed",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T21:25:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 452,
+    "E3_8": 435,
+    "R0": [
+     84,
+     409,
+     452,
+     0
+    ],
+    "R1": [
+     82,
+     411,
+     452,
+     0
+    ],
+    "R1_8": [
+     82,
+     398,
+     435,
+     0
+    ],
+    "R23": [
+     162,
+     817,
+     911,
+     0
+    ],
+    "R23_8": [
+     162,
+     790,
+     878,
+     0
+    ],
+    "Waf": [
+     0,
+     59,
+     121,
+     0
+    ],
+    "Wany": [
+     366,
+     2245,
+     2609,
+     0
+    ],
+    "Wkeyed": [
+     328,
+     1637,
+     1815,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     14,
+     96,
+     130,
+     0
+    ],
+    "Wpart": [
+     24,
+     453,
+     543,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     342,
+     1792,
+     2066,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.28907296678237226,
+     0.41058018376085875
+    ],
+    "den": 250,
+    "num": 87,
+    "value": 0.348
+   },
+   "N1_hat": [
+    {
+     "bias": 0.07672114463601533,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.3555457422536248
+    },
+    {
+     "bias": -0.003298611111111111,
+     "class": "HQ",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.3463800073502389
+    },
+    {
+     "bias": -0.07342253352490422,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.31726190476190474
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 87,
+    "value": 0.348
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 86,
+     "value": 0.344
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 1,
+     "value": 0.004
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 325,
+    "value": 0.43333333333333335
+   },
+   "N2": {
+    "ci95": [
+     0.8268308272121176,
+     0.9594598291767295
+    ],
+    "den": 87,
+    "num": 79,
+    "value": 0.9080459770114943
+   },
+   "N2_m8": {
+    "den": 87,
+    "num": 77,
+    "value": 0.8850574712643678
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 3716,
+     "num": 3354,
+     "value": 0.9025834230355221
+    },
+    {
+     "class": "HQ",
+     "den": 725,
+     "num": 710,
+     "value": 0.9793103448275862
+    },
+    {
+     "class": "TCX20",
+     "den": 779,
+     "num": 676,
+     "value": 0.8677792041078306
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 79,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 77,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 161,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 168,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 79,
+    "S2": 8,
+    "S3": 0,
+    "S4": 0,
+    "S5": 48,
+    "S6": 115,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 77,
+   "S1_m8hi": 77,
+   "S1_m8lo": 2,
+   "S2_audit_fail": 4,
+   "S2_margin_fail": 4,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 87,
+    "units": 285
+   },
+   "label": "speech",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T21:30:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 168,
+    "E3_8": 161,
+    "R0": [
+     842,
+     175,
+     168,
+     0
+    ],
+    "R1": [
+     835,
+     182,
+     168,
+     0
+    ],
+    "R1_8": [
+     816,
+     178,
+     161,
+     0
+    ],
+    "R23": [
+     1677,
+     353,
+     340,
+     0
+    ],
+    "R23_8": [
+     1639,
+     346,
+     325,
+     0
+    ],
+    "Waf": [
+     141,
+     4,
+     95,
+     0
+    ],
+    "Wany": [
+     4529,
+     907,
+     1064,
+     0
+    ],
+    "Wkeyed": [
+     3354,
+     710,
+     676,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     221,
+     11,
+     8,
+     0
+    ],
+    "Wpart": [
+     813,
+     182,
+     285,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     3716,
+     725,
+     779,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.6641439053790283,
+     0.7784580422880982
+    ],
+    "den": 250,
+    "num": 181,
+    "value": 0.724
+   },
+   "N1_hat": [
+    {
+     "bias": 0.20806015960712093,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.7384118209843733
+    },
+    {
+     "bias": -0.1038060159607121,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.6784818304172274
+    },
+    {
+     "bias": -0.10425414364640884,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.6456470588235295
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 181,
+    "value": 0.724
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 146,
+     "value": 0.584
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 62,
+     "value": 0.248
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 588,
+    "value": 0.784
+   },
+   "N2": {
+    "ci95": [
+     0.8345131762131619,
+     0.9311851530079448
+    ],
+    "den": 181,
+    "num": 161,
+    "value": 0.8895027624309392
+   },
+   "N2_m8": {
+    "den": 181,
+    "num": 155,
+    "value": 0.856353591160221
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 8860,
+     "num": 7757,
+     "value": 0.8755079006772009
+    },
+    {
+     "class": "HQ",
+     "den": 1286,
+     "num": 1219,
+     "value": 0.947900466562986
+    },
+    {
+     "class": "TCX20",
+     "den": 714,
+     "num": 684,
+     "value": 0.957983193277311
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 161,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 155,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 164,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 170,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 161,
+    "S2": 20,
+    "S3": 0,
+    "S4": 0,
+    "S5": 39,
+    "S6": 30,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 155,
+   "S1_m8hi": 155,
+   "S1_m8lo": 6,
+   "S2_audit_fail": 7,
+   "S2_margin_fail": 13,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 181,
+    "units": 553
+   },
+   "label": "speech",
+   "label_caveat": "",
+   "mixed_receiver": 1,
+   "rescue": 0,
+   "start_utc": "2026-12-06T21:35:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 170,
+    "E3_8": 164,
+    "R0": [
+     1937,
+     310,
+     168,
+     0
+    ],
+    "R1": [
+     1940,
+     305,
+     170,
+     0
+    ],
+    "R1_8": [
+     1861,
+     300,
+     164,
+     0
+    ],
+    "R23": [
+     3880,
+     604,
+     346,
+     0
+    ],
+    "R23_8": [
+     3722,
+     594,
+     334,
+     0
+    ],
+    "Waf": [
+     332,
+     58,
+     30,
+     0
+    ],
+    "Wany": [
+     9407,
+     1486,
+     867,
+     0
+    ],
+    "Wkeyed": [
+     7757,
+     1219,
+     684,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     771,
+     9,
+     0,
+     0
+    ],
+    "Wpart": [
+     547,
+     200,
+     153,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     8860,
+     1286,
+     714,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.19941148091216232,
+     0.31057261524604723
+    ],
+    "den": 250,
+    "num": 63,
+    "value": 0.252
+   },
+   "N1_hat": [
+    {
+     "bias": 0.04701008285913946,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.25493532803490726
+    },
+    {
+     "bias": -0.005121293800539084,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.24714893617021277
+    },
+    {
+     "bias": -0.04188878905860038,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.21203809523809525
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 242,
+    "num": 63,
+    "value": 0.2603305785123967
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 63,
+     "value": 0.252
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 242,
+    "value": 0.32266666666666666
+   },
+   "N2": {
+    "ci95": [
+     0.8244240502751522,
+     0.9737276593559724
+    ],
+    "den": 63,
+    "num": 58,
+    "value": 0.9206349206349206
+   },
+   "N2_m8": {
+    "den": 63,
+    "num": 57,
+    "value": 0.9047619047619048
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 3380,
+     "num": 3098,
+     "value": 0.9165680473372781
+    },
+    {
+     "class": "HQ",
+     "den": 216,
+     "num": 200,
+     "value": 0.9259259259259259
+    },
+    {
+     "class": "TCX20",
+     "den": 184,
+     "num": 182,
+     "value": 0.9891304347826086
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 58,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 57,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 45,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 45,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 58,
+    "S2": 5,
+    "S3": 0,
+    "S4": 0,
+    "S5": 43,
+    "S6": 136,
+    "S7": 8
+   },
+   "S1_idle": 0,
+   "S1_m8": 57,
+   "S1_m8hi": 57,
+   "S1_m8lo": 1,
+   "S2_audit_fail": 2,
+   "S2_margin_fail": 3,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 63,
+    "units": 202
+   },
+   "label": "speech",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T21:40:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 45,
+    "E3_8": 45,
+    "R0": [
+     774,
+     51,
+     45,
+     0
+    ],
+    "R1": [
+     775,
+     50,
+     45,
+     0
+    ],
+    "R1_8": [
+     760,
+     50,
+     45,
+     0
+    ],
+    "R23": [
+     1549,
+     99,
+     92,
+     0
+    ],
+    "R23_8": [
+     1519,
+     99,
+     92,
+     0
+    ],
+    "Waf": [
+     120,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     4278,
+     282,
+     280,
+     0
+    ],
+    "Wkeyed": [
+     3098,
+     200,
+     182,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     162,
+     16,
+     2,
+     0
+    ],
+    "Wpart": [
+     898,
+     66,
+     96,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     3380,
+     216,
+     184,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.01659128292578173,
+     0.06723690845885112
+    ],
+    "den": 250,
+    "num": 9,
+    "value": 0.036
+   },
+   "N1_hat": [
+    {
+     "bias": 0.47824074074074074,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.0586617915904936
+    },
+    {
+     "bias": -0.22083333333333333,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.018495412844036697
+    },
+    {
+     "bias": -0.2574074074074074,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.018715025906735752
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 9,
+    "value": 0.036
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 9,
+     "value": 0.036
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 63,
+    "value": 0.084
+   },
+   "N2": {
+    "ci95": [
+     0.517503485082663,
+     0.9971908632534008
+    ],
+    "den": 9,
+    "num": 8,
+    "value": 0.8888888888888888
+   },
+   "N2_m8": {
+    "den": 9,
+    "num": 7,
+    "value": 0.7777777777777778
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 382,
+     "num": 322,
+     "value": 0.8429319371727748
+    },
+    {
+     "class": "HQ",
+     "den": 72,
+     "num": 72,
+     "value": 1.0
+    },
+    {
+     "class": "TCX20",
+     "den": 86,
+     "num": 86,
+     "value": 1.0
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 8,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 7,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 22,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 22,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 8,
+    "S2": 1,
+    "S3": 0,
+    "S4": 0,
+    "S5": 30,
+    "S6": 211,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 7,
+   "S1_m8hi": 7,
+   "S1_m8lo": 1,
+   "S2_audit_fail": 1,
+   "S2_margin_fail": 0,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 9,
+    "units": 36
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T21:45:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 22,
+    "E3_8": 22,
+    "R0": [
+     81,
+     19,
+     20,
+     0
+    ],
+    "R1": [
+     80,
+     18,
+     22,
+     0
+    ],
+    "R1_8": [
+     65,
+     18,
+     22,
+     0
+    ],
+    "R23": [
+     161,
+     35,
+     44,
+     0
+    ],
+    "R23_8": [
+     131,
+     35,
+     44,
+     0
+    ],
+    "Waf": [
+     60,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     547,
+     327,
+     386,
+     0
+    ],
+    "Wkeyed": [
+     322,
+     72,
+     86,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     165,
+     255,
+     300,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     382,
+     72,
+     86,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.6432250784018989,
+     0.7598632737381957
+    ],
+    "den": 250,
+    "num": 176,
+    "value": 0.704
+   },
+   "N1_hat": [
+    {
+     "bias": 0.08134469696969697,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.7088604013791884
+    },
+    {
+     "bias": -0.008049242424242424,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.20945454545454545
+    },
+    {
+     "bias": -0.07329545454545454,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.45381818181818184
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 176,
+    "value": 0.704
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 145,
+     "value": 0.58
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 91,
+     "value": 0.364
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 576,
+    "value": 0.768
+   },
+   "N2": {
+    "ci95": [
+     0.8770029305638792,
+     0.9600862868585325
+    ],
+    "den": 176,
+    "num": 163,
+    "value": 0.9261363636363636
+   },
+   "N2_m8": {
+    "den": 176,
+    "num": 160,
+    "value": 0.9090909090909091
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 10440,
+     "num": 9720,
+     "value": 0.9310344827586207
+    },
+    {
+     "class": "HQ",
+     "den": 3,
+     "num": 0,
+     "value": 0.0
+    },
+    {
+     "class": "TCX20",
+     "den": 117,
+     "num": 60,
+     "value": 0.5128205128205128
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 163,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 160,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 15,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 15,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 163,
+    "S2": 13,
+    "S3": 0,
+    "S4": 0,
+    "S5": 34,
+    "S6": 40,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 160,
+   "S1_m8hi": 160,
+   "S1_m8lo": 3,
+   "S2_audit_fail": 4,
+   "S2_margin_fail": 9,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 176,
+    "units": 543
+   },
+   "label": "speech",
+   "label_caveat": "",
+   "mixed_receiver": 1,
+   "rescue": 0,
+   "start_utc": "2026-12-06T21:50:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 15,
+    "E3_8": 15,
+    "R0": [
+     2430,
+     0,
+     15,
+     0
+    ],
+    "R1": [
+     2430,
+     0,
+     15,
+     0
+    ],
+    "R1_8": [
+     2385,
+     0,
+     15,
+     0
+    ],
+    "R23": [
+     4860,
+     0,
+     30,
+     0
+    ],
+    "R23_8": [
+     4770,
+     0,
+     30,
+     0
+    ],
+    "Waf": [
+     180,
+     3,
+     57,
+     0
+    ],
+    "Wany": [
+     11311,
+     11,
+     198,
+     0
+    ],
+    "Wkeyed": [
+     9720,
+     0,
+     60,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     540,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     871,
+     8,
+     81,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     10440,
+     3,
+     117,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.5444945579950209,
+     0.6689123717868148
+    ],
+    "den": 250,
+    "num": 152,
+    "value": 0.608
+   },
+   "N1_hat": [
+    {
+     "bias": 0.11838972431077695,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.631282248748556
+    },
+    {
+     "bias": 0.06516290726817042,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.6270171428571428
+    },
+    {
+     "bias": -0.18355263157894736,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.518974358974359
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 152,
+    "value": 0.608
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 152,
+     "value": 0.608
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 540,
+    "value": 0.72
+   },
+   "N2": {
+    "ci95": [
+     0.8905773748624968,
+     0.9725706575769212
+    ],
+    "den": 152,
+    "num": 143,
+    "value": 0.9407894736842105
+   },
+   "N2_m8": {
+    "den": 152,
+    "num": 138,
+    "value": 0.9078947368421053
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 4554,
+     "num": 4314,
+     "value": 0.9472990777338604
+    },
+    {
+     "class": "HQ",
+     "den": 3048,
+     "num": 2804,
+     "value": 0.9199475065616798
+    },
+    {
+     "class": "TCX20",
+     "den": 1518,
+     "num": 1462,
+     "value": 0.9631093544137023
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 143,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 138,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 355,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 368,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 143,
+    "S2": 9,
+    "S3": 0,
+    "S4": 0,
+    "S5": 56,
+    "S6": 42,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 138,
+   "S1_m8hi": 138,
+   "S1_m8lo": 5,
+   "S2_audit_fail": 5,
+   "S2_margin_fail": 4,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 152,
+    "units": 491
+   },
+   "label": "music-HQ-heavy",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T21:55:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 368,
+    "E3_8": 355,
+    "R0": [
+     1079,
+     703,
+     363,
+     0
+    ],
+    "R1": [
+     1075,
+     702,
+     368,
+     0
+    ],
+    "R1_8": [
+     1060,
+     655,
+     355,
+     0
+    ],
+    "R23": [
+     2160,
+     1399,
+     731,
+     0
+    ],
+    "R23_8": [
+     2130,
+     1306,
+     704,
+     0
+    ],
+    "Waf": [
+     120,
+     125,
+     55,
+     0
+    ],
+    "Wany": [
+     5194,
+     3500,
+     2106,
+     0
+    ],
+    "Wkeyed": [
+     4314,
+     2804,
+     1462,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     120,
+     119,
+     1,
+     0
+    ],
+    "Wpart": [
+     640,
+     452,
+     588,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     4554,
+     3048,
+     1518,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.5812121406573398,
+     0.7033277152891658
+    ],
+    "den": 250,
+    "num": 161,
+    "value": 0.644
+   },
+   "N1_hat": [
+    {
+     "bias": -0.08116977225672878,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.6396068214448296
+    },
+    {
+     "bias": 0.008695652173913044,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.6973333333333334
+    },
+    {
+     "bias": -0.0018530020703933748,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.6371318944844124
+    },
+    {
+     "bias": 0.07432712215320911,
+     "class": "other",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.6973333333333334
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 241,
+    "num": 161,
+    "value": 0.6680497925311203
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 160,
+     "value": 0.64
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 13,
+     "value": 0.052
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 523,
+    "value": 0.6973333333333334
+   },
+   "N2": {
+    "ci95": [
+     0.8290693750078757,
+     0.9323779406194773
+    ],
+    "den": 161,
+    "num": 143,
+    "value": 0.8881987577639752
+   },
+   "N2_m8": {
+    "den": 161,
+    "num": 140,
+    "value": 0.8695652173913043
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 8731,
+     "num": 7651,
+     "value": 0.8763028290001146
+    },
+    {
+     "class": "HQ",
+     "den": 84,
+     "num": 84,
+     "value": 1.0
+    },
+    {
+     "class": "TCX20",
+     "den": 127,
+     "num": 127,
+     "value": 1.0
+    },
+    {
+     "class": "other",
+     "den": 718,
+     "num": 718,
+     "value": 1.0
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 143,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 140,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 33,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 33,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 143,
+    "S2": 18,
+    "S3": 0,
+    "S4": 0,
+    "S5": 28,
+    "S6": 52,
+    "S7": 9
+   },
+   "S1_idle": 0,
+   "S1_m8": 140,
+   "S1_m8hi": 140,
+   "S1_m8lo": 3,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 18,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 161,
+    "units": 496
+   },
+   "label": "speech",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T22:00:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 33,
+    "E3_8": 33,
+    "R0": [
+     1911,
+     22,
+     31,
+     181
+    ],
+    "R1": [
+     1908,
+     23,
+     33,
+     181
+    ],
+    "R1_8": [
+     1877,
+     23,
+     33,
+     167
+    ],
+    "R23": [
+     3832,
+     39,
+     63,
+     356
+    ],
+    "R23_8": [
+     3769,
+     39,
+     63,
+     329
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     9519,
+     84,
+     139,
+     718
+    ],
+    "Wkeyed": [
+     7651,
+     84,
+     127,
+     718
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     1080,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     788,
+     0,
+     12,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     8731,
+     84,
+     127,
+     718
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.3542227727207889,
+     0.47979328821048817
+    ],
+    "den": 250,
+    "num": 104,
+    "value": 0.416
+   },
+   "N1_hat": [
+    {
+     "bias": 0.07773947750362845,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.4211665410700829
+    },
+    {
+     "bias": 0.0004807692307692308,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.4866666666666667
+    },
+    {
+     "bias": 0.0009615384615384616,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.4866666666666667
+    },
+    {
+     "bias": -0.07918178519593613,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.36277439024390246
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 104,
+    "value": 0.416
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 104,
+     "value": 0.416
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 365,
+    "value": 0.4866666666666667
+   },
+   "N2": {
+    "ci95": [
+     0.8420721806467513,
+     0.9596629862864297
+    ],
+    "den": 104,
+    "num": 95,
+    "value": 0.9134615384615384
+   },
+   "N2_m8": {
+    "den": 104,
+    "num": 92,
+    "value": 0.8846153846153846
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 5742,
+     "num": 5322,
+     "value": 0.9268547544409613
+    },
+    {
+     "class": "HQ",
+     "den": 3,
+     "num": 3,
+     "value": 1.0
+    },
+    {
+     "class": "TCX20",
+     "den": 6,
+     "num": 6,
+     "value": 1.0
+    },
+    {
+     "class": "other",
+     "den": 489,
+     "num": 369,
+     "value": 0.754601226993865
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 95,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 92,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 1,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 1,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 95,
+    "S2": 9,
+    "S3": 0,
+    "S4": 0,
+    "S5": 39,
+    "S6": 107,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 92,
+   "S1_m8hi": 92,
+   "S1_m8lo": 3,
+   "S2_audit_fail": 3,
+   "S2_margin_fail": 6,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 104,
+    "units": 331
+   },
+   "label": "speech",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T22:05:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 1,
+    "E3_8": 1,
+    "R0": [
+     1330,
+     1,
+     1,
+     93
+    ],
+    "R1": [
+     1332,
+     0,
+     1,
+     92
+    ],
+    "R1_8": [
+     1302,
+     0,
+     1,
+     77
+    ],
+    "R23": [
+     2660,
+     2,
+     4,
+     184
+    ],
+    "R23_8": [
+     2600,
+     2,
+     4,
+     154
+    ],
+    "Waf": [
+     180,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     6635,
+     3,
+     6,
+     656
+    ],
+    "Wkeyed": [
+     5322,
+     3,
+     6,
+     369
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     240,
+     0,
+     0,
+     120
+    ],
+    "Wpart": [
+     893,
+     0,
+     0,
+     167
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     5742,
+     3,
+     6,
+     489
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.04322745952168849,
+     0.11140562957901473
+    ],
+    "den": 250,
+    "num": 18,
+    "value": 0.072
+   },
+   "N1_hat": [
+    {
+     "bias": -0.000925925925925926,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.07197469810235768
+    },
+    {
+     "bias": 0.000925925925925926,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.116
+    },
+    {
+     "bias": 0.0,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 18,
+    "value": 0.072
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 18,
+     "value": 0.072
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 87,
+    "value": 0.116
+   },
+   "N2": {
+    "ci95": [
+     0.7270564003266315,
+     0.9985944438326306
+    ],
+    "den": 18,
+    "num": 17,
+    "value": 0.9444444444444444
+   },
+   "N2_m8": {
+    "den": 18,
+    "num": 17,
+    "value": 0.9444444444444444
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 1079,
+     "num": 1019,
+     "value": 0.9443929564411492
+    },
+    {
+     "class": "HQ",
+     "den": 1,
+     "num": 1,
+     "value": 1.0
+    },
+    {
+     "class": "TCX20",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 17,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 17,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 17,
+    "S2": 1,
+    "S3": 0,
+    "S4": 0,
+    "S5": 30,
+    "S6": 202,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 17,
+   "S1_m8hi": 17,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 1,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 18,
+    "units": 56
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T22:10:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 0,
+    "E3_8": 0,
+    "R0": [
+     255,
+     0,
+     0,
+     0
+    ],
+    "R1": [
+     255,
+     0,
+     0,
+     0
+    ],
+    "R1_8": [
+     255,
+     0,
+     0,
+     0
+    ],
+    "R23": [
+     509,
+     1,
+     0,
+     0
+    ],
+    "R23_8": [
+     509,
+     1,
+     0,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     1739,
+     1,
+     0,
+     0
+    ],
+    "Wkeyed": [
+     1019,
+     1,
+     0,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     60,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     660,
+     0,
+     0,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     1079,
+     1,
+     0,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.23268282133123372,
+     0.3484231986261386
+    ],
+    "den": 250,
+    "num": 72,
+    "value": 0.288
+   },
+   "N1_hat": [
+    {
+     "bias": -0.0002314814814814815,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.28798914518317503
+    },
+    {
+     "bias": 0.0002314814814814815,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.344
+    },
+    {
+     "bias": 0.0,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 72,
+    "value": 0.288
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 71,
+     "value": 0.284
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 1,
+     "value": 0.004
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 258,
+    "value": 0.344
+   },
+   "N2": {
+    "ci95": [
+     0.7927531293332513,
+     0.950791960729359
+    ],
+    "den": 72,
+    "num": 64,
+    "value": 0.8888888888888888
+   },
+   "N2_m8": {
+    "den": 72,
+    "num": 60,
+    "value": 0.8333333333333334
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 4319,
+     "num": 3839,
+     "value": 0.8888631627691596
+    },
+    {
+     "class": "HQ",
+     "den": 1,
+     "num": 1,
+     "value": 1.0
+    },
+    {
+     "class": "TCX20",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 64,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 60,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 64,
+    "S2": 8,
+    "S3": 0,
+    "S4": 0,
+    "S5": 36,
+    "S6": 142,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 60,
+   "S1_m8hi": 60,
+   "S1_m8lo": 4,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 8,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 72,
+    "units": 226
+   },
+   "label": "speech",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T22:15:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 0,
+    "E3_8": 0,
+    "R0": [
+     960,
+     0,
+     0,
+     0
+    ],
+    "R1": [
+     959,
+     1,
+     0,
+     0
+    ],
+    "R1_8": [
+     900,
+     0,
+     0,
+     0
+    ],
+    "R23": [
+     1920,
+     0,
+     0,
+     0
+    ],
+    "R23_8": [
+     1800,
+     0,
+     0,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     5159,
+     1,
+     0,
+     0
+    ],
+    "Wkeyed": [
+     3839,
+     1,
+     0,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     480,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     840,
+     0,
+     0,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     4319,
+     1,
+     0,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.14152794029624066,
+     0.24203763681877782
+    ],
+    "den": 250,
+    "num": 47,
+    "value": 0.188
+   },
+   "N1_hat": [
+    {
+     "bias": -0.019771899559133603,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.18653921047973093
+    },
+    {
+     "bias": -0.11121334100057505,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.16774869109947643
+    },
+    {
+     "bias": 0.13098524055970864,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.20795910916392843
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 242,
+    "num": 47,
+    "value": 0.19421487603305784
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 47,
+     "value": 0.188
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 178,
+    "value": 0.23733333333333334
+   },
+   "N2": {
+    "ci95": [
+     0.8246075699870791,
+     0.986638230502745
+    ],
+    "den": 47,
+    "num": 44,
+    "value": 0.9361702127659575
+   },
+   "N2_m8": {
+    "den": 47,
+    "num": 44,
+    "value": 0.9361702127659575
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 1480,
+     "num": 1359,
+     "value": 0.9182432432432432
+    },
+    {
+     "class": "HQ",
+     "den": 540,
+     "num": 502,
+     "value": 0.9296296296296296
+    },
+    {
+     "class": "TCX20",
+     "den": 800,
+     "num": 779,
+     "value": 0.97375
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 44,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 44,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 197,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 197,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 44,
+    "S2": 3,
+    "S3": 0,
+    "S4": 0,
+    "S5": 24,
+    "S6": 171,
+    "S7": 8
+   },
+   "S1_idle": 0,
+   "S1_m8": 44,
+   "S1_m8hi": 44,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 2,
+   "S2_margin_fail": 1,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 47,
+    "units": 165
+   },
+   "label": "speech",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T22:20:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 197,
+    "E3_8": 197,
+    "R0": [
+     339,
+     127,
+     194,
+     0
+    ],
+    "R1": [
+     338,
+     125,
+     197,
+     0
+    ],
+    "R1_8": [
+     338,
+     125,
+     197,
+     0
+    ],
+    "R23": [
+     682,
+     250,
+     388,
+     0
+    ],
+    "R23_8": [
+     682,
+     250,
+     388,
+     0
+    ],
+    "Waf": [
+     61,
+     38,
+     21,
+     0
+    ],
+    "Wany": [
+     1883,
+     764,
+     913,
+     0
+    ],
+    "Wkeyed": [
+     1359,
+     502,
+     779,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     60,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     403,
+     224,
+     113,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     1480,
+     540,
+     800,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.1920819309454289,
+     0.3020981936683036
+    ],
+    "den": 250,
+    "num": 61,
+    "value": 0.244
+   },
+   "N1_hat": [
+    {
+     "bias": -0.15685792349726776,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.15750659133709982
+    },
+    {
+     "bias": 0.24060109289617487,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.25353030303030305
+    },
+    {
+     "bias": -0.08374316939890711,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.23824007517030774
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 61,
+    "value": 0.244
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 61,
+     "value": 0.244
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 203,
+    "value": 0.27066666666666667
+   },
+   "N2": {
+    "ci95": [
+     0.738311911998048,
+     0.9302477020274412
+    ],
+    "den": 61,
+    "num": 52,
+    "value": 0.8524590163934426
+   },
+   "N2_m8": {
+    "den": 61,
+    "num": 50,
+    "value": 0.819672131147541
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 103,
+     "num": 71,
+     "value": 0.6893203883495146
+    },
+    {
+     "class": "HQ",
+     "den": 2308,
+     "num": 2088,
+     "value": 0.9046793760831889
+    },
+    {
+     "class": "TCX20",
+     "den": 1249,
+     "num": 961,
+     "value": 0.7694155324259407
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 52,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 50,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 238,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 238,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 52,
+    "S2": 9,
+    "S3": 0,
+    "S4": 0,
+    "S5": 18,
+    "S6": 171,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 50,
+   "S1_m8hi": 50,
+   "S1_m8lo": 2,
+   "S2_audit_fail": 3,
+   "S2_margin_fail": 6,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 61,
+    "units": 185
+   },
+   "label": "music-HQ-heavy",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T22:25:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 238,
+    "E3_8": 238,
+    "R0": [
+     17,
+     525,
+     238,
+     0
+    ],
+    "R1": [
+     18,
+     524,
+     238,
+     0
+    ],
+    "R1_8": [
+     18,
+     494,
+     238,
+     0
+    ],
+    "R23": [
+     36,
+     1039,
+     485,
+     0
+    ],
+    "R23_8": [
+     36,
+     979,
+     485,
+     0
+    ],
+    "Waf": [
+     0,
+     72,
+     108,
+     0
+    ],
+    "Wany": [
+     177,
+     2464,
+     1419,
+     0
+    ],
+    "Wkeyed": [
+     71,
+     2088,
+     961,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     32,
+     148,
+     180,
+     0
+    ],
+    "Wpart": [
+     74,
+     156,
+     170,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     103,
+     2308,
+     1249,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.06576600699668021,
+     0.14407535481374972
+    ],
+    "den": 250,
+    "num": 25,
+    "value": 0.1
+   },
+   "N1_hat": [
+    {
+     "bias": -0.04903225806451613,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.0848
+    },
+    {
+     "bias": 0.13552688172043012,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.11232062561094819
+    },
+    {
+     "bias": 0.006408602150537635,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.1050940170940171
+    },
+    {
+     "bias": -0.09290322580645162,
+     "class": "other",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.09503448275862068
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 25,
+    "value": 0.1
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 25,
+     "value": 0.1
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 106,
+    "value": 0.14133333333333334
+   },
+   "N2": {
+    "ci95": [
+     0.796483086077586,
+     0.9989878003006891
+    ],
+    "den": 25,
+    "num": 24,
+    "value": 0.96
+   },
+   "N2_m8": {
+    "den": 25,
+    "num": 24,
+    "value": 0.96
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 120,
+     "num": 120,
+     "value": 1.0
+    },
+    {
+     "class": "HQ",
+     "den": 542,
+     "num": 542,
+     "value": 1.0
+    },
+    {
+     "class": "TCX20",
+     "den": 58,
+     "num": 58,
+     "value": 1.0
+    },
+    {
+     "class": "other",
+     "den": 780,
+     "num": 720,
+     "value": 0.9230769230769231
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 24,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 24,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 14,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 14,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 24,
+    "S2": 1,
+    "S3": 0,
+    "S4": 0,
+    "S5": 22,
+    "S6": 203,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 24,
+   "S1_m8hi": 24,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 1,
+   "S2_margin_fail": 0,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 25,
+    "units": 87
+   },
+   "label": "speech",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T22:30:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 14,
+    "E3_8": 14,
+    "R0": [
+     30,
+     136,
+     14,
+     180
+    ],
+    "R1": [
+     30,
+     136,
+     14,
+     180
+    ],
+    "R1_8": [
+     30,
+     136,
+     14,
+     180
+    ],
+    "R23": [
+     60,
+     270,
+     30,
+     360
+    ],
+    "R23_8": [
+     60,
+     270,
+     30,
+     360
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     60
+    ],
+    "Wany": [
+     200,
+     682,
+     78,
+     1160
+    ],
+    "Wkeyed": [
+     120,
+     542,
+     58,
+     720
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     80,
+     140,
+     20,
+     380
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     120,
+     542,
+     58,
+     780
+    ],
+    "other_e8_f7": 7
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.096056709006151,
+     0.18482988488384153
+    ],
+    "den": 250,
+    "num": 34,
+    "value": 0.136
+   },
+   "N1_hat": [
+    {
+     "bias": -0.47412280701754383,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.08914977692797961
+    },
+    {
+     "bias": 0.548813209494324,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.15572369031061659
+    },
+    {
+     "bias": 0.030572755417956655,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.1397708830548926
+    },
+    {
+     "bias": -0.10526315789473684,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.0
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 34,
+    "value": 0.136
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 34,
+     "value": 0.136
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 121,
+    "value": 0.16133333333333333
+   },
+   "N2": {
+    "ci95": [
+     0.6546848689318661,
+     0.9323593473172429
+    ],
+    "den": 34,
+    "num": 28,
+    "value": 0.8235294117647058
+   },
+   "N2_m8": {
+    "den": 34,
+    "num": 26,
+    "value": 0.7647058823529411
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 289,
+     "num": 229,
+     "value": 0.7923875432525952
+    },
+    {
+     "class": "HQ",
+     "den": 1388,
+     "num": 1090,
+     "value": 0.7853025936599424
+    },
+    {
+     "class": "TCX20",
+     "den": 363,
+     "num": 361,
+     "value": 0.9944903581267218
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 28,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 26,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 85,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 90,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 28,
+    "S2": 6,
+    "S3": 0,
+    "S4": 0,
+    "S5": 15,
+    "S6": 201,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 26,
+   "S1_m8hi": 26,
+   "S1_m8lo": 2,
+   "S2_audit_fail": 1,
+   "S2_margin_fail": 5,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 34,
+    "units": 109
+   },
+   "label": "music-HQ-heavy",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T22:35:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 90,
+    "E3_8": 85,
+    "R0": [
+     57,
+     272,
+     91,
+     0
+    ],
+    "R1": [
+     60,
+     270,
+     90,
+     0
+    ],
+    "R1_8": [
+     60,
+     245,
+     85,
+     0
+    ],
+    "R23": [
+     112,
+     548,
+     180,
+     0
+    ],
+    "R23_8": [
+     112,
+     498,
+     170,
+     0
+    ],
+    "Waf": [
+     0,
+     58,
+     2,
+     0
+    ],
+    "Wany": [
+     523,
+     1438,
+     419,
+     40
+    ],
+    "Wkeyed": [
+     229,
+     1090,
+     361,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     60,
+     240,
+     0,
+     0
+    ],
+    "Wpart": [
+     234,
+     50,
+     56,
+     40
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     289,
+     1388,
+     363,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.025044996923946128,
+     0.08234462908771496
+    ],
+    "den": 250,
+    "num": 12,
+    "value": 0.048
+   },
+   "N1_hat": [
+    {
+     "bias": 0.0,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": 0.22400793650793652,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.0516986076986077
+    },
+    {
+     "bias": -0.22400793650793652,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.04467696835908756
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 241,
+    "num": 12,
+    "value": 0.04979253112033195
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 12,
+     "value": 0.048
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 43,
+    "value": 0.05733333333333333
+   },
+   "N2": {
+    "ci95": [
+     0.6152038348490559,
+     0.9978924067681397
+    ],
+    "den": 12,
+    "num": 11,
+    "value": 0.9166666666666666
+   },
+   "N2_m8": {
+    "den": 12,
+    "num": 11,
+    "value": 0.9166666666666666
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "HQ",
+     "den": 367,
+     "num": 329,
+     "value": 0.896457765667575
+    },
+    {
+     "class": "TCX20",
+     "den": 353,
+     "num": 331,
+     "value": 0.9376770538243626
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 11,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 11,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 84,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 84,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 11,
+    "S2": 1,
+    "S3": 0,
+    "S4": 0,
+    "S5": 6,
+    "S6": 223,
+    "S7": 9
+   },
+   "S1_idle": 0,
+   "S1_m8": 11,
+   "S1_m8hi": 11,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 1,
+   "S2_margin_fail": 0,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 12,
+    "units": 36
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T22:40:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 84,
+    "E3_8": 84,
+    "R0": [
+     0,
+     84,
+     81,
+     0
+    ],
+    "R1": [
+     0,
+     81,
+     84,
+     0
+    ],
+    "R1_8": [
+     0,
+     81,
+     84,
+     0
+    ],
+    "R23": [
+     0,
+     164,
+     166,
+     0
+    ],
+    "R23_8": [
+     0,
+     164,
+     166,
+     0
+    ],
+    "Waf": [
+     0,
+     38,
+     22,
+     0
+    ],
+    "Wany": [
+     0,
+     407,
+     453,
+     0
+    ],
+    "Wkeyed": [
+     0,
+     329,
+     331,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     0,
+     40,
+     100,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     0,
+     367,
+     353,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.03095040461916148,
+     0.09217426632667737
+    ],
+    "den": 250,
+    "num": 14,
+    "value": 0.056
+   },
+   "N1_hat": [
+    {
+     "bias": 0.21428571428571427,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.068
+    },
+    {
+     "bias": -0.3325396825396825,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.047864077669902916
+    },
+    {
+     "bias": 0.11825396825396825,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.05878504672897196
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 14,
+    "value": 0.056
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 14,
+     "value": 0.056
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 51,
+    "value": 0.068
+   },
+   "N2": {
+    "ci95": [
+     0.6613155100681788,
+     0.9981932193408746
+    ],
+    "den": 14,
+    "num": 13,
+    "value": 0.9285714285714286
+   },
+   "N2_m8": {
+    "den": 14,
+    "num": 13,
+    "value": 0.9285714285714286
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 180,
+     "num": 120,
+     "value": 0.6666666666666666
+    },
+    {
+     "class": "HQ",
+     "den": 290,
+     "num": 290,
+     "value": 1.0
+    },
+    {
+     "class": "TCX20",
+     "den": 370,
+     "num": 370,
+     "value": 1.0
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 13,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 13,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 94,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 94,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 13,
+    "S2": 1,
+    "S3": 0,
+    "S4": 0,
+    "S5": 6,
+    "S6": 230,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 13,
+   "S1_m8hi": 13,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 1,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 14,
+    "units": 46
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T22:45:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 94,
+    "E3_8": 94,
+    "R0": [
+     30,
+     77,
+     88,
+     0
+    ],
+    "R1": [
+     30,
+     71,
+     94,
+     0
+    ],
+    "R1_8": [
+     30,
+     71,
+     94,
+     0
+    ],
+    "R23": [
+     60,
+     142,
+     188,
+     0
+    ],
+    "R23_8": [
+     60,
+     142,
+     188,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     180,
+     412,
+     428,
+     0
+    ],
+    "Wkeyed": [
+     120,
+     290,
+     370,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     60,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     0,
+     122,
+     58,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     180,
+     290,
+     370,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.00010126610417905015,
+     0.022083865000633206
+    ],
+    "den": 250,
+    "num": 1,
+    "value": 0.004
+   },
+   "N1_hat": [
+    {
+     "bias": 0.0,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.004
+    },
+    {
+     "bias": 0.0,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": 0.0,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 1,
+    "value": 0.004
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 1,
+     "value": 0.004
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 15,
+    "value": 0.02
+   },
+   "N2": {
+    "ci95": [
+     0.025000000000000022,
+     1.0
+    ],
+    "den": 1,
+    "num": 1,
+    "value": 1.0
+   },
+   "N2_m8": {
+    "den": 1,
+    "num": 1,
+    "value": 1.0
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 60,
+     "num": 60,
+     "value": 1.0
+    },
+    {
+     "class": "HQ",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "TCX20",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 1,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 1,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 1,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 10,
+    "S6": 239,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 1,
+   "S1_m8hi": 1,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 0,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 1,
+    "units": 7
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T22:50:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 0,
+    "E3_8": 0,
+    "R0": [
+     15,
+     0,
+     0,
+     0
+    ],
+    "R1": [
+     15,
+     0,
+     0,
+     0
+    ],
+    "R1_8": [
+     15,
+     0,
+     0,
+     0
+    ],
+    "R23": [
+     30,
+     0,
+     0,
+     0
+    ],
+    "R23_8": [
+     30,
+     0,
+     0,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     300,
+     0,
+     0,
+     0
+    ],
+    "Wkeyed": [
+     60,
+     0,
+     0,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     240,
+     0,
+     0,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     60,
+     0,
+     0,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.03396696165657102,
+     0.09703078089909854
+    ],
+    "den": 250,
+    "num": 15,
+    "value": 0.06
+   },
+   "N1_hat": [
+    {
+     "bias": 0.0,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": 0.020277777777777777,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.06408963585434174
+    },
+    {
+     "bias": -0.020277777777777777,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.05958791984194186
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 15,
+    "value": 0.06
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 15,
+     "value": 0.06
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 65,
+    "value": 0.08666666666666667
+   },
+   "N2": {
+    "ci95": [
+     0.781980639089466,
+     1.0
+    ],
+    "den": 15,
+    "num": 15,
+    "value": 1.0
+   },
+   "N2_m8": {
+    "den": 15,
+    "num": 15,
+    "value": 1.0
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "HQ",
+     "den": 88,
+     "num": 88,
+     "value": 1.0
+    },
+    {
+     "class": "TCX20",
+     "den": 812,
+     "num": 812,
+     "value": 1.0
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 15,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 15,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 201,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 201,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 15,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 16,
+    "S6": 219,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 15,
+   "S1_m8hi": 15,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 0,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 15,
+    "units": 52
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T22:55:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 201,
+    "E3_8": 201,
+    "R0": [
+     0,
+     20,
+     205,
+     0
+    ],
+    "R1": [
+     0,
+     24,
+     201,
+     0
+    ],
+    "R1_8": [
+     0,
+     24,
+     201,
+     0
+    ],
+    "R23": [
+     0,
+     44,
+     406,
+     0
+    ],
+    "R23_8": [
+     0,
+     44,
+     406,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     0,
+     119,
+     1181,
+     0
+    ],
+    "Wkeyed": [
+     0,
+     88,
+     812,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     0,
+     31,
+     369,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     0,
+     88,
+     812,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.013914611548743822,
+     0.062076697374870406
+    ],
+    "den": 250,
+    "num": 8,
+    "value": 0.032
+   },
+   "N1_hat": [
+    {
+     "bias": -0.17708333333333334,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.03125274725274725
+    },
+    {
+     "bias": 0.0,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": 0.17708333333333334,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.036
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 242,
+    "num": 8,
+    "value": 0.03305785123966942
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 8,
+     "value": 0.032
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 27,
+    "value": 0.036
+   },
+   "N2": {
+    "ci95": [
+     0.6305833524471808,
+     1.0
+    ],
+    "den": 8,
+    "num": 8,
+    "value": 1.0
+   },
+   "N2_m8": {
+    "den": 8,
+    "num": 8,
+    "value": 1.0
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 395,
+     "num": 395,
+     "value": 1.0
+    },
+    {
+     "class": "HQ",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "TCX20",
+     "den": 85,
+     "num": 85,
+     "value": 1.0
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 8,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 8,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 21,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 21,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 8,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 3,
+    "S6": 231,
+    "S7": 8
+   },
+   "S1_idle": 0,
+   "S1_m8": 8,
+   "S1_m8hi": 8,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 0,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 8,
+    "units": 24
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T23:00:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 21,
+    "E3_8": 21,
+    "R0": [
+     98,
+     0,
+     22,
+     0
+    ],
+    "R1": [
+     99,
+     0,
+     21,
+     0
+    ],
+    "R1_8": [
+     99,
+     0,
+     21,
+     0
+    ],
+    "R23": [
+     198,
+     0,
+     42,
+     0
+    ],
+    "R23_8": [
+     198,
+     0,
+     42,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     455,
+     0,
+     85,
+     0
+    ],
+    "Wkeyed": [
+     395,
+     0,
+     85,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     60,
+     0,
+     0,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     395,
+     0,
+     85,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.2551062502993921,
+     0.37341732869622424
+    ],
+    "den": 250,
+    "num": 78,
+    "value": 0.312
+   },
+   "N1_hat": [
+    {
+     "bias": 0.4745421245421245,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.3246932026944274
+    },
+    {
+     "bias": -0.3709096459096459,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.27224212678936605
+    },
+    {
+     "bias": -0.006715506715506716,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": null,
+     "reliable": true,
+     "value": 0.31105982905982904
+    },
+    {
+     "bias": -0.09691697191697192,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.27879738562091505
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 78,
+    "value": 0.312
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 78,
+     "value": 0.312
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 248,
+    "value": 0.33066666666666666
+   },
+   "N2": {
+    "ci95": [
+     0.7922320775937313,
+     0.945859714274542
+    ],
+    "den": 78,
+    "num": 69,
+    "value": 0.8846153846153846
+   },
+   "N2_m8": {
+    "den": 78,
+    "num": 69,
+    "value": 0.8846153846153846
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 3207,
+     "num": 2872,
+     "value": 0.8955410040536327
+    },
+    {
+     "class": "HQ",
+     "den": 671,
+     "num": 612,
+     "value": 0.9120715350223547
+    },
+    {
+     "class": "TCX20",
+     "den": 587,
+     "num": 501,
+     "value": 0.8534923339011925
+    },
+    {
+     "class": "other",
+     "den": 215,
+     "num": 155,
+     "value": 0.7209302325581395
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 69,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 69,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 124,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 124,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 69,
+    "S2": 9,
+    "S3": 0,
+    "S4": 0,
+    "S5": 13,
+    "S6": 159,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 69,
+   "S1_m8hi": 69,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 4,
+   "S2_margin_fail": 5,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 78,
+    "units": 236
+   },
+   "label": "speech",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T23:05:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 124,
+    "E3_8": 124,
+    "R0": [
+     717,
+     151,
+     129,
+     38
+    ],
+    "R1": [
+     716,
+     156,
+     124,
+     39
+    ],
+    "R1_8": [
+     716,
+     156,
+     124,
+     39
+    ],
+    "R23": [
+     1439,
+     305,
+     248,
+     78
+    ],
+    "R23_8": [
+     1439,
+     305,
+     248,
+     78
+    ],
+    "Waf": [
+     48,
+     46,
+     86,
+     60
+    ],
+    "Wany": [
+     3266,
+     815,
+     624,
+     255
+    ],
+    "Wkeyed": [
+     2872,
+     612,
+     501,
+     155
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     287,
+     13,
+     0,
+     0
+    ],
+    "Wpart": [
+     59,
+     144,
+     37,
+     40
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     3207,
+     671,
+     587,
+     215
+    ],
+    "other_e8_f7": 19
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.07907891913316357,
+     0.16233205313310967
+    ],
+    "den": 250,
+    "num": 29,
+    "value": 0.116
+   },
+   "N1_hat": [
+    {
+     "bias": 0.0,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": -0.2014367816091954,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.1107392120075047
+    },
+    {
+     "bias": 0.2014367816091954,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.11811303692539563
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 29,
+    "value": 0.116
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 29,
+     "value": 0.116
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 93,
+    "value": 0.124
+   },
+   "N2": {
+    "ci95": [
+     0.6833593905608624,
+     0.9611051687045611
+    ],
+    "den": 29,
+    "num": 25,
+    "value": 0.8620689655172413
+   },
+   "N2_m8": {
+    "den": 29,
+    "num": 24,
+    "value": 0.8275862068965517
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "HQ",
+     "den": 476,
+     "num": 384,
+     "value": 0.8067226890756303
+    },
+    {
+     "class": "TCX20",
+     "den": 1264,
+     "num": 1116,
+     "value": 0.8829113924050633
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 25,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 24,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 270,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 277,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 25,
+    "S2": 4,
+    "S3": 0,
+    "S4": 0,
+    "S5": 4,
+    "S6": 217,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 24,
+   "S1_m8hi": 24,
+   "S1_m8lo": 1,
+   "S2_audit_fail": 1,
+   "S2_margin_fail": 3,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 29,
+    "units": 89
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T23:10:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 277,
+    "E3_8": 270,
+    "R0": [
+     0,
+     96,
+     279,
+     0
+    ],
+    "R1": [
+     0,
+     98,
+     277,
+     0
+    ],
+    "R1_8": [
+     0,
+     90,
+     270,
+     0
+    ],
+    "R23": [
+     0,
+     190,
+     560,
+     0
+    ],
+    "R23_8": [
+     0,
+     174,
+     546,
+     0
+    ],
+    "Waf": [
+     0,
+     24,
+     36,
+     0
+    ],
+    "Wany": [
+     0,
+     533,
+     1327,
+     0
+    ],
+    "Wkeyed": [
+     0,
+     384,
+     1116,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     68,
+     112,
+     0
+    ],
+    "Wpart": [
+     0,
+     57,
+     63,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     0,
+     476,
+     1264,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.22154195771190183,
+     0.33585609462097166
+    ],
+    "den": 250,
+    "num": 69,
+    "value": 0.276
+   },
+   "N1_hat": [
+    {
+     "bias": 0.04710144927536232,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.28
+    },
+    {
+     "bias": 0.2357487922705314,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.2791082802547771
+    },
+    {
+     "bias": -0.2828502415458937,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "bias",
+     "reliable": false,
+     "value": 0.2742961076755184
+    },
+    {
+     "bias": 0.0,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 69,
+    "value": 0.276
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 69,
+     "value": 0.276
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 210,
+    "value": 0.28
+   },
+   "N2": {
+    "ci95": [
+     0.8020815176485877,
+     0.9582291218230616
+    ],
+    "den": 69,
+    "num": 62,
+    "value": 0.8985507246376812
+   },
+   "N2_m8": {
+    "den": 69,
+    "num": 60,
+    "value": 0.8695652173913043
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 195,
+     "num": 134,
+     "value": 0.6871794871794872
+    },
+    {
+     "class": "HQ",
+     "den": 1252,
+     "num": 1151,
+     "value": 0.9193290734824281
+    },
+    {
+     "class": "TCX20",
+     "den": 2693,
+     "num": 2435,
+     "value": 0.9041960638692907
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 62,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_group": {
+     "den": 60,
+     "num": 0,
+     "value": 0.0
+    },
+    "m8_word": {
+     "den": 599,
+     "num": 0,
+     "value": 0.0
+    },
+    "word": {
+     "den": 609,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 62,
+    "S2": 7,
+    "S3": 0,
+    "S4": 0,
+    "S5": 2,
+    "S6": 179,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 60,
+   "S1_m8hi": 60,
+   "S1_m8lo": 2,
+   "S2_audit_fail": 5,
+   "S2_margin_fail": 2,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 69,
+    "units": 209
+   },
+   "label": "music-TCX-heavy",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T23:15:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 609,
+    "E3_8": 599,
+    "R0": [
+     33,
+     291,
+     606,
+     0
+    ],
+    "R1": [
+     33,
+     288,
+     609,
+     0
+    ],
+    "R1_8": [
+     33,
+     268,
+     599,
+     0
+    ],
+    "R23": [
+     68,
+     572,
+     1220,
+     0
+    ],
+    "R23_8": [
+     68,
+     538,
+     1194,
+     0
+    ],
+    "Waf": [
+     61,
+     6,
+     233,
+     0
+    ],
+    "Wany": [
+     195,
+     1256,
+     2749,
+     0
+    ],
+    "Wkeyed": [
+     134,
+     1151,
+     2435,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     95,
+     25,
+     0
+    ],
+    "Wpart": [
+     0,
+     4,
+     56,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     195,
+     1252,
+     2693,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.0,
+     0.014647188635680361
+    ],
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_hat": [
+    {
+     "bias": null,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.0
+    },
+    {
+     "bias": null,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 241,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 1,
+    "value": 0.0013333333333333333
+   },
+   "N2": {
+    "ci95": null,
+    "den": 0,
+    "num": 0,
+    "value": null
+   },
+   "N2_m8": {
+    "den": 0,
+    "num": 0,
+    "value": null
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "HQ",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "TCX20",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "m8_group": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "m8_word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 1,
+    "S6": 240,
+    "S7": 9
+   },
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 0,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 0,
+    "units": 0
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T23:20:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 0,
+    "E3_8": 0,
+    "R0": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R1": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R1_8": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R23": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R23_8": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     0,
+     0,
+     20,
+     0
+    ],
+    "Wkeyed": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     0,
+     0,
+     20,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.0,
+     0.014647188635680361
+    ],
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_hat": [
+    {
+     "bias": null,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": 0.0
+    },
+    {
+     "bias": null,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 10,
+    "value": 0.013333333333333334
+   },
+   "N2": {
+    "ci95": null,
+    "den": 0,
+    "num": 0,
+    "value": null
+   },
+   "N2_m8": {
+    "den": 0,
+    "num": 0,
+    "value": null
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "HQ",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "TCX20",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "m8_group": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "m8_word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 8,
+    "S6": 242,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 0,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 0,
+    "units": 2
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T23:25:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 0,
+    "E3_8": 0,
+    "R0": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R1": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R1_8": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R23": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R23_8": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     0,
+     0,
+     200,
+     0
+    ],
+    "Wkeyed": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     0,
+     0,
+     200,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.0,
+     0.014647188635680361
+    ],
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_hat": [
+    {
+     "bias": null,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 0,
+    "value": 0.0
+   },
+   "N2": {
+    "ci95": null,
+    "den": 0,
+    "num": 0,
+    "value": null
+   },
+   "N2_m8": {
+    "den": 0,
+    "num": 0,
+    "value": null
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "HQ",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "TCX20",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "m8_group": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "m8_word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 0,
+    "S6": 250,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 0,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 0,
+    "units": 0
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T23:30:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 0,
+    "E3_8": 0,
+    "R0": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R1": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R1_8": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R23": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R23_8": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wkeyed": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.0,
+     0.014647188635680361
+    ],
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_hat": [
+    {
+     "bias": null,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 0,
+    "value": 0.0
+   },
+   "N2": {
+    "ci95": null,
+    "den": 0,
+    "num": 0,
+    "value": null
+   },
+   "N2_m8": {
+    "den": 0,
+    "num": 0,
+    "value": null
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "HQ",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "TCX20",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "m8_group": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "m8_word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 0,
+    "S6": 250,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 0,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 0,
+    "units": 0
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T23:35:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 0,
+    "E3_8": 0,
+    "R0": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R1": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R1_8": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R23": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R23_8": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wkeyed": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.0,
+     0.014647188635680361
+    ],
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_hat": [
+    {
+     "bias": null,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 241,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 0,
+    "value": 0.0
+   },
+   "N2": {
+    "ci95": null,
+    "den": 0,
+    "num": 0,
+    "value": null
+   },
+   "N2_m8": {
+    "den": 0,
+    "num": 0,
+    "value": null
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "HQ",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "TCX20",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "m8_group": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "m8_word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 0,
+    "S6": 241,
+    "S7": 9
+   },
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 0,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 0,
+    "units": 0
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T23:40:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 0,
+    "E3_8": 0,
+    "R0": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R1": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R1_8": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R23": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R23_8": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wkeyed": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.0,
+     0.014647188635680361
+    ],
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_hat": [
+    {
+     "bias": null,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 0,
+    "value": 0.0
+   },
+   "N2": {
+    "ci95": null,
+    "den": 0,
+    "num": 0,
+    "value": null
+   },
+   "N2_m8": {
+    "den": 0,
+    "num": 0,
+    "value": null
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "HQ",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "TCX20",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "m8_group": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "m8_word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 0,
+    "S6": 250,
+    "S7": 0
+   },
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 0,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 0,
+    "units": 0
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T23:45:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 0,
+    "E3_8": 0,
+    "R0": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R1": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R1_8": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R23": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R23_8": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wkeyed": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  },
+  {
+   "N1": {
+    "ci95": [
+     0.0,
+     0.014647188635680361
+    ],
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_hat": [
+    {
+     "bias": null,
+     "class": "ACELP",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "HQ",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "TCX20",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    },
+    {
+     "bias": null,
+     "class": "other",
+     "imputed": true,
+     "reason": "few_words",
+     "reliable": false,
+     "value": null
+    }
+   ],
+   "N1_late": {
+    "den": 250,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_rec": {
+    "den": 239,
+    "num": 0,
+    "value": 0.0
+   },
+   "N1_site": {
+    "edo": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    },
+    "jl1edu": {
+     "den": 250,
+     "num": 0,
+     "value": 0.0
+    }
+   },
+   "N1_unit": {
+    "den": 750,
+    "num": 0,
+    "value": 0.0
+   },
+   "N2": {
+    "ci95": null,
+    "den": 0,
+    "num": 0,
+    "value": null
+   },
+   "N2_m8": {
+    "den": 0,
+    "num": 0,
+    "value": null
+   },
+   "N2_words": [
+    {
+     "class": "ACELP",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "HQ",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "TCX20",
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    {
+     "class": "other",
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   ],
+   "N3_committer": {
+    "committer": "off",
+    "group": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "m8_group": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "m8_word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "word": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "N3_solved": "not_measured",
+   "S": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 0,
+    "S6": 239,
+    "S7": 11
+   },
+   "S1_idle": 0,
+   "S1_m8": 0,
+   "S1_m8hi": 0,
+   "S1_m8lo": 0,
+   "S2_audit_fail": 0,
+   "S2_margin_fail": 0,
+   "airtime_groups": 250,
+   "edge": false,
+   "in_time": {
+    "complete_in": 0,
+    "units": 0
+   },
+   "label": "too-few-words",
+   "label_caveat": "",
+   "mixed_receiver": 0,
+   "rescue": 0,
+   "start_utc": "2026-12-06T23:50:00Z",
+   "windows": 1,
+   "words": {
+    "E3": 0,
+    "E3_8": 0,
+    "R0": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R1": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R1_8": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R23": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "R23_8": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Waf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wany": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wkeyed": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wlate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wmf": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wpart": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wresc": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wrx": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "other_e8_f7": 0
+   }
+  }
+ ]
+}
