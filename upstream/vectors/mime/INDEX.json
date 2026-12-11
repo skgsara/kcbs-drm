@@ -46,9 +46,15 @@
   },
   {
    "id": "M08-same-counter",
-   "description": "groups 7000 and 7000: a group with the same counter as the last one inserts nothing and is written again",
+   "description": "groups 7000 and 7000 with different words: a group with the same counter as the last one inserts nothing, and its own frames are written",
    "spec": "L1-FORMAT.md sections 10.1 and 10.3",
-   "sha256": "927b03b134db8bf67c69de0b6aa06c6c1aeb06acb146112b60b949fb592b7666"
+   "sha256": "b18764b914cc7b182c0e561fd3277ebe33206df12daab5662a4b0506e48cba59"
+  },
+  {
+   "id": "M09-gap-across-wrap",
+   "description": "groups 0xFFFFFFFE and 1: groups 0xFFFFFFFF and 0 give 120 bad frames between them",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.3",
+   "sha256": "329ff0363536601f59ac57adbc275216629346a80fe5307d7ad92b3cdd272f66"
   }
  ]
 }

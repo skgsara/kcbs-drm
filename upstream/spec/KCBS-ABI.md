@@ -52,11 +52,11 @@ says what was taken and what was left.
 | `reserved[6]` | 0 | must be 0 |
 
 `kcbs_open` returns `KCBS_E_UNSUPPORTED` when `abi` is not 1, when `struct_size` is smaller than the v1 struct, when a
-flag bit or a reserved field is set, or when `finality` is unknown; and `KCBS_E_ARG` when a limit is out of range
-(`horizon_groups` 1 to 1024 in horizon mode, `epoch_backward` from 2 x `horizon_groups` to 2^30, `tombstone_groups` 0 to
-65536, `max_sources` 1 to 1024, `max_held_groups` 0 or 1 to 1,048,576, `resync_backward` 1 to 1024) or when `finality`
-is `KCBS_FINAL_AT_FLUSH` and `max_held_groups` is not 0. A host that wants at-flush mode therefore sets
-`max_held_groups` to 0 after `kcbs_config_default()`. [design]
+flag bit or a reserved field is set, or when `finality` is unknown; and `KCBS_E_ARG` when a limit is out of range (in
+horizon mode, `horizon_groups` 1 to 1024 and `epoch_backward` from 2 x `horizon_groups` to 2^30; at-flush mode checks
+neither, since it uses neither (section 4.1); `tombstone_groups` 0 to 65536, `max_sources` 1 to 1024, `max_held_groups`
+0 or 1 to 1,048,576, `resync_backward` 1 to 1024) or when `finality` is `KCBS_FINAL_AT_FLUSH` and `max_held_groups` is
+not 0. A host that wants at-flush mode therefore sets `max_held_groups` to 0 after `kcbs_config_default()`. [design]
 
 Every struct that a host passes starts with `struct_size`, except `kcbs_meta`, which is fixed at 32 bytes. For
 `kcbs_event`, `kcbs_stats`, `kcbs_source_stats` and `kcbs_sdc_info`, a `struct_size` below the v1 size gives
@@ -125,9 +125,9 @@ Dropped records (duplicate or backward, except the one that completes a resync) 
 
 The first two bits are passed through. With bit 2 set on a push, rule B (`L1-FORMAT.md` section 5.4) does not assign
 that record or any window that ends with it; rules A and C still apply. Rule C is safe because its two counters fix the
-span of the window. Rule B is not: if a host drops records without a gap in `seq`, phases 0 and 1 of one group and phase
-2 of a later group look like one intact group, and the phase-2 unit gets the wrong counter. Bits 3 to 31 must be 0; a
-set bit gives `KCBS_E_UNSUPPORTED`. [design]
+span of the window. Rule B is not: if a host drops records without a gap in `seq`, phases 0 and 1 of one group and
+phase 2 of a later group look like one intact group, and the phase-2 unit gets the wrong counter. Bits 3 to 31 must be
+0; a set bit gives `KCBS_E_UNSUPPORTED`. [design]
 
 ### 3.4 Comparing counters and sequence numbers
 
@@ -137,9 +137,9 @@ Converting to a signed type is not used, because the result is implementation-de
 
 ## 4. Finality
 
-A held group is a counter for which the pool holds something. A group becomes final once while the context
-remembers it (below); after that its outcome is fixed. The events of a final group come out of `kcbs_poll` (section
-7). A counter c is closed when one of these holds:
+A held group is a counter for which the pool holds something. A group becomes final once while the context remembers it
+(below); after that its outcome is fixed. The events of a final group come out of `kcbs_poll` (section 7). A counter c
+is closed when one of these holds:
 
 1. horizon mode, H is set, and `(H - c) mod 2^32` is from W to 2^31, that is, c is W or more behind H (sections 3.4
    and 4.3);
@@ -152,22 +152,33 @@ Packets offered to a closed counter are late (section 5). [design]
 
 These four rules are all the context knows of closed counters, so its memory stays bounded. A group made final by the
 horizon, by `kcbs_finalize_through()` while H is set, or by `kcbs_flush()` while H is set and the group is at or behind
-H, keeps its counter closed by rule 1 or 2 until the next epoch, or until H is more than 2^31 ahead of it (about 82
-years at one group per 1.2 s, sooner when H jumps ahead). An epoch drops the tombstones of the groups it makes final,
-except those less than W behind the new H (section 4.4): until H is W or more ahead of such a counter again, only the
-old band closes it. [design]
+H, keeps its counter c closed by rule 1 or 2 until the next epoch, or until `(H - c) mod 2^32` is above 2^31 (after
+about 82 years at one group per 1.2 s, sooner when H jumps ahead). An epoch drops the tombstones of the groups it makes
+final, except a few less than W behind the new H (section 4.4); until H is W or more ahead of such a counter again, at
+most the old band closes it. [design]
 
-A group's counter is closed by its tombstone alone when the limit of held groups (section 4.6) made the group final
-while it was less than W behind H, when the limit or `kcbs_flush()` made it final while it was ahead of H, when an epoch
-made it final less than W behind the new H, when a move of H made it final (section 4.3) and the band that the move set
-is dropped, or when the group became final while H was unset. Once that tombstone is dropped (section 5.2), the context
-no longer knows the group: a later packet for it starts a new held group, which becomes final and is handed out a second
-time. With the default T = 512 the packet has to come after 512 more groups have become final, about 10 min at one group
-per 1.2 s, and before H is W or more ahead of the group; with `tombstone_groups` 0 the first such packet is enough. In
-at-flush mode no group is final before `kcbs_flush()` and no push is taken after it (section 4.7), so no group is handed
-out a second time. The library cannot count a group handed out a second time. A host sees it as a second GROUP event
-(`KCBS_EV_GROUP`, section 7.1) with the same counter and no EPOCH event (`KCBS_EV_EPOCH`, section 7.1) between the two;
-after an epoch the new count uses the counters of the old one again (section 6, invariant 2). [design]
+A group's counter c is closed by its tombstone alone in these cases, each until H is W or more ahead of c:
+
+- the limit of held groups (section 4.6) made the group final while it was less than W behind H;
+- the limit or `kcbs_flush()` made it final while it was ahead of H;
+- the group became final while H was unset;
+- an epoch kept its tombstone (section 4.4);
+- `(H - c) mod 2^32` is above 2^31, as after a move of H by nearly 2^31 counters (section 4.3), and no old band holds c.
+
+Once that tombstone is dropped (section 5.2), the context no longer knows the group: a later packet for it starts a new
+held group, which becomes final and is handed out a second time. With the default T = 512 the packet has to come after
+512 more groups have become final, about 10 min at one group per 1.2 s; with `tombstone_groups` 0 the first such packet
+is enough. In at-flush mode no group is final before `kcbs_flush()` and no push is taken after it (section 4.7), so no
+group is handed out a second time. [design]
+
+The library cannot count a group handed out a second time. A host sees it as a second GROUP event (`KCBS_EV_GROUP`,
+section 7.1) with the same counter. While every receiver lags by L groups or fewer (section 4.4), no EPOCH event
+(`KCBS_EV_EPOCH`, section 7.1) comes between the two, except in one case; after an epoch the new count uses the counters
+of the old one again (section 6, invariant 2). The exception is a group that was final at or before an epoch and has one
+of the counters whose tombstones the epoch keeps (section 4.4), which exist only when the epoch steps back by more than
+2^31 - W + 1 counters. Its first GROUP event comes before the EPOCH event. If its tombstone is gone before H is W or
+more ahead of it, a later packet for it gives the second GROUP event after the EPOCH event: with `tombstone_groups` 0
+that packet is enough, and otherwise T more groups must have become final after it. [design]
 
 ### 4.1 Two modes
 
@@ -204,9 +215,9 @@ unset or c is ahead of H (section 3.4), H becomes c; when a push confirms severa
 While H is set, every counter c' with `(H - c') mod 2^32` from W to 2^31 is closed, where W is `horizon_groups`, and
 each held group among them becomes final. A move of H also makes final each held group whose counter c' was at or behind
 the H it left and now has `(H - c') mod 2^32` above 2^31: after a move of nearly 2^31 counters rule 1 no longer reaches
-it, and the old band that the move sets closes it (section 4.4). These groups become final in the order of section 7.2
-with the others of the same step. A counter exactly 2^31 from H is behind it (section 3.4), as in the order of sections
-4.5 and 7.2. [design]
+it, and the old band that the move sets closes it until the band's start passes it (section 4.4), and then its tombstone
+alone (section 4). These groups become final in the order of section 7.2 with the others of the same step. A counter
+exactly 2^31 from H is behind it (section 3.4), as in the order of sections 4.5 and 7.2. [design]
 
 A group's last record arrives about 0.4 s before the first record of the next counter, so H reaches c + W about
 `(W - 1) x 1.2 + 0.4` s after the last unit of c reached the first receiver. W = 4 gives 4.0 s, the same as the playout
@@ -223,23 +234,30 @@ of H is held like any other group: it does not move H, and it becomes final at t
 When a push confirms a counter c that is behind H by more than E groups (`(H - c) mod 2^32` above E and at most 2^31,
 where E is `epoch_backward`), the broadcast has restarted its counter. Before the record's packets are offered, every
 held group becomes final (in the order of section 7.2), and the context drops F (section 4.5) and every tombstone, those
-of the groups just made final included, except the tombstones of the counters less than W behind c (`(c - x) mod 2^32`
-from 1 to W - 1). The context then emits one `KCBS_EV_EPOCH` event with c, H becomes c, and `epochs` grows by 1. The
-record's packets are offered after that as usual, so the record that starts the epoch is pooled. The kept tombstones
-close the counters just behind c until the horizon does: without them, a group held or made final there before the
-epoch, such as the first groups of a new count that were not confirmed, could be handed out a second time. [design]
+of the groups just made final included, except the tombstones of the counters x that are less than W behind c and were
+ahead of H (`(c - x) mod 2^32` from 1 to W - 1, and `(x - H) mod 2^32` from 1 to 2^31 - 1 with the H before the epoch).
+The context then emits one `KCBS_EV_EPOCH` event with c, H becomes c, and `epochs` grows by 1. The record's packets are
+offered after that as usual, so the record that starts the epoch is pooled. [design]
+
+Counters less than W behind c that were ahead of H exist only when the epoch steps back by more than 2^31 - W + 1
+counters. A group there was held or made final ahead of H, such as one of the first groups of a new count that were not
+confirmed; its kept tombstone closes the counter until the horizon does, and without it such a group could be handed out
+a second time with the EPOCH event between its two GROUP events. The other counters less than W behind c are W or more
+behind the H before the epoch, so rule 1 closed them and no group there was held. A tombstone there is of an older
+group, not of the new count, and dropping it lets the copies of the new count's first groups that a lagging receiver
+sends be pooled. [design]
 
 An epoch sets the old band. So does a push that moves H ahead by more than L counters, where L is E / 2 rounded down.
-That move is not an epoch: it makes groups final only as section 4.3 says, no tombstone and no F is dropped, no event is
-emitted and `epochs` does not grow. A new band replaces any band kept before. Let H_old be H before the epoch or the
-move, c the H after it, and p be `(H - c) mod 2^32`, the number of counters H has moved ahead since then. The old band
-is the counters x with `(x - (H_old - L + p)) mod 2^32` below `2L - p`, except the counters less than W behind H
-(`(H - x) mod 2^32` from 1 to W - 1). Without that exception, a band set by a move of fewer than L + W - 1 counters
-would close counters that the horizon leaves open. When the band is set, the formula gives the 2L counters from L behind
-H_old to L - 1 ahead of it, and each counter that H moves ahead takes one counter off its start. A counter in the band
-is closed (section 4), so its packets are late, and a push confirms no counter in it (section 4.2). The context drops
-the band when the next band is set, and at the first change of H that makes p at least 2L, when the band is empty. p is
-0 when the band is set, so the step that sets a band never drops it. [design]
+That move is not an epoch: it makes groups final only as section 4.3 says, drops no tombstone, emits no event and does
+not add to `epochs`; F is forgotten only by the rule of section 4.5. A new band replaces any band kept before. Let H_old
+be H before the epoch or the move, c the H after it, and p be `(H - c) mod 2^32`, the number of counters H has moved
+ahead since then. The old band is the counters x with `(x - (H_old - L + p)) mod 2^32` below `2L - p`, except the
+counters less than W behind H (`(H - x) mod 2^32` from 1 to W - 1). Without that exception, a band set by a move of
+fewer than L + W - 1 counters would close counters that the horizon leaves open. When the band is set, the formula gives
+the 2L counters from L behind H_old to L - 1 ahead of it, and each counter that H moves ahead takes one counter off its
+start. A counter in the band is closed (section 4), so its packets are late, and a push confirms no counter in it
+(section 4.2). The context drops the band when the next band is set, and at the first change of H that makes p at least
+2L, when the band is empty. p is 0 when the band is set, so the step that sets a band never drops it. [design]
 
 Receivers lag one another by seconds, so a receiver that has not yet seen the restart goes on sending groups of the old
 count: from a few groups behind H_old, or a few ahead of it when the first receiver lost the last old groups. Without
@@ -261,27 +279,44 @@ After a move of more than 2^31 - L, the band's first counters are more than 2^31
 (section 3.4), but H would reach them only after about 2^31 more counters, long after the band is dropped. [design]
 
 A false counter f (section 4.2) is confirmed only when a second check also passes by chance: the unit CRC, or a match
-with the counter of an earlier rule-A record. When f is E + L counters or fewer ahead of H, the true count is late until
-it comes within W of f: up to E + L groups, 768 at the defaults. When f is more than L and at most E + L counters ahead,
-the true count first runs through the band that f sets; when it leaves the band it is E or fewer counters behind f, so
-it starts no epoch. When f is more than E + L ahead, f sets a band and the true count starts an epoch when it leaves the
-band. When f is more than E behind H, f starts an epoch; when it is 2^31 - L or more behind, the true count starts a
-second one after the band. When f is more than E + L ahead or more than E behind, the true count is late while it runs
-through the band: up to L groups. A false counter W to E counters behind H moves nothing and is late itself; where its
-packets differ from the tombstone of f, they are late conflicts. A false counter less than W behind H moves nothing
-either: its packets are pooled into the held group f, like any packet whose body was changed in transmission, and can
-quarantine (f, 0). [design]
+with the counter of an earlier rule-A record. Rule A gives the record that carries f the coordinate (f, 0); when that
+record is intact, rule B also gives f to the next two records of its group when they are intact (`L1-FORMAT.md`
+section 5.4). That group of the true count then confirms nothing, and the records that went to f are lost to it; with
+one receiver the group is lost. Let H_old be H before f, and t the first counter of the true count that a push confirms
+after f outside any band that f sets. When the true count reaches H_old + L without a gap and the phase-0 record of that
+group confirms its counter, t is H_old + L; each group from there on whose phase-0 record confirms nothing moves t one
+counter on. By where f lies:
+
+- Ahead of H_old by L counters or fewer: f moves H. The true count is late until it comes within W of f, and at f its
+  records quarantine the coordinates that hold the records that went to f: at most L groups are lost.
+- Ahead by more than L: f moves H and sets a band, and the true count is late in the band. When t is more than E behind
+  f, t starts an epoch, and the true count loses the groups from the one that carried f to t - 1, fewer than L when t is
+  H_old + L; with t at H_old + L, this is so when f is more than E + L ahead of H_old. Otherwise the true count is late
+  until it comes within W of f, and at f its records quarantine as above: up to E + L groups, 768 at the defaults, when
+  t is H_old + L.
+- Behind H_old by more than E: f starts an epoch and sets a band, and the true count is late in the band, fewer than L
+  groups. At t it moves H ahead by more than L, which sets a band again, or, when t is behind f, it starts a second
+  epoch; with t at H_old + L, that is so when f is 2^31 - L or more behind H_old.
+- Behind by W to E: f moves nothing. Its packets, and those of the records that rule B gave f, are late; where they
+  differ from the tombstone of f, they are late conflicts with LATE events.
+- At H_old or behind it by less than W: f moves nothing either. While counter f is open, those packets are pooled into
+  group f, like any packet whose body was changed in transmission, and quarantine its coordinates where they differ from
+  what it holds. When counter f is closed (after a flush, after a call of `kcbs_finalize_through()` that reached f, or
+  by the tombstone of a group f that the limit made final), they are late as in the case above. [design]
 
 E is larger than the backward steps seen in the bundled dumps. Each of them steps back 66 to 243 counters and then
 repeats 54 to 81 earlier groups, byte for byte (`L1-FORMAT.md` section 2.5). With E = 512 such repeats are late
 duplicates. E should be at least twice the largest lag between receivers, in groups: the old band holds back only
 receivers that lag by L groups or fewer, and a record from a receiver that lags by more than E groups starts an epoch. E
 is at least 2W (section 2), so L is at least W: when a count leaves a band and starts an epoch, its new H is then W or
-more ahead of the groups just behind the band's H_old, and rule 1 keeps them closed although the epoch drops their
-tombstones. A restart that lands E or fewer counters behind H, counted from the first counter of the new count that a
-push confirms, is not detected. Its packets are late while they are W or more behind H; at the last W counters
+more ahead of the groups at and just behind the band's H_old, and rule 1 keeps them closed although the epoch drops
+their tombstones. A restart that lands behind H is detected only when a push confirms a counter of the new count more
+than E behind H. When the first counter of the new count that a push confirms is E or fewer behind H, that push does not
+detect it. The packets of the new count are then late while they are W or more behind H; at the last W counters
 (H - W + 1 to H) they join the old count's groups that are still held there, and the conflicting copies quarantine those
-coordinates. So up to E + 1 groups of the new count and the last W groups of the old count can be lost. [design]
+coordinates. So the new count can lose its groups before that first confirmed counter and up to E + 1 groups from it on,
+and the old count its last W groups. A receiver that lags can still confirm an earlier counter of the new count more
+than E behind H and so start the epoch later; the groups lost stay within these bounds. [design]
 
 ### 4.5 Host-driven finality
 
@@ -291,12 +326,12 @@ the counters up to 2^31 behind H count as below it, and with H unset the compari
 the c of the last call that did something (rule 2 of section 4). Calls are monotonic: while the context keeps F, a
 call whose c gives a smaller `(c - B) mod 2^32` than F does nothing. [design]
 
-The context forgets F once H is W or more counters ahead of it, since rule 1 then closes every counter that F closes. It
-checks after each call and after each move of H, and it forgets F when H is first set, since a call made while H was
-unset compares counters by number. After a call, it forgets F when `(H - F) mod 2^32` is from W to 2^31. After a move of
-H from H_old, it forgets F when `(H - F) mod 2^32` is now at least W and either F was at or behind H_old or the move
-took H ahead of F. So a move of H by nearly 2^31 counters cannot leave F looking ahead of H, which would make rule 2
-close every counter. An epoch drops F (section 4.4). [design]
+The context forgets F by these checks, made after each call and after each move of H. When H is first set, it forgets F,
+since a call made while H was unset compares counters by number. After a call, it forgets F when `(H - F) mod 2^32` is
+from W to 2^31, since rule 1 then closes every counter that F closes. After a move of H from H_old, it forgets F when
+`(H - F) mod 2^32` is now at least W and either F was at or behind H_old or the move took H ahead of F; so a move of H
+by nearly 2^31 counters cannot leave F looking ahead of H, which would make rule 2 close every counter. An epoch drops F
+(section 4.4). [design]
 
 A host may use `kcbs_finalize_through()` to apply a deadline of its own, for example from the receive times; `kcbsd`
 uses `kcbs_flush()` instead ([`KCBSD-CLI.md`](KCBSD-CLI.md) section 6). `kcbs_finalize_through()` returns `KCBS_E_STATE`
@@ -427,8 +462,12 @@ Events come out in this order:
 1. Events caused by a push come out after the events of earlier calls. A push queues its LATE events first, in the
    order of the records' packets, then the events of the groups it made final. A push that starts an epoch has the
    order given in section 4.8.
-2. Groups made final by one call come out oldest first: in ascending order of `(c - B) mod 2^32`, where B is
-   `H - 2^31` when H is set and 0 when it is not. So with H unset, as in at-flush mode, the order is numeric.
+2. Groups made final by one call come out oldest first: in ascending order of `(c - B) mod 2^32`, where B is `H - 2^31`,
+   with H as it was before the call made any of them final: for the groups of an epoch the H before the epoch, and for
+   the other groups of a push the H before its step 4 (section 4.8). When H was unset then, B comes from the H that the
+   call sets, and B is 0 when the call sets none. So with H unset, as in at-flush mode, the order is numeric, and after
+   a move of H by nearly 2^31 counters the groups it leaves more than 2^31 behind come before those that rule 1 makes
+   final (section 4.3).
 3. Within a group: phase 0, 1, 2, each with at most one UNIT, ROW or CONFLICT event, then the GROUP event.
 4. An EPOCH event comes after the events of the groups that the new epoch made final, and before any LATE event of
    the same push.

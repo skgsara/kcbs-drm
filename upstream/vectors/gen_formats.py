@@ -134,8 +134,8 @@ def mime_bytes(frames, good):
 
 
 def output_cases():
-    def grp(counter, exact=()):
-        words, states, _ = group_words([('unit', K.make_unit(p, counter, 'o')) for p in range(3)])
+    def grp(counter, exact=(), variant='o'):
+        words, states, _ = group_words([('unit', K.make_unit(p, counter, variant)) for p in range(3)])
         states = [EXACT if i in exact else s for i, s in enumerate(states)]
         return counter, words, states
 
@@ -152,8 +152,11 @@ def output_cases():
         ('O06-fill-limit', 'groups 7000 and 7065: 64 missing groups are filled (3,840 bad frames)',
          [grp(7000), grp(7065)]),
         ('O07-backward-step', 'groups 7000 and 6990: a step backward inserts nothing', [grp(7000), grp(6990)]),
-        ('O08-same-counter', 'groups 7000 and 7000: a group with the same counter as the last one inserts nothing and '
-         'is written again', [grp(7000, exact=(0,)), grp(7000, exact=(0,))]),
+        ('O08-same-counter', 'groups 7000 and 7000 with different words: a group with the same counter as the last '
+         'one inserts nothing, and its own frames are written',
+         [grp(7000, exact=(0,)), grp(7000, exact=(1,), variant='p')]),
+        ('O09-gap-across-wrap', 'groups 0xFFFFFFFE and 1: groups 0xFFFFFFFF and 0 give 120 bad frames between them',
+         [grp(0xFFFFFFFE, exact=(0,)), grp(1, exact=(0,))]),
     ]
     g192, mime = [], []
     for name, desc, groups in cases:
@@ -389,6 +392,7 @@ def check(sets):
     assert o['G06-fill-limit']['expected']['frames'] == 120 + 64 * 60
     assert o['G07-backward-step']['expected']['frames'] == 120
     assert o['G08-same-counter']['expected']['frames'] == 120
+    assert o['G09-gap-across-wrap']['expected']['frames'] == 240
     for name, vs in sets.items():
         print('%-7s %d vectors' % (name, len(vs)))
 

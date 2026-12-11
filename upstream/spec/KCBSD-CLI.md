@@ -105,13 +105,13 @@ A source that sends again after its end starts again (`KCBS-ABI.md` section 3.1)
 
 Records from a remote sender must not stop the run:
 
-- Before a push, `kcbsd` clears bits 3 to 31 of the metadata's `flags`, which a KCBX reader ignores (`KCBX.md` section
-  3.1) and the library refuses (`KCBS-ABI.md` section 3.3).
-- A record that the library refuses with `KCBS_E_ARG`, `KCBS_E_UNSUPPORTED` or `KCBS_E_LIMIT` (`KCBS-ABI.md` section
-  11), for example one with `source_id` 0 or one from a source beyond `max_sources`, is dropped. It is counted in the
-  total `kcbs.rejected_input` of the status, and also in the `rejected_input` of its source when the status lists that
-  source (`STATUS-JSON.md` sections 4 and 4.4). A line on standard error names the last source and error and the number
-  of records refused since the previous such line, at most once per second.
+- Before a push, `kcbsd` clears bits 3 to 31 of the metadata's `flags`, which a KCBX reader ignores (`KCBX.md`
+  section 3.1) and the library refuses (`KCBS-ABI.md` section 3.3).
+- A record that the library refuses with `KCBS_E_ARG`, `KCBS_E_UNSUPPORTED` or `KCBS_E_LIMIT` (`KCBS-ABI.md`
+  section 11), for example one with `source_id` 0 or one from a source beyond `max_sources`, is dropped. It is counted
+  in the total `kcbs.rejected_input` of the status, and also in the `rejected_input` of its source when the status lists
+  that source (`STATUS-JSON.md` sections 4 and 4.4). A line on standard error names the last source and error and the
+  number of records refused since the previous such line, at most once per second.
 - When the reader stops a byte stream from a connection (`KCBX.md` section 2), `kcbsd` closes that connection, ends
   the sources seen on it as for a lost connection, and writes a line to standard error; the run goes on. A file or
   standard input that the reader stops is an input error (section 9).
@@ -152,19 +152,20 @@ writes to an input file.
 
 ### 4.1 Frames
 
-`--g192` and `--mime` write the 60 words of each `KCBS_EV_GROUP` event, in the order the events come out, by the
-rules of `L1-FORMAT.md` section 10, including the filling of missing groups. The first group of a run is preceded by
-nothing. A new epoch (`KCBS_EV_EPOCH`) is a step backward, so it inserts nothing. The files are flushed after every
-group in real-time mode.
+`--g192` and `--mime` write the 60 words of each `KCBS_EV_GROUP` event, in the order the events come out, by the rules
+of `L1-FORMAT.md` section 10, including the filling of missing groups. The first group of a run is preceded by nothing.
+After a `KCBS_EV_EPOCH` event the next group is preceded by nothing, as the first group of a run is: the counters of a
+new count do not continue those of the old one (`L1-FORMAT.md` section 10.1). The files are flushed after every group in
+real-time mode.
 
 ### 4.2 KCBX output
 
 `--kcbx-out SPEC` takes `FILE`, `-`, `tcp:ADDR:PORT` (connect to a listener), `unix:PATH` (connect to a listener) or
-`udp:ADDR:PORT` (send one datagram per record); SPEC is read as in section 3.2, with `-` for standard output, so ADDR
-left out is `127.0.0.1`. Every record `kcbsd` sends carries the `source_id` of `kcbs_source_id(NAME)`, where NAME is the
-value of `--kcbx-name` (default `kcbsd`), because `kcbsd` forms the groups from all its sources (`KCBX.md` section 3.7).
-Two instances that send to one reader need different names: a reader takes records with the same name as one source
-(`KCBX.md` section 4). It sends:
+`udp:ADDR:PORT` (send one datagram per record); SPEC is read as in section 3.2 (so ADDR left out is `127.0.0.1`), except
+that `-` is standard output. Every record `kcbsd` sends carries the `source_id` of `kcbs_source_id(NAME)`, where NAME is
+the value of `--kcbx-name` (default `kcbsd`), because `kcbsd` forms the groups from all its sources (`KCBX.md`
+section 3.7). Two instances that send to one reader need different names: a reader takes records with the same name as
+one source (`KCBX.md` section 4). It sends:
 
 1. a `HELLO` record at the start of the output and at the start of every new connection, and on a `udp:` output also
    every 10 s in real-time mode (a replay sends it only at the start), with `name` NAME, `host` set to the program and
@@ -215,7 +216,7 @@ end by itself, so a run with a socket input ends only by a signal (section 8).
 | Option | Default | Meaning |
 |---|---|---|
 | `--finality MODE` | `at-flush` in replay mode, `horizon` in real-time mode | `at-flush` gives `KCBS_FINAL_AT_FLUSH` and `horizon` gives `KCBS_FINAL_HORIZON` (`KCBS-ABI.md` section 4.1); `at-flush` with real-time mode is a usage error |
-| `--horizon-groups W` | 4 | `horizon_groups` of the context; horizon mode only |
+| `--horizon-groups W` | 4 | `horizon_groups` of the context, 1 to 256, since `kcbsd` keeps `epoch_backward` at 512 and `KCBS-ABI.md` section 2 requires it to be at least 2W; horizon mode only |
 | `--max-held-groups M` | 64 in horizon mode, 0 in at-flush mode | `max_held_groups` of the context; a value other than 0 with at-flush is a usage error |
 | `--deadline-ms MS` | 4000 | the stall deadline in milliseconds; real-time mode only; 0 turns it off |
 | `--max-sources N` | 16 | `max_sources` of the context, 1 to 1024 |
@@ -231,8 +232,8 @@ In real-time mode, when MS milliseconds of host monotonic time pass without a pu
 (`counters_confirmed` did not grow), `kcbsd` calls `kcbs_flush()`, so held groups do not wait for input that has
 stopped. While the input moves, the horizon makes groups final: with W = 4, about 4.0 s after the last unit of a group
 reaches the first receiver (`KCBS-ABI.md` section 4.3), which matches the playout deadline D = 4 s of the registered
-live receiver. The default of the stall deadline is an open question for the owner ([`README.md`](README.md) section
-5.1, item 4).
+live receiver. The default of the stall deadline is an open question for the owner ([`README.md`](README.md)
+section 5.1, item 4).
 
 In replay mode there is no stall deadline. At the end of input (section 5) `kcbsd` calls `kcbs_flush()`, polls the
 last events and ends the run. In real-time mode it does the same at the end of input or at a signal.
@@ -244,11 +245,11 @@ last events and ends the run. In real-time mode it does the same at the end of i
 in replay mode with at-flush finality, and with `--allow-truncated-tail` when the vector's `allow_truncated_tail` is
 true. It takes the synthetic case vectors (`../vectors/l1/S*.json`), whose sources are inside the file, and the recorded
 vectors (`../vectors/recorded/R*.json`), whose dumps are looked up under `--dumps DIR` (default: the current directory)
-by their paths and read as the inputs of one run, in the order of the vector's `sources` list (`HARNESS.md` section
-4.3). Any other file, a set file of `../vectors/l1/sets/` included, is a usage error (status 2). A recorded vector any
-of whose dumps is missing or has another SHA-256 digest (Secure Hash Algorithm, 256 bits) is skipped with exit status 0
-and the word `skipped` on standard error. The output on standard output is one line: `pass`, `fail` or `skipped`, a
-space and the vector id.
+by their paths and read as the inputs of one run, in the order of the vector's `sources` list (`HARNESS.md`
+section 4.3). Any other file, a set file of `../vectors/l1/sets/` included, is a usage error (status 2). A recorded
+vector any of whose dumps is missing or has another SHA-256 digest (Secure Hash Algorithm, 256 bits) is skipped with
+exit status 0 and the word `skipped` on standard error. The output on standard output is one line: `pass`, `fail` or
+`skipped`, a space and the vector id.
 
 ## 8. Help, version, signals and standard error
 

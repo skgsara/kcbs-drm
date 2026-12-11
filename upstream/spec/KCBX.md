@@ -214,5 +214,5 @@ set to zero, followed by the payload. The CRC of the nine ASCII bytes `123456789
 
 ## 7. Versions
 
-A later version that keeps the meaning of every version-1 field keeps `version` 1 and may lengthen the header (section
-2, step 1), add kinds from 7 to 127, and add keys to `HELLO`. Any other change sets `version` to 2.
+A later version that keeps the meaning of every version-1 field keeps `version` 1 and may lengthen the header
+(section 2, step 1), add kinds from 7 to 127, and add keys to `HELLO`. Any other change sets `version` to 2.

@@ -78,9 +78,10 @@ packet row, each body 179 bytes in hex or `null`). `expected` has `words` (60 he
 
 `input.groups` is the list of groups in the order they are handed out; each has `counter`, `words` (60 hex strings) and
 `states` (60 values). `expected` has `frames`, `good_frames`, `bytes`, `sha256` and `hex` of the whole output file;
-`hex` is `null` when the file is longer than 8,192 bytes. The same eight inputs are used for G.192 and for the storage
-format of MIME type `audio/evs` (`G01` to `G08`, `M01` to `M08`); `G08` and `M08` hand out one counter twice
-(`L1-FORMAT.md` section 10.1).
+`hex` is `null` when the file is longer than 8,192 bytes. The same nine inputs are used for G.192 and for the storage
+format of MIME type `audio/evs` (`G01` to `G09`, `M01` to `M09`). `G08` and `M08` hold two groups with one counter and
+different words, a group handed out a second time; `G09` and `M09` fill a gap across the counter wrap (`L1-FORMAT.md`
+section 10.1).
 
 ### 3.3 Detection
 

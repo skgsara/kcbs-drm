@@ -464,7 +464,9 @@ are handed out. Short gaps are filled so that time is kept: when the next group'
 d (as unsigned 32-bit numbers, 1 < d < 2^31), the d - 1 missing groups give 60 bad frames each, but only when d - 1 is
 at most 64 (about 77 s). A larger jump forward, or a step backward, inserts nothing. A group with the same counter as
 the last one (d = 0, a group handed out a second time, `KCBS-ABI.md` section 4) inserts nothing, and its frames are
-written like any other group's. [design]
+written like any other group's. The first group of a stream has nothing inserted before it. A writer can also be told
+that a new count starts, as `kcbsd` is at each `KCBS_EV_EPOCH` event (`KCBSD-CLI.md` section 4.1); it then treats the
+next group as the first. [design]
 
 A word is written as a good frame only when its state is exact. Every other word is written as a bad frame. With L1
 alone no word is exact, so every frame is bad. Later specs may define other policies; this spec defines none. [design]

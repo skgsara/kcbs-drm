@@ -145,7 +145,7 @@ bound.
 | `last_rx_time_us` | integer or `null` | its receive time; `null` when unknown |
 | `freq_hz`, `snr_cdb` | integer or `null` | from the last record's metadata; `null` when unknown |
 | `records_read`, `records_assigned`, `seq_gaps`, `seq_frames_lost`, `seq_duplicates`, `seq_backward`, `seq_resyncs`, `units_contributed` | integers | `kcbs_source_stats` |
-| `drops` | integer | records of this source dropped by `kcbsd`'s input queue because the queue was full (real-time mode only) |
+| `drops` | integer | records of this source dropped from `kcbsd`'s input queue: the oldest record when the queue was full, and the records still queued at a signal (real-time mode only; `KCBSD-CLI.md` sections 5 and 8) |
 | `rejected_input` | integer | records of this source that the library refused with an error, which `kcbsd` dropped (`KCBSD-CLI.md` section 3.2) |
 
 `kcbsd` never drops records in replay: its input waits instead. [design]
