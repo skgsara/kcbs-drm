@@ -22,7 +22,11 @@ def fd_bwe_fields(words, mask, levels_q1=None):
         raise ValueError("expected equal word/mask arrays ending in 33 octets")
     eligible = mask[...,0] & np.isin(words[...,0] & 0xfc, [0x6c,0x74])
     has_class = eligible & mask[...,29]
-    spectral_class = np.where(has_class, (words[...,29] >> 5) & 3, -1).astype(np.int8)
+    # Signed copies of octets 29 and 30, so that np.where can pair them with -1 (absent field).
+    # On uint8, NumPy 1 widened the result to int16, but NumPy 2 keeps uint8 and rejects -1.
+    o29 = words[...,29].astype(np.int16)
+    o30 = words[...,30].astype(np.int16)
+    spectral_class = np.where(has_class, (o29 >> 5) & 3, -1).astype(np.int8)
     transient = spectral_class == 1
     stationary = (spectral_class >= 0) & ~transient
     has_both = stationary & mask[...,30]
@@ -35,9 +39,9 @@ def fd_bwe_fields(words, mask, levels_q1=None):
         band_levels[has_both] = levels_q1[cb0[has_both], cb1[has_both]]
     # [235,239), [239,243), [243,247); the fourth includes unavailable octet 31.
     time_indices = np.stack((
-        np.where(transient, (words[...,29] >> 1) & 15, -1),
-        np.where(transient & mask[...,30], ((words[...,29] & 1) << 3) | (words[...,30] >> 5), -1),
-        np.where(transient & mask[...,30], (words[...,30] >> 1) & 15, -1),
+        np.where(transient, (o29 >> 1) & 15, -1),
+        np.where(transient & mask[...,30], ((o29 & 1) << 3) | (o30 >> 5), -1),
+        np.where(transient & mask[...,30], (o30 >> 1) & 15, -1),
     ), axis=-1).astype(np.int8)
     return dict(eligible=eligible, bwe_class=spectral_class, codebook0=cb0,
                 codebook1=cb1, spectral_levels_q1=band_levels, time_indices=time_indices)

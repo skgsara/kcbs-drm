@@ -197,7 +197,10 @@ way in `docs/news.md`, where the entry moved.
   sources of the M1 capture. It is not a record, but its content is the owner's to decide, so the pass left it.
 - The old docstring of `scripts/evs_flag_test_gcc.py` described an encoded-reference control that the code does not
   have. The new docstring keeps the description of the test and says the code has no such control.
-- The 21 NumPy 2 errors of the full test suite (see "Code checks").
+- The 21 NumPy 2 errors of the full test suite (see "Code checks"). Status 2026-12-11, after the pass: fixed at the
+  owner's request by an edit of `scripts/evs_direct_fd_bwe.py` and `scripts/evs_direct_tbe.py` that changes no
+  output; the full suite now runs without error (see
+  [the NumPy 2 edit](../scripts/README.md#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11)).
 - The pass broke three standing rules (see "Protection checks"). Three searches read the clean-room files, without
   printing a line of them. Three commands listed whole commits that touch `contrib/`. One of them printed the names of
   15 files under the sealed folders, which also broke the constraint on those folders, and a fixer of this record

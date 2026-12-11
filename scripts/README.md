@@ -28,12 +28,45 @@ tests run before and after.
 | frozen, pinned | Frozen since 2026-12-02 and hash-pinned: `group_text_keys.py` (`ACCEPT_MARGIN = 5.0`). Never edited. It is also offered under GPL-2.0-or-later through [`group_text_keys.py.license`](group_text_keys.py.license). | 1 |
 | pinned | Its sha256 is in a pin table of the M1 pipeline (`examples/dec05/m1-capture/results/spec-evidence/*/pins.json` or `*/MANIFEST.json`, or the pin tables of `ANALYSIS-SPEC.md`, `ROLE1-TRUTH-SPEC.md`, `LISTEN-SESSION-SPEC.md`) or in a committed `MANIFEST.sha256`. Editing it breaks that pin. Not edited. | 19 |
 | M1 pipeline | Not pinned, but the registered M1 pipeline imports or runs it, so its output is part of a registered result. Not edited. | 3 |
-| hash recorded | A results file under `examples/` or `docs/` records its sha256 (for example a `runtime-files.json`). Editing it makes that recorded sha256 stale, so the readability pass left these unchanged. | 69 |
+| hash recorded | A results file under `examples/` or `docs/` records its sha256 (for example a `runtime-files.json`). Editing it makes that recorded sha256 stale, so the readability pass left these unchanged. Two of them were later edited so that they run under NumPy 2 ([below](#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11)). | 69 |
 | clean room | Under the clean-room rule: no agent reads its source (hashing and running it as a black box are allowed), so it is listed by name only. Four of them are also hash-pinned and marked "clean room, pinned": `parse_text_records.py`, `recover_carousel_keys.py`, `salvage_msc_packets.py` and `tail_fill_audit.py` (in `examples/dec01/b0-carousel/MANIFEST.sha256`; `tail_fill_audit.py` also in the M1 listening-session pins). | 9 |
 | free | None of the above. It may be edited, with its tests run before and after. | 36 |
 
 The status was computed from the pin tables and manifests on 2026-12-11. The full rules are in the brief,
 [`../docs/next-session-readability-2026-12-11.md`](../docs/next-session-readability-2026-12-11.md) ("Do not change").
+
+### Two hash-recorded scripts edited for NumPy 2 (2026-12-11)
+
+At the owner's request, two hash-recorded scripts were edited on 2026-12-11 so that they run under NumPy 2:
+`evs_direct_fd_bwe.py` and `evs_direct_tbe.py`. Both read fields from `uint8` octets with `np.where` and used -1 to
+mark an absent field. NumPy 1 widened the result to a signed type. NumPy 2 keeps `uint8`, so every call stopped with
+`OverflowError: Python integer -1 out of bounds for uint8`. Through `received_acoustic_fields.py`, this also stopped
+`receive_drm_iq.py` where it writes the acoustic fields. The edit casts the octets to `int16` before the `np.where`
+calls (four in each file) and adds a comment. Nothing else changed.
+
+| Script | sha256 before the edit | sha256 after the edit |
+|---|---|---|
+| `evs_direct_fd_bwe.py` | `e972f7df2c0efa196bf3bdb7879a3047b291641df2c69fd6acf27cdcb89a6467` | `3e91d0bf508312cec1061b818657c7ebe106e53efcd2f198c29882f76a17cb11` |
+| `evs_direct_tbe.py` | `2a9c84394b2383cc8eec812f42671c0ade9a6b83c641b48ace42a7ecd80571b0` | `9903dc11714c9e517184201c2cf55d1a275aebbbc42fbbc2d35d26e8a5151c54` |
+
+The results files that record a sha256 of these scripts are not changed, because they name the code that produced
+those results. Ten record the "before" sha256 of `evs_direct_fd_bwe.py` and nine that of `evs_direct_tbe.py`. Six
+more record another sha256 of `evs_direct_tbe.py`, `caf61198f20de0adf128db617c104c1ddeccbbb34abc2ee9a910be65db82e718`,
+which no commit on this branch has.
+
+The edit changes no output. A one-off check, not kept in the repository, ran every field reader of both modules on
+the same inputs. The inputs held every value of the octets that the edited lines read (octets 29 and 30 together, or
+octet 32), under every combination of the mask bits that gate them, with mode octets that select the field and mode
+octets that do not; the other octets were random. The old code under NumPy 1.26.4 and the new code under NumPy
+1.26.4 and under NumPy 2.5.5 gave byte-identical results: 100 output arrays, 47,228,940 values. The old code under
+NumPy 2.5.5 stopped with the error on every call to `fd_bwe_fields` and `superhighband_spectral_tail`, even with no
+input rows. The six test files that reach the edited lines (37 tests) gave the same result for each test under NumPy
+1.26.4 before and after the edit.
+
+The environment note of [`../docs/handoff-2026-12-03.md`](../docs/handoff-2026-12-03.md) ("Python 3.11 with NumPy
+1.x for the receiver") predates this edit. Some pinned code still needs NumPy 1: the docstring of
+[`../examples/dec05/m1-capture/tests/step3_runner.py`](../examples/dec05/m1-capture/tests/step3_runner.py) says so for
+`examples/dec03/syn/syn_listen.py`.
 
 ## Scripts by purpose
 
@@ -127,7 +160,7 @@ concealment) and PVQ (pyramid vector quantization). The glossary has
 | [`evs_core_history.py`](evs_core_history.py) | Checks conditional 13.2 kb/s EVS core-switch signalling using adjacent received mode octets. | hash recorded | [`test_evs_core_history.py`](test_evs_core_history.py) |
 | [`evs_direct_acoustics.py`](evs_direct_acoustics.py) | Has the direct acoustic parameters in 13.2 kb/s EVS primary SWB/TBE ACELP words. | pinned | [`test_evs_direct_acoustics.py`](test_evs_direct_acoustics.py) |
 | [`evs_direct_adaptive_filter.py`](evs_direct_adaptive_filter.py) | Reads adaptive-codebook excitation filter selectors in 13.2 kb/s primary EVS words. | hash recorded | [`test_evs_direct_adaptive_filter.py`](test_evs_direct_adaptive_filter.py) |
-| [`evs_direct_fd_bwe.py`](evs_direct_fd_bwe.py) | Reads direct SWB FD-BWE fields, zero-based MSB-first, for the 11.6 kb/s GSC core. | hash recorded | [`test_evs_direct_fd_bwe.py`](test_evs_direct_fd_bwe.py) |
+| [`evs_direct_fd_bwe.py`](evs_direct_fd_bwe.py) | Reads direct SWB FD-BWE fields, zero-based MSB-first, for the 11.6 kb/s GSC core. Edited on 2026-12-11 so that it runs under NumPy 2, with no change of output ([NumPy 2 edit](#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11))). | hash recorded | [`test_evs_direct_fd_bwe.py`](test_evs_direct_fd_bwe.py) |
 | [`evs_direct_fec.py`](evs_direct_fec.py) | Reads the directly signalled FEC class in a primary 13.2 kb/s SWB/TBE GENERIC word. | hash recorded |  |
 | [`evs_direct_gain_bounds.py`](evs_direct_gain_bounds.py) | Gives public-codebook bounds for observed parts of 13.2 kb/s EVS ACELP joint gains. | hash recorded | [`test_evs_direct_gain_bounds.py`](test_evs_direct_gain_bounds.py) |
 | [`evs_direct_gains.py`](evs_direct_gains.py) | Reads direct ACELP joint gain indices in 13.2 kb/s EVS primary SWB/TBE words. | hash recorded | [`test_evs_direct_gains.py`](test_evs_direct_gains.py) |
@@ -141,7 +174,7 @@ concealment) and PVQ (pyramid vector quantization). The glossary has
 | [`evs_direct_partial_pulses.py`](evs_direct_partial_pulses.py) | Reads exact samples of primary EVS GENERIC/VOICED fixed-codebook tracks. | hash recorded |  |
 | [`evs_direct_pulses.py`](evs_direct_pulses.py) | Reads signed, unshaped fixed-codebook pulses from directly observed primary EVS bits. | hash recorded | [`test_evs_direct_pulses.py`](test_evs_direct_pulses.py) |
 | [`evs_direct_subframe_pitch.py`](evs_direct_subframe_pitch.py) | Reads direct adaptive-codebook pitch indices and unambiguous lags at 13.2 kb/s. | hash recorded | [`test_evs_direct_subframe_pitch.py`](test_evs_direct_subframe_pitch.py) |
-| [`evs_direct_tbe.py`](evs_direct_tbe.py) | Reads direct SWB time-domain bandwidth-extension parameters in 13.2 kb/s EVS. | hash recorded | [`test_evs_direct_tbe.py`](test_evs_direct_tbe.py) |
+| [`evs_direct_tbe.py`](evs_direct_tbe.py) | Reads direct SWB time-domain bandwidth-extension parameters in 13.2 kb/s EVS. Edited on 2026-12-11 so that it runs under NumPy 2, with no change of output ([NumPy 2 edit](#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11))). | hash recorded | [`test_evs_direct_tbe.py`](test_evs_direct_tbe.py) |
 | [`evs_direct_tcx.py`](evs_direct_tcx.py) | Reads direct gains, noise filling and long-term prediction in 13.2 kb/s SWB TCX20 words. | pinned |  |
 | [`evs_direct_tcx_pitch.py`](evs_direct_tcx_pitch.py) | Gives 12.8 kHz TCX-LTP period intervals from directly received SWB word octets. | hash recorded |  |
 | [`evs_dll_cli.py`](evs_dll_cli.py) | Calls evs_main in a locally built EVS codec DLL through ctypes, in its own process. | free |  |
@@ -259,9 +292,9 @@ Two test files are hash-pinned in
 under `examples/dec01/direct-acoustics/`, so they are left unchanged: `test_estimated_voiced_pitch.py`,
 `test_evs_direct_subframe_pitch.py`, `test_received_hq_ranked_gains.py` and `test_received_transition_tbe.py`.
 
-On 2026-12-11 the full suite (Python 3.13, numpy 2.5.5) was run before and after the docstring edits of the
+On 2026-12-11 the full suite (Python 3.13, NumPy 2.5.5) was run before and after the docstring edits of the
 readability pass, 601 tests each time. In every run 15 were skipped and 21 stopped with the error
-`Python integer -1 out of bounds for uint8`, which numpy 2 raises. The 21 are in `test_evs_direct_fd_bwe.py`,
+`Python integer -1 out of bounds for uint8`, which NumPy 2 raises. The 21 are in `test_evs_direct_fd_bwe.py`,
 `test_evs_direct_tbe.py`, `test_receive_drm_iq.py`, `test_received_acoustic_fields.py`,
 `test_received_hq_ranked_gains.py` and `test_receiver_acelp_layout.py`; the pass did not touch the scripts they test.
 The first run after the edits was made while other jobs loaded the machine, and before two later docstring line
@@ -270,6 +303,10 @@ rewraps. It also had one failure: the `rate=11998` case of
 filtered outputs of the WAV and FLAC copies of one input differed. That test passed in four runs of its own file and
 in two later runs of the full suite, which matched the run before the edits. The pass did not edit
 `drm_sample_clock.py`, `receive_drm_iq.py` or that test.
+
+The cause of the 21 errors was removed later on 2026-12-11 by the
+[NumPy 2 edit](#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11) of `evs_direct_fd_bwe.py` and
+`evs_direct_tbe.py`. The full suite then ran 601 tests under NumPy 2.5.5: 15 skipped, no error and no failure.
 
 A test file named `test_<name>.py` covers `<name>.py`. These 19 test files have no script of the same
 name. Most cover the scripts they import. Three of them test code under `examples/` instead: `test_same_carrier_receipt.py`

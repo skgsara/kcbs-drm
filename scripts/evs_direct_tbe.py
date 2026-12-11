@@ -131,7 +131,8 @@ def superhighband_spectral_tail(direct_octets, direct_octet_mask):
     """
     words, mask = _observations(direct_octets, direct_octet_mask)
     valid = _tbe_mode(words, mask) & mask[..., 32]
-    tail = words[..., 32]
+    # int16, so that np.where can pair each field with -1; NumPy 2 keeps uint8 and rejects -1.
+    tail = words[..., 32].astype(np.int16)
     # Fifth LSF follows four preceding indices of widths 4, 4, 3 and 3.
     # Its 3 bits and both 2-bit mapping indices immediately follow bit 256.
     low_bit = np.where(valid, tail >> 7, -1).astype(np.int8)
