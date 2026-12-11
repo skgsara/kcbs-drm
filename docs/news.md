@@ -2,10 +2,10 @@
 
 These dated entries stood on the front page ([`README.md`](../README.md)) until 2026-12-11. They were moved here
 unchanged, so that the front page could be short. Only the link targets changed: they were written relative to the
-repository root and are now relative to this folder (`docs/`). Two links in the December 5 entry point to audio files that are not in
-the repository (`keyed-220825.flac` and `v3-220825.flac` under `examples/dec05/reflabel/listen/`); they were broken
-before the move as well. Each entry is a summary written on or just after its date; later work may have changed what it says. The
-current state is on the [front page](../README.md) and in the [docs index](README.md).
+repository root and are now relative to this folder (`docs/`). Two links in the December 5 entry point to audio files
+that are not in the repository (`keyed-220825.flac` and `v3-220825.flac` under `examples/dec05/reflabel/listen/`);
+they were broken before the move as well. Each entry is a summary written on or just after its date; later work may
+have changed what it says. The current state is on the [front page](../README.md) and in the [docs index](README.md).
 
 ## Entries from the top of the front page
 

@@ -17,17 +17,18 @@ written on 2026-12-11 by the readability pass and is kept up to date. Terms are 
 
 ## Status words
 
-- **current**: kept up to date; describes the present state.
-- **record**: a dated record of one session, decision, consult, protocol, plan, specification, review or result. It is
+- current: kept up to date; describes the present state.
+- record: a dated record of one session, decision, consult, protocol, plan, specification, review or result. It is
   correct as a record of its date and is not edited afterwards. A record can still be the latest word on its subject;
   the M1 report is an example.
-- **superseded**: replaced by a later page, named in the table. Read the later page instead.
+- superseded: replaced by a later page, named in the table. Read the later page instead.
 
-Records are not normally edited to add status (the brief allows a short dated status line at the top where a reader
-would otherwise be misled, as in `next-session-2026-12-11.md`), because records cite each other by path and some are
-hash-pinned: the M1
-report's provenance table (section 11) holds the sha256 of the M1 protocol, the capture plan, the amendments and the
-owner decisions of 2026-12-06. This index is where their status is kept.
+Records are not edited afterwards. The current brief
+([`next-session-readability-2026-12-11.md`](next-session-readability-2026-12-11.md), "Do not change") allows one
+exception: a short status line at the top, marked with the date it was added, where a reader would otherwise be
+misled. `next-session-2026-12-11.md` has one. Some records are hash-pinned: the M1 report's provenance table (section
+11) holds the sha256 of the M1 protocol, the capture plan, the amendments and the owner decisions of 2026-12-06.
+Records cite each other by path, so none is renamed or moved. This index is where their status is kept.
 
 ## Plan, status and briefs
 
@@ -53,8 +54,8 @@ report and are not edited.
 | [`M1-capture-plan-2026-12-05.md`](M1-capture-plan-2026-12-05.md) | 2026-12-05 | record (signed off) | The operational plan for the registered capture: which measurement answers which condition, the capture design, the programme rule, the playout deadline D = 4 s, the listening session. The owner signed off revision 2 on 2026-12-05; the title still says "DRAFT". |
 | [`M1-amendments-2026-12-06.md`](M1-amendments-2026-12-06.md) | 2026-12-06 | record | Amendments A-1 to A-8 to the protocol and the capture plan. Each quotes the frozen sentence it replaces. The owner approved all eight ("All recommended"). |
 | [`M1-owner-decisions-2026-12-06.md`](M1-owner-decisions-2026-12-06.md) | 2026-12-06 | record | The M1 decisions put to the owner on 2026-12-06 (the amendment requests, other items, go-aheads and defaults) and the answer, "All recommended". |
-| [`M1-registered-report-2026-12-11.md`](M1-registered-report-2026-12-11.md) | 2026-12-11 | record (revision 3) | The report of the M1 registered capture: three blocks on 3205 and 6140 kHz, condition by condition. M1 is recorded as not met: condition 2 is `NOT_MEASURED` (estimator-alone half PASS in 6 of 6 listened programmes, single listener, aware of the hypotheses; conceal-only half not tested). |
-| [`owner-decisions-2026-12-11.md`](owner-decisions-2026-12-11.md) | 2026-12-11 | record | The owner's decisions of 2026-12-11, with the owner's words: licences, the M1 report decisions D1 to D8, the licence grant on the text-key solver, the readability pass first, and the merge. |
+| [`M1-registered-report-2026-12-11.md`](M1-registered-report-2026-12-11.md) | 2026-12-11 | record (revision 3) | The report of the M1 registered capture: three blocks on 3205 and 6140 kHz, condition by condition. M1 is recorded as not met: condition 2 is `NOT_MEASURED` (estimator-alone half PASS, single listener, aware of the hypotheses; conceal-only half not tested). |
+| [`owner-decisions-2026-12-11.md`](owner-decisions-2026-12-11.md) | 2026-12-11 | record | The owner's decisions of 2026-12-11, with the owner's words: licences, the M1 report decisions D1 to D8, the licence grant on the per-group key solver (`scripts/group_text_keys.py`), the readability pass first, and the merge. |
 
 The three analysis specifications of M1 and all registered results are outside `docs/`, in
 [`../examples/dec05/m1-capture/`](../examples/dec05/m1-capture/): `ANALYSIS-SPEC.md`, `ROLE1-TRUTH-SPEC.md`,
@@ -63,7 +64,7 @@ The three analysis specifications of M1 and all registered results are outside `
 ## Session handoffs
 
 A handoff is the note a session leaves for the next one. All are records except `iq-only-handoff-2026-11-30.md`, which
-is superseded. The table also holds our review of the November 30 handoff. They are listed in the order they were first
+is superseded. The table also holds `handoff-review-2026-11-30.md`, our review of the HQ blind-recovery handoff that a group member sent on November 30. They are listed in the order they were first
 committed.
 
 | File | Date | Status | What it holds |
@@ -75,14 +76,14 @@ committed.
 | [`received-hq-blind-recovery-handoff-2026-11-30.zh.md`](received-hq-blind-recovery-handoff-2026-11-30.zh.md) | 2026-11-30 | record | The handoff a group member sent on 2026-11-30, in Chinese, kept unedited: a five-stage blind pipeline for EVS HQ words under the 43-byte selective-XOR mask. Our review is `handoff-review-2026-11-30.md`. |
 | [`handoff-2026-12-01.md`](handoff-2026-12-01.md) | 2026-12-01 | record | The December 1 handoff: the E1 broadcast test stopped at 1,297 of 2,441 instances, seed scan C closed with a null result, seven decisions waiting on the owner, resume steps, data-hygiene notes. |
 | [`handoff-2026-12-02.md`](handoff-2026-12-02.md) | 2026-12-02 | record | A short December 2 receiver handoff: the command to reproduce reception, four recordings with 0 verified 33-octet EVS words, eSTOI 0.334 and 0.340 against a target of 0.60. |
-| [`handoff-2026-12-03.md`](handoff-2026-12-03.md) | 2026-12-03 | record | The per-group text-tail key solver recovers `ks[0..15]` for about 94 % of complete groups, so the exact role-0 words can be decoded; speech eSTOI 0.411 / 0.411; no gain for music. Also the reference for rebuilding the keyed-listener environment. |
+| [`handoff-2026-12-03.md`](handoff-2026-12-03.md) | 2026-12-03 | record | The per-group key solver recovers `ks[0..15]` for about 94 % of complete groups, so the exact role-0 words can be decoded; speech eSTOI 0.411 / 0.411; no gain for music. Also the reference for rebuilding the keyed-listener environment. |
 | [`handoff-2026-12-03-hidden.md`](handoff-2026-12-03-hidden.md) | 2026-12-03 | record | A later December 3 handoff: hidden ACELP fields j0 to j2 and gain bits recovered from the codec structure; the listener frozen at `a111459` scored eSTOI 0.573 / 0.564 on November 28 speech against 0.411 keyed. |
 | [`handoff-2026-12-03-evening.md`](handoff-2026-12-03-evening.md) | 2026-12-03 | record | Capture session 1 and session M gave no evaluation; three carriers share 6100 kHz in Japan; capture amendment 2 (`f701e2b`); the capture runbook and the `venv-rec` environment. |
-| [`handoff-2026-12-04.md`](handoff-2026-12-04.md) | 2026-12-04 | record | The live capture test of listener v3 ended with no evaluation; the K=64 and K=256 key-list studies stopped; the HQ beam study; the scheduler merged at `8d8870d`; the Koryo Front streams probe; the data branches. |
+| [`handoff-2026-12-04.md`](handoff-2026-12-04.md) | 2026-12-04 | record | The live capture test of listener v3 ended with no evaluation; the K=64 and K=256 key-list studies stopped; the HQ beam study; the scheduler merged at `8d8870d`; the KoryoFront streams probe; the data branches. |
 | [`handoff-2026-12-05.md`](handoff-2026-12-05.md) | 2026-12-05 | record | A development study (descriptive, decides nothing) with the KCBS-3 stream as a clean reference: 885 of 886 accepted validation keys exact, v3's LSF keys agree on 98.3 % of 765 roles, v3 eSTOI 0.699 (JL1EDU) and 0.750 (Edogawa). |
 | [`handoff-2026-12-05-overnight.md`](handoff-2026-12-05-overnight.md) | 2026-12-05 | record | Music experiments on development data: E1 eligibility, E2 roles 2 and 3 stopped at 25.1 % truth-in-set at K=64, E3 gap patterns with bursts of up to 187 groups. Descriptive. |
 | [`handoff-2026-12-05-evening.md`](handoff-2026-12-05-evening.md) | 2026-12-05 | record | Erasure-aware TCX20 decoding stopped (its best 34.3 % equivalent erasure against 27.6 % for random fill), the E3 estimator hybrid adopted, three options for the next session. The night handoff replaces its gap policy: the estimator was dropped. |
-| [`handoff-2026-12-05-night.md`](handoff-2026-12-05-night.md) | 2026-12-05 | record | The KoryoFront licence memo, the keying correction (the per-group solver keys about 90 % of received groups), the blind re-listen that turned the committer and the estimator off, and the M1 protocol freeze. Merged at `d2b6522`. |
+| [`handoff-2026-12-05-night.md`](handoff-2026-12-05-night.md) | 2026-12-05 | record | The KoryoFront licence memo, the keying correction (the per-group key solver keys about 90 % of received groups), the blind re-listen that turned the committer and the estimator off, and the M1 protocol freeze. Merged at `d2b6522`. |
 | [`handoff-2026-12-05-m1-build.md`](handoff-2026-12-05-m1-build.md) | 2026-12-05 to 2026-12-07 | record | The working log of the M1 build, continuing the night handoff: the two-receiver merge (+54.2 % complete groups), soft combining (+9.7 %, not shipped), scout rounds, and dated addenda to 2026-12-07 (spec revisions, the owner decision list, registered blocks 1 and 2). |
 
 ## Results, studies and reviews
@@ -108,7 +109,7 @@ Each briefing is followed by its reply. All are records. See also [`consult/READ
 | [`consult/mythos-music-strategy.md`](consult/mythos-music-strategy.md) | 2026-12-05 | record | A memo: the 25 % music line (M2) is not reachable from the I/Q alone in two weeks, and probably not this winter; it defines the six M1 conditions ("music covered") and the experiments E1 to E3. |
 | [`consult/mythos-briefing-2026-12-05-evening.md`](consult/mythos-briefing-2026-12-05-evening.md) | 2026-12-05 | record | The evening briefing on progress against the two memos above, with ranked open questions. |
 | [`consult/mythos-evening-reply-2026-12-05.md`](consult/mythos-evening-reply-2026-12-05.md) | 2026-12-05 | record | The reply: four corrections, the advice to tie the shipping bar to M1, answers Q0 to Q8 and an order of work. |
-| [`consult/mythos-briefing-2026-12-05-keying.md`](consult/mythos-briefing-2026-12-05-keying.md) | 2026-12-05 | record | The keying briefing: the owner's listen ranked the estimator last, and the per-group solver keys about 88 to 90 % of received groups live. |
+| [`consult/mythos-briefing-2026-12-05-keying.md`](consult/mythos-briefing-2026-12-05-keying.md) | 2026-12-05 | record | The keying briefing: the owner's listen ranked the estimator last, and the per-group key solver keys about 88 to 90 % of received groups live. |
 | [`consult/mythos-keying-reply-2026-12-05.md`](consult/mythos-keying-reply-2026-12-05.md) | 2026-12-05 | record | The reply: withdraw the estimator but do not retire it, a margin of at least 5 is safe live (0 errors in 1,782, a bound of about 0.17 %), and use an eight-column margin for key bytes 12 to 15. |
 | [`consult/mythos-briefing-2026-12-05-specs.md`](consult/mythos-briefing-2026-12-05-specs.md) | 2026-12-05 | record | Five questions from the reviews of the three M1 analysis specifications. |
 | [`consult/mythos-specs-reply-2026-12-05.md`](consult/mythos-specs-reply-2026-12-05.md) | 2026-12-05 | record | The reply: quote the 1,782 bound as the batch harness's number, freeze a top-key-only isolated gate, and answers on the role-1 audit, conformance and the listening session. |
