@@ -64,8 +64,8 @@ options behind each M1 decision.
     met on that acceptance. After the acceptance, verifier findings led revision 3 to change the label in five places,
     none stronger and no figure new to the report (report section 8.1, notes): the airtime-share sentence, the music
     sentence (population, programme sums, integer pairs), a new sentence on the other label classes, the key-failure
-    sentence (M8 >= 5.0 scope, M8LO failures) and the role-0 sentence ("exploratory"). The revised text goes to the
-    owner for confirmation.
+    sentence (M8 >= 5.0 scope, M8LO failures) and the role-0 sentence ("exploratory"). The owner confirmed the
+    revised text later the same day (item 5).
   - D7: the first upstream contributions are codec-free and key-free; the key layer is offered as a separate build
     switch only after a maintainer agrees; no EVS code upstream.
   - D8: no maintainer contact until `libkcbs-core` and `kcbsd` exist and are tested in this repository and a short
@@ -77,3 +77,19 @@ options behind each M1 decision.
   [`review-pwxdev-kcbs2-drm-player-2026-12-11.md`](review-pwxdev-kcbs2-drm-player-2026-12-11.md), in a neutral tone.
 - **What these decisions do not change:** no registered number, frozen text or policy row. The two D1b (i) amendments,
   any new capture, any data-branch push and any upstream contact each need their own approval.
+
+## 5. The revised label confirmed, a readability pass before upstream preparation, and the merge
+
+- **Asked:** whether the owner confirms the revised label text of report section 8.1 (revision 3), and the plan for
+  closing this session.
+- **Owner's words:** on the plan, "I would like you to wrap up after the re-check and confirmation, before the
+  upstream preparation, I would like to start a separate session to solely focus on improve the readability of all
+  aspects of this project to human"; on the label, "yes, I confirm the label, go ahead and merge".
+- **Decided, label (D5):** the revised label now in report section 8.1 is confirmed. Condition 6 is met on that text.
+- **Decided, order of work:** the next session is a readability pass over the documentation and the code, which
+  changes no result, no frozen or hash-pinned file and no dated record. Upstream preparation (D1b (iii), D7) starts
+  after it. The brief is [`next-session-readability-2026-12-11.md`](next-session-readability-2026-12-11.md).
+- **Decided, merge:** the working branch of this session is merged into `main` as a merge commit, without a pull
+  request.
+- **What this does not change:** no registered number, frozen text or policy row; the approvals still needed under
+  item 4 (the D1b (i) amendments, captures, data-branch pushes, upstream contact) are unchanged.

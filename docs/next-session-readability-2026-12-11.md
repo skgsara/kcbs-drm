@@ -87,8 +87,8 @@ input; I decide.
 ## Where the project stands
 
 - M1 is recorded as not met on the registered capture (report section 1 and decision D1a). Conditions 1, 3 and 5 are
-  met, condition 4 is met vacuously (the committer is off), and condition 6 is met on the owner's acceptance of the
-  honest label. Condition 2 has two halves: the estimator-alone half passed (6 of 6 programmes, 20 of 20 excerpts;
+  met, condition 4 is met vacuously (the committer is off), and condition 6 is met on the owner's sign-off of the
+  honest label (report section 8.1; its revised wording was confirmed on 2026-12-11). Condition 2 has two halves: the estimator-alone half passed (6 of 6 programmes, 20 of 20 excerpts;
   single listener, aware of the hypotheses; not a blind test) and the conceal-only half was not measured, because no
   listened programme had the three excerpts with at least 12 role-1 fill slots that a conceal-only trial needs (the
   two arms differ only in ACELP words inside music: role-1 fill and solved role-2/3 slots; report section 4.3).

@@ -6,8 +6,8 @@ text and no policy. Revision 2 applied the findings of four independent verifier
 an adviser consult ([`consult/mythos-m1-report-reply-2026-12-11.md`](consult/mythos-m1-report-reply-2026-12-11.md);
 advice, not a decision). Revision 3 applies a role-1 verifier and a completeness verifier on revision 2, then two
 rounds of final checks, and records the owner's answers. After the owner accepted the label of revision 2 (commit `bf54d44`), revision 3 narrowed and
-qualified it in five places, adding no figure that is not elsewhere in this report (section 8.1, notes); the revised
-label goes to the owner for confirmation.
+qualified it in five places, adding no figure that is not elsewhere in this report (section 8.1, notes); the owner
+confirmed the revised label later the same day (D5).
 
 **What this is.** The report of the M1 registered capture against the frozen protocol
 ([`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md)), the signed-off capture plan
@@ -33,25 +33,25 @@ aware of the hypotheses (amendment A-7), and every music figure carries the froz
 | 3. Gaps defined and measured: three numbers per class | **REPORTED** (pass rule "reported"; the sums are printed without a verdict and reading them is the owner's, ANALYSIS-SPEC 4.9 item 7); **the owner reads them as met** (D1a, 2026-12-11). Received / keyed given received / committed given keyed per frequency and per label class; N1 and N2 per block; per word class keyed given received only (a per-word-class received figure exists only as the imputed N1_hat, ANALYSIS-SPEC 4.6). Under amendment A-8 the reception gaps (S3, S4, S6, S7) are covered by these numbers only, and the received-unkeyed part is heard only inside the condition-2 excerpts. Music rows carry the frozen caveat (section 5.3) | `analysis/aggregate/aggregate.json` |
 | 4. Wrong commits bounded; committer off | **MET, vacuously.** The committer shipped **off**, so nothing was committed and there is nothing to bound: `N3_committer = 0/8,325` (3205 kHz) and `0/11,917` (6140 kHz) keyed groups | `aggregate.json` |
 | 5. Truth, controls, programme rule (>= 3 music programmes, >= 2 nights, TCX-heavy and HQ-heavy, HQ share) | **MET** on both frequencies: `meets_condition_5 = True` (3205 kHz: 8 programmes, 2 nights, 4 TCX-heavy, 1 HQ-heavy, HQ share 43.92 %; 6140 kHz: 9 programmes, 2 nights, 3 TCX-heavy, 1 HQ-heavy, HQ share 45.40 %); role-0-as-hidden truth `measured = True` on all 6 frequency-blocks (exact and conceal arms at draw 0 on all six; random-fill arms on one; section 3). This breadth belongs to the truth set, not to what was listened | `aggregate.json`, `step7/role0_*.json` |
-| 6. Honest label (pass rule: text review) | **MET on the owner's text review** of the revision-2 label (D5, 2026-12-11, commit `bf54d44`); **the revision-3 wording awaits the owner's confirmation** (section 8.1, notes). The label (section 8.1) states the figure inside keyed groups with key coverage beside it, says "one word in four (role 0) is exact when the group key is right", and prints the key failures the ROLE1 audit observed; the unconditional "one word in four is exact" is not used: not every received group is keyed, and the ROLE1 audit found CRC failures among accepted groups, a few of which a language-model localisation places in a role-0 key byte (exploratory) | section 8.1 |
+| 6. Honest label (pass rule: text review) | **MET on the owner's text review** (D5, 2026-12-11): the owner accepted the revision-2 label (commit `bf54d44`) and then confirmed the revision-3 wording now in section 8.1 (section 8.1, notes). The label (section 8.1) states the figure inside keyed groups with key coverage beside it, says "one word in four (role 0) is exact when the group key is right", and prints the key failures the ROLE1 audit observed; the unconditional "one word in four is exact" is not used: not every received group is keyed, and the ROLE1 audit found CRC failures among accepted groups, a few of which a language-model localisation places in a role-0 key byte (exploratory) | section 8.1 |
 | Section 7 gate audits (drift, role-1 bytes 12-15, codec gate) | **REPORTED.** Drift: F3 flags only. Role-0 transform codec gate (T11): 0 flagged among accepted groups, which is zero by construction (D3-7); the informative row, `audit_failed`, holds 326 and 474 groups, every one with flagged frames. ROLE1 read-out **RR1 (F_ge_1) on both frequencies**: the audit does not support default-on role-1 fill; the protocol section 1 policy row is unchanged until the owner amends it (contract C-8). The record CRC failed for 48 and 72 accepted M8HI groups (conservative count), all of which had passed the isolated role-0 audit; for one recurring carousel slot a language-model localisation points at role-0 key byte 0, a possible false negative of that audit (exploratory, section 8.3) | `role1/role1_report_{3205,6140}.txt`, per-block `report.json` |
 
 **Reading.** Conditions 1 and 5 hold as written; condition 3's numbers are reported and the owner reads them as met
-(D1a); condition 4 holds vacuously (nothing was committed); condition 6, a text review, holds on the owner's acceptance
-of the label (D5), whose revised wording in section 8.1 awaits the owner's confirmation. Condition 2 is NOT_MEASURED: its estimator-alone half passed in every listened programme (single listener, aware of the
+(D1a); condition 4 holds vacuously (nothing was committed); condition 6, a text review, holds on the owner's sign-off
+of the label (D5: the revision-2 text accepted, then the revised wording in section 8.1 confirmed, both on 2026-12-11). Condition 2 is NOT_MEASURED: its estimator-alone half passed in every listened programme (single listener, aware of the
 hypotheses; not a blind test), and its conceal-only half was not tested
 at all, because no programme had the 3 excerpts with at least 12 role-1 fill slots that a conceal-only trial needs
 (section 4.3). NOT_MEASURED is a reporting outcome, not a pass: the session line "declines to call the condition
 measured" (LISTEN-SESSION-SPEC 11.6, amendment A-3). **M1 is recorded as not met on this capture (owner decision D1a,
-2026-12-11): conditions 1, 3, 5 and 6 met (6 on the owner's acceptance of the label; the revised wording awaits
-confirmation) and condition 4 met vacuously; condition 2 NOT_MEASURED (estimator-alone
+2026-12-11): conditions 1, 3, 5 and 6 met (6 on the owner's sign-off of the label, its revised wording
+confirmed) and condition 4 met vacuously; condition 2 NOT_MEASURED (estimator-alone
 half PASS, single listener aware of the hypotheses; conceal-only half not tested).** The half is unmeasurable under the frozen excerpt rule on music of this kind
 (section 4.3), not shown unmeasurable by every design. The owner chose (section 10): for the music path, a
 prospective amendment that makes shipped identical to conceal-only inside music, tested on a fresh registration (D1b
 (i)), and meanwhile the codec-free and key-free upstream work, which by the roadmap does not wait for M1 (D1b (iii),
 D7); the role-1 fill row unchanged for this registration (D2 (a)); the VALID session standing with the sitting-gap
-deviation recorded (D3 (a)); the block-3 cells packed if they still exist (D4 (a)); the revision-2 label signed off
-(D5; the revised wording awaits confirmation); and no
+deviation recorded (D3 (a)); the block-3 cells packed if they still exist (D4 (a)); the label signed off, the
+revision-2 text accepted and the revised wording confirmed (D5); and no
 upstream contact before the shared core is tested (D8).
 
 ## 2. The registered capture
@@ -445,7 +445,7 @@ exact and conceal arms at draw 0, with random-fill arms on one file only (sectio
 
 ## 8. Condition 6: honest label and the section 7 audits
 
-### 8.1 The honest label (text for the documentation; the owner accepted the revision-2 text under D5 on 2026-12-11; this revised text awaits the owner's confirmation)
+### 8.1 The honest label (text for the documentation; the owner accepted the revision-2 text under D5 and then confirmed this revised text, both on 2026-12-11)
 
 > KCBS-2 music on the M1 live receiver (3 to 5 s playout; D = 4 s): **one word in four (role 0) is exact when the
 > group key is right**, inside keyed groups; the other three are concealed for music (TCX20 and HQ), because no hidden
@@ -491,7 +491,7 @@ Notes on the label:
      carousel slot (8 and 10 of the failing groups) a language-model localisation points at a role-0 key byte, so
      some accepted groups may have had wrong role-0 words (exploratory)", because the localisation is a
      language-model diagnostic on one recurring carousel slot (section 8.3).
-  The revised text goes to the owner for confirmation.
+  The owner confirmed the revised text on 2026-12-11 ("yes, I confirm the label").
 - The protocol's wording, "one word in four is exact" (protocol section 6), is kept and qualified. Without the
   condition it is not supported: not every received group is keyed, and the ROLE1 audit found CRC failures among
   accepted groups (section 8.3). "Exact when the group key is right" alone would be
@@ -742,7 +742,7 @@ amendments they call for are drafted, frozen and committed before any new regist
 
 **D1. How M1 is recorded, and how to go on.** DECIDED: D1a (a); D1b (i) for the music path, with (iii) now.
 Conditions 1 and 5 hold, condition 3's numbers are read by the owner as met, 4 holds vacuously, 6 holds on the owner's
-acceptance of the revision-2 label (D5; the revised wording awaits confirmation); condition 2 is NOT_MEASURED: estimator-alone half PASS in 6 of 6 programmes (single listener, aware
+sign-off of the label (D5: revision 2 accepted, revised wording confirmed); condition 2 is NOT_MEASURED: estimator-alone half PASS in 6 of 6 programmes (single listener, aware
 of the hypotheses; not a blind test), conceal-only half not tested (section 4.3).
 
 D1a, the record. Options:
@@ -753,8 +753,8 @@ D1a, the record. Options:
   conceal-only half NOT_MEASURED (0 informative of N_C_MIN = 20; no programme had the 3 excerpts with at least 12
   fill slots that a conceal-only trial needs: fill slots per programme 0, 0, 1, 26, 30, 35). Music figures cover
   well-received music only; 17 of 50 (3205 kHz) and 20 of 58 (6140 kHz) music windows qualified." (The sign-off
-  covers the revision-2 label, commit `bf54d44`; the revised wording now in section 8.1 awaits the owner's
-  confirmation, D5.) This is what
+  covered the revision-2 label, commit `bf54d44`; the owner then confirmed the revised wording now in section 8.1,
+  D5.) This is what
   amendment A-3 and LISTEN-SESSION-SPEC 11.6 say: NOT_MEASURED is a reporting outcome, not a pass.
 - (b) *M1 met with one stated exception* (not recommended). It reads an unmeasured half as satisfied after the data
   were seen; "tie = pass" covers listened ties, not comparisons that were never made. The adviser consult reached the
@@ -833,12 +833,14 @@ the branch as it is. Related: the per-slot decision files of the replay (`work/m
 hash) and the ROLE1 status CSVs (sha256 pinned in `role1_manifest.json`) were not committed either; if the owner still has `work/m1-out/`,
 the same go-ahead could cover adding them to a data branch, which would let D1b (ii) be counted without a re-run.
 
-**D5. The honest label.** DECIDED: signed off (the revision-2 text, commit `bf54d44`). The text of section 8.1 as revised (see the notes there): "one word in four (role 0) is exact when the
+**D5. The honest label.** DECIDED: signed off (the revision-2 text, commit `bf54d44`), and the revised text
+confirmed later the same day. The text of section 8.1 as revised (see the notes there): "one word in four (role 0) is exact when the
 group key is right", with the figure inside keyed groups, the key coverage, the role-0 share of airtime (about 5.6 %
 and 8.1 %, exact where the group key was right) and the key failures the ROLE1 audit observed beside it. The
 protocol's unconditional "one word in four is exact" is not used (section 9 item 17). Condition 6 is met on that
 acceptance. Revision 3 changed the label in five places after the acceptance, none stronger and no figure new to this
-report (section 8.1, notes); the revised text goes to the owner for confirmation.
+report (section 8.1, notes); the owner confirmed the revised text on 2026-12-11 ("yes, I confirm the label"), so
+condition 6 is met on the text now in section 8.1.
 
 **D6. Shared-core licence and clean room.** **Licence DECIDED (owner, 2026-12-11; record in
 [`owner-decisions-2026-12-11.md`](owner-decisions-2026-12-11.md)):** `libkcbs-core`, `libkcbs-keys` and `kcbsd` are
