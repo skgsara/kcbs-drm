@@ -50,7 +50,8 @@ half PASS, single listener aware of the hypotheses; conceal-only half not tested
 prospective amendment that makes shipped identical to conceal-only inside music, tested on a fresh registration (D1b
 (i)), and meanwhile the codec-free and key-free upstream work, which by the roadmap does not wait for M1 (D1b (iii),
 D7); the role-1 fill row unchanged for this registration (D2 (a)); the VALID session standing with the sitting-gap
-deviation recorded (D3 (a)); the block-3 cells packed if they still exist (D4 (a)); the label signed off (D5); and no
+deviation recorded (D3 (a)); the block-3 cells packed if they still exist (D4 (a)); the revision-2 label signed off
+(D5; the revised wording awaits confirmation); and no
 upstream contact before the shared core is tested (D8).
 
 ## 2. The registered capture
@@ -85,7 +86,7 @@ denominator is airtime, not recorded time):
   receipt and were left open and unstaged on the data branch, pending an owner decision recorded in the block record.
   The block manifest (`13137c8`) lists all 124 cells, and the registered replay read those two as `no_receipt` cells
   (their receipts do not parse as JSON, and the replay treated them like a missing receipt: span from the file stamp,
-  clock tier K3 (none), arrival tier A3; ANALYSIS-SPEC 1.2). The branch head is still `a1b97224`, so the branch
+  clock tier K3 (none), arrival tier A3; ANALYSIS-SPEC 1.2, 1.5). The branch head is still `a1b97224`, so the branch
   holds 122 cells and the two are not on it (section 10, D4).
 
 The live receiver of protocol section 0 is replayed causally with the playout deadline **D = 4 s** after the arrival
@@ -94,7 +95,8 @@ counts are zero: `N1_late = 0/37,000` on both frequencies (taxonomy rows S3 = S4
 group at D = 3, 4 and 5 s). This was measured in the **offline causal replay** of the recorded cells, not by a
 receiver running live; ANALYSIS-SPEC notes that the late layer was not exercised by the Dec-4 development data either.
 Check C1 printed its INFO line on every applicable cell: the offset between the receivers' recording clock and the
-station's counter clock (Kd) was 5.22 to 6.18 s against the Dec-4 prior of 3.72 s (132 cells **[derived]**). By the
+station's counter clock (Kd) was 5.22 to 6.18 s against the Dec-4 prior of 3.72 s (61 cells on 3205 kHz and 71 on
+6140 kHz **[derived]**). By the
 frozen rule this is information, never a gate (ANALYSIS-SPEC check C1): Kd is measured per cell and D is counted from
 arrival, so `N1_late` is unaffected, but a listener's delay from air is that much longer than on Dec-4.
 
@@ -457,7 +459,7 @@ exact and conceal arms at draw 0, with random-fill arms on one file only (sectio
 > 45.34 % was received and 88.00 % and 88.80 % keyed. Music figures cover well-received music only: windows with at
 > least 2,000 received words, in programmes with at least two such windows. Music heard through weaker reception is
 > not in this row; 17 of 50 music windows qualified at 3205 kHz and 20 of 58 at 6140 kHz (the 50 and 58 count every
-> window whose held words are at least half transform words, whatever its word count; section 5.3). Beside the music
+> non-edge window whose held words are at least half transform words, whatever its word count; section 5.3). Beside the music
 > rows: speech 40 windows, 5,046 / 10,000 = 50.46 % of airtime received, and too-few-words 71 windows, 326 / 17,750 =
 > 1.84 %, at 3205 kHz; speech 51 windows, 6,464 / 12,750 = 50.70 %, and too-few-words 47 windows, 199 / 11,750 =
 > 1.69 %, at 6140 kHz. The key is not always right: of the accepted groups with usable role-1 bytes (M8 >= 5.0) that the record
@@ -476,14 +478,18 @@ Notes on the label:
   every figure added is elsewhere in this report:
   1. the airtime share: "were exact role-0 words" became "were role-0 words of keyed groups, exact where the group key
      was right";
-  2. the music sentence: it names the window population (37 and 50 music-labelled windows, 17 and 20 inside
-     programmes), adds the programme-window sums of 5.3 and the integer pairs, and explains the 50 and 58 of the
-     caveat;
-  3. a new sentence quotes the other label classes beside the music rows (ANALYSIS-SPEC 4.4 A4);
+  2. the music sentence: it drops the lead "Over well-received music only," (the caveat sentence keeps the phrase),
+     names the window population (37 and 50 music-labelled windows, 17 and 20 inside programmes), adds the
+     programme-window sums of 5.3 and the integer pairs, and explains the 50 and 58 of the caveat;
+  3. a new sentence quotes the speech and too-few-words classes beside the music rows; the three music labels
+     (TCX-heavy, HQ-heavy, mixed) are not in the label and are given in 5.2;
   4. the key-failure sentence is scoped to accepted groups with M8 >= 5.0, says "full 16-byte key check" and "on each
-     frequency", and adds the M8LO failures (14 of 146 and 27 of 248);
-  5. the role-0 sentence: "very probably ... a few accepted groups had wrong role-0 words (about 0.12 to 0.16 % of the
-     checked groups)" became "may have had wrong role-0 words (exploratory)", because the localisation is a
+     frequency", and adds the M8LO failures (14 of 146 and 27 of 248 CRC-checked, of the 242 and 358 accepted M8LO
+     groups);
+  5. the role-0 sentence: "in a subset of the failures the error is very probably in a role-0 key byte (about 0.12 to
+     0.16 % of the checked groups), so a few accepted groups had wrong role-0 words" became "For one recurring
+     carousel slot (8 and 10 of the failing groups) a language-model localisation points at a role-0 key byte, so
+     some accepted groups may have had wrong role-0 words (exploratory)", because the localisation is a
      language-model diagnostic on one recurring carousel slot (section 8.3).
   The revised text goes to the owner for confirmation.
 - The protocol's wording, "one word in four is exact" (protocol section 6), is kept and qualified. Without the
@@ -542,7 +548,7 @@ Notes on the label:
   `E0_not_below_10_percent` (the first timing record of the cell lies later than 10 % of the cell, as when the
   cell starts in a fade or an outage); such a cell's timing pass is voided (`void_E`) and its units are timed by
   arrival tier A3. Voided cells: 11 and 12 (block 1), 3 and 6 (block 2), 10 and 16 (block 3) on 3205 and 6140 kHz,
-  58 in all [derived]. The spot checks pass (`failed_pairs = []`) and no block-level void occurred
+  24 cells on 3205 kHz and 34 on 6140 kHz [derived]. The spot checks pass (`failed_pairs = []`) and no block-level void occurred
   (`void_E_block = false`). By the frozen rule (ANALYSIS-SPEC check C5) a failed sanity condition voids the timing
   pass of that cell only, which then falls to arrival tier A3; only a failed spot check would void a whole block. The
   FAIL status is the frozen per-cell rule at work (the E[0] condition, meant to catch a probe-seek mis-parse, also
@@ -633,8 +639,8 @@ a wrong role-0 key byte that passed both the margin and the isolated role-0 audi
 reasons. W status uses the language model (ROLE1-TRUTH-SPEC 3.7 and D1: localisation is diagnostic), so it is not a
 CRC proof. And the byte-0 W groups are one carousel slot recurring, not independent groups: their counters are
 multiples of 793 apart (44510897 + k x 793: 44510897, 44511690, 44512483, ...) and they share one repair signature
-(gain 3.610) on both frequencies. The audit itself settles nothing either way: every recurrence was accepted, so it
-passed the isolated role-0 audit by construction (D3-7), and no recurrence of the slot is among the 326 and 474
+(gain 3.610) on both frequencies. The audit itself settles nothing either way: every byte-0 W recurrence was accepted, so
+it passed the isolated role-0 audit (rule LA; hence the zero of D3-7), and no recurrence of the slot is among the 326 and 474
 audit-failed groups **[derived from the `choice -1` lists of `role1_report_<kHz>.txt`]**. Feasibility on development
 data (not evidence for this capture): a wrong byte 0 was flagged on a TCX20 or HQ role-0 frame in 85.31 % of the
 1,218 development M8HI V groups holding such a frame (ROLE1-TRUTH-SPEC 7.5); whether these recurrences hold a TCX20
@@ -735,8 +741,8 @@ decisions dispose of this capture's result and set the route; none re-reads the 
 amendments they call for are drafted, frozen and committed before any new registered block.
 
 **D1. How M1 is recorded, and how to go on.** DECIDED: D1a (a); D1b (i) for the music path, with (iii) now.
-Conditions 1 and 5 hold, condition 3's numbers are read by the owner as met, 4 holds vacuously, 6 holds on the label
-sign-off (D5); condition 2 is NOT_MEASURED: estimator-alone half PASS in 6 of 6 programmes (single listener, aware
+Conditions 1 and 5 hold, condition 3's numbers are read by the owner as met, 4 holds vacuously, 6 holds on the owner's
+acceptance of the revision-2 label (D5; the revised wording awaits confirmation); condition 2 is NOT_MEASURED: estimator-alone half PASS in 6 of 6 programmes (single listener, aware
 of the hypotheses; not a blind test), conceal-only half not tested (section 4.3).
 
 D1a, the record. Options:
@@ -746,7 +752,9 @@ D1a, the record. Options:
   aware of the hypotheses; not a blind test; 6 of 6 programmes, 20 of 20 excerpts, all from night 2026-12-06), and
   conceal-only half NOT_MEASURED (0 informative of N_C_MIN = 20; no programme had the 3 excerpts with at least 12
   fill slots that a conceal-only trial needs: fill slots per programme 0, 0, 1, 26, 30, 35). Music figures cover
-  well-received music only; 17 of 50 (3205 kHz) and 20 of 58 (6140 kHz) music windows qualified." This is what
+  well-received music only; 17 of 50 (3205 kHz) and 20 of 58 (6140 kHz) music windows qualified." (The sign-off
+  covers the revision-2 label, commit `bf54d44`; the revised wording now in section 8.1 awaits the owner's
+  confirmation, D5.) This is what
   amendment A-3 and LISTEN-SESSION-SPEC 11.6 say: NOT_MEASURED is a reporting outcome, not a pass.
 - (b) *M1 met with one stated exception* (not recommended). It reads an unmeasured half as satisfied after the data
   were seen; "tie = pass" covers listened ties, not comparisons that were never made. The adviser consult reached the

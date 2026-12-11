@@ -1,5 +1,12 @@
 # Next-session brief (written 2026-12-11 UTC)
 
+> **Superseded (added later on 2026-12-11).** This brief was used for the session that wrote the M1 Registered Report.
+> The current brief is [`next-session-readability-2026-12-11.md`](next-session-readability-2026-12-11.md). One
+> correction to the text below: the `X1a` slot count `3,741,240` adds the two frequencies together, which the M1
+> protocol does not allow (section 6: counts per frequency, not pooled). Read it as `1,693,740` decided slots on
+> 3205 kHz and `2,047,500` on 6140 kHz, with `0` unnamed and `0` inconsistent in every frequency-block. The rest of
+> this file is kept as written.
+
 How to use this file. Paste the prompt in the box below into a new session. The prompt is self-contained for the
 goal, the standing constraints, the next steps in order, and how to consult Mythos; it points here for the exact
 registered M1 state. This file, on `main`, is the authoritative state and supersedes

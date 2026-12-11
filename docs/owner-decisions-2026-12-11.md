@@ -25,7 +25,8 @@ options behind each M1 decision.
 
 - **Owner's words (relevant part):** "I'm fine with their credit of our project".
 - **Effect:** no action on their attribution. Their numbers on our registered blocks are still not independent
-  confirmations (they used those blocks and our masks in development), and no agent on our side reads their
+  confirmations (their acknowledgments list those blocks and our masks among the work they build on, and they report a
+  regression run on blocks 1 and 2), and no agent on our side reads their
   `core/*.cpp` or embedded data headers (clean room).
 
 ## 3. Upstream care with EVS and FDK-AAC
