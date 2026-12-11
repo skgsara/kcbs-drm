@@ -2,11 +2,13 @@
 
 This is the record of the readability pass that the
 [next-session brief](next-session-readability-2026-12-11.md) asked for. The project terms used here, such as M1, RR1,
-the ROLE1 audit, the honest label, the music caveat, the [derived] marks, the clean-room rule, the sealed folders,
-D1b (i), D4 and Upstream Preparation, are defined in the [glossary](glossary.md). This record lists what changed, how
-each batch was checked, and what was left for the owner. The pass changed no result, no record and no code. It ran on
-branch `claude/cool-newton-ogtr2g`, from base commit `a8bf449`, which merges the previous session's branch into
-`main` (`b6b1e32`).
+the ROLE1 audit, the honest label, the music caveat, the [derived] marks, the clean-room rule, the sealed folders
+(two folders under `contrib/kcbsdrm/`, described in the glossary entry
+[DEV and TEST sets](glossary.md#dev-and-test-sets)), D1b (i), D4 and Upstream Preparation, are defined in the
+[glossary](glossary.md). This record lists what changed, how each batch was checked, and what was left for the owner.
+The pass changed no result, no record and no code. It ran on branch `claude/cool-newton-ogtr2g`, from base commit
+`a8bf449`. That is a merge commit whose parents are `main` (`b6b1e32`) and the previous session's branch
+(`claude/nifty-shannon-ld89lq`). The `main` branch itself still points to `b6b1e32`.
 
 ## What changed
 
@@ -15,9 +17,9 @@ branch `claude/cool-newton-ogtr2g`, from base commit `a8bf449`, which merges the
 | 1. Front page | `README.md` (new top part; the earlier page below it kept), `docs/news.md` (new) | `993d3a4`, `b3431c0`, `e08cea5`, `7d11e92`, `5026bf9` |
 | 2. Docs index | `docs/README.md` (new), `docs/consult/README.md` (new) | `993d3a4`, `b3431c0`, `e08cea5`, `7d11e92`, `09abee1` |
 | 3. Glossary | `docs/glossary.md` (new) | `25b1cab`, `7d11e92`, `09abee1` |
-| 4. Folder pages | `scripts/README.md`, `examples/README.md`, `contrib/README.md`, `dumps/README.md`, `patches/README.md`, `recordings/README.md`, and a `README.md` in `examples/` folders `dec01`, `dec04`, `dec05`, `jun16`, `nov15`, `nov19`, `nov27`, `nov28` and `nov30` (all new) | `scripts/README.md`: `33cbc0b`, `5026bf9`, `09abee1`, `7d31bf0` and the commit that completes this record; the other pages: `18b566e`, `3630ce1`, `7d11e92`, `d8d84ca` |
+| 4. Folder pages | `scripts/README.md`, `examples/README.md`, `contrib/README.md`, `dumps/README.md`, `patches/README.md`, `recordings/README.md`, and a `README.md` in `examples/` folders `dec01`, `dec04`, `dec05`, `jun16`, `nov15`, `nov19`, `nov27`, `nov28` and `nov30` (all new) | `scripts/README.md`: `33cbc0b`, `5026bf9`, `09abee1`, `7d31bf0` and `659c33b`; the other pages: `18b566e`, `3630ce1`, `7d11e92`, `d8d84ca` |
 | 5. Docstrings | the module docstrings of 36 scripts in `scripts/` | `56d8638` |
-| Record | this file (new) | `18b566e`, `5026bf9`, `7d31bf0` (drafts) and the commit that completes it |
+| Record | this file (new) | `18b566e`, `5026bf9`, `7d31bf0`, `659c33b` (drafts) and the commit that completes it |
 
 Batch 1 moved the dated news entries from the front page to `docs/news.md` without rewording them; only their link
 targets were rewritten relative to `docs/`. Six of the entries stood inside the section "Receive a recording from IQ"
@@ -47,16 +49,19 @@ the front page, the news page, the docs index, the consult README and `examples/
 - batch 3, the 5 findings of round 2;
 - `scripts/README.md`, round 1, by changing its generator;
 - batch 5, the findings of round 4 on four scripts, and two later line rewraps;
-- `examples/README.md`, one wording change after round 5 that the round-5 verifier proposed and found true.
-- this record, the 3 findings of the last round of its own verification, and one correction: a search that the record
-  said ran at 04:50 Coordinated Universal Time (UTC) was refused by the permission system and did not run.
+- `examples/README.md`, one optional wording change after round 5 that the round-5 verifier proposed (it found the
+  old sentence true but open to a second reading);
+- this record: in `659c33b`, the 3 findings left after its first verification and one correction (a search that the
+  record said ran at 04:50 Coordinated Universal Time (UTC) was refused by the permission system and did not run);
+  later, the 2 findings left after its second verification.
 
 Every one of these changes was then read by a fresh verifier: batches 1 to 3 and `scripts/README.md` in the final
-verification, the four scripts in round 5. There are three exceptions. Two are the line rewraps of batch 5 made after
-round 5 (in `render_window_best.py` and `partial_frame_quality.py`). The third is the last `examples/README.md`
-wording change, which only renamed "The manifests" to "These `MANIFEST.sha256` files". The final verification was
-done only by agents separate from the main session. Fresh verifiers read each page in full, a fixer agent for each
-group of pages in each round applied the findings, and fresh verifiers checked the fixes.
+verification, the four scripts in round 5, the changes to this record of `659c33b` in its second verification, and the
+last 2 changes to this record in a final check by one more fresh verifier. There are three exceptions. Two are the
+line rewraps of batch 5 made after round 5 (in `render_window_best.py` and `partial_frame_quality.py`). The third is
+the last `examples/README.md` wording change, which only renamed "The manifests" to "These `MANIFEST.sha256` files".
+The final verification was done only by agents separate from the main session. Fresh verifiers read each page in full,
+a fixer agent for each group of pages in each round applied the findings, and fresh verifiers checked the fixes.
 
 The main session also made changes that no verifier asked for. In batch 3, before the final verification, it removed
 the programme count from the glossary entries "LISTEN session" and "Conceal-only half and estimator-alone half", and
@@ -65,7 +70,8 @@ verification, in `7d31bf0`, it rewrote the `scripts/README.md` paragraph on the 
 version back from 2.5.3, which the final verification's round-2 fixer had taken from the system Python, to 2.5.5, the
 version in the project's virtual environment that ran the tests. It also said that the sample-clock failure happened
 in one run only, and named the later runs in which that test passed. The verifiers of this record also read that
-paragraph.
+paragraph. In `659c33b`, the commit that applied their findings, the main session changed the paragraph again. It now
+dates the runs to the docstring edits and says that the first run after them came before the two later line rewraps.
 
 | Batch | Verifier rounds and findings | Result |
 |---|---|---|
@@ -73,6 +79,7 @@ paragraph.
 | 3 | Round 1: two verifiers, 20 and 15 findings. Round 2: 5. Final verification: three verifiers, 23, 13 and 23; after the fixes 2; after a second fix round none. | accepted |
 | 4 | `scripts/README.md`: round 1, two verifiers, 18 and 13 findings. Final verification: 19; after the fixes 2; after a second fix round none. Folder pages: up to five rounds per page. Accepted in round 1: `examples/dec04`, `examples/nov15`; round 2: `examples/nov19`, `examples/jun16`; round 3: `examples/nov27`, `examples/nov30`, `contrib`; round 4: `examples/dec01`, `examples/dec05`, `dumps`, `recordings`; round 5: `examples/README.md`, `examples/nov28`, `patches`. | accepted |
 | 5 | Six groups of six scripts, five rounds. In round 4 four scripts still had findings (`locate_evs_slots.py`, `role1_smooth_fill.py`, `render_window_best.py`, `benchmark_loss_handling.py`); a fresh verifier accepted all four in round 5. | accepted |
+| Record | First verification: 24 findings; after the fixes 6; after a second fix round 3, which the main session applied in `659c33b`. Second verification (no transcripts opened): 10; after the fixes 2; after a second fix round 2, which the main session applied. Final check: see the commit that completes this record. | see the commit |
 
 Of the 117 findings of the final verification, the fixers rejected one: a link to this record, which was broken only
 until this file was committed. The round-1 fixer of the docs index rejected it. Before folder-page round 5, the main
@@ -82,6 +89,13 @@ That is its date in the committer's time zone, six hours behind UTC. In UTC it i
 `contrib/README.md`, still say 2026-11-27. The `docs/CREDITS.md` row of the docs index and the item on
 `docs/CREDITS.md` under "Open items for the owner" give the same date for the last change of `docs/CREDITS.md`, which
 is that commit.
+
+Some other optional findings of the folder-page rounds were not applied either. The round-5 fixer of
+`examples/README.md` declined optional change (c) as a consistency change only. The round-4 fixer of
+`examples/dec01/README.md` did not act on an optional note of round 3. Verifiers that accepted a page also added
+optional notes, for example two on `examples/nov28/README.md` in round 5 and one on `dumps/README.md` in round 4. No
+fixer edited a page after it was accepted. Of these notes, only the `examples/README.md` wording change after round 5
+was applied.
 
 The registered wording that every page had to keep is listed in the brief's section "Do not change": the listener
 statement, the short form "single listener, aware of the hypotheses" on every sentence about the listening result, the
@@ -134,8 +148,8 @@ name files under the sealed folders, so this command also listed the sealed fold
 The verification of this record made that worse. The main session pointed its verifiers at the session and agent
 transcripts without warning that one of them held those 15 names. The verifiers read the lines to count them, and the
 round-2 fixer printed 6 of the 15 names again. The names are now in agent transcripts and workflow outputs inside this
-session's container, outside the repository. They are in no committed file and no commit message, and they are not
-repeated in this record. The last verifier of this record was told not to open any transcript.
+session's container, outside the repository. This pass wrote them into no committed file and no commit message, and
+they are not repeated in this record. The last verifier of this record was told not to open any transcript.
 
 ## Code checks
 
@@ -182,7 +196,12 @@ way in `docs/news.md`, where the entry moved.
 - The pass broke three standing rules (see "Protection checks"). Three searches read the clean-room files, without
   printing a line of them. Three commands listed whole commits that touch `contrib/`. One of them printed the names of
   15 files under the sealed folders, which also broke the constraint on those folders, and a fixer of this record
-  printed 6 of those names again. Only the owner can decide whether this needs action, for example deleting the agent
+  printed 6 of those names again. Two more agents reported printing paths under the sealed folders that tracked files
+  quote. One is the writer of the `contrib/`, `dumps/`, `patches/` and `recordings/` pages, from
+  `examples/nov30/handoff-review/census/README.md` and from a code line of a script in `contrib/kcbsdrm/scripts/` that
+  builds a path into the reference folder. The other is a round-4 verifier of `examples/dec01/README.md`, from
+  `examples/dec01/b0-carousel/results/b0_records.jsonl`. The brief's section "Do not change" says not to print any
+  path under the sealed folders. Only the owner can decide whether this needs action, for example deleting the agent
   transcripts and workflow outputs in this container that hold the names. Nothing was deleted.
 - The front page is longer than the brief's "short README front page" (section "The prompt to paste", item 1): the
   part above the earlier page is 142 lines. About 20 of these lines are the registered wording that has to stand
