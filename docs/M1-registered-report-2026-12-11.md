@@ -713,14 +713,25 @@ right", with the figure inside keyed groups, the key coverage, the exact-word sh
 8.1 %) and the key failures the ROLE1 audit observed beside it. The protocol's unconditional "one word in four is
 exact" is contradicted by that audit and is not used. Condition 6 is met when this text is accepted.
 
-**D6. Shared-core licence and clean room.** The desk study recommends GPL-2.0-or-later for `libkcbs-core` and
-`libkcbs-keys` (fits Dream, KiwiSDR's Dream copy, DecDRM, SDRangel; this repository is GPL-3.0-only). Recommended:
-write the shared core as new files under GPL-2.0-or-later with the owner as copyright holder; leave out
-`contrib/kcbsdrm` (martynw, GPL-3.0) and anything derived from KoryoFront (no licence); and make the clean room
-two-person this time: one agent writes an interface and format spec from this repository's own documents and
-black-box behaviour, and a fresh agent that has never read the fenced sources implements from that spec only.
-Earlier flag (owner decisions 2026-12-06 section 5): the existing clean-room core was specified and implemented by
-the same agent. Whether that is legally sufficient is the owner's call; this is not legal advice.
+**D6. Shared-core licence and clean room.** **Licence DECIDED (owner, 2026-12-11; record in
+[`owner-decisions-2026-12-11.md`](owner-decisions-2026-12-11.md)):** `libkcbs-core`, `libkcbs-keys` and `kcbsd` are
+new files under **GPL-2.0-or-later**; the EVS plug-in wrapper (the one file that links against 3GPP EVS, built by the
+user) and the KCBX wire-format header and spec are **MIT**; the existing research code stays GPL-3.0-only for now.
+GPL-2.0-or-later fits every host on the list (Dream, KiwiSDR's Dream copy, DecDRM, SDRangel, and OpenWebRX+ behind a
+pipe); MIT at the two boundaries removes the need for a GPL linking exception for EVS and lets any program speak KCBX.
+Still open: whether to grant GPL-2.0-or-later on `scripts/group_text_keys.py` (owner-authored, found clean of
+KoryoFront derivation) through a separate notice file, without touching the frozen, hash-pinned file.
+
+Clean room (recommended, unchanged): leave out `contrib/kcbsdrm` (martynw, GPL-3.0) and anything derived from
+KoryoFront (no licence; 26 of its scripts are byte-identical in `scripts/` and 20 modified, a separate clean-up
+item); and make the clean room two-person this time: one agent writes an interface and format spec from this
+repository's own documents and black-box behaviour, and a fresh agent that has never read the fenced sources
+implements from that spec only. No agent on our side reads the `core/*.cpp` or embedded data headers of
+PWxDev/kcbs2-drm-player either, since they mix KoryoFront, martynw and our lineage. Earlier flag (owner decisions
+2026-12-06 section 5): the existing clean-room core was specified and implemented by the same agent. Whether that is
+legally sufficient is the owner's call; this is not legal advice. Licences of model weights (the Korean key model
+from CC BY-SA text; speech models trained on non-commercial data) are separate decisions and are not settled by the
+code licence. EVS and FDK-AAC stay out of everything we distribute.
 
 **D7. First upstream contributions codec-free and key-free?** Recommended: yes (recognition notice, station-list fix,
 frame and unit export, salvage); the key layer is offered as a separate build switch only after a maintainer says
