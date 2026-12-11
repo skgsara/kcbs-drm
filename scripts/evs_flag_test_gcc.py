@@ -4,6 +4,49 @@ Builds the unmodified reference decoder with one added stderr trace line, then
 compares November CRC-key-supported role-0 frames against same-mode wrong-key
 controls and a genuine encoded-reference control. Decoder flags are a syntax
 plausibility signal, not proof of codec identity or intelligibility.
+
+The code in this file runs only the candidate frames and the wrong-key controls. It has no
+encoded-reference step, and report.json has no entry for one.
+
+The trace line goes into lib_dec/decoder.c once, before the comment "convert 'float' output
+data to 'short'". For each frame it prints TRACE, the frame number, bfi, BER_detect, core and
+codec_mode to stderr. gcc compiles the traced copy with every other .c file in lib_com and
+lib_dec, with -O0 -std=gnu99 -fno-strict-aliasing and -lm, through wsl -d Ubuntu. The build
+has a 900 s timeout.
+
+The candidates are the counters whose crc_supported flags are set for all of ks[0..10]. Each
+counter gives 15 role-0 words, one per phase and cycle. A word is the mode byte at data unit
+offset 2 + cycle and the 32-byte payload at offset 7 + 131 * cycle. The 11 payload octets at
+offsets 0, 3, ..., 30 are XORed with ks[0..10]. Each run of consecutive counters is one G.192
+stream with 60 slots per counter. The role-0 words are good frames (0x6B21, 264 soft bits, 0x81
+for 1 and 0x7F for 0). Every other slot is an erasure (0x6B20, length 0). The traced decoder
+runs as EVS_dec_traced -q -no_delay_cmp 16, with a 300 s timeout per stream. A supplied frame
+counts as flagged when bfi or BER_detect is nonzero.
+
+In each wrong-key trial the 11 keyed octets of each counter get a second XOR with 11 random
+bytes. The same bytes apply to all 15 words of that counter. The mode bytes are unchanged. The
+random generator is numpy default_rng with seed 20261126.
+
+Inputs:
+--out DIR is required. It is the output directory, resolved against the repository root, and
+it must not exist yet.
+--controls N is the number of wrong-key trials per run of counters. The default is 8.
+The script reads the decoder source in work/ref/evs/src/c-code (lib_com, lib_dec and lib_enc),
+work/nov25_repeated_text/keys.npz (arrays crc_supported, counters and ks) and
+work/nov25_decode_salvaged/groups.npz (arrays counters and du). Every candidate counter must be
+in groups.npz. It needs NumPy, and gcc in an Ubuntu distribution under WSL.
+
+Outputs:
+The script creates DIR and a temporary flags_* directory inside it. That directory holds the
+traced source, the response file, the binary and the .192 and .raw file of each decoder run. It
+is deleted when the script ends. The script writes DIR/report.json with candidate_supplied,
+candidate_flagged, wrong_key_trials, wrong_key_flagged_mean, wrong_key_flagged_per_trial, the
+per-run detail and a note. It prints one JSON line when the build succeeds, then the report
+without the detail. A failed build or decoder run raises RuntimeError with the last 3,000 or
+1,500 characters of its stderr.
+
+Used by:
+No record under docs/ or examples/ cites this script.
 """
 import argparse, json, re, shutil, subprocess, sys, tempfile
 from collections import Counter

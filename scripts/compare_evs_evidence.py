@@ -1,4 +1,60 @@
-"""Compare a saved --field-checks projection with reference words or individually labelled bits."""
+"""Compare a saved --field-checks projection with reference words or individually labelled bits.
+
+The projection is the JSON that project_evs_group.py --field-checks prints for one group. It
+has the directly observed octets of each of the group's 60 slots and the field checks on each
+slot. The output calls these checks predicates. The script compares the projection with one of
+two references.
+
+With --start, the reference is a G.192 or mono EVS storage file, optionally gzipped. The four
+--start values give the counter, phase, cycle and position of the file's first slot. The script
+uses them to find the 60 words of the projection's group. Each slot gets one outcome.
+direct_agreement and direct_disagreement mean that at least one observed octet was compared
+with the reference word. reference_only means the slot has no observed octet. reference_erasure
+means the reference word is erased. outside_extent means the file does not cover the slot.
+Direct agreement measures the supplied octets at the stated coordinates and nothing more.
+
+Each check then gets one outcome. A check is quarantined when its target slot or any of its
+input slots has a direct disagreement. A check on a slot without direct agreement takes the
+slot's outcome. A check with an empty allowed set is a contradiction. A check that excludes no
+value is unrestricted. Every other check is a match when the reference value is in its allowed
+set and a mismatch when it is not. A match supports only what the reference's own source
+supports. Independent broadcast accuracy requires separate source provenance.
+
+With --bit-labels, the reference is a CSV with the columns counter, phase, cycle, position,
+first_bit and bits. Each row labels MSB-first bits of one word at absolute frame coordinates.
+first_bit is a zero-based offset in the 264-bit word and bits is a binary string. The
+comparison is done by compare_bit_labels in evs_bit_labels.py.
+
+Inputs:
+projection is the saved JSON from project_evs_group.py --field-checks. Its format must be
+kcbs-evs-projection-v1 or kcbs-evs-packet-projection-v1, with a uint32 counter.
+reference is an EVS export (with --start) or a CSV of individually labelled bits (with
+--bit-labels).
+--start COUNTER PHASE CYCLE POSITION gives the first slot of the G.192 or mono EVS storage
+file. Phase is 0 to 2, cycle 0 to 4 and position 1 to 4.
+--bit-labels reads absolute frame coordinates and MSB-first bit observations from the CSV.
+Exactly one of --start and --bit-labels is required.
+With --start the script hashes the reference after reading its words. It stops if the file's
+device, inode, size or times changed in between.
+
+Outputs:
+The script prints one JSON object to standard output and writes no file.
+With --start the format is kcbs-evs-reference-evidence-v1. The object has the counter, the
+SHA-256 of the projection and of the reference, the --start values, totals, totals for each
+position 1 to 4, check outcomes counted by check name, one record per slot with its checks,
+and a scope note.
+With --bit-labels the format is kcbs-evs-bit-label-comparison-v1.
+On a read or format error the script prints the message to standard error and exits with
+status 2.
+
+Used by:
+examples/nov28/bit-evidence/README.md, section "Comparing a text-supported handoff" (--start)
+and section "Comparing individual bits at counter 43877110" (--bit-labels).
+examples/nov28/member-3205-20min/README.md, section "Checking the contributor's November 28
+handoff" (--bit-labels).
+Tests: scripts/test_compare_evs_evidence.py and scripts/test_evs_bit_labels.py, which runs the
+command line with --bit-labels and with --start.
+"""
 import argparse
 from hashlib import sha256
 import json

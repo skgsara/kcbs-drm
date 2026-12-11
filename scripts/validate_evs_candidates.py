@@ -18,8 +18,54 @@ Streams:
   broadcast  a November 26 3205 kHz run rebuilt from a contrib dump: role 0 and role-1
              j=0..4 unmasked with CRC-supported text keys, roles 2-3 still masked, so it
              holds ACELP/TCX/HQ frames plus BER-triggered concealment; unkeyed groups
-             are left fully masked and missing groups erased.
-Writes <out>/validation.json (inputs with SHA-256, parameters, results).
+             are left fully masked and missing groups erased.  The run is the longest
+             stretch of consecutive keyed groups in the dump, plus 10 groups on each side.
+
+Exactness runs at 16, 32 and 48 kHz with FEED calls of 1 to 199 frames.  Snapshot trials
+alternate between the programme and broadcast streams.  Each stream alternates between
+16 and 32 kHz.  The windows are 15 to 60 frames long.  The benchmark runs at
+16 and 32 kHz with 4 and 1 worker jobs, varies role-1 byte j=5, and erases roles 2-3 or no
+role.  The baseline times 32 candidates at 16 kHz and extrapolates to 256.  The script reads
+/proc/cpuinfo for the machine record and the benchmark reads EVAL CPU time from /proc, so
+the script needs Linux.
+
+Inputs:
+  --out DIR        output directory, relative to the repository root
+                   (default work/evs_candidate/validation)
+  --seed N         random seed (default 20261128)
+  --trials N       snapshot-equivalence trials (default 24)
+  --candidates N   candidates per trial (default 6)
+  --repeats N      benchmark repeats per setting (default 5)
+  --skip NAME ...  skip any of exactness, snapshots, benchmark
+  Files read:
+    examples/nov27/programme.192.gz
+    the contrib dump and its key file (the DUMP and KEYS constants in this script)
+    work/evs_candidate/evs_candidate_decoder (the candidate decoder) and its build.json,
+    if present
+    work/evs_gcc_independent/EVS_dec (the reference decoder)
+  The script runs salvage_msc_packets with --transport-only into <out>/salvage_0500 when
+  <out>/salvage_0500/groups.npz is missing.  It stops with status 1 if either decoder
+  binary is missing and names build_evs_candidate_decoder.py / build_evs_gcc_independent.py.
+
+Outputs:
+  <out>/validation.json  inputs and binaries with SHA-256, the build.json SHA-256, machine,
+                         parameters (seed and stream sizes), results of each check, and
+                         run time in seconds
+  <out>/salvage_0500/    salvage output for the contrib dump (groups.npz), reused by
+                         later runs
+  Standard output has one line per exactness run, snapshot trial and benchmark
+  setting, and one baseline line when the benchmark runs.  Each is the word exactness,
+  snapshot, benchmark or baseline followed by a JSON object.  A final JSON line has the
+  validation.json path and all_identical for exactness and snapshots, when they ran.  The
+  exit status is 1 when all_identical is false for exactness or snapshots.  A snapshot
+  all_identical covers the PCM, history, diagnostics and status of every candidate.  It
+  does not include base_unchanged, which each snapshot line and validation.json record
+  separately, so a changed base state does not change the exit status.
+
+Used by:
+  No record under docs/ or examples/ cites this script.
+  scripts/build_evs_candidate_decoder.py names it in its docstring as the check that the
+  candidate decoder gives byte-identical PCM.
 """
 import argparse
 import gzip

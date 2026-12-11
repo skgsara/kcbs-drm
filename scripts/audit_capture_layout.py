@@ -1,4 +1,40 @@
-"""Report phase/trailer structure and gap-aware mode edges in complete CRC-good groups."""
+"""Report phase/trailer structure and gap-aware mode edges in complete CRC-good groups.
+
+A group is three 716-byte data units, phases 0, 1 and 2, with 60 slots of 20 ms (1.2 seconds).
+The script counts how many groups follow the expected layout. In phase 0, bytes 664 to 667 hold
+the counter (big-endian). The high nibble of byte 1 is the phase. Bytes 662 to 663 of phases 0
+and 2, bytes 662 to 664 of phase 1 and byte 697 of phase 2 are zero. The 96-byte trailer is
+phase 0 bytes 668 to 697, phase 1 bytes 665 to 697 and phase 2 bytes 664 to 696. The script
+counts distinct trailers and the fraction of trailer bits that are 1.
+
+Mode edges come from the mode byte of each slot, at the 20 positions per data unit in
+render_continuous.MODE_POSITIONS. The groups are split into runs of consecutive counters, so an
+edge never bridges a missing group. An edge is reported where a run of the from-mode lasting at
+least the minimum lead is followed by the to-mode. Frame markers and trailer statistics do not
+identify audio or a cipher.
+
+Inputs:
+groups: .npz archive with counters (increasing and unique) and du with shape (N, 3, 716) and
+dtype uint8.
+--from-mode (default 0xfe): mode byte before the edge.
+--to-mode (default 0xf8): mode byte after the edge.
+Both mode options take decimal or prefixed integers such as 0xf8.
+--min-lead-seconds (default 5): shortest from-mode run before an edge, rounded up to whole 20 ms
+slots. Mode values must be bytes and the lead must be finite and positive, otherwise argparse
+exits with status 2. Other input errors raise ValueError.
+
+Outputs:
+The script writes no file. It prints JSON with first_counter, last_counter, groups,
+counter_fields_matching, phase_layout_matching, zero_layout_matching, distinct_trailers,
+trailer_one_fraction, mode_transition, edges and a note. Each edge has counter, phase, slot
+(0 to 19), relative_seconds from the first counter and lead_seconds.
+
+Used by:
+README.md, section "Render the contributed November recording":
+python scripts/audit_capture_layout.py work/mycapture/salvage/groups.npz.
+examples/nov28/group-boundary/trailer/README.md links it as "Earlier layout audit".
+Tests: scripts/test_capture_layout.py checks inspect, including an edge next to a missing group.
+"""
 import argparse
 import json
 from pathlib import Path

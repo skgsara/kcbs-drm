@@ -1,4 +1,51 @@
-"""Look for a repeated, shared amplitude pulse in two overlapping RF IQ recordings."""
+"""Look for a repeated, shared amplitude pulse in two overlapping RF IQ recordings.
+
+This is an RF power test, not a test of the programme audio envelope. The script reads each
+recording from its own skip time in 20 ms blocks. For each block it applies a Hann window and an
+FFT and averages the power in two bands of absolute frequency: in-band, 300 to 4100 Hz, and outer,
+5000 to 5700 Hz. The levels are in dB. Both level series are cut to their common length.
+
+The common interval is split into early and late halves, and each half is linearly detrended. For
+each recording and band, a Welch spectrum of the level series gives up to 8 of the strongest local
+peaks between 0.2 and 12 Hz, as (Hz, power over the median power in that range). The in-band
+series of the two recordings are cross-correlated at lags up to 2 seconds (100 blocks). So are the
+in-band minus outer power ratios. The lag with the largest absolute correlation is reported.
+
+The localized test splits the common in-band series into non-overlapping 40-second windows. In
+each window it keeps periodogram peaks between 0.2 and 10 Hz that are at least 10 times a 31-bin
+median floor. A peak is shared when the other recording has a peak within one bin (0.025 Hz). A
+pulse candidate is a shared peak with a shared peak within one bin in the next window too. An
+isolated peak in one window does not count.
+
+Inputs:
+first, second: 16-bit stereo IQ WAV files. The rate must be at least 12 kHz and a multiple of
+50 Hz, so that each 20 ms block holds whole samples.
+--first-skip, --second-skip (required): seconds to skip at the start of each file.
+--seconds (default 500): longest interval to read, in seconds. It must be at least 60, and
+each file must hold at least 60 seconds after its skip.
+All times must be finite and nonnegative.
+--out (required): path of the JSON report. The file must not exist yet.
+
+Outputs:
+The --out JSON has seconds (the common length), results.early and results.late, localized_inband
+and a note. Each half has first_inband, second_inband, first_outer and second_outer peak lists,
+inband_correlation and power_ratio_correlation (lag in seconds and correlation).
+localized_inband has window_seconds, windows, shared_peaks_hz per window and
+adjacent_window_matches (start_seconds and hz of each pulse candidate).
+The script prints the pulse candidates, then for each half the first 4 in-band peaks of each
+recording and both cross-correlations. A negative or non-finite time ends it with argparse's exit
+status 2. A WAV file with the wrong channel count, sample width or rate raises ValueError. So do a
+--seconds value below 60 and a file with less than 60 seconds after its skip. A file that is not a
+PCM WAV raises wave.Error. A file shorter than 8 bytes, or one whose fmt chunk is cut short,
+raises EOFError instead.
+
+Used by:
+README.md, section "Render the contributed November recording", points to this script for a
+pre-programme RF pulse check. In one June pair on 3205 and 6140 kHz no shared pulse persisted
+across adjacent 40-second windows of the common interval. A planted 0.8 Hz modulation passed the
+same check.
+Tests: scripts/test_capture_layout.py checks localized_pulses.
+"""
 import argparse
 import json
 from pathlib import Path

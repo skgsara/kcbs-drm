@@ -1,4 +1,57 @@
-"""Locate supplied EVS words using the mode and 21 directly transmitted payload octets."""
+"""Locate supplied EVS words using the mode and 21 directly transmitted payload octets.
+
+The projection of a slot is 22 octets: the mode octet and the payload octets at offsets not
+divisible by 3 (PROJECTED_OCTETS in check_evs_origin.py). The 11 masked payload octets at
+offsets 0, 3, ..., 30 are not compared.
+The script indexes every slot of every complete data unit by this projection, with its
+coordinate (counter, phase, cycle, position). Positions run from 1 to 4, and position is
+role + 1. A lookup returns every coordinate with the same projection. One coordinate gives the
+outcome unique, several give ambiguous and none gives unmatched.
+
+With --extra-packets the index also covers each data unit in PACKETS whose counter and phase
+DATA_UNITS lacks. These are usually incomplete units. A slot of such a unit is indexed when every
+packet that carries its 22 octets has a receipt flag. When DATA_UNITS has a data unit for the
+same counter and phase, each received packet must equal the matching bytes of that unit. A
+difference is an error. A unit that matches adds no slots.
+
+Inputs:
+DATA_UNITS is the CRC-checked complete data_units.npz to search.
+--extra-packets PACKETS is a packets.npz with packet receipt flags. Its tick is counter * 3 +
+phase. It is optional.
+Exactly one of --export and --peer-dus is required.
+--export FILE is a G.192 or EVS storage file of words, optionally gzipped. Each word or erasure
+in it is one input slot.
+--peer-dus PEER is another receiver's data_units.npz. Each of its slots is looked up and scored
+against its known coordinate.
+
+Outputs:
+With --export the script prints one JSON line per input slot with input_slot (zero-based),
+outcome (unique, ambiguous, unmatched or erasure) and candidates, a list of [counter, phase,
+cycle, position]. A final JSON line gives complete (true), input_slots and the counts per
+outcome after the whole input has been read.
+With --peer-dus the script prints one JSON object with indexed_slots, distinct_projections and
+by_true_coordinate. indexed_slots counts the distinct coordinates in the index and
+distinct_projections counts the distinct projections. by_true_coordinate splits the peer slots
+by whether their true coordinate is in the index (present or absent). It counts unique_correct,
+unique_wrong, ambiguous_includes_true, ambiguous_excludes_true and unmatched.
+The script writes no file. On an OSError, a ValueError or a bad zip file it prints the error to
+stderr and exits with status 1. An argument error, such as giving both or neither of --export and
+--peer-dus, exits with status 2. Otherwise it exits with status 0.
+
+Used by:
+examples/nov28/member-3205-20min/README.md, section "Locating an EVS export without a frame
+list", runs it with --peer-dus, with --extra-packets and --peer-dus, and with --extra-packets
+and --export.
+examples/receiver-control/agreed-bytes/README.md, section "Four-position result", links it as
+the lookup code for the 60 target slots.
+examples/nov28/member-3205-20min/check_member_handoff.py imports build_index.
+These files import unit_locations: examples/nov28/group-boundary/row-continuity/paired_loss.py,
+examples/nov28/koryofront-review/music_overlap.py, examples/nov28/same-6140-1232/check.py,
+examples/nov28/yokohama-1300/compare_peer.py and
+examples/receiver-control/repeated-programme/role_comparison.py.
+music_overlap.py also imports PROJECTED_OCTETS from this module.
+Tests: scripts/test_locate_evs_slots.py
+"""
 import argparse
 from collections import Counter, defaultdict
 import json

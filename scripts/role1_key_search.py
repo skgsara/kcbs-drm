@@ -1,18 +1,74 @@
-"""Can role 1's six unknown key bytes be recovered exactly?
+"""Test on genuine encoded speech whether role 1's six unknown key bytes can be recovered exactly.
 
-Within a 1.2 s group one key is reused by all 15 role-1 frames, so a candidate byte
-is scored on 15 frames at once. Two signals are used:
-  flags      - decoder BFI/BER on role-1 frames (syntax validity)
-  roughness  - log-mel frame-to-frame change around role-1 frames (continuity with
-               the exact role-0 neighbours)
+Within a 1.2 s group one key is reused by all 15 role-1 frames, so a candidate byte is scored on
+15 frames at once. Two signals are used. The first is flags: the decoder's BFI and BER flags on
+the role-1 frames, a test of syntax validity. The second is roughness: the log-mel change from
+frame to frame around the role-1 frames, a test of continuity with the exact role-0 neighbours.
 
---pilot measures IDENTIFIABILITY on genuine encoded speech, where the true bytes are
-known: every other unknown byte is set to its true value and all 256 values of one
-position are ranked. A true value ranked 1 means that position is identifiable; a
-poor rank means this oracle cannot recover it and no search over it is justified.
+--pilot measures identifiability on genuine encoded speech, where the true bytes are known.
+Every other unknown byte is set to its true value, and all 256 values of one position are
+ranked. A true value ranked 1 means that position is identifiable. A poor rank means this oracle
+cannot recover it, and no search over it is justified.
 
-The pilot plants a shared XOR byte across 15 independently varying encoded
-frames. Each candidate starts a fresh decoder at the same group boundary.
+The pilot plants a shared XOR byte across 15 independently varying encoded frames. Each
+candidate starts a fresh decoder at the same group boundary.
+
+The six unknown positions are frame bytes 16, 19, 22, 25, 28 and 31. Byte 0 is the mode byte.
+Excerpt i starts at --offset + 90 * i seconds. ffmpeg cuts 1.6 s of the first audio stream at
+16 kHz mono, and work/evs_gcc_independent/EVS_cod encodes it at 13.2 kbps (-max_band SWB 13200
+16). The first 60 frames are one group. Role-0 and role-1 frames are supplied, and role-2 and
+role-3 frames are erased, as in the real case. For each position the planted mask is a random
+byte. The 256 candidates are the 15 role-1 ciphertext bytes XORed with each byte value
+(mask_trials). Each candidate goes into the role-1 frames, and the group is decoded in its own
+EVS_dec_traced process at 16 kHz. A candidate's flag count is the number of role-1 frames with a
+nonzero bfi or BER_detect. Roughness uses a 20-band log-mel spectrum (100 to 7,800 Hz, 512-point
+FFT, Hann window on each 20 ms frame). It is the mean absolute change across the boundaries
+before and after each role-1 frame, summed and divided by the number of role-1 frames.
+Candidates are ranked by flag count, then by roughness. The rank of the true value is 1 plus the
+number of candidates that are strictly better.
+
+If work/evs_gcc_independent/EVS_dec_traced does not exist, the script builds it. It copies
+lib_dec/decoder.c from work/ref/evs/src/c-code and adds one line before the comment "convert
+'float' output data to 'short'". That line prints TRACE, the frame number, bfi and BER_detect to
+stderr. gcc compiles the copy with every other .c file in lib_com and lib_dec, with -O1
+-std=gnu99 -fno-strict-aliasing and -lm, with a 1,800 s timeout. The tools run directly on POSIX
+and through wsl -d Ubuntu on Windows (build_evs_gcc_independent.linux_command).
+
+Inputs:
+--out DIR is required. It is resolved against the repository root and must not exist yet.
+--pilot runs the pilot. It is the only mode.
+--groups N is the number of excerpts. The default is 2, and it must be at least 1.
+--reference FILE is a local audio file. The default is
+work/live/session_20261125T054037Z/ref_20261125T054037Z.ts under the repository root. A
+relative path given here is read from the current directory.
+--offset S is the start of the first excerpt in seconds. The default is 150, and it must not be
+negative.
+--seed N seeds the random mask values. The default is 6140.
+The script also reads the EVS source in work/ref/evs/src/c-code when it builds the traced
+decoder. It needs NumPy and ffmpeg.
+
+Outputs:
+The script creates DIR and a temporary pilot_* directory inside it for the .raw and .192 files.
+That directory is deleted at the end. A build writes work/evs_gcc_independent/EVS_dec_traced and
+work/evs_gcc_independent/traced_build/ (decoder_traced.c and traced.rsp). The script prints one
+JSON line per excerpt and position: reference, offset_seconds, byte_position, true_value,
+true_rank, tied_candidates, true_flagged, candidates_with_zero_flags, best_rival_value,
+true_roughness and best_roughness. It then writes DIR/pilot.json with a summary and these rows,
+writes DIR/calls.json with the build and encode steps and their return codes, and prints the
+summary. The summary has seed, independent_decoder_processes (256 per row), tested, exact_rank1
+(rank 1 with no tie), median_rank, mean_zero_flag_candidates, the ranks per position and a note.
+Without --pilot the script creates DIR, then exits with status 1 and the message "run --pilot
+first: a search is only justified if bytes are identifiable". A bad --groups, --offset or
+--reference exits with status 2. A failed build, encode or decode raises RuntimeError with the
+end of its stderr. An excerpt with fewer than 60 frames raises ValueError.
+
+Used by:
+README.md, section "Audio evidence and limitations", cites the corrected --pilot. On a synthetic
+encode of one 1.2 s excerpt, the true mask ranked first at four of six positions, and seventh
+and 104th at the other two. Every candidate passed the decoder's flag checks.
+scripts/role1_smooth_fill.py, scripts/render_window_best.py and scripts/kcbs_decode_audio.py
+import this module.
+Tests: scripts/test_role1_key_search.py (mask_trials).
 """
 import argparse
 import json

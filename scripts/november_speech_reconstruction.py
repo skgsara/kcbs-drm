@@ -5,6 +5,57 @@ actual encoded reference controls with the same 75% loss pattern and STOI/eSTOI.
 A method must beat native PLC on BOTH selection controls and a third held-out
 control before a target WAV is retained.
 Target audio remains unverified: original role-1/2/3 frames are not recovered.
+
+Loss pattern and methods. Slots are 20 ms. Only the role-0 slot of each four-slot cycle
+(slots 0, 4, 8, ...) has a packet. native_plc writes the other three slots as erasures, so
+the decoder conceals them. previous_packet fills every slot with the role-0 packet of its
+own cycle. nearest_packet fills slot 1 of a cycle from the role-0 packet before it, and
+slots 2 and 3 from the next role-0 packet, up to the last one. Decoding uses the reference
+EVS decoder at 32 kHz output.
+
+Controls. FFmpeg cuts 12 s from the reference recording at 300, 780 and 500 s and
+resamples each cut to 32 kHz mono. The reference EVS encoder codes each cut at 13.2 kbps with
+-max_band SWB, which gives 600 packets of 264 bits. The truth is the decode of all 600
+packets. The cuts at 300 s and 780 s are the selection controls. The cut at 500 s is the
+held-out control. STOI and eSTOI (pystoi) skip the first 0.24 s and the last 0.12 s and
+fit no lag or gain. A method passes a control when its eSTOI is at least the native_plc
+eSTOI plus 0.01, its STOI is at least the native_plc STOI, and at most 0.001 of its
+samples reach full scale (absolute value 32767 or more).
+
+Targets. The November 25 counter ranges 43709920-43709921 and 43709964-43709966 are
+decoded with each method that passed all three controls. Every group in them must have
+CRC-supported ks[0..10]. Each group gives 15 role-0 packets: for data unit phases 0, 1, 2
+and cycles 0 to 4, the 32 bytes from offset 7+131*cycle with keyed bytes 0, 3, ..., 30
+XORed with ks[0..10], and the mode byte at offset 2+cycle. A target decode with more than
+0.001 of its samples at full scale is rejected as target_clipping and is not written.
+
+Inputs:
+--out DIR (required): output directory. A relative path is taken from the repository
+root. It must not exist yet; the script creates it and any missing parents.
+work/live/session_20261125T054037Z/ref_20261125T054037Z.ts is the reference recording.
+FFmpeg reads its first audio stream for the three controls.
+work/nov25_decode_salvaged/groups.npz has counters and du (data units) of the targets.
+work/nov25_repeated_text/keys.npz has counters, ks and crc_supported of the targets.
+work/ref/evs/build/EVS_cod.exe and EVS_dec.exe are the reference EVS encoder and decoder.
+Each call has a 90 s timeout, and a call that fails raises RuntimeError.
+All paths above are relative to the repository root. FFmpeg must be on the PATH.
+
+Outputs:
+DIR/UNVERIFIED_RECONSTRUCTION_<method>_<start>-<end>.wav is written for each target range
+and passing method that is not rejected. Each is mono 16-bit PCM at 32 kHz.
+DIR/report.json has controls (stoi, estoi and clipped_fraction per method and offset),
+selection_offsets [300, 780], holdout_offset 500, selected_before_holdout,
+passed_methods, target_outputs (file and seconds, or the rejection) and a note. The note
+says that the scores apply only to the known control audio, that no new keys are
+recovered, and that target intelligibility and broadcast correspondence are unverified.
+DIR/calls.json has every FFmpeg, encoder and decoder command with its return code and
+the last 1600 characters of its stderr.
+The script prints one JSON line per control and then the report. A temporary directory
+inside DIR holds the streams and is removed at the end.
+
+Used by:
+No record under docs/ or examples/ cites this script.
+Tests: scripts/test_speech_reconstruction.py checks write_stream for the three methods.
 """
 import argparse
 import json

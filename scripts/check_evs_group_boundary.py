@@ -1,4 +1,47 @@
-"""Check the directly carried HQ predecessor flag at adjacent EVS group boundaries."""
+"""Check the directly carried HQ predecessor flag at adjacent EVS group boundaries.
+
+For each counter c the left endpoint is P4 slot 59 of counter c - 1 (phase 2, cycle 4, position
+4). The right endpoint is P1 slot 0 of counter c (phase 0, cycle 0, position 1). The script reads
+only the two endpoint mode octets. A counter above 0 is eligible when both mode octets are
+available, evs_core_history.previous_core gives a core for the left mode, and the right mode's
+word bits [0,6) signal HQ: bits [0,5) equal 29, 30 or 31 and bit 5 is 0. The script then
+predicts word bit 6 of the right mode. The prediction is 1 when evs_core_history.previous_core
+gives ACELP for the left mode and 0 otherwise. Selection withholds current bits 6 and 7.
+selection_sha256 is the SHA-256 of the compact JSON list of [counter, prediction] pairs. It is
+computed before any observed bit 6 is read.
+
+Other counters abstain with one of these reasons: counter_zero_has_no_predecessor,
+current_mode_unavailable, previous_mode_unavailable, previous_signalling_index_outside_scope or
+current_mode_is_not_hq. The report's basis text states the assumptions. They are stock 13.2 kb/s
+HQ coding with continuous encoder history across adjacent groups, and receipts for both mode
+octets in the supplied archive. Physical source continuity depends on the archive provenance.
+
+Inputs:
+DATA_UNITS is a CRC-checked data_units.npz.
+--packets PACKETS is a packets.npz with packet-level CRC receipt flags. A mode octet counts only
+when its packet has a receipt flag, so gaps stay erasures.
+Exactly one of DATA_UNITS and --packets is required.
+--counter N checks only this right-hand counter. It must be an unsigned 32-bit integer. Without
+it the script checks every counter in the input.
+
+Outputs:
+The script prints one JSON object and writes no file. The object has format
+kcbs-evs-hq-group-boundary-v1, input_sha256, input_kind (complete_data_units or
+packet_receipts), coordinates, target_word_bit (6), selection_sha256, targets, eligible, counts
+of match, mismatch and abstain, abstention_reasons, rows and basis. Each row has counter, left,
+right, previous_mode_top_five, current_mode_top_six, predicted, reason, allowed_values,
+rejected_values, observed and outcome. On an OSError, ValueError, EOFError or a bad zip file the
+script prints the program name and the error to stderr and exits with status 2.
+
+Used by:
+examples/nov28/group-boundary/README.md, section "A transmitted flag at the group boundary",
+links it as the checker for the 285 eligible HQ starts in the member recording. Its section "A
+separate prospective 90-second capture" runs it with --packets.
+examples/nov28/group-boundary/paired-hq.json, in replay.shell, runs it on
+examples/nov28/member-3205-20min/member-dus.npz and imports ENDPOINTS and predict.
+examples/receiver-control/known-field-checks/native_boundary.py imports ENDPOINTS and predict.
+Tests: scripts/test_check_evs_group_boundary.py
+"""
 import argparse
 from collections import Counter
 from hashlib import sha256

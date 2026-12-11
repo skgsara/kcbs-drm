@@ -9,9 +9,12 @@ Nothing in the broadcast is decoded with a key from a receiver: the whole chain 
 words (one slot in four) come out exact wherever a group's text tail is recovered; the other 27 masked bytes
 per group are the research frontier. This file is the top-level plan. Depth is in two companion documents:
 
-- [Next-session brief: readability pass, 2026-12-11](next-session-readability-2026-12-11.md) — **start here**: the
-  prompt for the next session (a readability pass over the docs and code), the road map after it (the D1b (i)
-  amendments, D4, then Upstream Preparation), the standing constraints and how to consult Mythos.
+- [Next-session brief: upstream preparation, spec side, 2026-12-11](next-session-upstream-prep-2026-12-11.md) —
+  **start here**: the prompt for the next session (the onair desk study and the interface specification, spec side of
+  the two-person clean room), the road map (Upstream Preparation, then the D1b (i) amendments and D4 when the owner
+  asks), the standing constraints and how to consult Mythos.
+- [Next-session brief: readability pass, 2026-12-11](next-session-readability-2026-12-11.md) — superseded; the brief
+  for the readability pass, whose record is [readability-review-2026-12-11.md](readability-review-2026-12-11.md).
 - [Draft upstream work plan, 2026-12-11](upstream-prep-plan-draft-2026-12-11.md) — not reviewed, not decided; the
   upstream session reviews it first.
 - [Next-session brief, 2026-12-11](next-session-2026-12-11.md) — superseded; the brief for the session that wrote
@@ -55,7 +58,18 @@ whole pre-fixed capture blocks that were analysed only after the analysis pieces
 | Stage 3: registered listening session (owner) | **done (`status: VALID`)** (`e937902`, `dfc628b` in `examples/dec05/m1-capture/results/listen/`): `G1`–`G3` passed (`0` voids); `20/20` excerpts (`6/6` programmes) PASS E-half (`0` alt preferences); `CONDITION2_LISTEN = NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20)` (`C_TESTED=0`); single informed listener; 63 s inter-sitting gap preserved verbatim in `answers-m1.csv` |
 | M1 Registered Report | **written; owner decisions taken 2026-12-11** ([report](M1-registered-report-2026-12-11.md), [decisions](owner-decisions-2026-12-11.md)). **M1 is recorded as not met on this capture**: conditions 1, 3, 5 and 6 met (6 on the owner's sign-off of the label; its revised wording confirmed 2026-12-11), 4 met vacuously (committer off), condition 2 `NOT_MEASURED` (estimator-alone half PASS, single listener aware of the hypotheses; conceal-only half not tested, because no listened programme had 3 excerpts with at least 12 role-1 fill slots). An independent verifier accepted revision 3 on 2026-12-11 |
 
-Decided by the owner on 2026-12-11 (report section 10): M1 not met on this capture (D1a); the music path goes on through a prospective amendment that turns role-1 fill and solved role-2/3 slots off inside music, plus the listening-rule amendment it needs, both frozen before a fresh registered capture (D1b (i)); meanwhile the codec-free and key-free upstream preparation goes ahead (D1b (iii), D7), after a readability pass over the docs and code that the owner put first on 2026-12-11 ([brief](next-session-readability-2026-12-11.md)); the role-1 fill row stays unchanged for this registration, and role-1 fill is never called "supported" (D2, RR1); the VALID session stands with the sitting gap recorded (D3); the honest label is signed off, its revised wording confirmed (D5); shared-core licence GPL-2.0-or-later with MIT at the EVS wrapper and KCBX (D6); no maintainer contact before `libkcbs-core` and `kcbsd` are tested, then each contact approved one by one (D8). Still open: whether the two open block-3 cells (and `work/m1-out/`) still exist on the recording machine (D4), and, later, the text of the two D1b (i) amendments and any new capture blocks, each approved separately.
+Decided by the owner on 2026-12-11 (report section 10): M1 not met on this capture (D1a); the music path goes on
+through a prospective amendment that turns role-1 fill and solved role-2/3 slots off inside music, plus the
+listening-rule amendment it needs, both frozen before a fresh registered capture (D1b (i)); meanwhile the codec-free
+and key-free upstream preparation goes ahead (D1b (iii), D7), after a readability pass over the docs and code that the
+owner put first on 2026-12-11 (done the same day: [record](readability-review-2026-12-11.md); the next session starts
+the upstream work: [brief](next-session-upstream-prep-2026-12-11.md)); the role-1 fill row stays unchanged for this
+registration, and role-1 fill is never called "supported" (D2, RR1); the VALID session stands with the sitting gap
+recorded (D3); the honest label is signed off, its revised wording confirmed (D5); shared-core licence
+GPL-2.0-or-later with MIT at the EVS wrapper and KCBX (D6); no maintainer contact before `libkcbs-core` and `kcbsd`
+are tested, then each contact approved one by one (D8). Still open: whether the two open block-3 cells (and
+`work/m1-out/`) still exist on the recording machine (D4), and, later, the text of the two D1b (i) amendments and any
+new capture blocks, each approved separately.
 
 ## Quality bars, per content class
 
@@ -82,7 +96,7 @@ better, 1.0 = clean) is the speech scale.
 > `examples/dec05/m1-capture/results/`. The [M1 Registered Report](M1-registered-report-2026-12-11.md) records **M1 as
 > not met on this capture** (owner decision D1a, 2026-12-11): condition 2's conceal-only half was not measured. The
 > music path waits for a fresh registration under a prospective amendment; the codec-free and key-free upstream work
-> goes ahead after a readability pass ([status above](#m1-status-and-the-way-to-the-report-2026-12-11)).
+> goes ahead now that the readability pass is done ([status above](#m1-status-and-the-way-to-the-report-2026-12-11)).
 
 | class | share of frames | bar | where it stands today |
 |---|---|---|---|

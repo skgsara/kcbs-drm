@@ -1,4 +1,46 @@
-"""Compare explicitly supplied bit labels to the direct observations and published field predicates."""
+"""Compare explicitly supplied bit labels to the direct observations and published field predicates.
+
+This module has no command line. scripts/compare_evs_evidence.py imports compare_bit_labels()
+and calls it when it runs with --bit-labels.
+
+compare_bit_labels(projection_path, labels_path) evaluates only the supplied observations. It
+constructs no absent bit and no reference word. It uses only the CSV rows for the projection's
+counter. Each labelled bit is compared with the directly received value of that word bit, when
+the projection has one. Each slot gets one coordinate_agreement status: no_labels,
+coordinates_only, direct_agreement, direct_disagreement or conflicting_labels. A slot with
+direct_disagreement or conflicting_labels quarantines every predicate event that depends on it.
+For each predicate event the result gives the label coverage of the field (none, partial or
+complete), the labelled field value and its membership in the allowed set, and the outcome of
+each fixed bit. The scope field of the result states the limits of these counts.
+
+Inputs:
+projection_path is the saved JSON from project_evs_group.py --field-checks. A duplicate JSON
+field name is an error. The projection counter must be an unsigned 32-bit integer.
+labels_path is a UTF-8 CSV file. A byte-order mark is allowed. Its column names must be distinct
+and nonblank, and must include counter, phase, cycle, position, first_bit and bits. The first
+five of these hold decimal integers. counter is 0 to 0xffffffff, phase is 0 to 2, cycle is 0
+to 4 and position is 1 to 4. first_bit is zero-based from the mode MSB. bits is a nonempty
+binary string, MSB first, that must end within word bits [0,264).
+An optional witness column attributes a row. Selected rows without a witness count as
+unattributed. Rows for other counters are checked and counted but not compared. A row maps to
+slot phase * 20 + cycle * 4 + position - 1. A bad row raises ValueError with its CSV line number.
+
+Outputs:
+The function returns a dict and writes no file. Its format is kcbs-evs-bit-label-comparison-v1.
+It holds the counter, the SHA-256 of both input files, a ledger (rows read, rows selected,
+unattributed selected rows and witness IDs), total and by_position counts, one entry per slot,
+the receiver's word erasures, new_receiver_words (always 0) and the scope text.
+compare_evs_evidence.py prints this dict as JSON.
+
+Used by:
+scripts/compare_evs_evidence.py imports compare_bit_labels and calls it when run with --bit-labels.
+The two READMEs below do not name this file. They reach it through compare_evs_evidence.py.
+examples/nov28/bit-evidence/README.md, section "Comparing individual bits at counter 43877110",
+runs compare_evs_evidence.py --bit-labels with 43877110-labels.csv.
+examples/nov28/member-3205-20min/README.md, section "Checking the contributor's November 28
+handoff", runs compare_evs_evidence.py --bit-labels with candidate-43907925-early-fields.csv.
+Tests: scripts/test_evs_bit_labels.py
+"""
 import csv
 from collections import Counter, defaultdict
 from hashlib import sha256

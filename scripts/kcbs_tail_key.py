@@ -1,19 +1,53 @@
-"""kcbs_tail_key.py -- recover part of the KCBS-2 audio keystream from the side channel's text message
-and decrypt the keyed bytes it covers (2026-11-24, see KCBS_ALL_FINDINGS.md section 52).
+"""Recover ks[0..15] from the side channel's text message and decrypt the keyed bytes it covers.
+
+ks[0..15] is part of the KCBS-2 audio keystream. Dated 2026-11-24; see KCBS_ALL_FINDINGS.md
+section 52 (that file is not tracked in this repository).
 
 Model (from the side-channel and cross-day analyses):
   - A 1.2 s group = 3 super-frames (du[1] phase 0,1,2) = 60 packets of 32 bytes.
-  - Packet bytes 3j (j = 0..10) are XORed with keystream byte ks[11*r + j], r = packet index mod 4;
-    ks is fixed for the whole group.
+  - Packet bytes 3j (j = 0..10) are XORed with keystream byte ks[11*r + j], r = packet index
+    mod 4; ks is fixed for the whole group.
   - The 16-byte tail du[698:714] of each super-frame = ks[0..15] XOR text-stream plaintext.
-  - March 2026-03-17: phase-0 tail plaintext is 16 x 0xFF; phases 1-2 carry the DRM-style segment
-    68 f0 "TextMessage is sending..." + CRC-16-CCITT (init/xorout 0xFFFF) 9d ce + 00 00 00.
-So ks[0..15] = tail(phase 0) XOR 0xFF, covering role 0 (all 11 keyed bytes) and role 1 (bytes 0..12).
+  - March 2026-03-17: phase-0 tail plaintext is 16 x 0xFF; phases 1-2 carry the DRM-style
+    segment 68 f0 "TextMessage is sending..." + CRC-16-CCITT (init/xorout 0xFFFF) 9d ce +
+    00 00 00.
+So ks[0..15] = tail(phase 0) XOR 0xFF, covering role 0 (all 11 keyed bytes) and role 1
+(bytes 0..12, that is packet bytes 0, 3, 6, 9 and 12 with ks[11..15]).
 
 Usage: python scripts/kcbs_tail_key.py <msc dump .bin> [out.npz]
-Prints a validation: equality of decrypted bytes between packets in DIFFERENT groups (same role),
-before vs after decryption, on the same pairs. Correct keys raise cross-group agreement to the
-within-group level; wrong keys leave it at chance (~0.4%).
+Prints a validation: equality of decrypted bytes between packets in DIFFERENT groups (same
+role), before vs after decryption, on the same pairs. Correct keys raise cross-group
+agreement to the within-group level; wrong keys leave it at chance (~0.4%).
+
+Reading the dump: each record is a 4-byte little-endian length and a payload; only 728-byte
+payloads are kept. Dream loops its input, so the script keeps the first pass: it stops at
+the first record that repeats one seen more than 20 records earlier. A 728-byte record is
+4 blocks of 182 bytes, and bytes 1..179 of each block join into the 716-byte du. A du is
+good when all 4 block CRCs and the du CRC (over du[:714], stored in du[714:716]) match. A
+group is three consecutive good du with phases 0, 1 and 2 (du[1] >> 4).
+
+Text check: the phase-1 and phase-2 tails are decrypted with the phase-0 key and joined
+into 32 bytes. The CRC-16 over bytes 0..26 is compared with bytes 27..28, big-endian.
+
+Inputs:
+argv[1]: the MSC dump (.bin, length-prefixed records as described above).
+argv[2] (optional): path of the .npz file to write.
+The script has no argument parser and sets no exit status of its own.
+
+Outputs:
+Prints the number of groups and the fraction whose text segment CRC is valid under the
+0xFF phase-0 hypothesis, with the first 29 bytes of one CRC-valid example if there is one.
+Then prints one row per keyed byte of role 0 (11 rows) and role 1 (5 rows): packet byte,
+role, equality with the same packet of the next group (raw -> decrypted), and the raw
+equality between packets k and k+4 of the same group.
+With argv[2] it writes a compressed .npz with packets_raw (groups x 60 x 32), packets_dec,
+keystream0_15, group_du_index and text_crc_ok, then prints "wrote <path>".
+
+Used by:
+No record under docs/ or examples/ cites this script. README.md, section "Text recovery
+and validation" (Idle text), states the same March check: the phase-0 plaintext tail is
+sixteen 0xFF bytes, and the mask derived from it makes phases 1 and 2 match the
+placeholder and its CRC.
 """
 import sys, os, struct
 import numpy as np

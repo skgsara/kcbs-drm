@@ -1,8 +1,48 @@
 """Evaluate mode-conditioned byte likelihoods on a time-ordered holdout.
 
-Learns only from role-0 plaintext supported by exact March placeholder text and
-CRC. Predicts XOR keys from fifteen frames/group. Byte predictions are not
-verified keys; held-out role-0 and known role-1 prefix accuracy are reported.
+Learns only from role-0 plaintext supported by exact March placeholder text and CRC.
+Predicts XOR keys from fifteen frames/group. Byte predictions are not verified keys;
+held-out role-0 and known role-1 prefix accuracy are reported.
+
+The model counts the plaintext value of each of the 11 keyed bytes (packet bytes 0, 3,
+..., 30) for each mode byte value, with 0.5 added to every count. Mode values seen fewer
+than 30 times in training use the counts pooled over all modes. For each group, role and
+keyed byte, the prediction is the key value (0..255) with the highest summed log
+likelihood over the group's 15 frames of that role. The likelihood margin is the gap
+between the best and the second-best sum.
+
+The first 70% of groups, in file order, train the model and the final 30% are the
+held-out test; there is no shuffle. Role-0 predictions are scored against ks[0..10]. The
+first 5 role-1 predictions are scored against the known ks[11..15]. Proposals for all
+groups use the same training-only model, not a refit.
+
+Inputs:
+corrected_corpus (positional): a corpus .npz with packets_raw, packets_dec, mode, ks0_15,
+counter and idle_text_crc_ok. Every group must pass the idle text CRC; otherwise the
+script exits with status 2 ('all input keys must pass idle text CRC').
+--out DIR (required): output directory. It must not exist yet; the script creates it.
+--old-corpus NPZ (optional): a corpus with the old mode labels. Its counter array must
+equal that of the corrected corpus; otherwise the script exits with status 2 ('old corpus
+counter order differs'). A second model is fitted on its mode bytes, with the same
+plaintext and split, and scored on held-out role 0.
+
+Outputs:
+DIR/validation.json: training_groups, heldout_groups, split, byte_positions,
+role0_key_byte_accuracy (11 values), role0_full_key_exact,
+role1_known_prefix_byte_accuracy (5 values), role1_known_prefix_exact,
+old_bad_mode_role0_accuracy (only with --old-corpus), and a note that unknown-key outputs
+are statistical proposals, not recovered or verified keys.
+DIR/candidate_keys.npz: counters, ks (44 bytes per group), verified and
+likelihood_margin. ks[0..15] are the corpus keys, marked verified (March exact text +
+CRC; the audio mapping remains a model). ks[16..43] are the predictions for role-1 keyed
+bytes 5..10 (packet bytes 15, 18, ..., 30) and for all 11 keyed bytes of roles 2 and 3.
+They are not verified and have their likelihood margins.
+The validation report is also printed as JSON.
+
+Used by:
+No record under docs/ or examples/ cites this script.
+Tests: scripts/test_key_recovery.py (test_mode_likelihood_positive_control) runs fit()
+and predict().
 """
 import argparse
 import json
