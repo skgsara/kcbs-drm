@@ -15,8 +15,8 @@ per group are the research frontier. This file is the top-level plan. Depth is i
   asks), the standing constraints and how to consult Mythos.
 - [Next-session brief: readability pass, 2026-12-11](next-session-readability-2026-12-11.md) — superseded; the brief
   for the readability pass, whose record is [readability-review-2026-12-11.md](readability-review-2026-12-11.md).
-- [Draft upstream work plan, 2026-12-11](upstream-prep-plan-draft-2026-12-11.md) — not reviewed, not decided; the
-  upstream session reviews it first.
+- [Upstream work plan, 2026-12-11](upstream-prep-plan-draft-2026-12-11.md) — reviewed by the upstream-preparation
+  session and decided by the owner on 2026-12-11.
 - [Next-session brief, 2026-12-11](next-session-2026-12-11.md) — superseded; the brief for the session that wrote
   the M1 Registered Report.
 - [Next-session brief, 2026-12-06](next-session-2026-12-06.md) — archived pre-freeze build brief (kept for its detailed
@@ -204,8 +204,13 @@ acceptance analysis are in the [upstream desk study](upstream-hosts-2026-12-05.m
 5. **OpenWebRX+ / OpenWebRX** — a new `kcbs` mode modelled on TETRA, with an external user-installed
    `kcbs-receiver` binary and an optional once-per-frequency background service.
    [luarvique/openwebrx](https://github.com/luarvique/openwebrx), [jketterl/openwebrx](https://github.com/jketterl/openwebrx)
-6. **onair** — listed by the project owner as a target; it needs the same desk study the four hosts above
-   received (integration point, licence fit, reach, maintainer) before an integration is designed.
+6. **onair** (OnAir, [adswill/OnAir](https://github.com/adswill/OnAir)) — the desk study of 2026-12-11
+   ([record](upstream-onair-2026-12-11.md)) finds it a source and recognition host (a source of I/Q recordings and a
+   place for a recognition notice, not a decoding host). It has its own DRM receiver and no RSCI (receiver status and
+   control interface) output, and, by code reading, a data-service filter that passes only four known user
+   applications, so KCBS-2 packets are not even counted; its SDC (service description channel) application-domain
+   coding is also inverted. The study recommends placing it level with OpenWebRX+; the owner decides the order. The
+   same record recommends a `kcbsd` input adapter for UberSDR first and a host entry at low priority.
 7. **SDRangel** — optional fifth host: a `modemdrm` KCBS component with an optional `find_package` for the
    shared core and a user EVS build.
 
