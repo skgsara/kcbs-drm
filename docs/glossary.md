@@ -584,8 +584,8 @@ and
 
 An accepted group is one whose key passed rule LA. A keyed group is a group complete by the playout deadline and
 accepted, status S1; its role-0 words are exact when the group key is right. The replay does not count the key latency
-(the solver's time) against the deadline. A group that is complete only after the deadline and accepted offline is
-late (S3) and is concealed live.
+(solver time plus live transport finalisation) against the deadline. A group that is complete only after the deadline
+and accepted offline is late (S3) and is concealed live.
 
 Formal definition:
 [examples/dec05/m1-capture/ANALYSIS-SPEC.md section 0.1](../examples/dec05/m1-capture/ANALYSIS-SPEC.md#0-conventions-status-and-frozen-inputs),
@@ -623,7 +623,7 @@ Formal definition:
 
 An audit of role-0 frames in transform groups: the exact TCX20 and HQ termination checks test `ks[0..10]` per group.
 It only reports (ROLE1 item T11). In the registered capture it flagged 0 accepted groups. That zero holds by
-construction (decision D3-7, one of the orchestrator's stage-1d decisions D3-1 to D3-11 in ROLE1-TRUTH-SPEC; not owner
+construction (decision D3-7, one of the stage-1d decisions D3-1 to D3-11 in the ROLE1-TRUTH-SPEC change log; not owner
 decision D3): every accepted group had already passed the same decoder call under [rule LA](#rule-la).
 The informative row, audit_failed, lists the groups whose top candidate failed the role-0 audit of rule LA.
 

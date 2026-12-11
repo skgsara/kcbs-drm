@@ -58,7 +58,7 @@ Clean-room scripts are listed by name only.
 |---|---|---|---|
 | [`demod_iq_window.py`](demod_iq_window.py) | Demodulates an I/Q window or a whole recording and keeps source sample provenance; a timeout of the [Dream](../docs/glossary.md#dream) receiver is recorded, not taken as proof of reception. | hash recorded |  |
 | [`drm_diversity.py`](drm_diversity.py) | Clean-room file; not documented here. | clean room | [`test_drm_diversity.py`](test_drm_diversity.py) |
-| [`drm_msc_cells.py`](drm_msc_cells.py) | Reads deinterleaved Dream MSC (Main Service Channel) observer blocks ('MSCObs1' format), combines equalized cells and runs the stock 16-QAM decoder. | free |  |
+| [`drm_msc_cells.py`](drm_msc_cells.py) | Reads deinterleaved Dream MSC (Main Service Channel) observer blocks ('MSCObs1' format), combines equalized cells and runs the stock 16-QAM (16-point quadrature amplitude modulation) decoder. | free |  |
 | [`drm_narrow_lines.py`](drm_narrow_lines.py) | Measures persistent off-grid carriers and subtracts them from pilot-centred DRM I/Q. | hash recorded | [`test_drm_narrow_lines.py`](test_drm_narrow_lines.py) |
 | [`drm_row_alignment.py`](drm_row_alignment.py) | Clean-room file; not documented here. | clean room | [`test_drm_row_alignment.py`](test_drm_row_alignment.py) |
 | [`drm_sample_clock.py`](drm_sample_clock.py) | Corrects the sample clock of signed 12 kHz pilot-centred I/Q while keeping sample zero. | hash recorded | [`test_drm_sample_clock.py`](test_drm_sample_clock.py) |
@@ -259,7 +259,7 @@ Two test files are hash-pinned in
 under `examples/dec01/direct-acoustics/`, so they are left unchanged: `test_estimated_voiced_pitch.py`,
 `test_evs_direct_subframe_pitch.py`, `test_received_hq_ranked_gains.py` and `test_received_transition_tbe.py`.
 
-On 2026-12-11 the full suite (Python 3.13, numpy 2.5.5) was run before and after the readability pass, 601 tests
+On 2026-12-11 the full suite (Python 3.13, numpy 2.5.3) was run before and after the readability pass, 601 tests
 each time. In both runs 15 were skipped and 21 stopped with the error `Python integer -1 out of bounds for uint8`,
 which numpy 2 raises. The 21 are in `test_evs_direct_fd_bwe.py`, `test_evs_direct_tbe.py`, `test_receive_drm_iq.py`,
 `test_received_acoustic_fields.py`, `test_received_hq_ranked_gains.py` and `test_receiver_acelp_layout.py`; the pass

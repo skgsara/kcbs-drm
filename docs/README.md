@@ -42,7 +42,7 @@ Records cite each other by path, so none is renamed or moved. This index is wher
 | [`next-session-2026-12-11.md`](next-session-2026-12-11.md) | 2026-12-11 | superseded by `next-session-readability-2026-12-11.md` | The brief for the session that wrote the M1 Registered Report: the prompt, the stage 2 and 3 state, the standing of the six conditions, open owner items, and a later correction of two X1a slot counts that had added the two frequencies together (X1a is the condition-1 check against the policy table; see [X1a, X1b, X1c and step 7](glossary.md#x1a-x1b-x1c-and-step-7)). |
 | [`next-session-2026-12-06.md`](next-session-2026-12-06.md) | 2026-12-06 | superseded by `next-session-2026-12-11.md` | The brief for building M1 before the freeze: capture block state, stage-2 units and open owner items. Still the reference for the fresh-container rebuild recipe. |
 | [`iq-only-roadmap.md`](iq-only-roadmap.md) | 2026-11-30 to 2026-12-05 | record | The research log for the hidden key bytes: the week-1 decision gates (C, A1, A2) and dated result sections from December 1 to the December 5 overnight experiments, newest first, with the music experiments E1 to E3. A companion of `roadmap.md`. |
-| [`next-steps-memo-2026-12-01.md`](next-steps-memo-2026-12-01.md) | 2026-12-01 | record | A planning memo from four proposers and verifiers: freeze version 2 of A3.1-T, test its gate on role 0 of the development (DEV) broadcast data, work on the roles 2 and 3 front end first. A3.1-T is a pipeline that recovers hidden bytes of role-1 words coded in TCX20 (transform coded excitation), one of the two modes that the EVS (Enhanced Voice Services) codec uses for music ([TCX20 and HQ](glossary.md#tcx20-and-hq)). A plan, not a result. |
+| [`next-steps-memo-2026-12-01.md`](next-steps-memo-2026-12-01.md) | 2026-12-01 | record | A planning memo from four proposers and verifiers: freeze version 2 of A3.1-T, test its gate on role 0 of the development (DEV) broadcast data, work on the roles 2 and 3 front end first. A3.1-T is a pipeline that recovers hidden bytes of role-1 words coded in TCX20 (transform coded excitation), one of the two modes that the EVS (Enhanced Voice Services) codec uses for music. The other is HQ (high quality); see [TCX20 and HQ](glossary.md#tcx20-and-hq). A plan, not a result. |
 | [`gap-strategy-2026-12-05.md`](gap-strategy-2026-12-05.md) | 2026-12-05 | record | A memo on the gap rule: the owner's listen ranked concealment above the estimator, the [per-group key solver](glossary.md#group-text-key-solver) as the live baseline, and the new gap rule "conceal + PLC" (conceal received-unkeyed groups; EVS packet-loss concealment for missing groups). An update the same day records that the estimator was retired as an M1 gap fill. |
 
 ## Milestone M1
@@ -67,8 +67,7 @@ The three analysis specifications of M1 and all registered results are outside `
 
 A handoff is the note a session leaves for the next one. All are records except `iq-only-handoff-2026-11-30.md`, which
 is superseded. The table also holds `handoff-review-2026-11-30.md`, our review of the HQ blind-recovery handoff that a
-group member sent on November 30. HQ (high quality) is the other mode that EVS uses for music, beside TCX20
-([TCX20 and HQ](glossary.md#tcx20-and-hq)). The files are listed in the order they were first committed.
+group member sent on November 30. The files are listed in the order they were first committed.
 
 | File | Date | Status | What it holds |
 |---|---|---|---|
@@ -131,7 +130,7 @@ the policy is in the glossary entry [Role-1 fill](glossary.md#role-1-fill).
 
 | File | Status | What it holds |
 |---|---|---|
-| [`CREDITS.md`](CREDITS.md) | current, but incomplete (see the end of this row) | Who contributed code, recordings and analysis (KoryoFront, Martyn, the listening group and the group member who shared the November recordings, the Internet Archive entries), and the standards and software used: Dream, the ETSI specification of Digital Radio Mondiale (DRM) and the 3GPP EVS codec. It was last changed on 2026-11-27, before the M1 capture, and does not name the receivers and other sources of that capture. [`readability-review-2026-12-11.md`](readability-review-2026-12-11.md) lists this as an open item for the owner. |
+| [`CREDITS.md`](CREDITS.md) | current, but incomplete (see the end of this row) | Who contributed code, recordings and analysis (KoryoFront, Martyn, the listening group and the group member who shared the November recordings, the Internet Archive entries), and the standards and software used: Dream, the specification of Digital Radio Mondiale (DRM) by ETSI (the European Telecommunications Standards Institute) and the EVS codec of 3GPP (the 3rd Generation Partnership Project). It was last changed on 2026-11-27, before the M1 capture, and does not name the receivers and other sources of that capture. [`readability-review-2026-12-11.md`](readability-review-2026-12-11.md) lists this as an open item for the owner. |
 | [`NOTICE.md`](NOTICE.md) | current | Third-party notices for the Dream receiver and its MMJEE fork, the FAAD2 2.8.8 files, and the 3GPP EVS reference codec, which is not redistributed. |
 | [`COPYING.FAAD2`](COPYING.FAAD2) | current | The FAAD2 licence text: a header on non-GPL use, then the GNU General Public License version 2. |
 
