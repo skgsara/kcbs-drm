@@ -1,7 +1,8 @@
 # Owner decisions, 2026-12-11
 
-Decisions the owner made on 2026-12-11, recorded with the owner's words. Each entry says what it changes. Items not
-listed here are still open (see the M1 Registered Report, section 10).
+Decisions the owner made on 2026-12-11, recorded with the owner's words. Each entry says what it changes. The M1
+Registered Report ([`M1-registered-report-2026-12-11.md`](M1-registered-report-2026-12-11.md), section 10) gives the
+options behind each M1 decision.
 
 ## 1. Licence of the shared decoder (M1 report D6)
 
@@ -17,8 +18,8 @@ listed here are still open (see the M1 Registered Report, section 10).
 - **What it does not change:** code from KoryoFront (no licence) and martynw (`contrib/kcbsdrm`, GPL-3.0) is not
   relicensed and stays out of the new core (two-person clean room); EVS and FDK-AAC are never distributed; licences of
   model weights and training data are separate decisions. Not legal advice.
-- **Still open:** a GPL-2.0-or-later grant on `scripts/group_text_keys.py` through a separate notice file (the file is
-  frozen and hash-pinned and is not edited).
+- **Group text-key solver (decided later the same day, item 4):** `scripts/group_text_keys.py` is also offered under
+  GPL-2.0-or-later through a separate notice file; the file is frozen and hash-pinned and is not edited.
 
 ## 2. PWxDev/kcbs2-drm-player crediting this project
 
@@ -33,3 +34,42 @@ listed here are still open (see the M1 Registered Report, section 10).
   with upstream policy and 3gpp evs, fdk-aac license".
 - **Effect:** confirms the desk study's rule: no EVS source or binary in anything we distribute or propose upstream
   (users build EVS themselves through the MIT plug-in wrapper), and no FDK-AAC (not needed for KCBS).
+
+## 4. The M1 report decisions, the solver licence grant and the PWxDev note
+
+- **Asked:** whether to take the recommendations on (1) a GPL-2.0-or-later grant on `scripts/group_text_keys.py`
+  through a separate notice file, (2) committing the review note on PWxDev/kcbs2-drm-player, and (3) the M1 report
+  sign-off and decisions D1 to D5, D7 and D8.
+- **Owner's words:** "I'll take your recommandations".
+- **Decided, M1 report (section 10):**
+  - D1a (a): **M1 is recorded as not met on this capture.** Conditions 1, 3, 5 and 6 met, condition 4 met vacuously
+    (committer off); condition 2 NOT_MEASURED: estimator-alone half PASS in 6 of 6 programmes, 20 of 20 excerpts
+    (single listener, aware of the hypotheses; not a blind test), conceal-only half not tested. The owner reads the
+    condition-3 numbers as met (ANALYSIS-SPEC 4.9 item 7).
+  - D1b (i) for the music path: a prospective numbered amendment that turns role-1 fill and solved role-2/3 slots off
+    inside music, with a live-computable music definition, plus the second amendment it needs (protocol section 2 and
+    LISTEN-SESSION-SPEC 6.8, 11.6 and OQ9), both frozen before a fresh registered capture. Drafted later; capture and
+    listening blocks are approved separately. D1b (iii) now: the codec-free and key-free upstream preparation goes
+    ahead, since by the roadmap only the music path waits for M1.
+  - D2 (a): the role-1 fill row of protocol section 1 stays unchanged for this registration; both RR1 sentences are
+    printed wherever the policy is documented and role-1 fill is never called "supported". Any change goes through a
+    new numbered amendment and a fresh registered audit.
+  - D3 (a): the VALID session stands, with the break of at most 63 s between sittings recorded as a deviation and no
+    replication claimed.
+  - D4 (a): if the two open block-3 cells still exist on the recording machine, stage them with their raw receipt
+    bytes and push them as one fast-forward commit to `data-dec08-m1-block3`. The push needs the owner's go-ahead
+    naming the branch and size. This container does not hold the files.
+  - D5: the label of report section 8.1 is signed off; condition 6 is met. After the acceptance, a verifier finding
+    led to two sentences being made weaker and more exact (the role-0 localisation is "exploratory"; the music
+    population is named). The final text is shown to the owner.
+  - D7: the first upstream contributions are codec-free and key-free; the key layer is offered as a separate build
+    switch only after a maintainer agrees; no EVS code upstream.
+  - D8: no maintainer contact until `libkcbs-core` and `kcbsd` exist and are tested in this repository and a short
+    proposal per host is drafted; then each contact is approved by the owner one by one.
+- **Decided, licence:** `scripts/group_text_keys.py` is licensed `GPL-3.0-only OR GPL-2.0-or-later`, through the sidecar
+  notice `scripts/group_text_keys.py.license` and `LICENSES/GPL-2.0-or-later.txt`. The file itself (sha256
+  `104c5013...`) is not edited. The grant does not cover the key models or any other file.
+- **Decided, review note:** the review of PWxDev/kcbs2-drm-player is committed as
+  [`review-pwxdev-kcbs2-drm-player-2026-12-11.md`](review-pwxdev-kcbs2-drm-player-2026-12-11.md), in a neutral tone.
+- **What these decisions do not change:** no registered number, frozen text or policy row. The two D1b (i) amendments,
+  any new capture, any data-branch push and any upstream contact each need their own approval.
