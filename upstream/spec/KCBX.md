@@ -43,20 +43,19 @@ Every record starts with a 32-byte header:
 | 28 | 4 | `crc32` | section 5 |
 
 `seq` and `rx_time_us` have the meaning above in `MSC` and `UNIT` records only. In a `GROUP` record, `seq` counts the
-`GROUP` records that the same source produced before it, sent or not, from 0, so that a gap shows records a reader
-did not get, and `rx_time_us` is the receive time of the group's last
-record, or 0. In `SERVICE`, `HELLO` and `END` records both are 0 or the values of the source's latest `MSC` or `UNIT`
-record; a reader does not use them.
+`GROUP` records that the same source produced before it, sent or not, from 0, so that a gap shows records a reader did
+not get, and `rx_time_us` is the receive time of the group's last record, or 0. In `SERVICE`, `HELLO` and `END` records
+both are 0 or the values of the source's latest `MSC` or `UNIT` record; a reader does not use them.
 
 A reader of version 1 takes each record through these steps, in order:
 
-1. Header. A datagram shorter than 32 bytes is dropped and counted in `dropped_datagrams`. Otherwise, once the first
-   32 bytes of a record are there, the reader checks `magic`, `version` (1), `header_bytes` (at
-   least 32) and `payload_bytes` (at most 1,048,592, the largest `MSC` payload: 16 + 1,048,576, sections 3 and 3.2).
-   On a byte stream a failed check stops the reader with the error `bad_magic`, `bad_version`, `bad_header_bytes` or
-   `bad_payload_bytes`, because the record boundaries are lost. On a datagram transport the datagram is dropped and
-   counted in `dropped_datagrams`, and the reader goes on. Header bytes beyond 32 are skipped: later versions may add
-   fields there, and the CRC (cyclic redundancy check, section 5) covers them.
+1. Header. A datagram shorter than 32 bytes is dropped and counted in `dropped_datagrams`. Otherwise, once the first 32
+   bytes of a record are there, the reader checks `magic`, `version` (1), `header_bytes` (at least 32) and
+   `payload_bytes` (at most 1,048,592, the largest `MSC` payload: 16 + 1,048,576, sections 3 and 3.2). On a byte stream
+   a failed check stops the reader with the error `bad_magic`, `bad_version`, `bad_header_bytes` or `bad_payload_bytes`,
+   because the record boundaries are lost. On a datagram transport the datagram is dropped and counted in
+   `dropped_datagrams`, and the reader goes on. Header bytes beyond 32 are skipped: later versions may add fields there,
+   and the CRC (cyclic redundancy check, section 5) covers them.
 2. Length, on a datagram transport only. A datagram whose length is not `header_bytes + payload_bytes` is dropped and
    counted in `dropped_datagrams`.
 3. CRC. A record whose CRC is wrong is counted in `dropped_crc`. On a datagram transport it is dropped and the reader
@@ -147,8 +146,10 @@ source sends it at its start and whenever the signalling changes.
 
 ### 3.5 HELLO
 
-A UTF-8 JSON (JavaScript Object Notation) object, not terminated, that describes the source of the header's
-`source_id`. A source sends it once at its start. Keys:
+A UTF-8 JSON (JavaScript Object Notation) object, not terminated, that describes the source of the header's `source_id`.
+A source sends it at its start and at the start of every new connection. On a datagram transport it also sends it again
+from time to time (for example every 10 s), because a reader can start late or lose a datagram. A reader keeps the
+latest name for each `source_id`. Keys:
 
 | Key | Type | Meaning |
 |---|---|---|

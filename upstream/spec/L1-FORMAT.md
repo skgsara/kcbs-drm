@@ -56,8 +56,8 @@ Every rule carries one or more labels:
   did not cover. [`README.md`](README.md) section 5.1, item 14, asks the owner about these sources.
 - [observed behaviour: run]: known from runs of the oracle as a black box (runs B1 to B8: B2 on a bundled dump, the
   others on inputs built for the purpose), from B9, which runs agent A's own model on set `pool` and compares it with
-  the oracle's results of B8, or from agent A's own reading of the bundled dumps (R1). Both are defined in
-  `PROVENANCE.md`, section "Black-box runs"; a vector id (for example S05) names the vector that pins the rule.
+  the oracle's results of B8, or from agent A's own reading of the bundled dumps (R1). Runs B1 to B9 and R1 are defined
+  in `PROVENANCE.md`, section "Black-box runs"; a vector id (for example S05) names the vector that pins the rule.
 - [design]: a choice made in this spec, not taken from the oracle or a document. No design rule is confirmed by the
   owner yet. [`README.md`](README.md) section 5, "Open questions for the owner", lists the choices that have real
   alternatives (5.1) and gives every other design rule by topic (5.3).
@@ -72,8 +72,8 @@ itself is stated in full here.
 The CRC of packets and units is CRC-16 with polynomial `0x1021` (x^16 + x^12 + x^5 + 1), initial value `0xFFFF`, no bit
 reflection (most significant bit first), and a final exclusive or (XOR) with `0xFFFF`. The CRC of the nine ASCII
 (American Standard Code for Information Interchange) bytes `123456789` is `0xD64E`. A stored CRC is two bytes,
-big-endian. [documented: core/SPEC.md section 2.1; ETSI (European Telecommunications Standards Institute) ES 201 980
-V4.3.1 clause 6.6.1.0 and Annex D] [observed behaviour: R1]
+big-endian. [documented: core/SPEC.md section 2.1; ETSI (European Telecommunications Standards Institute) ES (ETSI
+Standard) 201 980 V4.3.1 clause 6.6.1.0 and Annex D] [observed behaviour: R1]
 
 ### 2.2 Packet
 
@@ -103,8 +103,8 @@ index or the flags for anything else. [design]
 
 ### 2.3 Record
 
-A record is 728 bytes: packets 0 to 3 at offsets 0, 182, 364 and 546. Each record is one 400 ms logical frame of DRM
-stream 0; logical frames are 400 ms long in robustness modes A to D. [documented: core/SPEC.md section 2.3;
+A normal record is 728 bytes: packets 0 to 3 at offsets 0, 182, 364 and 546. Each record is one 400 ms logical frame of
+DRM stream 0; logical frames are 400 ms long in robustness modes A to D. [documented: core/SPEC.md section 2.3;
 examples/nov28/standard-service-audit/receipt.json (service description channel (SDC) type 0, stream 0: 0 bytes in part
 A, 728 in part B); ETSI ES 201 980 V4.3.1 clause 6.2.2 (logical frames of 400 ms in robustness modes A to D)]
 

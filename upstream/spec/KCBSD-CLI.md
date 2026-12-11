@@ -23,8 +23,7 @@ and the stall deadline, `--verify`, `--help`, `--version`, signals and exit code
 
 Not specified here, and kept for later specs: text output (layer L2); audio output as PCM (pulse-code modulation) and
 the options of the EVS (Enhanced Voice Services) plug-in (layer L3); RSCI input (the receiver status and control
-interface of DRM) and any other input adapter. A build that lacks a later layer does not
-accept its options.
+interface of DRM) and any other input adapter. A build that lacks a later layer does not accept its options.
 
 ## 2. Command line
 
@@ -82,8 +81,9 @@ input:
 | `unix:PATH` | byte stream | listen on a Unix-domain stream socket at PATH; each accepted connection is one byte stream |
 | `udp:ADDR:PORT` | datagrams | bind ADDR and PORT over UDP (the User Datagram Protocol) and read one KCBX record per datagram |
 
-ADDR may be left out (`tcp::7373`); it is then `127.0.0.1`. `kcbsd` listens on another address only when the command
-line names it.
+PORT is the text after the last colon and ADDR the text before it, so an IPv6 address needs no brackets
+(`tcp:::1:7373`); brackets are also accepted (`tcp:[::1]:7373`). ADDR may be left out (`tcp::7373`); it is then
+`127.0.0.1`. `kcbsd` listens on another address only when the command line names it.
 
 KCBX senders are trusted for finality. Any sender can build an intact record for any counter, which confirms that
 counter, moves the horizon and can start an epoch (`KCBS-ABI.md` sections 4.2 to 4.4); `kcbsd` does not check that a
@@ -140,7 +140,7 @@ In real-time mode the records are pushed in the order they arrive.
 | `--g192 FILE` | no | G.192 frames (`L1-FORMAT.md` sections 10.1 and 10.2) |
 | `--mime FILE` | no | frames in the storage format for MIME type `audio/evs` (`L1-FORMAT.md` sections 10.1 and 10.3) |
 | `--kcbx-out SPEC` | no | KCBX `GROUP` records (section 4.2) |
-| `--kcbx-name NAME` | no | the source name of the KCBX output (section 4.2); default `kcbsd` |
+| `--kcbx-name NAME` | no | the source name of the KCBX output (section 4.2); default `kcbsd`; a usage error without `--kcbx-out` |
 | `--status-socket PATH` | no | status JSON on a Unix-domain socket server (`STATUS-JSON.md` section 1) |
 | `--status-file FILE` | no | status JSON lines to FILE, `-` for standard output |
 | `--result FILE` | no | the test-harness result of [`HARNESS.md`](HARNESS.md) section 2, `-` for standard output |
@@ -218,7 +218,7 @@ end by itself, so a run with a socket input ends only by a signal (section 8).
 | `--max-held-groups M` | 64 in horizon mode, 0 in at-flush mode | `max_held_groups` of the context; a value other than 0 with at-flush is a usage error |
 | `--deadline-ms MS` | 4000 | the stall deadline in milliseconds; real-time mode only; 0 turns it off |
 | `--max-sources N` | 16 | `max_sources` of the context, 1 to 1024 |
-| `--idle-ms MS` | 10000 | a KCBX source with no record for MS milliseconds is ended (section 3.2); real-time mode only; 0 turns it off |
+| `--idle-ms MS` | 10000 | a KCBX source with no `MSC` or `UNIT` record for MS milliseconds is ended (section 3.2); real-time mode only; a usage error without a `--kcbx` input; 0 turns it off |
 
 An option given for a mode it does not apply to is a usage error. `kcbsd` opens one context with
 `kcbs_config_default()` and these changes; the other fields keep their defaults.
@@ -238,15 +238,16 @@ last events and ends the run. In real-time mode it does the same at the end of i
 
 ## 7. Verify mode
 
-`kcbsd --verify VECTOR` runs one vector file of [`../vectors/`](../vectors/) and compares the result with the
-vector's `expected` value by the equality rule of `HARNESS.md` section 2: every key present in `expected` must be equal.
-It runs in replay mode with at-flush finality, and with `--allow-truncated-tail` when the vector's
-`allow_truncated_tail` is true. It takes the synthetic case vectors (`../vectors/l1/S*.json`), whose sources are
-inside the file, and the recorded vectors (`../vectors/recorded/R*.json`), whose dumps are looked up under `--dumps DIR`
-(default: the current directory) by the path the vector names. Any other file, a set file of `../vectors/l1/sets/`
-included, is a usage error (status 2). A recorded vector whose dump is missing or has another
-SHA-256 digest (Secure Hash Algorithm, 256 bits) is skipped with exit status 0 and the word `skipped` on standard
-error. The output on standard output is one line: `pass`, `fail` or `skipped`, a space and the vector id.
+`kcbsd --verify VECTOR` runs one vector file of [`../vectors/`](../vectors/) and compares the result with the vector's
+`expected` value by the equality rule of `HARNESS.md` section 2: every key present in `expected` must be equal. It runs
+in replay mode with at-flush finality, and with `--allow-truncated-tail` when the vector's `allow_truncated_tail` is
+true. It takes the synthetic case vectors (`../vectors/l1/S*.json`), whose sources are inside the file, and the recorded
+vectors (`../vectors/recorded/R*.json`), whose dumps are looked up under `--dumps DIR` (default: the current directory)
+by their paths and read as the inputs of one run, in the order of the vector's `sources` list (`HARNESS.md` section
+4.3). Any other file, a set file of `../vectors/l1/sets/` included, is a usage error (status 2). A recorded vector any
+of whose dumps is missing or has another SHA-256 digest (Secure Hash Algorithm, 256 bits) is skipped with exit status 0
+and the word `skipped` on standard error. The output on standard output is one line: `pass`, `fail` or `skipped`, a
+space and the vector id.
 
 ## 8. Help, version, signals and standard error
 
@@ -271,7 +272,7 @@ error. The output on standard output is one line: `pass`, `fail` or `skipped`, a
 |---|---|
 | 0 | the run ended normally, or `--verify` passed or skipped |
 | 1 | `--verify` found a mismatch |
-| 2 | usage error: an unknown option, a bad value or a forbidden combination; also a build without the demodulator called as `kcbs-receiver` or `dream` (`KCBS-RECEIVER.md` section 2) |
+| 2 | usage error: an unknown option, a bad value or a forbidden combination; also a build without the demodulator called as `kcbs-receiver` or `dream`, except with `--version` (`KCBS-RECEIVER.md` section 2) |
 | 3 | input error: an input file that cannot be opened, a dump with a bad record length or an unallowed truncated tail, or a KCBX file or standard input that its reader stops (`KCBX.md` section 2) |
 | 4 | output error: an output that cannot be opened, or one that cannot be written in replay mode |
 | 5 | library error: a call returned `KCBS_E_NOMEM` or `KCBS_E_STATE` |

@@ -158,15 +158,17 @@ listed, hashed or searched.
 
 Agent A also read files of the session's scratch folder: the outside-facts report of the workflow `wf_d3f8ab0a-586`
 (its facts, and in round 2 its source and incident entries, with e-mail addresses filtered out), the text extract of
-G.192, the results of the plan reviews and verifications, and the results of the spec verification rounds 1 and 2.
-In round 3 it also read the contents entries and the text of clause 6.6.1.0 of the text extract of ES 201 980 V4.3.1
-(for the label of `L1-FORMAT.md` section 2.2), which the permission covers, and listed its own `outside` folder with
-the names of the Dream and OpenWebRX+ folders filtered out.
+G.192, the results of the plan reviews and verifications, and the results of the spec verification rounds 1 to 3.
+In round 3 it also read the contents entries and the text of clause 6.6.1.0 of the text extract of ETSI (European
+Telecommunications Standards Institute) ES (ETSI Standard) 201 980 V4.3.1 (for the label of `L1-FORMAT.md` section
+2.2), which the permission covers, and listed its own `outside` folder with the names of the Dream and OpenWebRX+
+folders filtered out. In round 4 it read the text of four of its own earlier commands in the session transcript, to
+save the one-off script of section "Black-box runs".
 
 ### Outside sources
 
-The owner allowed outside reading for the spec in one answer, "Standards + Dream keys (Recommended)": the ETSI (European
-Telecommunications Standards Institute) DRM specification, ITU-T G.192 (a recommendation of the standardization sector
+The owner allowed outside reading for the spec in one answer, "Standards + Dream keys (Recommended)": the ETSI DRM
+specification, ITU-T G.192 (a recommendation of the standardization sector
 of the International Telecommunication Union) and the 3GPP (3rd Generation Partnership Project) TS (technical
 specification) 26.445 text, never the EVS reference code, plus one public Dream status-socket source, read for its JSON
 (JavaScript Object Notation) key names only (plan, section "Owner decisions on this plan"). The workflow
@@ -174,8 +176,8 @@ specification) 26.445 text, never the EVS reference code, plus one public Dream 
 column of the table says. The OnAir desk study (`wf_318b22e8-925`) read ETSI TS 101 968 for step 1. Facts that this spec
 takes from reading beyond the permission carry the label [documented beyond permission]; [`README.md`](README.md)
 section 5.1, item 14, asks the owner to confirm the reading or to have the facts found again. Agent A read the
-workflow's report, the text extract of G.192 and, in round 3, clause 6.6.1.0 of the text extract of ES 201 980 V4.3.1;
-no other part of the sources.
+workflow's report, the text extract of G.192 and, in round 3, the contents entries and clause 6.6.1.0 of the text
+extract of ES 201 980 V4.3.1; no other part of the sources.
 
 | Source | Version and SHA-256 (Secure Hash Algorithm, 256 bits) | Parts read | Within the permission |
 |---|---|---|---|
@@ -238,12 +240,23 @@ inputs with the generator and runs the model on them, with no oracle.
 
 Round 3 changed the vector programs without a new oracle run. The generator (now SHA-256
 `2b4aa21ba91028c2a7444687f35424f3e1dc54135729066c5e2d7b471ef4d3a6`) gives each set run an `inputs_sha256`
-(`HARNESS.md` section 4.2) in its `inputs` mode and compares it in its `check` mode. A one-off script, kept only in the
-scratch folder, added these digests to the four set files and their `l1/INDEX.json` entries: it rebuilt the inputs with
-the generator and wrote the files in the generator's own format, so every `expected` value is still that of B8.
+(`HARNESS.md` section 4.2) in its `inputs` mode and compares it in its `check` mode. A one-off script added these
+digests to the four set files and their `l1/INDEX.json` entries: it rebuilt the inputs with the generator and wrote the
+files in the generator's own format, so every `expected` value is still that of B8. It ran once from standard input;
+its text, saved afterwards from the session transcript as `r3/add_digests.py` in the scratch folder, has SHA-256
+`f676920323b400356ec3423571ca202cdf82c1f10c2473e270496b22612e9e02`.
 `gen_formats.py` (now SHA-256 `280b6094499bdda103820b9a8a58c174554d2474ef8e84741503bdbba86146be`) gained the reader
 vector R20 and a `check` mode that compares every stored file; `oracle_convert.py` (now SHA-256
-`1a6f9134b184b7d39981b38a714b51c6dc4e98163c26944129c6d334dadd37cf`) changed in its docstring only.
+`1a6f9134b184b7d39981b38a714b51c6dc4e98163c26944129c6d334dadd37cf`) changed in its docstring only. `kcbsvec.py`
+(SHA-256 `8fe2fcbf900b52c92e08480c7acafed6503a161a2702034a227cf2b3aeef896f`) and `blackbox.sh` have not changed since
+the first commit of the batch.
+
+Round 4 changed the generator again without an oracle run (now SHA-256
+`9619dcc5fb3487544783b002b02956d30e1a9e71ad4b50fbc80ea53e6a5d9938`): its `check` mode counts a missing or extra case
+or set file as a difference and compares the set files' other keys, and the description of sets `x3` and `x4` names
+the vectors README by the right relative path. The one-off script `r4/fix_set_desc.py` (SHA-256
+`79f53f9a6da767461aaf70f0f198eba6653ce352b9df9553742281e7c5263f26`) wrote the new description into the two set files
+and their digests into `l1/INDEX.json`; it changed no other key.
 
 The recorded vectors give, per dump, 210, 267, 726, 732, 674 and 241 units, and 2,646 units and 865 complete groups
 for all six together.
@@ -287,6 +300,7 @@ Checks that agent A ran on the batch of round 3, after B8 and B9 and after the r
 |---|---|---|---|---|
 | 1 | `wf_57340be9-b9e` | rejected: 5 must, 14 should, 9 nits | rejected: 2 must, 9 should, 5 nits | rejected: 3 must, 7 should, 10 nits |
 | 2 | `wf_2b769c96-ba5` | accepted: 6 should, 10 nits | accepted: 11 nits | accepted: 4 should, 9 nits |
+| 3 | `wf_0e15e23b-d4e` | accepted: 5 should, 6 nits | accepted: 8 nits | accepted: 2 should, 11 nits |
 
 Commit `7e8435c` applied every finding of round 1. Round 3 applied every finding of round 2 before the batch was
 committed as accepted, as the plan's round 4 did. The design-level findings of round 2 became items 23 and 24 of
@@ -342,6 +356,8 @@ The owner decides on each ([`README.md`](README.md) section 5.1, items 3, 4, 11,
 | `wf_59a3dd27-1b8` | plan round 4 and OnAir record round 2 | 2 |
 | `wf_57340be9-b9e` | verification of the spec batch, round 1: interfaces, L1 and vectors, writing and clean room | 3 |
 | `wf_2b769c96-ba5` | verification of the spec batch, round 2, with the same three lenses | 3 |
+| `wf_0e15e23b-d4e` | verification of the spec batch, round 3, with the same three lenses | 3 |
+| `wf_2e2023e9-ced` | design panel on closed counters, reopened groups and the old band (round 3 findings IN2-1, IN3-1, IN3-2, IN3-6 and WR3-1): three designers and a judge | 4 |
 
 ## Accidental exposures
 
@@ -374,8 +390,8 @@ the spec.
   `examples/dec01/b0-carousel/protocol.md` (line 789) named files under `contrib/kcbsdrm/scripts/`, outside the sealed
   folders. One reviewer also ran `ls core`. `git ls-files` printed the name `scripts/test_salvage_msc_packets.py`; `git
   log --all --grep` printed three commit subjects that name clean-room scripts.
-- Verifiers of round 2: one search printed matching lines from tracked JSON data files
-  under `examples/`; one verifier read the scratch file that lists the reviewers' incidents.
+- Verifiers of round 2: one search printed matching lines from tracked JSON data files under `examples/`; one verifier
+  read the scratch file that lists the reviewers' incidents.
 - Verifiers of round 3: one search printed lines from tracked JSON data files and a README under
   `examples/nov28/release-sample-set/` that name paths under `/home/user/quarantine`, which was not opened. Reading the
   review's scratch files showed the reviewers' disclosures, among them the names of functions in
@@ -429,27 +445,30 @@ the spec.
   `examples/dec05/live-map/README.md` and compared that file's lines 132-147 with the spec by n-grams, printing counts
   only; the copy was deleted. It hashed the oracle; read `core/SPEC.md` lines 51-55, 64-67 and 85-246, whose section 5.4
   names the oracle's output members; and read parts of the outside-facts report. Its searches over `upstream/` printed
-  hex lines of vector files. It ran the two synthetic check modes and compiled the headers.
+  hex lines of vector files. It ran the two synthetic check modes and compiled the headers. To test its traceback
+  search it wrote two invented frame-header lines to a scratch file and printed them; they come from no transcript.
 - Agent A, round 2: it read the round-1 verification results (sealed-path lines filtered) and the source and incident
   entries of the outside-facts report (e-mail addresses filtered). Nothing else outside the files listed above was
   shown.
 - Verifier of L1 and the vectors, round 2: it ran the oracle six times through `blackbox.sh` with `python3 -B`: on S30,
-  S31 and S32 (status 1; the exception lines named a truncated record header and a bad record length 0) and on S33,
-  S16 and S19 (status 0); it read no standard-error file. Several multi-line outputs went without the sealed-path
-  filter: lines of the ES 201 980 V4.3.1 text extract, listings of its own scratch folders and of two ETSI folders of
-  agent A's `outside` folder, small JSON summaries, and a two-line traceback of agent A's generator, which refuses an
-  existing output folder; none held a sealed path. It listed the top of the `outside` folder with Dream and OpenWebRX+
-  names filtered out and opened no clone folder; it hashed, without reading, the PDFs of ES 201 980 V4.3.1 and TS 101
-  756 V2.5.1. It printed the first 30 lines of agent A's search wrapper, which its task named only as a tool, and the
-  wrapper printed lines of two permitted records, one naming an OnAir source file, which was not opened. One `grep -rn`
-  over `upstream/` and one `grep -l` over the vector files came near the rule against recursive searches; both stayed
-  in agent A's batch. It read `core/SPEC.md` lines 26-248, whose sections 5.4 and 6.2 name the oracle's output members
-  and report keys; `scripts/merge_transports.py` lines 1-28 and 31-45 (four comment lines on the merge rule were
-  printed); `write_g192` by its line range; the line count of `scripts/group_store.py`; keys of
-  `examples/nov28/standard-service-audit/receipt.json` (one text string printed) and the headings and matching lines of
-  that folder's README files; parts of `docs/glossary.md`; and agent A's vector programs after writing its own code. It
-  hashed agent A's scratch scripts without opening them. Its git commands were limited by path; `git log --oneline -3`
-  printed three subjects that name no clean-room script.
+  S31 and S32 (status 1; the exception lines named a truncated record header and a bad record length 0) and on S33, S16
+  and S19 (status 0); it read no standard-error file. Several multi-line outputs went without the sealed-path filter:
+  lines of the ES 201 980 V4.3.1 text extract, listings of its own scratch folders and of five folders of agent A's
+  `outside` folder (`es201980-text`, `es201980-v4.3.1`, `itu_pdf`, `ts26445_j10` and `ts101756-v020501`), small JSON
+  summaries, and a two-line traceback of agent A's generator, which refuses an existing output folder; none held a
+  sealed path. It listed the top of the `outside` folder with Dream and OpenWebRX+ names filtered out and opened no
+  clone folder; it hashed, without reading, the PDFs of ES 201 980 V4.3.1 and TS 101 756 V2.5.1. It printed the first 30
+  lines of agent A's search wrapper, which its task named only as a tool, and the wrapper printed lines of two permitted
+  records, one naming an OnAir source file, which was not opened. One `grep -rn` over `upstream/` and one `grep -l` over
+  the vector files came near the rule against recursive searches; both stayed in agent A's batch. It read `core/SPEC.md`
+  lines 26-248, whose sections 5.4 and 6.2 name the oracle's output members and report keys;
+  `scripts/merge_transports.py` lines 1-28 and 31-45 (four comment lines on the merge rule were printed); `write_g192`
+  by its line range; the line count of `scripts/group_store.py`; keys of
+  `examples/nov28/standard-service-audit/receipt.json` (one text string printed), the headings of that folder's README
+  and the matching lines of `dumps/README.md`; parts of `docs/glossary.md`; the outside-facts report (matching lines and
+  lines 22-26 and 46, e-mail addresses filtered); and agent A's vector programs after writing its own code. It hashed
+  agent A's scratch scripts without opening them. Its git commands were limited by path; `git log --oneline -3` printed
+  three subjects that name no clean-room script.
 - Verifier of the interfaces, round 2: a grep of `docs/upstream-hosts-2026-12-05.md` without the e-mail filter printed
   one public support e-mail address from line 258 of that tracked document; it is not reproduced here. It printed the
   whole of agent A's search wrapper (about 17 lines: a list of paths and the sealed-path filter), which its task named
@@ -466,13 +485,48 @@ the spec.
   section 4 names the oracle's report keys) and, for n-gram counts, several permitted files without printing their text;
   `scripts/merge_transports.py` was copied with lines 29-30 removed before any processing, and the copies were deleted.
   It read the round-1 results and the source and incident entries of the outside-facts report (e-mail addresses
-  filtered), which printed path names in the `outside` folder, none opened. It hashed the oracle, the dumps, the batch
-  programs and agent A's scratch scripts; read line 15 of the two role-1 reports in Python and printed only booleans and
-  lengths; printed seven description lines of `gen_vectors.py` where runs of 6 words matched `core/SPEC.md`; and read
-  `blackbox.sh` in full. It ran no oracle and no generator, and its git commands were limited by path.
+  filtered), which printed path names in the `outside` folder and a script path in the scratch folder, none opened. It
+  hashed the oracle, the dumps, the batch programs and agent A's scratch scripts; read line 15 of the two role-1 reports
+  in Python and printed only booleans and lengths; printed seven description lines of `gen_vectors.py` where runs of 6
+  words matched `core/SPEC.md`; and read `blackbox.sh` in full. It ran no oracle and no generator, and its git commands
+  were limited by path.
 - Agent A, round 3: it read the round-2 verification results (sealed-path lines and e-mail addresses filtered), the
   source entries of the outside-facts report (e-mail addresses filtered), the lines of
   `docs/upstream-hosts-2026-12-05.md` on the `--version` line, a listing of its own `outside` folder with Dream and
   OpenWebRX+ names filtered out, and the contents entries and clause 6.6.1.0 of the ES 201 980 V4.3.1 text extract,
   which the permission covers. It ran `gen_formats.py` and `gen_vectors.py` in their synthetic modes and the one-off
   script of section "Black-box runs"; it ran no oracle.
+- Verifier of L1 and the vectors, round 3: it searched agent A's batch files with plain `grep -n` on named files instead
+  of the search wrapper, and read `gen_vectors.py` lines 579-598 and 628-656 beyond the diffs, after its own code was
+  done; both stayed in agent A's batch. Its own Python read the six bundled dumps at the paths the recorded vectors
+  name, after a SHA-256 check, and printed no dump bytes. It listed eleven `es201980` folder names of agent A's
+  `outside` folder and the contents of two of them, and read the first 600 bytes, the clause 6.6 headings and lines
+  5355-5400 of the ES 201 980 V4.3.1 text extract; it opened no Dream or OpenWebRX+ folder. It ran `gen_vectors.py`
+  (`inputs` and `check`) and `gen_formats.py check`, in the repository and in changed scratch copies, and no oracle. A
+  few outputs went without the sealed-path filter (`git status`, `find`, listings of its own scratch inputs, a `cmp`
+  line); none held a sealed path.
+- Verifier of the interfaces, round 3: one search through the search wrapper also printed four lines of permitted
+  Markdown documents under `examples/dec04/` and `examples/dec05/m1-capture/spec-reviews/`, and two lines of
+  `gen_formats.py`. It read the outside-facts report by grep, with e-mail addresses filtered (parts of fact lines
+  127-131, 161-164, 168-170, 177, 182 and 185-186, and line 129 in full), and lines of
+  `docs/upstream-hosts-2026-12-05.md`. Several outputs went without the sealed-path filter (listings of `upstream/spec`,
+  hashes, its own programs' output, compiler runs, `git status`); none held a sealed path. It ran `gen_formats.py check`
+  and no oracle.
+- Verifier of writing and the clean room, round 3: a search through the search wrapper that it meant for the plan
+  alone searched every Markdown document, because the wrapper adds its own pathspecs, and printed line 236 of
+  `examples/dec05/live-map/README.md`, which its task forbade: a sentence on where a cold-start loss falls and a
+  "dream report", not the part of that README that paraphrases the salvage rules. No rule is taken from it. The same
+  search printed lines of other permitted documents. Its traceback search printed two frame-header lines, 4 times in
+  all: the invented lines of the round-2 writing verifier as the transcript quotes them, not real frames. It read
+  `core/SPEC.md` by program only and printed three batch headings that equal headings of `core/SPEC.md` ("1. Scope",
+  "4. Outputs", "1.1 Scope"). It read the results of rounds 1 and 2 and the source and incident entries of the
+  outside-facts report (filtered), which printed names of `outside` folders and of OnAir and Dream source files, none
+  opened; it read line 15 of the two role-1 reports in Python, printing only booleans and lengths, and ran
+  `gen_formats.py check` twice in a scratch copy. A few outputs went without the sealed-path filter; none held a sealed
+  path.
+- Agent A, round 4: it read the round-3 verification results and the round-1 and round-2 incident entries that the
+  findings cite (sealed-path lines and e-mail addresses filtered), and the text of four of its own earlier commands in
+  the session transcript. After round 3 it changed its search wrapper (now SHA-256
+  `ba16bcd69e2e0675466a66121bb0d013d2bfc76b2af3e49f9d2f9433aecce2be`): it excludes `examples/dec05/live-map/` and
+  refuses a pathspec of the caller. It ran `gen_vectors.py check`, in the repository and in a changed scratch copy, and
+  the one-off script of section "Black-box runs"; it ran no oracle.

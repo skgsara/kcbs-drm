@@ -52,10 +52,10 @@ Every rule carries one or more labels that say where it comes from:
   for outside reading did not cover (`PROVENANCE.md`, section "Outside sources"). Section 5.1, item 14, asks the owner
   to confirm that reading or to have these facts found again from permitted sources. Until then the rule stands as
   written.
-- [observed behaviour: run]: known from runs of the project's oracle, a batch tool, as a black box (runs B1 to B8: B2
-  on a bundled dump, the others on inputs built for the purpose), from B9, a run of agent A's own model on set `pool`
-  compared with the oracle's results, or from agent A's own reading of the bundled dumps (R1). Both are defined in
-  `PROVENANCE.md`, section "Black-box runs"; a vector id names the vector that pins the rule.
+- [observed behaviour: run]: known from runs of the project's oracle, a batch tool, as a black box (runs B1 to B8: B2 on
+  a bundled dump, the others on inputs built for the purpose), from B9, a run of agent A's own model on set `pool`
+  compared with the oracle's results, or from agent A's own reading of the bundled dumps (R1). Runs B1 to B9 and R1 are
+  defined in `PROVENANCE.md`, section "Black-box runs"; a vector id names the vector that pins the rule.
 - [design]: a choice made in this spec. No design rule is confirmed by the owner yet. Section 5.1 lists the choices
   that have real alternatives; section 5.3 lists the other design rules by topic, so that the owner can review each.
 
@@ -72,7 +72,7 @@ of that project was read for this spec. What was taken and what was left:
 | An input interface with a source id, a receive time, sequence and gap reporting, and end of stream versus disconnect | taken, as metadata per record | `KCBS-ABI.md` section 3; `KCBX.md` sections 2 and 3.6 |
 | A dynamic loader with local symbol binding, typed function pointers and clean degradation when the library is missing | taken, with `RTLD_NOW` instead of `RTLD_LAZY`, and a path the user gives instead of candidate names per operating system | `EVS-PLUGIN.md` section 1; `kcbs_evs.h` |
 | A `--list-backends` report of what the loader found | left: the `--version` line carries the same facts for a host | none |
-| A `--version` line `keys: yes/no; evs: yes/no` for host feature probes | taken | `KCBSD-CLI.md` section 8; `KCBS-RECEIVER.md` section 7 |
+| A `--version` line `keys: yes/no; evs: yes/no` for host feature probes | taken, with a third field `demod`, and with `evs` meaning that a configured plug-in loads (always `no` in v1) | `KCBSD-CLI.md` section 8; `KCBS-RECEIVER.md` section 7 |
 | EVS build hygiene: `-ffp-contract=off`, local binding, hidden symbols, an export list | taken | `EVS-PLUGIN.md` section 7 |
 | Renaming EVS global tables to avoid clashes | left: the plug-in links the decoder in and exports only its own functions | `EVS-PLUGIN.md` section 7 |
 | Headless replay with blocking backpressure and one summary line; a pass criterion of golden-vector equality | taken | `KCBSD-CLI.md` sections 5, 7 and 8 |
@@ -86,7 +86,7 @@ of that project was read for this spec. What was taken and what was left:
 | Latency p50, p95 and max per stage and end to end | taken for L1 (group finality and end to end) | `STATUS-JSON.md` section 4.3 |
 | A deadline per stage with fallback to concealment | left for the layers that have stages to time (L2 and L3); L1 has the horizon and the stall deadline | `KCBS-ABI.md` section 4.3; `KCBSD-CLI.md` section 6 |
 | Build provenance from `git describe` | taken | `STATUS-JSON.md` section 4 (`build`) |
-| CI on three systems, DLL (dynamic-link library) closure packaging, a SHA-256 per artifact | left for the implementation's build work | none |
+| CI on three systems, DLL (dynamic-link library) closure packaging, a SHA-256 (Secure Hash Algorithm, 256 bits) digest per artifact | left for the implementation's build work | none |
 | A unit entry point that carries timing | taken, with a packet-OK mask and a source id | `KCBS-ABI.md` section 9 |
 | No EVS in distributed binaries | kept: no EVS source or binary in anything distributed or proposed upstream | `EVS-PLUGIN.md` |
 | No FDK-AAC (the Fraunhofer decoder of AAC, Advanced Audio Coding) | kept: the Dream inside `kcbs-receiver` is built without FDK-AAC and EVS | `KCBS-RECEIVER.md` section 5 |
@@ -117,9 +117,9 @@ of that project was read for this spec. What was taken and what was left:
 - Output folder. `upstream/libkcbs-core/` for the library, its tests and its harness; `upstream/kcbsd/` for
   `kcbsd` and `kcbs-receiver` when a later prompt asks for them.
 - Test harness. Its output format and the vector files are in `HARNESS.md`. For `libkcbs-core`, every vector in
-  `../vectors/l1/`, `../vectors/l1/sets/`, `../vectors/detect/` and `../vectors/words/` must pass, and recorded
-  vectors pass or skip. For `kcbsd`, when it is written, the vectors of `../vectors/g192/`, `../vectors/mime/` and
-  `../vectors/kcbx/` must pass as well.
+  `../vectors/l1/`, `../vectors/l1/sets/`, `../vectors/detect/` and `../vectors/words/` must pass, except a run of a set
+  that the test reports as a changed input (`HARNESS.md` section 4.2), and recorded vectors pass or skip. For `kcbsd`,
+  when it is written, the vectors of `../vectors/g192/`, `../vectors/mime/` and `../vectors/kcbx/` must pass as well.
 - Provenance file. `upstream/libkcbs-core/PROVENANCE.md`, with the sections of `HARNESS.md` section 5.
 - Recorders. Heavy builds and test runs pause while a recorder runs: a program of this project that records a
   broadcast; your prompt says how to tell whether one runs. For you, heavy means your full test suite, a build of Dream
@@ -189,11 +189,14 @@ the choice given here.
     the window's unassigned records uncounted, where the consult counted them as lost (`KCBS-ABI.md` section 4.7);
     `kcbsd` has no unit-level merge, where the consult kept it in the daemon (item 1); a source counts for `n_sources`
     and `units_contributed` when it offered any pooled packet at the coordinate, copies included, where the consult
-    offered the lowest source id or no comparison (`KCBS-ABI.md` section 7.1); no counter of unconfirmed counters,
-    where the consult counted an "unconfirmed outlier".
+    offered the lowest source id or no comparison (`KCBS-ABI.md` section 7.1); no counter of unconfirmed counters, where
+    the consult counted an "unconfirmed outlier"; the batch vectors are not checked under permutation of their sources,
+    which the consult advised, because the batch result depends on source order for the container error and the index of
+    a truncated tail (`L1-FORMAT.md` section 3).
 17. Role-1 fill and treatment inside music. This spec does not choose the default for role-1 fill or for treatment
     inside music: L1 defines no fill policy (`L1-FORMAT.md` section 10.1), and the L2 and L3 specs will take it up. It
-    is an open owner decision, tied to D2 and to the pending D1b (i) amendments. The two RR1 sentences:
+    is an open owner decision, tied to D2 and to the pending D1b (i) amendments. The two sentences of RR1, the audit
+    rule on role-1 fill of the M1 Registered Report:
 
     > The audit does not support default-on role-1 fill from M8HI groups at 3205 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
 
@@ -202,7 +205,10 @@ the choice given here.
 18. How `kcbs-receiver` takes Dream's place (`KCBS-RECEIVER.md` section 2). The spec gives it Dream's command line,
     streams and status, picks its behaviour from the name it is called by, and allows two installs: a new OpenWebRX+
     mode that starts `kcbs-receiver` (the integration that `docs/upstream-hosts-2026-12-05.md` proposes), or, for a
-    test, a link named `dream`. Which install to propose is open.
+    test, a link named `dream`. Which install to propose is open. The `--version` line has a third field, `demod:
+    yes|no`, beyond the two of the plan and of `docs/upstream-hosts-2026-12-05.md`, so that a host can tell a build
+    without the demodulator; a host parser written for two fields must allow it. Options: keep the field; drop it and
+    have a build without the demodulator fail `--version` too.
 19. The EVS audit entry. A plug-in may export the optional entry `kcbs_evs_audit` once a later spec defines it,
     without a new ABI version; a version-1 host does not look it up (`EVS-PLUGIN.md` section 6). The alternative is a
     new ABI version for it.
@@ -223,9 +229,11 @@ the choice given here.
     at least `max_held_groups` + W; track per source whether it has seen the restart, instead of a band of counters.
 24. KCBX senders and limits (`KCBSD-CLI.md` sections 3.2, 4.2 and 6). Senders are trusted for finality, since any sender
     can build an intact record that confirms any counter. `kcbsd` listens on loopback unless the command line names
-    another address, ends a KCBX source after 10 s without a record (`--idle-ms`), takes `--max-sources` (default 16),
-    lists at most 64 ended sources in the status, and names its own KCBX output with `--kcbx-name` (default `kcbsd`).
-    Options: keep this; authenticate senders, which KCBX version 1 cannot do; other limits.
+    another address, ends a KCBX source after 10 s without an `MSC` or `UNIT` record (`--idle-ms`), takes
+    `--max-sources` (default 16), keeps at most 1,024 source names per input, lists at most 64 ended sources in the
+    status, names its own KCBX output with `--kcbx-name` (default `kcbsd`), and sends `HELLO` again every 10 s on a
+    `udp:` output in real-time mode. Options: keep this; authenticate senders, which KCBX version 1 cannot do; other
+    limits.
 
 ### 5.2 Points the work plan marks as the session's reading or leaves open for the owner
 
@@ -256,7 +264,7 @@ may still change any of them.
 | Report | field names, the numeric order of units and rows, and the vector converter's `records_read` and words digest | `L1-FORMAT.md` 7 |
 | Word states | values 0 to 4, value 4 reserved; unknown bytes handed out as 0; states of a packet row's words from its known mask | `L1-FORMAT.md` 9.1 |
 | Good frames | only exact words are good, so with L1 alone every G.192 and MIME frame is bad | `L1-FORMAT.md` 10.1 |
-| L1 counters | `records_odd_length`, `packets_good`, `packets_bad` and the `words_*` counters added to the report's | `L1-FORMAT.md` 11 |
+| L1 counters | `records_odd_length`, `packets_good`, `packets_bad` and the `words_*` counters added to the report's; the groups that the `words_*` counters run over: every counter at which the pool holds a body, quarantined or not, so that a coordinate with no unit and no row gives 20 lost words | `L1-FORMAT.md` 11 |
 | Platform model | plain C99, no threads, clocks, files, sockets or global state; memory fixed at open when a limit is set; bounded work per call; event pointers valid until the next call | `KCBS-ABI.md` 1 |
 | Configuration | defaults and ranges; at-flush needs `max_held_groups` 0; `struct_size` rules; `kcbs_close(NULL)` | `KCBS-ABI.md` 2 |
 | Source slots | `max_sources` slots; the slot of the source that ended longest ago is reused; a source reopens with its counters | `KCBS-ABI.md` 3.1 |
@@ -280,7 +288,7 @@ may still change any of them.
 | Versioning | what a later ABI may add; a frame clock is not in v1 | `KCBS-ABI.md` 12 |
 | KCBX | byte order, header, kinds and payloads, reader steps (a datagram under 32 bytes is dropped), source id hash, CRC-32, the mapping to `kcbs.h`, versions | `KCBX.md` |
 | Status JSON | the `kcbs` object, the rules for `kcbsd`'s Dream keys, the cadence in each mode, latency, sources (the open ones and the 64 that ended last), the counters of each KCBX input | `STATUS-JSON.md` |
-| `kcbsd` | options, modes, the source name `file:` plus the base name of a dump, two dumps with one source id as a usage error, the rule against overwriting files, a queue of 64 records per input in real-time mode that drops the oldest, refused records dropped and counted, KCBX output with a 2 s retry, a `HELLO` at every connection and a `GROUP` `seq` that counts dropped records, verify mode, the `--version` line, the summary line, signals, exit codes | `KCBSD-CLI.md` |
-| `kcbs-receiver` | the contract picked by the program's name, a build without the demodulator exiting with status 2, accepted options, silent stereo output with a fixed delay of at most 1 s, a Dream build without FDK-AAC and EVS, the record metadata (source name `kcbs-receiver`, `seq` counting DRM frames, `freq_hz` 0, `flags` 0), the end of the source at loss of synchronisation, no default status socket, `--help` on standard error, the `--version` line, signals and SIGPIPE, exit codes, KCBX output to loopback only, no file written except its outputs | `KCBS-RECEIVER.md` |
+| `kcbsd` | options, modes, the source name `file:` plus the base name of a dump, two dumps with one source id as a usage error, the rule against overwriting files, a queue of 64 records per input in real-time mode that drops the oldest, refused records dropped and counted, KCBX output with a 2 s retry, a `HELLO` at every connection and a `GROUP` `seq` that counts dropped records, verify mode, the `--version` line with its `demod` field, the summary line, signals, exit codes | `KCBSD-CLI.md` |
+| `kcbs-receiver` | the contract picked by the program's name, a build without the demodulator exiting with status 2, accepted options, silent stereo output with a fixed delay of at most 1 s, a Dream build without FDK-AAC and EVS, the record metadata (source name `kcbs-receiver`, `seq` counting DRM frames, `freq_hz` 0, `flags` 0), the end of the source at loss of synchronisation, no default status socket, `--help` on standard error, the `--version` line, signals and SIGPIPE, exit codes, KCBX output only to loopback, a Unix-domain socket or a file, no file written except its outputs | `KCBS-RECEIVER.md` |
 | EVS plug-in | loading (local binding, the ABI check, at most one plug-in per process), frames in MIME bit order, the four functions, return values, build rules | `EVS-PLUGIN.md` |
 | Harness | the result form, the digests, the equality rule, the vector file formats, the implementer's provenance file | `HARNESS.md` |

@@ -24,8 +24,8 @@ section 5.1, item 14, asks the owner about them. Everything under `kcbs` is [des
 - Numbers are finite: a value that is not known is `null` or left out, never NaN or infinity. [design]
 - With `--status-socket PATH`, the program is the server: it creates a Unix-domain stream socket at PATH (removing a
   stale file first), accepts any number of clients, sends every object to all of them, and removes the file when it
-  exits. A client that cannot take a whole line is dropped, never sent a part of a line. [documented beyond
-  permission: Dream's socket roles and stale-file handling] [design: whole lines only]
+  exits. A client that cannot take a whole line is dropped, never sent a part of a line.
+  [documented beyond permission: Dream's socket roles and stale-file handling] [design: whole lines only]
 - With `--status-file FILE` the lines go to FILE, or to standard output for `-`. [design]
 
 ## 2. Cadence

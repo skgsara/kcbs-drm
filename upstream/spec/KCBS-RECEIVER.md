@@ -6,16 +6,16 @@ Status: WIP (work in progress, unreviewed).
 `kcbs-receiver` is `kcbsd` ([`KCBSD-CLI.md`](KCBSD-CLI.md)) under another name, with a DRM (Digital Radio Mondiale)
 demodulator inside. It takes the command line, the input and the output that OpenWebRX+ gives the Dream receiver, so
 that OpenWebRX+ can run it in place of Dream for KCBS-2, the DRM shortwave service of North Korea's Korean Central
-Broadcasting Station (KCBS). This file fixes that contract: how it is installed and named,
-the command line, the sample streams, the status socket, help and version, signals and the network.
+Broadcasting Station (KCBS). This file fixes that contract: how it is installed and named, the command line, the sample
+streams, the status socket, help and version, signals and the network.
 
-Evidence labels are as in [`README.md`](README.md) section 2. Facts from this repository's record
-of host projects are [documented: docs/upstream-hosts-2026-12-05.md]. Facts from OpenWebRX+
-(`github.com/luarvique/openwebrx` at commit `9bfc9212`: `csdr/module/drm.py`, `csdr/chain/drm.py`, `owrx/feature.py`,
-`owrx/monitor.py`) and from the Dream 2.2.4 fork (`github.com/wwek/dream` at commit `fddf0cc6`: the help text of
-`src/util/Settings.cpp`, `src/util/StatusBroadcast.cpp`) come from reading that the owner has not confirmed; they are
-[documented beyond permission], and [`README.md`](README.md) section 5.1, item 14, asks the owner about them. The rest
-is [design].
+Evidence labels are as in [`README.md`](README.md) section 2. Facts from this repository's record of host projects are
+[documented: docs/upstream-hosts-2026-12-05.md]. Facts from OpenWebRX+ (`github.com/luarvique/openwebrx` at commit
+`9bfc9212`: `csdr/module/drm.py`, `csdr/chain/drm.py`, `owrx/feature.py`, `owrx/monitor.py`) and from the Dream 2.2.4
+fork (`github.com/wwek/dream` at commit `fddf0cc6`: the help text of `src/util/Settings.cpp`,
+`src/util/StatusBroadcast.cpp`) come from reading that the owner has not confirmed; they are
+[documented beyond permission], and [`README.md`](README.md) section 5.1, item 14, asks the owner about them. The
+rest is [design].
 
 ## 1. How OpenWebRX+ runs Dream
 
@@ -43,10 +43,12 @@ differ: this page writes `--help` to standard error, takes the short options of 
 `kcbsd` reads records. [design]
 
 A build without the demodulator (section 5) cannot keep this contract. Called as `kcbs-receiver` or `dream`, it answers
-`--version` as section 7 says, with `demod: no`, and exits 0; any other command line, `--help` included, writes one
-line to standard error saying that the build has no DRM demodulator and exits with status 2. Its `--help` therefore
-holds no `--status-socket` line, so OpenWebRX+'s feature test (section 1) fails and OpenWebRX+ does not offer it as a
-DRM receiver. [design]
+`--version` as section 7 says, with `demod: no`, and exits 0; any other command line, `--help` included, writes one line
+to standard error, which says that the build has no DRM demodulator and does not contain `--status-socket`, and exits
+with status 2. [design] OpenWebRX+'s feature test (section 1) then fails, so OpenWebRX+ asks such a build for no status
+socket. [documented beyond permission: the test] Whether OpenWebRX+ still starts it for DRM is not known from the
+sources of this spec; if it does, the program exits with status 2 at once. A host's own check can require `demod: yes`
+in the `--version` line. [design]
 
 A host can run it in two ways (an open question for the owner, [`README.md`](README.md) section 5.1, item 18):
 
@@ -121,10 +123,11 @@ demodulator's values, as `STATUS-JSON.md` section 3 says. Without the option, it
 
 - `--help` writes the usage to standard error and exits 0. It holds a line that contains `--status-socket <s>`, so
   that OpenWebRX+'s feature test passes. [documented beyond permission: the test] [design]
-- `--version` writes, to standard output, the line `kcbs-receiver X.Y.Z; keys: yes|no; evs: yes|no; demod: yes|no`,
-  with the meaning of `KCBSD-CLI.md` section 8, then the output of `kcbs_version()`, then the version of the Dream build
-  inside (`none` in a build without it). It exits 0. `evs: yes` means that a configured EVS plug-in loads, which is
-  what OpenWebRX+'s feature check asks: whether a user EVS build is present. [documented:
+- `--version` writes, to standard output, the line `kcbs-receiver X.Y.Z; keys: yes|no; evs: yes|no; demod: yes|no`, with
+  the meaning of `KCBSD-CLI.md` section 8, then the output of `kcbs_version()`, then the version of the Dream build
+  inside (`none` in a build without it). It exits 0. `evs: yes` means that a configured EVS plug-in loads, which is what
+  the check `has_kcbs` asks, the check that `docs/upstream-hosts-2026-12-05.md` proposes for OpenWebRX+'s
+  `owrx/feature.py`: whether a user EVS build is present. It is not the existing feature test of section 1. [documented:
   docs/upstream-hosts-2026-12-05.md, the first line and the OpenWebRX+ entry] [design: the `demod` field]
 - SIGTERM and SIGINT end the run within 1 s: `kcbs-receiver` stops reading, flushes the context, removes its status
   socket and exits 0. A second SIGINT or SIGTERM exits at once with status 130 or 143, as in `kcbsd`. A write to a

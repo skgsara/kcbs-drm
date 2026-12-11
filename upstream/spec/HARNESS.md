@@ -127,8 +127,10 @@ SET is `x3`, `x4`, `fuzz` or `pool`, and OUTDIR must not exist. The generator wr
 The example shows the first of the 300 runs of set `fuzz`.
 
 `inputs_sha256` is the SHA-256 of the SHA-256 digests (32 bytes each) of the run's files, joined in the order of
-`files`. A test first checks it against the same key of the set file, so that a change in the generated inputs (for
-example under another Python version) shows as a changed input, not as a failure of the code under test. It then
+`files`. A test computes it from the files it was given, not from `runs.json`, and compares it with the run's
+`inputs_sha256` in the set file. When the two differ, the test reports the run as a changed input, neither passed nor
+failed, so that a change in the generated inputs (for example under another Python version) does not show as a failure
+of the code under test; the implementer then asks the spec side (section 5, item 3). When they are equal, the test
 passes the files of the run to the harness in the order of its `files` list, which fixes the `source` index of a
 truncated tail, with the run's `allow_truncated_tail`. The `first` and `count` (sets `x3` and `x4`) or `seed` (`fuzz`
 and `pool`) of a run only say how the generator made it.
