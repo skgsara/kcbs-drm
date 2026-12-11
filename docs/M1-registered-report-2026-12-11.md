@@ -1,11 +1,13 @@
-# M1 Registered Report (draft for owner sign-off, 2026-12-11)
+# M1 Registered Report (revision 3, owner decisions of 2026-12-11)
 
 **Status: WIP (unreviewed), revision 3.** The owner answered the decisions of section 10 on 2026-12-11 (record in
 [`owner-decisions-2026-12-11.md`](owner-decisions-2026-12-11.md)). This report changes no registered result, no frozen
 text and no policy. Revision 2 applied the findings of four independent verifiers and four fact extractors and weighed
 an adviser consult ([`consult/mythos-m1-report-reply-2026-12-11.md`](consult/mythos-m1-report-reply-2026-12-11.md);
 advice, not a decision). Revision 3 applies a role-1 verifier and a completeness verifier on revision 2 and records
-the owner's answers; it softens two sentences of the label after the owner accepted it (section 8.1).
+the owner's answers. After the owner accepted the label of revision 2 (commit `bf54d44`), revision 3 narrowed and
+qualified it in five places, adding no figure that is not elsewhere in this report (section 8.1, notes); the revised
+label goes to the owner for confirmation.
 
 **What this is.** The report of the M1 registered capture against the frozen protocol
 ([`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md)), the signed-off capture plan
@@ -31,17 +33,18 @@ aware of the hypotheses (amendment A-7), and every music figure carries the froz
 | 3. Gaps defined and measured: three numbers per class | **REPORTED** (pass rule "reported"; the sums are printed without a verdict and reading them is the owner's, ANALYSIS-SPEC 4.9 item 7); **the owner reads them as met** (D1a, 2026-12-11). Received / keyed given received / committed given keyed per frequency and per label class; N1 and N2 per block; per word class keyed given received only (a per-word-class received figure exists only as the imputed N1_hat, ANALYSIS-SPEC 4.6). Under amendment A-8 the reception gaps (S3, S4, S6, S7) are covered by these numbers only, and the received-unkeyed part is heard only inside the condition-2 excerpts. Music rows carry the frozen caveat (section 5.3) | `analysis/aggregate/aggregate.json` |
 | 4. Wrong commits bounded; committer off | **MET, vacuously.** The committer shipped **off**, so nothing was committed and there is nothing to bound: `N3_committer = 0/8,325` (3205 kHz) and `0/11,917` (6140 kHz) keyed groups | `aggregate.json` |
 | 5. Truth, controls, programme rule (>= 3 music programmes, >= 2 nights, TCX-heavy and HQ-heavy, HQ share) | **MET** on both frequencies: `meets_condition_5 = True` (3205 kHz: 8 programmes, 2 nights, 4 TCX-heavy, 1 HQ-heavy, HQ share 43.92 %; 6140 kHz: 9 programmes, 2 nights, 3 TCX-heavy, 1 HQ-heavy, HQ share 45.40 %); role-0-as-hidden truth `measured = True` on all 6 frequency-blocks (exact and conceal arms at draw 0 on all six; random-fill arms on one; section 3). This breadth belongs to the truth set, not to what was listened | `aggregate.json`, `step7/role0_*.json` |
-| 6. Honest label (pass rule: text review) | **MET** on the owner's text review (D5, 2026-12-11). The label (section 8.1) states the figure inside keyed groups with key coverage beside it, says "one word in four (role 0) is exact when the group key is right", and prints the key failures the ROLE1 audit observed; the unconditional "one word in four is exact" is not used: not every received group is keyed, and the ROLE1 audit found CRC failures among accepted groups, a few of which a language-model localisation places in a role-0 key byte (exploratory). Two sentences were softened after the owner's acceptance (section 8.1) | section 8.1 |
+| 6. Honest label (pass rule: text review) | **MET on the owner's text review** of the revision-2 label (D5, 2026-12-11, commit `bf54d44`); **the revision-3 wording awaits the owner's confirmation** (section 8.1, notes). The label (section 8.1) states the figure inside keyed groups with key coverage beside it, says "one word in four (role 0) is exact when the group key is right", and prints the key failures the ROLE1 audit observed; the unconditional "one word in four is exact" is not used: not every received group is keyed, and the ROLE1 audit found CRC failures among accepted groups, a few of which a language-model localisation places in a role-0 key byte (exploratory) | section 8.1 |
 | Section 7 gate audits (drift, role-1 bytes 12-15, codec gate) | **REPORTED.** Drift: F3 flags only. Role-0 transform codec gate (T11): 0 flagged among accepted groups, which is zero by construction (D3-7); the informative row, `audit_failed`, holds 326 and 474 groups, every one with flagged frames. ROLE1 read-out **RR1 (F_ge_1) on both frequencies**: the audit does not support default-on role-1 fill; the protocol section 1 policy row is unchanged until the owner amends it (contract C-8). The record CRC failed for 48 and 72 accepted M8HI groups (conservative count), all of which had passed the isolated role-0 audit; for one recurring carousel slot a language-model localisation points at role-0 key byte 0, a possible false negative of that audit (exploratory, section 8.3) | `role1/role1_report_{3205,6140}.txt`, per-block `report.json` |
 
 **Reading.** Conditions 1 and 5 hold as written; condition 3's numbers are reported and the owner reads them as met
 (D1a); condition 4 holds vacuously (nothing was committed); condition 6, a text review, holds on the owner's acceptance
-of the label of section 8.1 (D5). Condition 2 is NOT_MEASURED: its estimator-alone half passed in every listened programme (single listener, aware of the
+of the label (D5), whose revised wording in section 8.1 awaits the owner's confirmation. Condition 2 is NOT_MEASURED: its estimator-alone half passed in every listened programme (single listener, aware of the
 hypotheses; not a blind test), and its conceal-only half was not tested
 at all, because no programme had the 3 excerpts with at least 12 role-1 fill slots that a conceal-only trial needs
 (section 4.3). NOT_MEASURED is a reporting outcome, not a pass: the session line "declines to call the condition
 measured" (LISTEN-SESSION-SPEC 11.6, amendment A-3). **M1 is recorded as not met on this capture (owner decision D1a,
-2026-12-11): conditions 1, 3, 5 and 6 met and condition 4 met vacuously; condition 2 NOT_MEASURED (estimator-alone
+2026-12-11): conditions 1, 3, 5 and 6 met (6 on the owner's acceptance of the label; the revised wording awaits
+confirmation) and condition 4 met vacuously; condition 2 NOT_MEASURED (estimator-alone
 half PASS, single listener aware of the hypotheses; conceal-only half not tested).** The half is unmeasurable under the frozen excerpt rule on music of this kind
 (section 4.3), not shown unmeasurable by every design. The owner chose (section 10): for the music path, a
 prospective amendment that makes shipped identical to conceal-only inside music, tested on a fresh registration (D1b
@@ -73,7 +76,8 @@ denominator is airtime, not recorded time):
 - Block 1: the recording container restarted at 11:24:16Z; the loops were relaunched with the original grid at
   11:47:28Z after the owner said "Resume" (a gap of about 1,394 s on every channel). Edogawa closed every connection
   from 13:29:17Z to 13:50:28Z. Packing ran at `nice -n 19` while the recorders ran, with the owner's go-ahead.
-- Block 2: Edogawa was out on both channels from 21:03:07Z to about 21:05:23Z (about 118 s); 18 of 56 cells ended
+- Block 2: Edogawa was out on both channels from 21:03:07Z to about 21:05:23Z (a gap of about 118 s, then two of
+  about 8 to 9 s between refused reconnects, on each channel); 18 of 56 cells ended
   with a dropped connection.
 - Block 3: for the first 20 minutes the pure-Python PCM decoder could not keep up with four streams (keepalive
   timeouts on all four channels) until the native decoder was installed at 20:57:40Z and all four loops were on it by
@@ -81,7 +85,7 @@ denominator is airtime, not recorded time):
   receipt and were left open and unstaged on the data branch, pending an owner decision recorded in the block record.
   The block manifest (`13137c8`) lists all 124 cells, and the registered replay read those two as `no_receipt` cells
   (their receipts do not parse as JSON, and the replay treated them like a missing receipt: span from the file stamp,
-  clock tier A3; ANALYSIS-SPEC 1.2). The branch head is still `a1b97224`, so the branch
+  clock tier K3 (none), arrival tier A3; ANALYSIS-SPEC 1.2). The branch head is still `a1b97224`, so the branch
   holds 122 cells and the two are not on it (section 10, D4).
 
 The live receiver of protocol section 0 is replayed causally with the playout deadline **D = 4 s** after the arrival
@@ -226,7 +230,7 @@ four distinct moments **[derived]**. And over the 20 excerpts the arms differ by
 
 Where shipped could be worse than conceal-only on music: only in the role-1 ACELP fill and the solved role-2/3 ACELP
 slots, both built on the role-1 key bytes. The first is what the ROLE1 audit examines, and it fired RR1 (section
-8.3). Inside music (ROLE1 T8b, M8HI groups in windows inside music programmes, with T8, all music windows, beside it;
+8.3). Inside music (ROLE1 T8b, M8HI groups in windows inside music programmes, with T8, all music-labelled windows (37 and 50), beside it;
 `role1_report_<kHz>.txt`): on 3205 kHz T8b 9 failing (F_cons) of 1,117 CRC-checked of 1,770 accepted groups, bound
 H_g 1.41 %, and T8 18 of 2,116 of 3,451, 1.26 %; on 6140 kHz T8b 16 of 1,280 of 1,952, 1.90 %, and T8 36 of 4,178 of
 5,778, 1.14 %; tier partial on all four rows; 17 of 50 and 20 of 58 music windows qualified. Audit coverage of the
@@ -439,7 +443,7 @@ exact and conceal arms at draw 0, with random-fill arms on one file only (sectio
 
 ## 8. Condition 6: honest label and the section 7 audits
 
-### 8.1 The honest label (text for the documentation; signed off by the owner under D5, 2026-12-11)
+### 8.1 The honest label (text for the documentation; the owner accepted the revision-2 text under D5 on 2026-12-11; this revised text awaits the owner's confirmation)
 
 > KCBS-2 music on the M1 live receiver (3 to 5 s playout; D = 4 s): **one word in four (role 0) is exact when the
 > group key is right**, inside keyed groups; the other three are concealed for music (TCX20 and HQ), because no hidden
@@ -448,13 +452,15 @@ exact and conceal arms at draw 0, with random-fill arms on one file only (sectio
 > 36.00 % at 6140 kHz (one receiver alone: at most 20.45 % and 25.98 %), and 88.71 % and 89.47 % of the received
 > groups were keyed, so about 5.6 % and 8.1 % of all broadcast words were role-0 words of keyed groups, exact where
 > the group key was right. Over music-labelled windows (37 at 3205 kHz and 50 at 6140 kHz, of which 17 and 20 lie
-> inside music programmes), 43.37 % and 53.26 % of the airtime was received and 88.51 % and 89.47 % of that was
-> keyed; inside the music programmes alone, 48.64 % and 45.34 % was received and 88.00 % and 88.80 % keyed. Music
-> figures cover well-received music only: windows with at least 2,000 received words, in programmes with at least two
-> such windows. Music heard through weaker reception is not in this row; 17 of 50 music windows qualified at
-> 3205 kHz and 20 of 58 at 6140 kHz. Beside the music rows: speech 40 windows, 50.46 % of airtime received, and
-> too-few-words 71 windows, 1.84 %, at 3205 kHz; speech 51 windows, 50.70 %, and too-few-words 47 windows, 1.69 %, at
-> 6140 kHz. The key is not always right: of the accepted groups with usable role-1 bytes (M8 >= 5.0) that the record
+> inside music programmes), 4,012 / 9,250 = 43.37 % and 6,657 / 12,500 = 53.26 % of the airtime was received and
+> 88.51 % and 89.47 % of that was keyed; inside the music programmes alone, 2,067 / 4,250 = 48.64 % and 2,267 / 5,000 =
+> 45.34 % was received and 88.00 % and 88.80 % keyed. Music figures cover well-received music only: windows with at
+> least 2,000 received words, in programmes with at least two such windows. Music heard through weaker reception is
+> not in this row; 17 of 50 music windows qualified at 3205 kHz and 20 of 58 at 6140 kHz (the 50 and 58 count every
+> window whose held words are at least half transform words, whatever its word count; section 5.3). Beside the music
+> rows: speech 40 windows, 5,046 / 10,000 = 50.46 % of airtime received, and too-few-words 71 windows, 326 / 17,750 =
+> 1.84 %, at 3205 kHz; speech 51 windows, 6,464 / 12,750 = 50.70 %, and too-few-words 47 windows, 199 / 11,750 =
+> 1.69 %, at 6140 kHz. The key is not always right: of the accepted groups with usable role-1 bytes (M8 >= 5.0) that the record
 > CRC could check (63 % and 70 % of them), 48 of 5,095 (3205 kHz) and 72 of 8,108 (6140 kHz) failed the full 16-byte
 > key check in the conservative count (20 and 26 after attribution), all within 4 carousel texts on each frequency;
 > of the 242 and 358 accepted groups with M8 < 5.0, 14 of 146 and 27 of 248 CRC-checked groups failed. For one
@@ -465,13 +471,21 @@ exact and conceal arms at draw 0, with random-fill arms on one file only (sectio
 
 Notes on the label:
 
-- Sign-off. The owner accepted the label under D5 on 2026-12-11. After that acceptance, and following a verifier
-  finding, two sentences were made weaker and more exact, with no figure added that is not in this report: the
-  role-0 sentence now says "may have had wrong role-0 words (exploratory)" where the accepted draft said "very
-  probably" and "a few accepted groups had wrong role-0 words" (the localisation is a language-model diagnostic on one
-  recurring carousel slot, section 8.3), and the music sentence names the window population it covers (37 and 50
-  music-labelled windows; 17 and 20 inside programmes), quotes the programme-window sums of 5.3 and the other label
-  classes beside it (ANALYSIS-SPEC 4.5, A4), and the M8LO failures. The owner is shown this final text.
+- Sign-off. The owner accepted the label of revision 2 (commit `bf54d44`) under D5 on 2026-12-11. After that
+  acceptance, following verifier findings, revision 3 changed it in five places. None makes a claim stronger, and
+  every figure added is elsewhere in this report:
+  1. the airtime share: "were exact role-0 words" became "were role-0 words of keyed groups, exact where the group key
+     was right";
+  2. the music sentence: it names the window population (37 and 50 music-labelled windows, 17 and 20 inside
+     programmes), adds the programme-window sums of 5.3 and the integer pairs, and explains the 50 and 58 of the
+     caveat;
+  3. a new sentence quotes the other label classes beside the music rows (ANALYSIS-SPEC 4.4 A4);
+  4. the key-failure sentence is scoped to accepted groups with M8 >= 5.0, says "full 16-byte key check" and "on each
+     frequency", and adds the M8LO failures (14 of 146 and 27 of 248);
+  5. the role-0 sentence: "very probably ... a few accepted groups had wrong role-0 words (about 0.12 to 0.16 % of the
+     checked groups)" became "may have had wrong role-0 words (exploratory)", because the localisation is a
+     language-model diagnostic on one recurring carousel slot (section 8.3).
+  The revised text goes to the owner for confirmation.
 - The protocol's wording, "one word in four is exact" (protocol section 6), is kept and qualified. Without the
   condition it is not supported: not every received group is keyed, and the ROLE1 audit found CRC failures among
   accepted groups (section 8.3). "Exact when the group key is right" alone would be
@@ -527,14 +541,15 @@ Notes on the label:
 - C5 (timing-pass integrity): status FAIL on all six frequency-blocks. Every failing cell fails the same sub-check,
   `E0_not_below_10_percent` (the first timing record of the cell lies later than 10 % of the cell, as when the
   cell starts in a fade or an outage); such a cell's timing pass is voided (`void_E`) and its units are timed by
-  clock tier A3. Voided cells: 11 and 12 (block 1), 3 and 6 (block 2), 10 and 16 (block 3) on 3205 and 6140 kHz,
+  arrival tier A3. Voided cells: 11 and 12 (block 1), 3 and 6 (block 2), 10 and 16 (block 3) on 3205 and 6140 kHz,
   58 in all [derived]. The spot checks pass (`failed_pairs = []`) and no block-level void occurred
   (`void_E_block = false`). By the frozen rule (ANALYSIS-SPEC check C5) a failed sanity condition voids the timing
-  pass of that cell only, which then falls to clock tier A3; only a failed spot check would void a whole block. The
+  pass of that cell only, which then falls to arrival tier A3; only a failed spot check would void a whole block. The
   FAIL status is the frozen per-cell rule at work (the E[0] condition, meant to catch a probe-seek mis-parse, also
   trips on cells that start in a fade or an outage), not an invalid block.
-- C11 (class-mix bias): FAIL on both frequencies in the aggregate (13 failing rows on 3205 kHz, 23 on 6140 kHz **[derived: FAIL rows of
-  `c11_bias.rows`]**); its
+- C11 (class-mix bias): FAIL on both frequencies in the aggregate (13 failing per-class estimates in 7 rows on 3205 kHz, 3 in label rows and
+  10 in programme rows; 23 in 11 rows on 6140 kHz, among them the totals and the music row **[derived: entries of
+  `c11_bias.failing`]**); its
   only effect by the frozen rule is to mark the affected N1_hat per-class estimates unreliable (5.2).
 
 ### 8.3 ROLE1: role-1 key bytes 12-15 (protocol section 7)
@@ -614,12 +629,16 @@ W groups in M8HI on 3205 kHz, 8 have their single plausible CRC-valid repair in 
 6140 kHz 10 of 17 in byte 0 and 7 in bytes 12-13. Byte 0 is a role-0 key byte, covered by the margin and by the
 role-0 audit (protocol section 7: the margin covers bytes 0-11, the role-0 audit sees `ks[0..10]`), and it masks the
 first masked byte of every role-0 word. A W group whose only plausible repair is in byte 0 may therefore have carried
-a wrong role-0 key byte that passed both the margin and the isolated role-0 audit. This is exploratory, for three
+a wrong role-0 key byte that passed both the margin and the isolated role-0 audit. This is exploratory, for two
 reasons. W status uses the language model (ROLE1-TRUTH-SPEC 3.7 and D1: localisation is diagnostic), so it is not a
-CRC proof. The byte-0 W groups are one carousel slot recurring, not independent groups: their counters are multiples of 793 apart
-(44510897 + k x 793: 44510897, 44511690, 44512483, ...) and they share one repair signature (gain 3.610) on both frequencies. And the
-role-0 decoder check, which flags a wrong byte 0 on TCX20 or HQ role-0 frames in 85.31 % of development groups
-(ROLE1-TRUTH-SPEC 7.5), passed every recurrence. In numbers [derived]: 8 of 5,095 CRC-checked M8HI groups (0.16 %)
+CRC proof. And the byte-0 W groups are one carousel slot recurring, not independent groups: their counters are
+multiples of 793 apart (44510897 + k x 793: 44510897, 44511690, 44512483, ...) and they share one repair signature
+(gain 3.610) on both frequencies. The audit itself settles nothing either way: every recurrence was accepted, so it
+passed the isolated role-0 audit by construction (D3-7), and no recurrence of the slot is among the 326 and 474
+audit-failed groups **[derived from the `choice -1` lists of `role1_report_<kHz>.txt`]**. Feasibility on development
+data (not evidence for this capture): a wrong byte 0 was flagged on a TCX20 or HQ role-0 frame in 85.31 % of the
+1,218 development M8HI V groups holding such a frame (ROLE1-TRUTH-SPEC 7.5); whether these recurrences hold a TCX20
+or HQ role-0 word is not in the committed outputs. In numbers [derived]: 8 of 5,095 CRC-checked M8HI groups (0.16 %)
 on 3205 kHz and 10 of 8,108 (0.13 %, rounded up as D11) on 6140 kHz, recurrences of one slot. The bytes-12-13 W
 groups share another signature (gain -5.809); failures in bytes 12-15 are outside the role-0 audit's scope. This is
 the reason for the wording of the label in 8.1. No role-0 error bound is claimed here (amendment A-1).
@@ -635,9 +654,10 @@ Reading the audit.
   line does not enter the RR rule (ROLE1-TRUTH-SPEC 6.9). Adjudicated counts (F, A_g) rest on the language-model
   attribution (pre-registered: PLAUS = -10 was fixed from development data before any registered data,
   ROLE1-TRUTH-SPEC 3.7) and are secondary.
-- Largely the same texts on both frequencies: 12 of the 18 W groups on 3205 kHz (8 of its 12 in M8HI) share a
-  group counter and repair signature with a W group on 6140 kHz **[derived from the T2 tables]**, so the two
-  frequencies are not two independent findings. Cluster ids are not in the committed outputs, so that the 4 failing
+- Largely the same texts on both frequencies: 12 of the 18 W groups on 3205 kHz and 12 of the 34 on 6140 kHz (8 of
+  12 and 8 of 17 in M8HI) share a group counter and repair signature with a W group on the other frequency, and three
+  of the five repair signatures occur on both **[derived from the T2 tables]**, so the two frequencies are not two
+  independent findings. Cluster ids are not in the committed outputs, so that the 4 failing
   texts are the same 4 on both frequencies is not shown (T10 shows a 3205 kHz failure on night 2026-12-08 with none
   on 6140 kHz that night).
 - A possible false negative of the role-0 audit (exploratory): every accepted group passed the isolated role-0
@@ -666,13 +686,16 @@ Reading the audit.
    5's breadth (two nights, TCX-heavy and HQ-heavy) is a property of the truth set, not of the listen. Two pairs of
    programmes cover the same clock times on the two frequencies, so the 20 excerpts are not 20 independent moments.
    Validity gates G1 and G3 passed exactly at their thresholds.
-5. ROLE1 RR1 on both frequencies; tier partial; the failures sit in 4 texts on each frequency, and most W failures
-   share counters and repair signatures across the two, so they are largely the same texts seen twice (section 8.3).
+5. ROLE1 RR1 on both frequencies; tier partial; the failures sit in 4 texts on each frequency. 12 of the 18 W groups
+   on 3205 kHz and 12 of the 34 on 6140 kHz (8 of 12 and 8 of 17 in M8HI) share a counter and repair signature with
+   a W group on the other frequency, and three of the five repair signatures occur on both, so the two frequencies are
+   not independent findings (section 8.3) **[derived from the T2 tables]**.
 6. Music rows are well-received music only (label caveat); the music row and the caveat count different window sets,
    and the caveat's "received words" are held words (section 5.3). The HQ-heavy class rests on one programme per
    frequency (3205 kHz: block 1, 12:40Z; 6140 kHz: block 3, 23:15Z, N1 72 / 500).
-7. C11 bias: some per-class N1_hat estimates are unreliable on both frequencies (13 rows on 3205 kHz, mostly label
-   and programme rows; 23 on 6140 kHz, including the totals and the music rows) **[derived]**.
+7. C11 bias: some per-class N1_hat estimates are unreliable on both frequencies (13 failing estimates in 7 rows on
+   3205 kHz, all in label and programme rows; 23 in 11 rows on 6140 kHz, including the totals and the music row)
+   **[derived: entries of `c11_bias.failing`]**.
 8. F3 drift flags on blocks 1 and 2: the margin distribution differs from the Dec-4 reference histogram (REF_HIST5)
    without the accept rate moving. The thresholds were frozen before Dec-4 (ACCEPT_MARGIN = 5.0 on 2026-12-02,
    reused as M8_MIN) and never checked on a distribution of this shape; every bound in this report is for this
@@ -699,9 +722,9 @@ Reading the audit.
 16. Order of work: all three blocks were recorded before the Stage 2 freeze commit `dba4e55` and analysed after it, as
     capture plan section 9 allows once the programme rule and D are committed (they were). The Stage 3 outputs were
     committed after the listening scoring, with each block's `report.json` hash pinned before it (section 4.4).
-17. The label qualifies the frozen pass-rule wording "one word in four exact" (capture plan section 1, row 6) as
-    "exact when the group key is right", because the ROLE1 audit observed wrong keys; the owner accepted this wording
-    under D5 (section 8.1).
+17. The label qualifies the frozen wording "one word in four is exact" (protocol section 6; capture plan section 1,
+    row 6, whose pass rule is the text review) as "exact when the group key is right", because not every received
+    group is keyed and the ROLE1 audit observed wrong keys; the owner accepted this wording under D5 (section 8.1).
 
 ## 10. Decisions for the owner
 
@@ -802,11 +825,12 @@ the branch as it is. Related: the per-slot decision files of the replay (`work/m
 hash) and the ROLE1 status CSVs (sha256 pinned in `role1_manifest.json`) were not committed either; if the owner still has `work/m1-out/`,
 the same go-ahead could cover adding them to a data branch, which would let D1b (ii) be counted without a re-run.
 
-**D5. The honest label.** DECIDED: signed off. The text of section 8.1: "one word in four (role 0) is exact when the
+**D5. The honest label.** DECIDED: signed off (the revision-2 text, commit `bf54d44`). The text of section 8.1: "one word in four (role 0) is exact when the
 group key is right", with the figure inside keyed groups, the key coverage, the role-0 share of airtime (about 5.6 %
 and 8.1 %, exact where the group key was right) and the key failures the ROLE1 audit observed beside it. The
-protocol's unconditional "one word in four is exact" is not used (section 9 item 17). Condition 6 is met. Two
-sentences were softened after the acceptance (section 8.1, notes) and the final text is shown to the owner.
+protocol's unconditional "one word in four is exact" is not used (section 9 item 17). Condition 6 is met on that
+acceptance. Revision 3 changed the label in five places after the acceptance, none stronger and no figure new to this
+report (section 8.1, notes); the revised text goes to the owner for confirmation.
 
 **D6. Shared-core licence and clean room.** **Licence DECIDED (owner, 2026-12-11; record in
 [`owner-decisions-2026-12-11.md`](owner-decisions-2026-12-11.md)):** `libkcbs-core`, `libkcbs-keys` and `kcbsd` are
@@ -814,8 +838,9 @@ new files under **GPL-2.0-or-later**; the EVS plug-in wrapper (the one file that
 user) and the KCBX wire-format header and spec are **MIT**; the existing research code stays GPL-3.0-only for now.
 GPL-2.0-or-later fits every host on the list (Dream, KiwiSDR's Dream copy, DecDRM, SDRangel, and OpenWebRX+ behind a
 pipe); MIT at the two boundaries removes the need for a GPL linking exception for EVS and lets any program speak KCBX.
-Also DECIDED (owner, 2026-12-11): `scripts/group_text_keys.py` (written in this repository by the owner and its
-agents, found clean of KoryoFront derivation) is additionally offered under GPL-2.0-or-later through a separate
+Also DECIDED (owner, 2026-12-11): `scripts/group_text_keys.py` (written in this repository; judged clean of
+KoryoFront derivation by the desk study of 2026-12-05, `upstream-koryofront-licence-2026-12-05.md`: self-contained,
+later than the KoryoFront snapshot, no KoryoFront attribution) is additionally offered under GPL-2.0-or-later through a separate
 notice file, without touching the frozen, hash-pinned file.
 
 Clean room (recommended, unchanged): leave out `contrib/kcbsdrm` (martynw, GPL-3.0) and anything derived from

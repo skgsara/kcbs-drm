@@ -43,7 +43,7 @@ also offered under GPL-2.0-or-later (owner decision 2026-12-11, item 4; sidecar 
 |---|---|---|
 | A small IQ-source interface: start(callback)/stop, tuning and gain, sample rate, capability flags (seekable, progress, pause, loop, speed) and a readable status text; each backend has a plain config struct | `src/sources/iq_source.h`, `iq_source.cpp` | A model for `kcbsd`'s input adapters. Ours also needs a source id, a receive time per block, sequence and gap reporting, and end-of-stream versus disconnect, which merge and status JSON depend on |
 | A tiny cross-platform dynamic loader with per-OS candidate names, `RTLD_LAZY` with `RTLD_LOCAL`, typed function pointers and clean degradation when a library is missing; `--list-backends` reports what was found | `src/platform_dynlib.h`, `src/main.cpp` | The loader our user-built EVS plug-in needs, and a `--version` line such as `keys: yes/no; evs: yes/no` for host feature probes |
-| EVS build hygiene: three EVS global tables renamed with `-D` to avoid clashes with FDK-AAC symbols; EVS compiled with `-ffp-contract=off` so FMA contraction does not change float results | `core/CMakeLists.txt`, CHANGELOG v0.1.2 | Goes into our EVS build recipe and plug-in design: `-ffp-contract=off`, `RTLD_LOCAL`, `-fvisibility=hidden` and an export list of only the plug-in entry points. Our plug-in uses the unmodified reference decoder |
+| EVS build hygiene: three EVS global tables renamed with `-D` (our reading, unverified: to avoid clashes with same-named FDK-AAC symbols); EVS compiled with `-ffp-contract=off` (our reading, unverified: so FMA contraction does not change float results) | `core/CMakeLists.txt` | Goes into our EVS build recipe and plug-in design: `-ffp-contract=off`, `RTLD_LOCAL`, `-fvisibility=hidden` and an export list of only the plug-in entry points. Our plug-in uses the unmodified reference decoder |
 | A headless regression mode: replay faster than real time with blocking backpressure, stop after a set time, print one machine-readable summary line, set an exit code; a CI smoke test after each build | `src/main.cpp`, `src/player_controller.cpp`, `.github/workflows/ci.yml` | The shape for `kcbsd --replay/--verify`. Our pass criterion should be golden-vector equality (stream hashes, accepted and rejected keys, CRC-verified text records, per-group state map), plus build provenance in every record |
 | Two queue policies: file replay blocks (no loss), live sources drop the oldest chunk at a fixed depth and count drops; the UI reads a lock-protected snapshot | `src/player_controller.cpp`, `.h` | Matches our ring-buffer design; make the policy explicit per input type, and put per-source drop and gap counters in status JSON |
 | Dependency-light network IQ clients for UberSDR, KiwiSDR and `rtl_tcp` | `src/sources/net_iq_source.cpp` | Protocol notes for IQ inputs without Python tools. UberSDR is missing from our upstream-hosts study and may deserve an input adapter. Our plan still prefers RSCI from the KiwiSDR DRM extension |
@@ -59,15 +59,18 @@ also offered under GPL-2.0-or-later (owner decision 2026-12-11, item 4; sidecar 
 These are their claims, in their documents. We do not dispute them here; we note what we would need before quoting
 them, because several touch questions our registered work measured differently.
 
-- **"Bit-exact" 4-role TCX20 recovery** (HISTORY section 3, ACKNOWLEDGMENTS, `core/dprk_tcx_rt.h`). Our registered
-  finding is that hidden TCX20 transform bytes are not recovered on broadcast. Their header defines success as at
+- **"Bit-exact" 4-role TCX20 recovery** (HISTORY section 3, ACKNOWLEDGMENTS, `core/dprk_tcx_rt.h`). Our M1 policy
+  conceals hidden TCX20 bytes on broadcast: in our work no hidden transform byte of roles 2 and 3 is recovered
+  (protocol section 1), and our role-1 `j5..j8` committer ships off; the M1 registration did not test hidden-role
+  TCX20 recovery. Their header defines success as at
   least one of roles 1 to 3 passing a canonical-termination check, and an arithmetic-coder termination check can be
   passed by wrong candidates. Would verify: per-role, per-byte exactness and the false-accept rate on synthetic frames
   with known masks and on real development audio with known masks, held out; then a listening comparison with
   concealment.
-- **ACELP roles 2 and 3 at "98-100 %"** on Dec-6 blocks described as unseen (README, HISTORY sections 4-5). The figures
-  read as the share of roles passing the solver's own confidence gate, not agreement with truth, and their
-  ACKNOWLEDGMENTS list our Dec-6 data branches and masks among their development data. Would verify: per-byte
+- **ACELP roles 2 and 3 at "98-100 %"** on Dec-6 captures, described as unseen (ACKNOWLEDGMENTS) and fresh (README);
+  HISTORY section 5 reports them as a cross-date regression. HISTORY calls the figures pass rates, which read as the
+  share of roles passing the solver's own confidence gate, not agreement with truth, and their ACKNOWLEDGMENTS list
+  our Dec-6 data branches and measured masks among the work they build on. Would verify: per-byte
   exactness against truth on a capture whose masks were never used in training or tuning, and the false-accept rate.
 - **HQ "H3 synthesis": LSD down 1.83 dB** (HISTORY section 5). In this project's listening, LSD and similar metrics
   ranked fill arms opposite to the ear, so an LSD gain alone is not evidence of better audio. Would verify: a
@@ -76,17 +79,17 @@ them, because several touch questions our registered work measured differently.
   is given; their accept margin (5.0) matches ours, and our solver keys about 89 % of received groups on the M1
   capture, so a similar figure is plausible but not compared on the same basis. Would verify: accepted, rejected and
   wrong counts against CRC-verified text records with our denominator.
-- **Keying without a text key ("blind" role-0 search)** (README, `core/dprk_evs.h`). Exact role-0 words from EVS syntax
-  alone would be a new exactness claim. Would verify: agreement with text-derived keys and the false-accept rate.
+- **"Blind-keyed" groups.** Their decoder header counts blind-keyed groups separately from text-keyed ones
+  (`core/dprk_evs.h`); the files read do not describe that path. Before citing any such figure we would check
+  agreement with text-derived keys and the false-accept rate.
 - **Real-time figures** (about 330 ms ACELP plus 39 ms HQ per 1.2 s group). No machine is named and end-to-end latency
   is not given. Would verify: per-stage p50/p95/max and end-to-end latency on a named machine and on a Pi-class host.
 - **KiwiSDR WebSocket IQ input.** The parser skips a 10-byte header; whether KiwiSDR IQ-mode packets carry a further
   GPS timestamp header is unverified here. Would verify: against the KiwiSDR client protocol, or a live lock through
   that input.
-- **Chronology in HISTORY.** HISTORY says its commits reconstruct the timeline, and the published repository has one
-  visible commit, so the dates cannot be checked from git. Several names they use (`vb05`, `E1`, `--drop static`,
-  `h3`) also occur in this repository's earlier work; this only bears on who to credit, and their acknowledgments
-  already credit this repository.
+- **Names shared with this repository.** Several names they use (`vb05`, `E1`, `--drop static`, `h3`) also occur in
+  this repository's earlier work; their acknowledgments already credit this repository. Our clone is shallow (depth
+  1), so we did not check their commit dates.
 
 ## 4. Points to keep in mind for our own upstream work
 
@@ -102,18 +105,20 @@ These are facts about their tree that bear on choices we make, not requests to t
   documents state our rule plainly and do not point users to EVS-bearing builds.
 - **FDK-AAC.** Their binaries also link FDK-AAC statically for ordinary DRM stations. KCBS needs no AAC decoder, and
   our work carries no FDK-AAC.
-- **Licence lineage.** Their README licenses `core/` and `src/` as GPL-2.0-or-later and their HISTORY names several
-  sources for the text-key solver, including this repository and two other projects. Our grant covers only our own
+- **Licence lineage.** Their README licenses `core/` and `src/` as GPL-2.0-or-later. Their HISTORY names KoryoFront
+  and martynw's work as sources for the text-key solver, and their `core/dprk_text_keys.h` names this repository. Our grant covers only our own
   `scripts/group_text_keys.py`. For our new shared core, the two-person clean room (M1 report D6) keeps every outside
   lineage out, and no one on our side reads their `core/*.cpp` or embedded data headers.
 - **Release notices.** Their release packages hold the GPL-2 text but no third-party notice files for the bundled
   libraries. Our packaging should ship every bundled library's licence text from the start.
-- **Embedded models.** A 3.6 MB text-key model and 642 KB of ACELP weights are compiled into their binary, and their
+- **Embedded models.** A 3.6 MB source header holding the text-key model and a 642 KB header of ACELP tables are
+  compiled into their binary, and their
   documents do not say what data they were trained on. Our plan ships models as separate downloads with their data
   licences stated (CC BY-SA text for the key model; non-commercial speech data for some speech models), and keeps the
   model licence separate from the code licence.
-- **Our registered data in their development.** Their ACKNOWLEDGMENTS say they used our data branches, including the
-  M1 registered blocks, and our measured masks as development and regression data. Their results on those blocks are
+- **Our registered data in their development.** Their ACKNOWLEDGMENTS list our data branches, including the M1
+  registered blocks, and our measured masks among the work they build on, and their HISTORY and README report a
+  "cross-date regression" on blocks 1 and 2. Their results on those blocks are
   therefore not independent confirmations of ours. If we ever adopt a parameter or model of theirs, our registered
   blocks would no longer be clean for a confirmatory test and fresh captures would be needed.
 - **Network security, if we write similar clients.** Their `wss` client does not verify the server certificate or host

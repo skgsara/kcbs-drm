@@ -59,9 +59,12 @@ options behind each M1 decision.
   - D4 (a): if the two open block-3 cells still exist on the recording machine, stage them with their raw receipt
     bytes and push them as one fast-forward commit to `data-dec08-m1-block3`. The push needs the owner's go-ahead
     naming the branch and size. This container does not hold the files.
-  - D5: the label of report section 8.1 is signed off; condition 6 is met. After the acceptance, a verifier finding
-    led to two sentences being made weaker and more exact (the role-0 localisation is "exploratory"; the music
-    population is named). The final text is shown to the owner.
+  - D5: the label of report section 8.1, as it stood in revision 2 (commit `bf54d44`), is signed off; condition 6 is
+    met on that acceptance. After the acceptance, verifier findings led revision 3 to change the label in five places,
+    none stronger and no figure new to the report (report section 8.1, notes): the airtime-share sentence, the music
+    sentence (population, programme sums, integer pairs), a new sentence on the other label classes, the key-failure
+    sentence (M8 >= 5.0 scope, M8LO failures) and the role-0 sentence ("exploratory"). The revised text goes to the
+    owner for confirmation.
   - D7: the first upstream contributions are codec-free and key-free; the key layer is offered as a separate build
     switch only after a maintainer agrees; no EVS code upstream.
   - D8: no maintainer contact until `libkcbs-core` and `kcbsd` exist and are tested in this repository and a short
