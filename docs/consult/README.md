@@ -14,7 +14,8 @@ and a one-line summary of each are in the [docs index](../README.md#consults-wit
   lists at its top the files Mythos read.
 
 The replies name two consult sessions: `session_01Afh4hYqss1t5fEUnJtg1CL` (the keying and specs consults of
-2026-12-05) and `session_01Afh4hZYYrQWLfNb49XQxSu` (the M1 report consult of 2026-12-11). The December 5 handoff names
+2026-12-05) and `session_01Afh4hZYYrQWLfNb49XQxSu` (the consult of 2026-12-11 on the report of
+[milestone M1](../glossary.md#m1), the bar for shipping the music path). The December 5 handoff names
 `session_01Afh4hVmJhaKtZDyxndKuT1` for the next-direction memo. The brief
 [`../next-session-readability-2026-12-11.md`](../next-session-readability-2026-12-11.md) says how to start a new one.
 
@@ -27,4 +28,4 @@ The replies name two consult sessions: `session_01Afh4hYqss1t5fEUnJtg1CL` (the k
 | 2026-12-05 | [`mythos-briefing-2026-12-05-evening.md`](mythos-briefing-2026-12-05-evening.md) | [`mythos-evening-reply-2026-12-05.md`](mythos-evening-reply-2026-12-05.md) | Progress against the two memos; tie the shipping bar to M1. |
 | 2026-12-05 | [`mythos-briefing-2026-12-05-keying.md`](mythos-briefing-2026-12-05-keying.md) | [`mythos-keying-reply-2026-12-05.md`](mythos-keying-reply-2026-12-05.md) | The owner's listen verdict on the estimator, and running the key gate live. |
 | 2026-12-05 | [`mythos-briefing-2026-12-05-specs.md`](mythos-briefing-2026-12-05-specs.md) | [`mythos-specs-reply-2026-12-05.md`](mythos-specs-reply-2026-12-05.md) | Five questions from the reviews of the three M1 analysis specifications. |
-| 2026-12-11 | [`mythos-briefing-2026-12-11-m1-report.md`](mythos-briefing-2026-12-11-m1-report.md) | [`mythos-m1-report-reply-2026-12-11.md`](mythos-m1-report-reply-2026-12-11.md) | How to record M1: the standing, RR1, the label and the 63 s gap between sittings. |
+| 2026-12-11 | [`mythos-briefing-2026-12-11-m1-report.md`](mythos-briefing-2026-12-11-m1-report.md) | [`mythos-m1-report-reply-2026-12-11.md`](mythos-m1-report-reply-2026-12-11.md) | How to record M1: the standing, rule [RR1](../glossary.md#rr1) of the role-1 audit, the [honest label](../glossary.md#honest-label), and the 63 s gap between the two sittings of the listening session (single listener, aware of the hypotheses). |

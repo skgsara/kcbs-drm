@@ -70,8 +70,9 @@ Where the two differ, the formal text wins. The page was written on 2026-12-11 a
 
 ### KCBS-2
 
-North Korea's KCBS-2 radio service as broadcast in DRM on shortwave. Its DRM service id is A00002. The project decodes
-it from raw I/Q recordings alone. The audio is EVS, and part of every audio word is masked ([Mask](#mask)).
+The Digital Radio Mondiale (DRM) shortwave service of North Korea's Korean Central Broadcasting Station (KCBS).
+Its DRM service id is A00002. The project decodes it from raw I/Q (in-phase and quadrature) recordings alone. The
+audio is EVS (Enhanced Voice Services), and part of every audio word is masked ([Mask](#mask)).
 
 Also called: the DRM service.\
 No formal definition; first clear use:
@@ -80,9 +81,10 @@ No formal definition; first clear use:
 
 ### KCBS-3 and the stream programmes
 
-KCBS-3 is the third KCBS programme. Public web streams carry three programmes: KCBS, KCBS-3 and Pyongyang FM. From
-22:00 to 22:26 UTC on December 4 the DRM service aired the KCBS-3 stream's programme near-live. That stretch gave a
-clean reference for the hidden roles ([LSF key](#lsf-key)).
+KCBS-3 is the third KCBS programme. Public web streams carry three programmes: KCBS, KCBS-3 and Pyongyang FM. Here
+and in [6100 kHz AM](#6100-khz-am) a programme is a radio channel's output; a [programme](#programme) of the M1
+analysis is a run of music windows. From 22:00 to 22:26 UTC on December 4 the DRM service aired the KCBS-3 stream's
+programme near-live. That stretch gave a clean reference for the hidden roles ([LSF key](#lsf-key)).
 
 No formal definition; first clear use:
 [examples/dec04/streams/PLAN.md section "Why"](../examples/dec04/streams/PLAN.md#why). The near-live stretch is
@@ -129,8 +131,8 @@ No formal definition; first clear use:
 
 The MSC (Main Service Channel) is the DRM channel that carries the KCBS-2 data. An MSC record is one 400 ms frame of
 it, 728 octets made of four packets; Dream writes one record per 400 ms. A packet is 182 octets: a 1-octet header, a
-179-octet body and a 2-octet big-endian CRC over header and body. A packet is good when the stored CRC equals the
-computed one.
+179-octet body and a 2-octet big-endian CRC (cyclic redundancy check) over header and body. A packet is good when the
+stored CRC equals the computed one.
 
 Also called: MSC frame, str0 stream.\
 Formal definition: [core/SPEC.md section 2.3](../core/SPEC.md#23-msc-record-documented) and
@@ -138,11 +140,13 @@ Formal definition: [core/SPEC.md section 2.3](../core/SPEC.md#23-msc-record-docu
 
 ### Data unit
 
-716 octets: the four packet bodies of one record joined. `du[714:716]` holds a big-endian CRC over `du[0:714]`. Each
-unit has a [phase](#phase-and-counter), and a phase-0 unit carries the group [counter](#phase-and-counter).
+716 octets: the four packet bodies of one (counter, phase) pair joined. The four packets may come from different MSC
+records. `du[714:716]` holds a big-endian CRC over `du[0:714]`. Each unit has a [phase](#phase-and-counter), and a
+phase-0 unit carries the group [counter](#phase-and-counter).
 
 Also called: DU, unit.\
-Formal definition: [core/SPEC.md section 2.4](../core/SPEC.md#24-data-unit-du-documented-e1).
+Formal definition: [core/SPEC.md section 2.4](../core/SPEC.md#24-data-unit-du-documented-e1) and
+[core/SPEC.md section 5.1](../core/SPEC.md#51-assembly-documented-e13-e16).
 
 ### Phase and counter
 
@@ -156,7 +160,9 @@ Formal definition: [core/SPEC.md section 2.4](../core/SPEC.md#24-data-unit-du-do
 
 The counter clock maps a counter c to its air time: T(c) = T_REF_MS + 1200 (c - C_REF) ms, with T_REF_MS =
 1795934381232 and C_REF = 44000000. Kd is the offset of a recorded cell's arrival times from this clock, the lower
-median over the cell's units. In the registered capture Kd was 5.22 to 6.18 s, against the Dec-4 prior of 3.72 s.
+median over the cell's units. In the registered capture Kd was 5.22 to 6.18 s against the Dec-4 prior of 3.72 s (61
+cells on 3205 kHz and 71 on 6140 kHz [derived];
+[docs/M1-registered-report-2026-12-11.md section 2](M1-registered-report-2026-12-11.md#2-the-registered-capture)).
 Check C1 prints it as information, never as a gate.
 
 Formal definition:
@@ -168,9 +174,9 @@ and
 
 Three data units with phases 0, 1 and 2 and one counter. A group lasts 1.2 s and carries 60 EVS [words](#word). A
 group is complete when all three units are held; with one or two units it is partial. A received group in the three
-numbers is a complete group that arrived in time (status S1 or S2).
+numbers ([N1](#n1), [N2](#n2) and [N3](#n3)) is a complete group that arrived in time (status S1 or S2; see
+[S1 to S7](#s1-to-s7)).
 
-Also called: complete group.\
 Formal definition: [core/SPEC.md section 2.4](../core/SPEC.md#24-data-unit-du-documented-e1) and
 [core/SPEC.md section 7](../core/SPEC.md#7-groups-and-the-60-words-documented-e23).
 
@@ -236,7 +242,7 @@ The 20 ms place of one word in the audio timeline. Each slot gets one [treatment
 slot whose treatment the replay wrote to its decision file.
 
 No formal definition; first clear use:
-[examples/dec04/scheduler/DESIGN.md section "What this is"](../examples/dec04/scheduler/DESIGN.md#per-frame-scheduling-design-note-development-integration-only).
+[examples/dec04/scheduler/DESIGN.md paragraph "What this is"](../examples/dec04/scheduler/DESIGN.md#per-frame-scheduling-design-note-development-integration-only).
 
 ### Role
 
@@ -248,8 +254,8 @@ Formal definition:
 
 ### Role 0
 
-Words with role 0, one word in four. When a group's text key is recovered, `ks[0..10]` unmask all eleven masked bytes
-of role 0, so these words are exact when the group key is right.
+Words with role 0, one word in four. When a group's [text key](#keystream-ks015) is recovered, `ks[0..10]` unmask all
+eleven masked bytes of role 0, so these words are exact when the group key is right.
 
 Formal definition:
 [docs/M1-protocol-2026-12-05.md section 1](M1-protocol-2026-12-05.md#1-complete-policy-table-condition-1).
@@ -257,7 +263,8 @@ Formal definition:
 ### Role 1
 
 Words with role 1. The text key gives role 1 only its first five masked bytes, j0 to j4 (`ks[11..15]`); j5 to j10 stay
-hidden. ACELP and inactive role-1 words can be filled ([Role-1 fill](#role-1-fill)); other role-1 words are concealed.
+hidden. ACELP (algebraic code-excited linear prediction) and inactive role-1 words can be filled
+([Role-1 fill](#role-1-fill)); other role-1 words are concealed.
 
 Formal definition:
 [docs/M1-protocol-2026-12-05.md section 1](M1-protocol-2026-12-05.md#1-complete-policy-table-condition-1).
@@ -285,8 +292,9 @@ Formal definition:
 ### j0 to j10
 
 The masked byte positions of a word: j runs from 0 to 10 and names payload byte 3j. For role 1, j0 to j4 are unmasked
-by `ks[11..15]`, which the text tail reveals, and j5 to j10 stay hidden. In ACELP words j0 and j1 carry the LSF bits
-and j2 the pitch. The only music [committer](#committer) guesses role-1 j5 to j8 of TCX20 words, and it ships off.
+by `ks[11..15]`, which the text tail reveals, and j5 to j10 stay hidden. In ACELP words j0 and j1 carry the LSF (line
+spectral frequency) bits and j2 the pitch. The only music [committer](#committer) guesses role-1 j5 to j8 of TCX20
+(transform coded excitation) words, and it ships off.
 
 Also called: j0 to j4, j5 to j8.\
 Formal definition:
@@ -297,13 +305,15 @@ Formal definition:
 ### Mode byte and mode classes
 
 The first octet of a word is its mode byte. It is sent in clear, so the codec mode is known without a key. The project
-sorts mode bytes into ACELP, inactive, TCX20, HQ and other. Two classifiers exist and differ on modes 0xE8 to 0xF7:
+sorts mode bytes into ACELP, inactive, TCX20, HQ (high quality) and other. Two classifiers exist. `mode_mix.classify`
+has no inactive class and counts 0x70 to 0x77 as ACELP. The two also differ on modes 0xE8 to 0xF7:
 `mode_mix.classify` puts them in other, and `frame_policy.mode_class` treats them as TCX20 or HQ.
 
 Formal definition:
-[examples/dec04/scheduler/DESIGN.md section "Mode classes"](../examples/dec04/scheduler/DESIGN.md#mode-classes-clear-mode-byte-132-kbs-top-five-bits-index-the-coder-mode-table)
+[examples/dec04/scheduler/DESIGN.md section "Mode classes"](../examples/dec04/scheduler/DESIGN.md#mode-classes-clear-mode-byte-132-kbs-top-five-bits-index-the-coder-mode-table),
+[examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md section 6.2](../examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md#6-excerpt-selection-frozen-rule)
 and
-[examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md section 6.2](../examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md#6-excerpt-selection-frozen-rule).
+[examples/dec05/m1-capture/ANALYSIS-SPEC.md section 4.3](../examples/dec05/m1-capture/ANALYSIS-SPEC.md#4-group-status-taxonomy-word-accounting-the-three-numbers).
 
 ### ACELP and inactive
 
@@ -316,9 +326,10 @@ Formal definition:
 
 ### TCX20 and HQ
 
-The two EVS transform (MDCT) modes, used for music. On KCBS-2, TCX20 mode bytes are mostly 0xFC to 0xFF and HQ mode
-bytes mostly 0xF8 to 0xFB. A TCX20 word needs its first ten bytes exact and an HQ word its bytes 1 to 5, while role 1
-knows only j0 to j4. So TCX20 and HQ words of roles 1 to 3 are concealed.
+The two EVS transform modes (MDCT, modified discrete cosine transform), used for music. On KCBS-2, TCX20 mode bytes
+are mostly 0xFC to 0xFF and HQ mode bytes mostly 0xF8 to 0xFB. A TCX20 word needs its first ten masked bytes (j0 to
+j9) exact and an HQ word j1 to j5, while role 1 knows only j0 to j4. So TCX20 and HQ words of roles 1 to 3 are
+concealed.
 
 Also called: HQ transform.\
 Formal definition:
@@ -346,8 +357,8 @@ Formal definition:
 ### Concealment and EVS PLC
 
 Concealment passes a slot to the EVS decoder as an erased frame, and the decoder's packet-loss concealment (PLC) fills
-it. The policy table says conceal for received slots that cannot be decoded and EVS PLC for missing groups. Both are
-the decoder's own concealment.
+it. The policy table says conceal for every received slot that no exact, fill or solved rule covers, and EVS PLC for
+missing groups. Both are the decoder's own concealment.
 
 Also called: conceal, PLC.\
 Formal definition:
@@ -380,9 +391,10 @@ Formal definition:
 
 ### Keystream ks[0..15]
 
-The 16 key bytes of a group that the text tail reveals. `ks[0..10]` unmask role 0 and `ks[11..15]` unmask j0 to j4 of
-role 1. The other bytes, from `ks[16]` on, are hidden.
+The first 16 bytes of a group's [key](#key), the part that the text tail reveals. `ks[0..10]` unmask role 0 and
+`ks[11..15]` unmask j0 to j4 of role 1. The other bytes, from `ks[16]` on, are hidden.
 
+Also called: text key.\
 Formal definition:
 [examples/dec05/m1-capture/ROLE1-TRUTH-SPEC.md section 1.1](../examples/dec05/m1-capture/ROLE1-TRUTH-SPEC.md#11-layout).
 
@@ -392,15 +404,15 @@ The 27 masked bytes per group that the text tail does not reveal: six in role 1 
 in role 3. The mask benchmark counts 44 mask bytes, with index 43 clear by convention; other records count 43 key
 bytes, `ks[0..42]`.
 
-Also called: hidden bytes, masked bytes.\
+Also called: hidden bytes.\
 No formal definition; first clear use:
-[docs/roadmap.md opening paragraph](roadmap.md#kcbs-2-drm-roadmap--raw-iq-to-good-audio-and-upstream).
+[docs/roadmap.md second paragraph](roadmap.md#kcbs-2-drm-roadmap--raw-iq-to-good-audio-and-upstream).
 
 ### Bytes 12-15
 
-Key bytes `ks[12..15]`, which unmask role-1 j1 to j4. In the text tail they lie under columns 6 and 7. Neither M05 nor
-the [role-0 audit](#rule-la) covers them, so the [ROLE1 audit](#role1-audit) checks them separately. Byte 11 (j0) is
-covered by the margin.
+Key bytes `ks[12..15]`, which unmask role-1 j1 to j4. In the text tail they lie under columns 6 and 7. Neither the
+margin over bytes 0 to 11 (M05, [Margin](#margin)) nor the [role-0 audit](#rule-la) covers them, so the
+[ROLE1 audit](#role1-audit) checks them separately. Byte 11 (j0) is covered by the margin.
 
 Also called: role-1 key bytes 12-15.\
 Formal definition:
@@ -411,7 +423,8 @@ Formal definition:
 A text record carried in the text tails: a length field, UTF-16LE text and a 2-octet CRC. The length L = ((b0 & 7) <<
 4) | (b1 & 0x0F) is even and between 2 and 92. Blocks of sixteen 0xBB bytes are fill.
 
-Also called: record, text record.\
+Also called: text record (ROLE1-TRUTH-SPEC writes "record"; an [MSC record](#msc-msc-record-and-packet) is a
+different thing).\
 Formal definition:
 [examples/dec05/m1-capture/ROLE1-TRUTH-SPEC.md section 3.3](../examples/dec05/m1-capture/ROLE1-TRUTH-SPEC.md#33-records).
 
@@ -439,8 +452,9 @@ No formal definition; first clear use:
 A carousel text is one distinct text of the carousel. The ROLE1 audit names each carousel text by a cluster id: the
 SHA-256 of the first 12 record bytes, with bit 7 of byte 0 cleared. It prints a cluster-level sensitivity line over
 these texts. Groups of one carousel text are not independent evidence. The group-level bound ([H_g](#h_g)) counts
-their repeats as separate trials. A carousel slot is the place of one text in the cycle; in the registered report the
-byte-0 W groups were one carousel slot recurring, not independent groups.
+their repeats as separate trials. A carousel slot is the place of one text in the cycle. In the registered report the
+[W groups](#w-u-and-uc) whose only plausible repair lies in key byte 0 were one carousel slot recurring, not
+independent groups.
 
 Also called: cluster.\
 Formal definition:
@@ -466,8 +480,9 @@ and
 
 ### Idle provenance
 
-A group whose tails hold the fixed idle message, so its key is exact from that message. Its margin8 is +inf. Idle
-groups have status I in the ROLE1 audit, stay out of every bound and count as [M8-usable](#m8-usable).
+A group whose tails hold the fixed idle message; its key comes from an exact match to that message plus its CRC.
+Its margin8 is +inf. Idle groups have status I in the ROLE1 audit, stay out of every bound and count as
+[M8-usable](#m8-usable).
 
 Also called: idle group.\
 Formal definition:
@@ -477,8 +492,9 @@ and
 
 ### LSF key
 
-The bytes j0 and j1 of a role-2 or role-3 ACELP word, which carry its LSF (line spectral frequency) bits. Listener v3
-searches for them. Reference labels from the Dec-4 KCBS-3 stretch were used to check v3's LSF keys.
+The two key bytes that unmask j0 and j1 of the role-2 or role-3 words of a group. In ACELP words j0 and j1 carry the
+LSF (line spectral frequency) bits. Listener v3 searches for these keys. Reference labels from the Dec-4 KCBS-3
+stretch were used to check v3's LSF keys.
 
 Also called: hidden-role LSF keys.\
 Formal definition:
@@ -525,11 +541,14 @@ Formal definition:
 ### M8
 
 The eight-column margin of the top key candidate. It is the only margin that covers [bytes 12-15](#bytes-12-15).
-Protocol section 7 asks for M8 >= 5.0 wherever role-1 bytes are used.
+Protocol section 7 asks for the full eight-column margin wherever role-1 bytes are used. Decision A6 (a
+[spec id](#owner-decisions-of-2026-12-06), not amendment A-6) set its threshold at 5.0, so the test is M8 >= 5.0.
 
 Also called: margin8.\
 Formal definition:
-[examples/dec05/m1-capture/ROLE1-TRUTH-SPEC.md section 1.2](../examples/dec05/m1-capture/ROLE1-TRUTH-SPEC.md#12-what-the-existing-gates-see).
+[examples/dec05/m1-capture/ROLE1-TRUTH-SPEC.md section 1.2](../examples/dec05/m1-capture/ROLE1-TRUTH-SPEC.md#12-what-the-existing-gates-see)
+and
+[examples/dec05/m1-capture/ANALYSIS-SPEC.md section 4.2](../examples/dec05/m1-capture/ANALYSIS-SPEC.md#4-group-status-taxonomy-word-accounting-the-three-numbers).
 
 ### M8HI and M8LO
 
@@ -551,8 +570,9 @@ Formal definition:
 
 The live accept rule. A group is accepted only if its top candidate (choice 0) passes the isolated role-0 audit and
 either margin5 >= `ACCEPT_MARGIN` or the group has idle provenance. The role-0 audit checks a candidate through its
-role-0 words with the EVS decoder and sees only `ks[0..10]`. There is no fallback to another candidate: a group that
-only another candidate would pass is a rescue, counted on its own line and never accepted.
+role-0 words with the EVS decoder and sees only `ks[0..10]`. There is no fallback to another candidate. A group whose
+top candidate fails the audit while another candidate passes it, and whose margin5 >= `ACCEPT_MARGIN`, is a rescue. A
+rescue is counted on its own line and never accepted.
 
 Also called: live accept rule.\
 Formal definition:
@@ -562,11 +582,13 @@ and
 
 ### Accepted group and keyed group
 
-An accepted group is one whose key passed rule LA. A keyed group is a complete group accepted before the playout
-deadline, status S1; its role-0 words are exact when the group key is right. A group accepted only after the deadline
-is late (S3) and is concealed live.
+An accepted group is one whose key passed rule LA. A keyed group is a group complete by the playout deadline and
+accepted, status S1; its role-0 words are exact when the group key is right. The replay does not count the key latency
+(the solver's time) against the deadline. A group that is complete only after the deadline and accepted offline is
+late (S3) and is concealed live.
 
 Formal definition:
+[examples/dec05/m1-capture/ANALYSIS-SPEC.md section 0.1](../examples/dec05/m1-capture/ANALYSIS-SPEC.md#0-conventions-status-and-frozen-inputs),
 [examples/dec05/m1-capture/ANALYSIS-SPEC.md section 3.6](../examples/dec05/m1-capture/ANALYSIS-SPEC.md#3-causal-replay-and-keying-semantics)
 and
 [examples/dec05/m1-capture/ANALYSIS-SPEC.md section 4.2](../examples/dec05/m1-capture/ANALYSIS-SPEC.md#4-group-status-taxonomy-word-accounting-the-three-numbers).
@@ -601,7 +623,8 @@ Formal definition:
 
 An audit of role-0 frames in transform groups: the exact TCX20 and HQ termination checks test `ks[0..10]` per group.
 It only reports (ROLE1 item T11). In the registered capture it flagged 0 accepted groups. That zero holds by
-construction (decision D3-7): every accepted group had already passed the same decoder call under [rule LA](#rule-la).
+construction (decision D3-7, one of the orchestrator's stage-1d decisions D3-1 to D3-11 in ROLE1-TRUTH-SPEC; not owner
+decision D3): every accepted group had already passed the same decoder call under [rule LA](#rule-la).
 The informative row, audit_failed, lists the groups whose top candidate failed the role-0 audit of rule LA.
 
 Formal definition:
@@ -632,9 +655,11 @@ Formal definition:
 
 The table of protocol section 1 that names a rule for every cell of (role, family, key state, gap); no slot is left to
 a decoder default. Role 0 of a keyed group gets the exact treatment. Role-1 ACELP and inactive words get the fill row
-([Role-1 fill](#role-1-fill) gives its status); other role-1 words are concealed. Roles 2 and 3 are solved for ACELP
-and inactive words when the group is live, the role is solved and the v3 gate passes. All other role-2 and role-3
-words are concealed. A received-unkeyed group is concealed and a missing group gets EVS PLC.
+([Role-1 fill](#role-1-fill) gives its status); other role-1 words are concealed (the TCX20
+[committer](#committer) may commit there only when switched on, and it ships off). Roles 2 and 3 are solved for ACELP
+and inactive words when the group is live (keyed and complete, so the hidden-role solvers ran), the role is solved and
+the v3 gate passes. All other role-2 and role-3 words are concealed. A received-unkeyed group is concealed and a
+missing group gets EVS PLC.
 
 Also called: policy row (one line of the table).\
 Formal definition:
@@ -719,7 +744,7 @@ The two quality scales. eSTOI (extended short-time objective intelligibility) is
 is clean. Equivalent erasure is the music scale: the rate of random frame erasure that gives the same metric score as
 the decoded audio, so lower is better. [M2](#m2) is set at 25 % equivalent erasure inside keyed groups.
 
-Also called: equivalent i.i.d. frame erasure.\
+Also called: equivalent i.i.d. (independent and identically distributed) frame erasure.\
 Formal definition:
 [docs/roadmap.md section "Quality bars, per content class"](roadmap.md#quality-bars-per-content-class).
 
@@ -779,16 +804,16 @@ and
 
 Received share of airtime: (S1 + S2) / (250 n_w), complete groups in time over all counters of the n_w windows. Over
 all airtime it was 25.36 % at 3205 kHz and 36.00 % at 6140 kHz. Variants N1_rec, N1_unit, N1_late and N1_site are
-printed beside it; N1_late was 0. The imputed N1_hat_k is flagged unreliable below 500 received words or when its bias
-exceeds 0.05.
+printed beside it; N1_late was 0. N1_hat_k is the imputed received share of word class k. It is flagged unreliable
+below 500 received words of class k, or when the size of its class-mix bias b_k exceeds 0.05.
 
 Formal definition:
 [examples/dec05/m1-capture/ANALYSIS-SPEC.md section 4.4](../examples/dec05/m1-capture/ANALYSIS-SPEC.md#4-group-status-taxonomy-word-accounting-the-three-numbers).
 
 ### N2
 
-Keyed share of received groups: S1 / (S1 + S2). Over all airtime it was 88.71 % at 3205 kHz and 89.47 % at 6140 kHz.
-N2_m8 = S1_m8 / (S1 + S2) counts only keyed groups with usable role-1 bytes.
+Keyed share of received groups: S1 / (S1 + S2). Over all windows of the three blocks it was 88.71 % at 3205 kHz and
+89.47 % at 6140 kHz. N2_m8 = S1_m8 / (S1 + S2) counts only keyed groups with usable role-1 bytes.
 
 Formal definition:
 [examples/dec05/m1-capture/ANALYSIS-SPEC.md section 4.4](../examples/dec05/m1-capture/ANALYSIS-SPEC.md#4-group-status-taxonomy-word-accounting-the-three-numbers).
@@ -818,7 +843,7 @@ and
 
 Truth is data against which a decode is scored. Role-0 words of a keyed group are exact when the group key is right,
 so a method can be scored on them as if they were hidden; this needs no reference audio. Role-1 pseudo-hidden truth
-uses role-1 bytes the same way and needs M8 >= 5.0.
+uses role-1 bytes the same way and needs an [M8-usable](#m8-usable) group (M8 >= 5.0 or idle provenance).
 
 Also called: pseudo-hidden truth.\
 Formal definition:
@@ -864,7 +889,8 @@ Formal definition:
 ### [derived] mark
 
 In the report, a figure that the report itself computed from committed numbers (a sum, a difference, a count over a
-table) is marked [derived]. Everything else is quoted from a named artifact. This glossary quotes no [derived] figure.
+table) is marked [derived]. Everything else is quoted from a named artifact. Where this glossary quotes a [derived]
+figure, as for Kd in [Counter clock and Kd](#counter-clock-and-kd), it keeps the mark.
 
 Formal definition:
 [docs/M1-registered-report-2026-12-11.md paragraph "Sources"](M1-registered-report-2026-12-11.md#m1-registered-report-revision-3-owner-decisions-of-2026-12-11).
@@ -874,9 +900,9 @@ Formal definition:
 Eight numbered amendments approved on 2026-12-06. Each replaces a frozen sentence of the protocol or the capture plan,
 quoted in the file. A-1 keeps the 0.17 % bound only as a statement about the batch harness and claims no bound for the
 live gate. A-2 adopts rule LA. A-3 judges the conceal-only half on informative excerpts only. A-4 sizes the
-estimator-alone half. A-5 takes the reference and floor from a development panel. A-6 sets gates G1 to G3. A-7 fixes
-one informed listener and the short form of the listener statement. A-8 drops a listening session for the reception
-gaps.
+estimator-alone half. A-5 takes the reference and floor from a development panel. A-6 sets the validity gates G1 and
+G3 with tolerances and makes G2 a sanity line. A-7 fixes one informed listener and the short form of the listener
+statement. A-8 drops a listening session for the reception gaps.
 
 Formal definition:
 [docs/M1-amendments-2026-12-06.md opening](M1-amendments-2026-12-06.md#m1-amendments-a-1-to-a-8-approved-2026-12-06).
@@ -898,9 +924,10 @@ and
 The owner's decisions of 2026-12-11 on the registered report. D1a records M1 as not met on this capture. D1b (i) asks
 for planned music-path amendments ([Music-path amendments](#music-path-amendments)) and D1b (iii) lets codec-free and
 key-free upstream preparation go ahead. D2 concerns the role-1 fill row ([Role-1 fill](#role-1-fill)). D3 lets the
-VALID session stand (single listener, aware of the hypotheses). D4 plans the staging of two open block-3 cells. D5
-signs off the label, D6 sets the licences, D7 makes the first upstream contributions codec-free and key-free, and D8
-defers any maintainer contact.
+VALID session stand, with the break between [sittings](#sitting) recorded as a deviation and no replication claimed
+(single listener, aware of the hypotheses). D4 plans the staging of the two [open block-3 cells](#open-block-3-cells),
+if they still exist. D5 signs off the label, D6 sets the licences, D7 makes the first upstream contributions
+codec-free and key-free, and D8 defers any maintainer contact.
 
 Formal definition:
 [docs/M1-registered-report-2026-12-11.md section 10](M1-registered-report-2026-12-11.md#10-decisions-for-the-owner)
@@ -931,13 +958,15 @@ and
 
 ### Session and night
 
-A session is the set of blocks whose B0 falls on the same UTC date (decision A2). The capture plan also uses "night"
-for Korean darkness, about 08:15 to 22:30 UTC in December. Older records call one recording run a session. The
-[listening session](#listen-session) is a different thing.
+A session is the set of blocks whose B0 falls on the same UTC date (decision A2). In the M1 analysis and report a
+night is a distinct UTC date of B0, the date of a session, so blocks 1 and 2 form night 2026-12-06. The capture plan
+also uses "night" for Korean darkness, about 08:15 to 22:30 UTC in December. Older records call one recording run a
+session. The [listening session](#listen-session) is a different thing.
 
 Formal definition:
-[examples/dec05/m1-capture/ANALYSIS-SPEC.md section 4.9](../examples/dec05/m1-capture/ANALYSIS-SPEC.md#4-group-status-taxonomy-word-accounting-the-three-numbers)
-and [docs/M1-capture-plan-2026-12-05.md section 2](M1-capture-plan-2026-12-05.md#2-capture-design).
+[examples/dec05/m1-capture/ANALYSIS-SPEC.md section 4.9](../examples/dec05/m1-capture/ANALYSIS-SPEC.md#4-group-status-taxonomy-word-accounting-the-three-numbers),
+[docs/M1-capture-plan-2026-12-05.md section 2](M1-capture-plan-2026-12-05.md#2-capture-design) and
+[docs/M1-registered-report-2026-12-11.md section 2](M1-registered-report-2026-12-11.md#2-the-registered-capture).
 
 ### Frequency-block
 
@@ -1087,9 +1116,9 @@ Formal definition:
 ### W, U and Uc
 
 A suspect is an accepted, non-idle group that is not V and owns a block of a crc_fail record. W: the suspect has a
-unique plausible repair of a failing record; a failure. Uc: not W, but another suspect in a failing record has a
-unique plausible repair; cleared by attribution and counted only in the conservative count. U: neither W nor Uc; a
-failure, unresolved.
+unique plausible repair of a failing record; a failure. Uc: not W, but the group has a block fully inside a failing
+record in which another suspect has a unique plausible repair; cleared by attribution and counted only in the
+conservative count. U: neither W nor Uc; a failure, unresolved.
 
 Also called: suspect.\
 Formal definition:
@@ -1106,10 +1135,11 @@ The other ROLE1 statuses. The first match wins, in the order I, V, W, Uc, U, NF,
 | I | idle (margin8 = +inf); outside every bound |
 | V | a block of the group lies fully inside a crc_ok record |
 | NF | a block has 12 to 15 bytes equal to 0xBB (near fill); a failure |
-| D | a block equals a seed block from a CRC-valid record; dictionary-confirmed, not CRC-verified |
+| D | a block equals a seed block at another stream index; dictionary-confirmed, not CRC-verified |
 | N | none of the above; not audited |
 
-Audited = V + W + Uc + U + NF + D.
+A seed is a block fully inside a crc_ok record, with at least 8 distinct byte values, that is not the fill block of
+sixteen 0xBB bytes. Audited = V + W + Uc + U + NF + D. Status D is not the [playout deadline D](#playout-deadline-d).
 
 Formal definition:
 [examples/dec05/m1-capture/ROLE1-TRUTH-SPEC.md section 3.4](../examples/dec05/m1-capture/ROLE1-TRUTH-SPEC.md#34-statuses-one-per-accepted-group-precedence-top-to-bottom-first-match-wins).
@@ -1134,8 +1164,9 @@ Formal definition:
 ### H_g
 
 The group-level bound u(F_cons, n_crc): the one-sided 95 % Clopper-Pearson upper limit on the failing fraction of
-CRC-checked groups. It was 1.20 % at 3205 kHz and 1.08 % at 6140 kHz. It counts repeats of a carousel text as separate
-trials; a cluster-level line is printed as a sensitivity check and does not enter rule RR.
+CRC-checked M8HI groups (M8LO gets counts only, no bound). It was 1.20 % at 3205 kHz and 1.08 % at 6140 kHz. It
+counts repeats of a carousel text as separate trials; a cluster-level line is printed as a sensitivity check and does
+not enter rule RR.
 
 Also called: group-level bound.\
 Formal definition:
@@ -1153,9 +1184,9 @@ Formal definition:
 ### Rule RR
 
 The read-out rule of the ROLE1 audit, applied per capture and frequency; the first matching line gives one fixed
-sentence. RR0: the frequency was not measured. [RR1](#rr1): a failure, a high bound or fallback FB4. RR2: otherwise;
-its sentence says the audit "does not contradict" fill and "is not a bound-based pass". RR is a report sentence only
-(contract C-8, decision X4): it changes no policy row, receiver or arm.
+sentence. RR0: the frequency was not measured. [RR1](#rr1): a failure, H_g above 2.00 % or fallback FB4. RR2:
+otherwise; its sentence says the audit "does not contradict" fill and "is not a bound-based pass". RR is a report
+sentence only (contract C-8, decision X4): it changes no policy row, receiver or arm.
 
 Also called: read-out rule, RR0, RR2.\
 Formal definition:
@@ -1163,10 +1194,11 @@ Formal definition:
 
 ### RR1
 
-The branch of rule RR that fires if F >= 1, or H_g > 2.00 %, or fallback FB4 applies (the codec-gate false-alarm rate
-above its limit). With zero failures it fires for 59 <= n_crc <= 148; below 59 the read-out is RR0. The reason printed
-is the first that applies of F_ge_1, Hg_above_2pct and FB4. In the registered capture RR1 fired on both frequencies
-with reason F_ge_1. Its fixed sentences, and what they mean for the policy, are in [Role-1 fill](#role-1-fill).
+The branch of rule RR that fires when RR0 does not apply (the frequency was measured) and one of three things holds:
+F >= 1 among M8HI groups, H_g > 2.00 %, or fallback FB4 (the codec-gate false-alarm rate above its limit). With zero
+failures it fires for 59 <= n_crc <= 148; below 59 the read-out is RR0. The reason printed is the first that applies
+of F_ge_1, Hg_above_2pct and FB4. In the registered capture RR1 fired on both frequencies with reason F_ge_1. Its
+fixed sentences, and what they mean for the policy, are in [Role-1 fill](#role-1-fill).
 
 Also called: F_ge_1.\
 Formal definition:
@@ -1240,8 +1272,8 @@ and
 ### Excerpt
 
 A 9.6 s music clip of 8 groups (307,200 samples at 32 kHz) from an eligible window of a programme. The first group is
-S1, at least 4 groups are S1, at most one is S5, none is late or missing, and the transform share is at least 0.80. A
-session has N_EX = 20 excerpts, 3 to 8 per programme, from at most 6 programmes.
+S1, at least 4 groups are S1, at most one is S5, none is late or missing, none lies in an edge window, and the
+transform share is at least 0.80. A session has N_EX = 20 excerpts, 3 to 8 per programme, from at most 6 programmes.
 
 Formal definition:
 [examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md section 6](../examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md#6-excerpt-selection-frozen-rule).
@@ -1258,8 +1290,8 @@ Formal definition:
 ### C_TESTED and C_NOT_TESTED
 
 A programme is C_TESTED if at least `MIN_C_INFO` = 3 of its excerpts have `fill_slots` >= `FILL_MIN` = 12; otherwise
-it is C_NOT_TESTED and its excerpts get T-E trials only. In the registered session no programme was C_TESTED (single
-listener, aware of the hypotheses).
+it is C_NOT_TESTED: it gets no T-C trials, and the primary trial of each of its excerpts is a T-E. In the registered
+session no programme was C_TESTED (single listener, aware of the hypotheses).
 
 Formal definition:
 [examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md section 6.8](../examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md#6-excerpt-selection-frozen-rule).
@@ -1305,8 +1337,10 @@ Formal definition:
 ### Sitting
 
 One of the two listening runs of a session, each in one go with the volume fixed. The spec asks for at least 1 hour
-between them. The registered break was far shorter than that hour; owner decision D3 records it as a deviation and
-claims no replication.
+between them.
+[docs/M1-registered-report-2026-12-11.md section 4.5](M1-registered-report-2026-12-11.md#45-recorded-deviation-the-break-between-sittings)
+gives the registered break as at most 63 s [derived]. Owner decision D3 records it as a deviation and claims no
+replication (single listener, aware of the hypotheses).
 
 Formal definition:
 [examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md section 9.6, step 6](../examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md#9-trial-list-seeds-balancing-sittings-blinding-key).
@@ -1334,9 +1368,11 @@ Formal definition:
 ### Conceal-only half and estimator-alone half
 
 The two questions of condition 2, judged per programme with the excerpt as unit. A half fails if the alternative is
-preferred in more excerpts than the shipped arm (TOL = 1); otherwise it passes, ties included. In the registered
-session the estimator-alone half passed and the conceal-only half was not tested (single listener, aware of the
-hypotheses).
+preferred in more excerpts than the shipped arm (TOL = 1), counting only trials that are neither null nor void;
+otherwise it passes, ties included. A half with no such trial has no pass or fail: it reads C_NOT_TESTED (no T-C
+trial), NOT_TESTABLE_IDENTICAL (every T-C trial null) or [NOT_MEASURED](#not_measured) (every trial void or null). In
+the registered session the estimator-alone half passed and the conceal-only half was not tested (single listener,
+aware of the hypotheses).
 
 Also called: C half, E half.\
 Formal definition:
@@ -1363,8 +1399,8 @@ Formal definition:
 ### Pilot and Amendment 1
 
 A pilot sitting on development material after the freeze and before any registered render. It could lead to one
-numbered amendment of the gate values, called Amendment 1. The owner's pilot led to no Amendment 1. Amendment 1 is not
-amendment A-1.
+numbered amendment, called Amendment 1, of the gate values (G1, G2, G3_MAX) and of Q_S, Q_R and TOL. The owner's
+pilot led to no Amendment 1. Amendment 1 is not amendment A-1.
 
 Formal definition:
 [examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md section 13.3](../examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md#13-dry-run-on-development-data-and-tests).
@@ -1382,7 +1418,8 @@ No formal definition; first clear use:
 ### Clean-room rule
 
 No agent reads the source of nine named in-tree scripts; hashing and running them as black boxes is allowed. The
-clean-room core in `core/` was written from black-box evidence and public prose only.
+clean-room core in `core/` was written from black-box evidence and public prose;
+[core/PROVENANCE.md](../core/PROVENANCE.md) records the process and declares its accidental exposures.
 
 Formal definition:
 [docs/next-session-readability-2026-12-11.md section "The prompt to paste"](next-session-readability-2026-12-11.md#the-prompt-to-paste).
@@ -1401,7 +1438,10 @@ Formal definition:
 
 DEV is development data, used for tuning and checks. TEST is sealed: set aside for the final verification of a frozen
 method and never opened during development. In the mask benchmark the TEST recordings are scored once per frozen
-method. The sealed folders under `contrib/kcbsdrm` are never opened, listed, hashed or searched.
+method. Separately, the readability brief calls two folders under `contrib/kcbsdrm` sealed. That is a different rule
+from the TEST split: those folders are never opened, listed, hashed or searched, as
+[docs/next-session-readability-2026-12-11.md section "Do not change"](next-session-readability-2026-12-11.md#do-not-change)
+says.
 
 Also called: development data, sealed.\
 Formal definition:
@@ -1435,10 +1475,14 @@ Formal definition:
 ### Stages 1 to 3
 
 The phases of the M1 work. Stage 1 wrote and reviewed the three analysis specs, in rounds up to 1e. Stage 2 built the
-analysis pieces and ended with the freeze. Stage 3 ran the registered analysis and the listening session.
+analysis pieces, then made the freeze and ran the pilot. Stage 3 ran the registered analysis and the listening
+session.
 
 Formal definition:
-[docs/next-session-2026-12-06.md section "The build"](next-session-2026-12-06.md#the-build-stage-2-the-analysis-pieces-nothing-is-frozen).
+[docs/next-session-2026-12-06.md section "The build"](next-session-2026-12-06.md#the-build-stage-2-the-analysis-pieces-nothing-is-frozen),
+[docs/next-session-2026-12-11.md section "Stage 2 Build, Freeze & Pilot"](next-session-2026-12-11.md#stage-2-build-freeze--pilot-all-complete)
+and, for stage 1,
+[examples/dec05/m1-capture/spec-reviews/README.md](../examples/dec05/m1-capture/spec-reviews/README.md).
 
 ### Data branch
 
@@ -1470,7 +1514,8 @@ Formal definition:
 ### Independent verifier
 
 A separate agent that did not write a batch and checks it, for example for changed meaning, broken links and the
-writing rules. Until a verifier accepts it, a builder's batch carries the label WIP (unreviewed).
+writing rules. Until a verifier accepts it, a builder's batch carries the label WIP (unreviewed); WIP means work in
+progress.
 
 Also called: verifier, WIP (unreviewed).\
 Formal definition:
@@ -1481,8 +1526,8 @@ Formal definition:
 ### Upstream hosts
 
 The open receiver projects to which the decoder is to be contributed: Dream, DecDRM, OpenWebRX and OpenWebRX+, KiwiSDR
-and onair. SDRangel, an SDR application with its own DRM demodulator, is an optional fifth host. A desk study of
-2026-12-05 compares all of them except onair.
+and onair. SDRangel, a software-defined radio (SDR) application with its own DRM demodulator, is an optional extra
+host. A desk study of 2026-12-05 compares all of them except onair.
 
 Also called: hosts.\
 Formal definition:
@@ -1495,7 +1540,9 @@ specification, libkcbs-core, the libkcbs-keys port, kcbsd and thin adapters. It 
 
 Also called: Upstream Preparation.\
 Formal definition:
-[docs/owner-decisions-2026-12-11.md section 5](owner-decisions-2026-12-11.md#5-the-revised-label-confirmed-a-readability-pass-before-upstream-preparation-and-the-merge).
+[docs/owner-decisions-2026-12-11.md section 5](owner-decisions-2026-12-11.md#5-the-revised-label-confirmed-a-readability-pass-before-upstream-preparation-and-the-merge)
+and
+[docs/next-session-readability-2026-12-11.md section "Road map", item 3](next-session-readability-2026-12-11.md#road-map).
 
 ### Layers L0 to L4
 
@@ -1531,7 +1578,8 @@ Formal definition:
 ### kcbsd
 
 A planned daemon in this repository: a live receiver that would take input from many kinds of source and merge any
-number of receivers at packet level. It would output PCM, text, status JSON and KCBX records.
+number of receivers at packet level. It would output PCM (pulse-code modulation) audio, text, status JSON and KCBX
+records.
 
 Formal definition:
 [docs/upstream-hosts-2026-12-05.md section "Recommended architecture"](upstream-hosts-2026-12-05.md#recommended-architecture).
@@ -1583,9 +1631,10 @@ Formal definition:
 ### Music-path amendments
 
 Planned under owner decision D1b (i): a numbered amendment that would turn role-1 fill and solved role-2/3 slots off
-inside music, with a music definition a live receiver can compute, and a second amendment that it needs (protocol
-section 2 and LISTEN-SESSION-SPEC 6.8, 11.6 and OQ9). Both are to be frozen before a fresh registered capture. They
-are to be drafted later, and a new capture needs its own approval.
+inside music, with a music definition a live receiver can compute, and a second amendment that lets the identity of
+shipped and conceal-only inside music stand for the conceal-only half (protocol section 2 and LISTEN-SESSION-SPEC
+6.8, 11.6 and the stage-1 question OQ9 of its section 14). Both are to be frozen before a fresh registered capture.
+They are to be drafted later, and a new capture needs its own approval.
 
 Also called: D1b (i).\
 Formal definition:
@@ -1593,9 +1642,10 @@ Formal definition:
 
 ### Open block-3 cells
 
-Planned under owner decision D4: if two open cells of block 3 still exist on the recording machine, they are to be
-staged with their raw receipt bytes and pushed in one fast-forward commit to a data branch. The push needs the owner's
-go-ahead naming the branch and size. The session that recorded the decision did not hold the files.
+Planned under owner decision D4: if the two block-3 cells that are not on the data branch (the open cells) still exist
+on the recording machine, they are to be staged with their raw receipt bytes unchanged and pushed in one fast-forward
+commit to a data branch. The push needs the owner's go-ahead naming the branch and size. The session that recorded
+the decision did not hold the files.
 
 Also called: block-3 cells.\
 Formal definition:

@@ -4,8 +4,27 @@ These dated entries stood on the front page ([`README.md`](../README.md)) until 
 unchanged, so that the front page could be short. Only the link targets changed: they were written relative to the
 repository root and are now relative to this folder (`docs/`). Two links in the December 5 entry point to audio files
 that are not in the repository (`keyed-220825.flac` and `v3-220825.flac` under `examples/dec05/reflabel/listen/`);
-they were broken before the move as well. Each entry is a summary written on or just after its date; later work may
+they were broken before the move as well. Terms and abbreviations in the entries (for example eSTOI, LSF, N1 and RR1)
+are defined in the [glossary](glossary.md). Each entry is a summary written on or just after its date; later work may
 have changed what it says. The current state is on the [front page](../README.md) and in the [docs index](README.md).
+
+The December 11 entry gives the M1 listening result on six music programmes (single listener, aware of the
+hypotheses), and the frozen music caveat of
+[M1 report section 5.3](M1-registered-report-2026-12-11.md#53-the-music-label-caveat-verbatim-and-what-it-covers) goes
+with that result. The caveat follows, verbatim for 3205 kHz (on 6140 kHz the last sentence ends "20 of 58 music
+windows qualified"):
+
+> Music figures cover well-received music only: windows with at least 2,000 received words, in programmes with at
+> least two such windows. Music heard through weaker reception is not in this row; 17 of 50 music windows qualified.
+
+The same entry says that the ROLE1 audit fired rule RR1 on both frequencies and that the role-1 fill policy row is
+unchanged (owner decision D2). The two RR1 sentences follow, verbatim from line 15 of
+`examples/dec05/m1-capture/results/role1/role1_report_<kHz>.txt`. In them, M8HI groups are accepted groups, other
+than idle ones, whose key margin M8 is at least 5.0:
+
+> The audit does not support default-on role-1 fill from M8HI groups at 3205 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
+
+> The audit does not support default-on role-1 fill from M8HI groups at 6140 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
 
 ## Entries from the top of the front page
 
