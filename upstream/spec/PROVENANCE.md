@@ -285,7 +285,8 @@ every repeated phase-0 unit byte-identical to its first copy.
 
 ## Checks
 
-Checks that agent A ran on the batch of round 5, after the changes that answer the round-4 findings, on 2026-12-11. The scripts named are in the session's scratch folder.
+Checks that agent A ran on the batch of round 5, after the changes that answer the round-4 findings, on 2026-12-11. The
+scripts named are in the session's scratch folder.
 
 | Check | Command or method | Result |
 |---|---|---|
