@@ -9,8 +9,10 @@ Nothing in the broadcast is decoded with a key from a receiver: the whole chain 
 words (one slot in four) come out exact wherever a group's text tail is recovered; the other 27 masked bytes
 per group are the research frontier. This file is the top-level plan. Depth is in two companion documents:
 
-- [Next-session brief, 2026-12-06](next-session-2026-12-06.md) — **start here**: the prompt for a fresh session
-  (goal, standing constraints, state of the M1 capture and build, the next steps in order, how to consult Mythos).
+- [Next-session brief, 2026-12-11](next-session-2026-12-11.md) — **start here**: the prompt for a fresh session
+  (M1 Report and Upstream Preparation, goal, standing constraints, complete Stage 3 and VALID listening results, how to consult Mythos).
+- [Next-session brief, 2026-12-06](next-session-2026-12-06.md) — archived pre-freeze build brief (kept for its detailed
+  fresh-container rebuild recipe).
 - [December 5 M1 build handoff](handoff-2026-12-05-m1-build.md) — the working log, with dated addenda up to
   2026-12-06 night: two-receiver merge and soft
   combining measured, gap-only listen (estimator retired as an M1 gap fill), clean-room core, scout rounds 1–2,
@@ -28,30 +30,27 @@ per group are the research frontier. This file is the top-level plan. Depth is i
   analysis for KiwiSDR, OpenWebRX+, Dream and DecDRM, with the recommended architecture (one decoder, many
   thin adapters) and order of work.
 
-## M1 status and the way to the report (2026-12-06 night)
+## M1 status and the way to the report (2026-12-11)
 
 M1 is the shippable bar: music covered deliberately, safely and measured, with the registered numbers coming from
-whole pre-fixed capture blocks that are analysed only after the analysis pieces are frozen
+whole pre-fixed capture blocks that were analysed only after the analysis pieces were frozen
 ([plan](M1-capture-plan-2026-12-05.md), [protocol](M1-protocol-2026-12-05.md),
 [amendments](M1-amendments-2026-12-06.md), [owner decisions](M1-owner-decisions-2026-12-06.md)).
 
 | step | status |
 |---|---|
-| Protocol, capture plan, three analysis specs (ANALYSIS, ROLE1-TRUTH, LISTEN-SESSION) | protocol frozen; the three specs are WIP, to be frozen by one commit (numbered spec issues are collected in the review records) |
+| Protocol, capture plan, three analysis specs (`ANALYSIS`, `ROLE1-TRUTH`, `LISTEN-SESSION`) | **frozen** at commit `dba4e55` (`ANALYSIS-SPEC.md` `f36e243b...`, `ROLE1-TRUTH-SPEC.md` `b7dca063...`, `LISTEN-SESSION-SPEC.md` `56d44837...`) |
 | Scout (4 rounds, 40 minutes, development data) | **done**: round 3 (08:30 UTC) and round 2 (20:40 UTC) open on 6140 kHz, rounds 1 and 4 (18:00 and 15:45 UTC) closed; placement notes in `examples/dec05/m1-capture/results/` |
-| Registered block 1, 2026-12-06 08:55 to 14:55 UTC | **recorded** (JL1EDU about 89 to 90 %, Edogawa about 86.5 % of the planned time); raw IQ on branch `data-dec06-m1-block1`; not decoded |
-| Registered block 2, 2026-12-06 20:45 to 23:55 UTC (placed by the time-of-day reading of the scout rule, owner decision) | **recorded** (JL1EDU 98.8 to 98.9 %, Edogawa 97.8 to 97.9 % of the 11,400 s); raw IQ on branch `data-dec06-m1-block2`; not decoded; record in `examples/dec05/m1-capture/results/session/block-20261206T204500Z-record.md` |
-| Registered block 3, 2026-12-07 08:55 to 14:55 UTC (owner decision "Both") | planned; needed because under owner decision A2 blocks 1 and 2 are one session (same UTC date) and condition 5 needs two |
-| Stage 2: analysis pieces | accepted by independent re-verification and committed: steps 1 to 3 (clock, arrival, merge, context, keys, `receiver_m8.py`), 4a (taxonomy, three numbers, coverage rows), 4b (drift log, checks C1 to C13), 6 (`role1_audit.py`), 7 (orchestrator pieces X1a to X1c). 4c (replay glue, Dec-4 dry run) and 8a (LISTEN generator, phase select) were accepted the same evening. Not started: 5a (driver `analyze_block.py`, `report.json`, refusals), 5b (session manifest, aggregation), the rest of step 8 (render, kit, score) |
-| Freeze commit | after the build: settle the numbered spec issues as text changes, pin script, then Amendment 1 (gate values) before any registered render |
-| Pilot (about 10 minutes of the owner's time, development material) | not yet |
-| Stage 3: analysis of the registered blocks, role-1 audit, listening session (owner), report | not before the freeze; 3 h wall limit per block analysis, at least 6 GB free |
+| Registered block 1 (`20261206T085500Z`, 08:55–14:55 UTC) | **recorded & analysed** (`data-dec06-m1-block1`, 308 cells, manifest `22e8cf4`; `3205`: `N1=38.32%`, `N2=88.16%`; `6140`: `N1=44.63%`, `N2=88.09%`; `C9` within all tolerances) |
+| Registered block 2 (`20261206T204500Z`, 20:45–23:55 UTC) | **recorded & analysed** (`data-dec06-m1-block2`, 56 cells, manifest `6d938cf`; `3205`: `N1=20.93%`, `N2=90.39%`; `6140`: `N1=42.06%`, `N2=91.09%`; record `examples/dec05/m1-capture/results/session/block-20261206T204500Z-record.md`) |
+| Replacement block 3 (`20261208T204500Z`, 20:45–23:55 UTC) | **recorded & analysed** (`data-dec08-m1-block3`, 122 staged cells + 2 early pre-native open cells, manifest `13137c8` 124 cells; `3205`: `N1=5.24%`, `N2=89.76%`; `6140`: `N1=13.58%`, `N2=93.02%`; provides night 2 alongside night `2026-12-06`; record `examples/dec05/m1-capture/results/session/block-20261208T204500Z-record.md`) |
+| Stage 2: analysis pieces & freeze commit | **done**: units 1–4c, 5a (`a40b843`), 5b (`b85a63b`), 6, 7, 8a, 8b (`171b7ae`), 8c (`43c983c`), 8d (`c1e4387`), `update_pins.py` (`e5f6b5a`), and freeze commit F2 (`dba4e55`, pinning `receiver_m8.py`) all verified and committed |
+| Pilot (development material, owner) | **done** (`320c6b4`, `answers-pilot.csv` `COMPLETE`, No Amendment 1; `LISTEN-SESSION-SPEC.md` §17 remains `None.`) |
+| Stage 3: replay aggregate, `ROLE1` audit, Step 7 (`X1a`–`X1c`) | **done & archived** under `examples/dec05/m1-capture/results/{analysis,role1,step7}/`: Condition 5 `meets=True` on both `3205 kHz` (`N1=25.36%`, `N2=88.71%`, 8 progs, 43.92% HQ share) and `6140 kHz` (`N1=36.00%`, `N2=89.47%`, 9 progs, 45.40% HQ share), with qualified-music `label_caveat`; `ROLE1` `--rf-gate gated` `tier=partial`, `RR1 (F_ge_1)` fired on both bands (policy row unchanged); `X1a` `0` unnamed/inconsistent across `3,741,240` slots |
+| Stage 3: registered listening session (owner) | **done (`status: VALID`)** (`e937902`, `dfc628b` in `examples/dec05/m1-capture/results/listen/`): `G1`–`G3` passed (`0` voids); `20/20` excerpts (`6/6` programmes) PASS E-half (`0` alt preferences); `CONDITION2_LISTEN = NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20)` (`C_TESTED=0`); single informed listener; 63 s inter-sitting gap preserved verbatim in `answers-m1.csv` |
+| M1 Registered Report | **next**: assemble & verify report from committed `examples/dec05/m1-capture/results/` artifacts on `main` (see [next-session-2026-12-11.md](next-session-2026-12-11.md)), then owner sign-off and upstream preparation |
 
-Open decisions that are the owner's: the shared-core licence and relicensing question (see the upstream section), the
-sign-off of the freeze commit, and any capture block beyond the three above. Under owner decision A2 a session is the UTC date of a
-block start, so blocks 1 and 2 (both 2026-12-06) are one session and block 3 (2026-12-07) is the second; the programme rule needs at
-least three music programmes in at least two sessions, counted per frequency, and the plan does not allow extending a registered
-block afterwards.
+Open decisions that are the owner's: sign-off of the M1 Registered Report (including disposition of `CONDITION2_LISTEN = NOT_MEASURED (C_TESTED=0)`, `ROLE1 RR1 (F_ge_1)`, and the 63 s inter-sitting gap note), the shared-core licence and relicensing question (including the clean-room caveat), whether the first upstream PRs are codec-free and key-free, and when upstream maintainers may be contacted or external PRs/issues opened.
 
 ## Quality bars, per content class
 
@@ -67,18 +66,16 @@ better, 1.0 = clean) is the speech scale.
 > sounds good." **M2 stays an ongoing research goal**, and dedicated M2 solver spend (further TCX20 solver work,
 > roles 2–3, the two-signal mode) is **on hold**. Speech and the codec-free/key-free layers are unaffected by this.
 
-> **M1 protocol FROZEN + blind re-listen (owner sign-off, 2026-12-05).** The M1 protocol is frozen:
-> [`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md) (owner signed off 2026-12-05). The registered
-> capture is under way: the scout is finished, blocks 1 and 2 were recorded on 2026-12-06 and block 3 follows on 2026-12-07;
-> nothing registered has been decoded or listened to. It fixes M1 as a **live receiver at a 3-5 s playout
-> latency**, reports coverage as three numbers
-> per class (received, keyed|received, committed|keyed), and -- because the owner's blind re-listen showed both
-> metrics rank the fallback arms opposite to the ear -- makes conditions 2-3 **listening checks** for fallback
-> arms (hidden reference + floor anchor in every listen, tie = pass, fine differences out of scope). The blind
-> re-listen ([`RELISTEN.md`](../examples/dec05/music/listen/RELISTEN.md)) also found the deployable committer
-> gives **no reliable audible benefit over conceal**, so it stays off by default. **The
-> two-receiver merge is built** (item 5); next are the rest of the analysis pieces, the freeze commit, a pilot,
-> then the analysis of the registered blocks ([status below](#m1-status-and-the-way-to-the-report-2026-12-06-night)).
+> **M1 Stage 2 frozen + Stage 3 registered analysis and listening COMPLETE (2026-12-11).** Under the frozen M1
+> protocol ([`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md), owner signed off 2026-12-05) and freeze commit F2
+> (`dba4e55`), all three registered capture blocks (`20261206T085500Z`, `20261206T204500Z`, and replacement block 3
+> `20261208T204500Z`), cross-block aggregation (`Condition 5 meets=True` on both `3205` and `6140 kHz`), `ROLE1` audit
+> (`RR1 (F_ge_1)` fired on both bands; role-1 fill policy unchanged), Step 7 (`X1a`: `0` unnamed / `0` inconsistent
+> across `3,741,240` slots), and the owner's registered listening session (`status: VALID`, `20/20` shipped preferred on
+> the E half across all 6 listened programmes, `CONDITION2_LISTEN = NOT_MEASURED (C_TESTED=0)`, single informed
+> listener, 63 s inter-sitting gap recorded verbatim) are complete and committed under
+> `examples/dec05/m1-capture/results/`. **M1 Registered Report** assembly from the committed artifacts is next
+> ([status above](#m1-status-and-the-way-to-the-report-2026-12-11)).
 
 | class | share of frames | bar | where it stands today |
 |---|---|---|---|
