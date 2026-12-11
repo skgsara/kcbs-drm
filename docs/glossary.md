@@ -673,8 +673,8 @@ copied from the role-0 word before it, and solved gain bits are added where the 
 [Rule RF](#rule-rf) it is used only in M8-usable groups; in the registered capture the role-1 fill words of M8LO
 groups, 1,861 at 3205 kHz and 2,451 at 6140 kHz, were concealed.
 
-Status. The ROLE1 audit read RR1 on both frequencies. Line 15 of the ROLE1 report,
-`examples/dec05/m1-capture/results/role1/role1_report_<kHz>.txt`, prints these two fixed sentences. In them,
+Status. The ROLE1 audit read RR1 on both frequencies. The two fixed sentences below are line 15 of
+`role1_report_3205.txt` and of `role1_report_6140.txt` in `examples/dec05/m1-capture/results/role1/`. In them,
 [M8HI](#m8hi-and-m8lo) groups are accepted groups, other than idle ones, whose M8 is at least 5.0;
 [n_crc](#f-f_cons-and-n_crc) is the number of CRC-checked groups; and [contract C-8](#contracts-c-1-to-c-13) says
 that the audit's read-out changes no policy row.

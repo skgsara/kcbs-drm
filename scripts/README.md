@@ -37,12 +37,13 @@ The status was computed from the pin tables and manifests on 2026-12-11. The ful
 
 ### Two hash-recorded scripts edited for NumPy 2 (2026-12-11)
 
-At the owner's request, two hash-recorded scripts were edited on 2026-12-11 so that they run under NumPy 2:
+With the owner's go-ahead, two hash-recorded scripts were edited on 2026-12-11 so that they run under NumPy 2:
 `evs_direct_fd_bwe.py` and `evs_direct_tbe.py`. Both read fields from `uint8` octets with `np.where` and used -1 to
-mark an absent field. NumPy 1 widened the result to a signed type. NumPy 2 keeps `uint8`, so every call stopped with
+mark an absent field. NumPy 1 widened the result to a signed type. NumPy 2 keeps `uint8`, so every call to
+`fd_bwe_fields` and `superhighband_spectral_tail` stopped with
 `OverflowError: Python integer -1 out of bounds for uint8`. Through `received_acoustic_fields.py`, this also stopped
-`receive_drm_iq.py` where it writes the acoustic fields. The edit casts the octets to `int16` before the `np.where`
-calls (four in each file) and adds a comment. Nothing else changed.
+`receive_drm_iq.py` where it writes the acoustic fields. The edit casts the octets to `int16` before the four
+`np.where` calls in each file that pair a `uint8` field with -1, and adds a comment. Nothing else changed.
 
 | Script | sha256 before the edit | sha256 after the edit |
 |---|---|---|
@@ -61,7 +62,10 @@ octets that do not; the other octets were random. The old code under NumPy 1.26.
 1.26.4 and under NumPy 2.5.5 gave byte-identical results: 100 output arrays, 47,228,940 values. The old code under
 NumPy 2.5.5 stopped with the error on every call to `fd_bwe_fields` and `superhighband_spectral_tail`, even with no
 input rows. The six test files that reach the edited lines (37 tests) gave the same result for each test under NumPy
-1.26.4 before and after the edit.
+1.26.4 before and after the edit. One difference between the NumPy versions remains, on lines the edit did not touch:
+for a single slot (an input of shape (33,)), `fd_bwe_fields` returns `codebook0` and `codebook1` as `int64` under
+NumPy 1 and as `int16` under NumPy 2, with the same values. For a batch of slots, which is what the receiver passes,
+both are `int16` under either version.
 
 The environment note of [`../docs/handoff-2026-12-03.md`](../docs/handoff-2026-12-03.md) ("Python 3.11 with NumPy
 1.x for the receiver") predates this edit. Some pinned code still needs NumPy 1: the docstring of
@@ -160,7 +164,7 @@ concealment) and PVQ (pyramid vector quantization). The glossary has
 | [`evs_core_history.py`](evs_core_history.py) | Checks conditional 13.2 kb/s EVS core-switch signalling using adjacent received mode octets. | hash recorded | [`test_evs_core_history.py`](test_evs_core_history.py) |
 | [`evs_direct_acoustics.py`](evs_direct_acoustics.py) | Has the direct acoustic parameters in 13.2 kb/s EVS primary SWB/TBE ACELP words. | pinned | [`test_evs_direct_acoustics.py`](test_evs_direct_acoustics.py) |
 | [`evs_direct_adaptive_filter.py`](evs_direct_adaptive_filter.py) | Reads adaptive-codebook excitation filter selectors in 13.2 kb/s primary EVS words. | hash recorded | [`test_evs_direct_adaptive_filter.py`](test_evs_direct_adaptive_filter.py) |
-| [`evs_direct_fd_bwe.py`](evs_direct_fd_bwe.py) | Reads direct SWB FD-BWE fields, zero-based MSB-first, for the 11.6 kb/s GSC core. Edited on 2026-12-11 so that it runs under NumPy 2, with no change of output ([NumPy 2 edit](#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11))). | hash recorded | [`test_evs_direct_fd_bwe.py`](test_evs_direct_fd_bwe.py) |
+| [`evs_direct_fd_bwe.py`](evs_direct_fd_bwe.py) | Reads direct SWB FD-BWE fields, zero-based MSB-first, for the 11.6 kb/s GSC core. Edited on 2026-12-11 so that it runs under NumPy 2, with no change of output ([NumPy 2 edit](#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11)). | hash recorded | [`test_evs_direct_fd_bwe.py`](test_evs_direct_fd_bwe.py) |
 | [`evs_direct_fec.py`](evs_direct_fec.py) | Reads the directly signalled FEC class in a primary 13.2 kb/s SWB/TBE GENERIC word. | hash recorded |  |
 | [`evs_direct_gain_bounds.py`](evs_direct_gain_bounds.py) | Gives public-codebook bounds for observed parts of 13.2 kb/s EVS ACELP joint gains. | hash recorded | [`test_evs_direct_gain_bounds.py`](test_evs_direct_gain_bounds.py) |
 | [`evs_direct_gains.py`](evs_direct_gains.py) | Reads direct ACELP joint gain indices in 13.2 kb/s EVS primary SWB/TBE words. | hash recorded | [`test_evs_direct_gains.py`](test_evs_direct_gains.py) |
@@ -174,7 +178,7 @@ concealment) and PVQ (pyramid vector quantization). The glossary has
 | [`evs_direct_partial_pulses.py`](evs_direct_partial_pulses.py) | Reads exact samples of primary EVS GENERIC/VOICED fixed-codebook tracks. | hash recorded |  |
 | [`evs_direct_pulses.py`](evs_direct_pulses.py) | Reads signed, unshaped fixed-codebook pulses from directly observed primary EVS bits. | hash recorded | [`test_evs_direct_pulses.py`](test_evs_direct_pulses.py) |
 | [`evs_direct_subframe_pitch.py`](evs_direct_subframe_pitch.py) | Reads direct adaptive-codebook pitch indices and unambiguous lags at 13.2 kb/s. | hash recorded | [`test_evs_direct_subframe_pitch.py`](test_evs_direct_subframe_pitch.py) |
-| [`evs_direct_tbe.py`](evs_direct_tbe.py) | Reads direct SWB time-domain bandwidth-extension parameters in 13.2 kb/s EVS. Edited on 2026-12-11 so that it runs under NumPy 2, with no change of output ([NumPy 2 edit](#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11))). | hash recorded | [`test_evs_direct_tbe.py`](test_evs_direct_tbe.py) |
+| [`evs_direct_tbe.py`](evs_direct_tbe.py) | Reads direct SWB time-domain bandwidth-extension parameters in 13.2 kb/s EVS. Edited on 2026-12-11 so that it runs under NumPy 2, with no change of output ([NumPy 2 edit](#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11)). | hash recorded | [`test_evs_direct_tbe.py`](test_evs_direct_tbe.py) |
 | [`evs_direct_tcx.py`](evs_direct_tcx.py) | Reads direct gains, noise filling and long-term prediction in 13.2 kb/s SWB TCX20 words. | pinned |  |
 | [`evs_direct_tcx_pitch.py`](evs_direct_tcx_pitch.py) | Gives 12.8 kHz TCX-LTP period intervals from directly received SWB word octets. | hash recorded |  |
 | [`evs_dll_cli.py`](evs_dll_cli.py) | Calls evs_main in a locally built EVS codec DLL through ctypes, in its own process. | free |  |

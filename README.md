@@ -41,8 +41,8 @@ record CRC (cyclic redundancy check). Of the accepted groups with usable role-1 
 error bound is claimed for the live key gate.
 
 How each word is treated (exact, filled, solved or concealed) is set by the policy table of the
-[M1 protocol, section 1](docs/M1-protocol-2026-12-05.md#1-complete-policy-table-condition-1). The glossary section
-[Decoding policy and listeners](docs/glossary.md#decoding-policy-and-listeners) explains each treatment; its entry
+[M1 protocol, section 1](docs/M1-protocol-2026-12-05.md#1-complete-policy-table-condition-1). The glossary entries
+[Treatment](docs/glossary.md#treatment) and [Policy table](docs/glossary.md#policy-table) explain it, and the entry
 [Role-1 fill](docs/glossary.md#role-1-fill) gives the status of the role-1 fill row, with the two RR1 sentences of the
 ROLE1 audit.
 

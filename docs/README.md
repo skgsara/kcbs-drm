@@ -145,4 +145,4 @@ The licence texts of the project itself are [`../LICENSE`](../LICENSE) (GPL-3.0-
 | [`consult/README.md`](consult/README.md) | current | What the consult folder holds, how a consult is recorded, and the consults in order. |
 | [`glossary.md`](glossary.md) | current | The project's terms, each defined once, with a pointer to the formal definition. |
 | [`news.md`](news.md) | record | The dated news entries that stood on the front page until 2026-12-11, moved unchanged except for their link targets. |
-| [`readability-review-2026-12-11.md`](readability-review-2026-12-11.md) | record | The review record of the readability pass: each batch, its verifier and the verdict. |
+| [`readability-review-2026-12-11.md`](readability-review-2026-12-11.md) | record | The review record of the readability pass: each batch, its verifier and the verdict. Two of its open items were closed later on 2026-12-11 (status line at its top). |

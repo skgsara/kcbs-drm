@@ -1,5 +1,11 @@
 # Review record of the readability pass (2026-12-11)
 
+Status, added 2026-12-11 after the pass: two open items below are closed. With the owner's go-ahead, the 21 NumPy 2
+errors were fixed by an edit of two scripts that changes no output
+([NumPy 2 edit](../scripts/README.md#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11)). With the owner's
+agreement, the front page's policy section, with its two RR1 sentences, moved to the glossary; the part above the
+earlier page is now 128 lines.
+
 This is the record of the readability pass that the
 [next-session brief](next-session-readability-2026-12-11.md) asked for. The project terms used here, such as M1, RR1,
 the ROLE1 audit, the honest label, the music caveat, the [derived] marks, the clean-room rule, the sealed folders
@@ -197,10 +203,7 @@ way in `docs/news.md`, where the entry moved.
   sources of the M1 capture. It is not a record, but its content is the owner's to decide, so the pass left it.
 - The old docstring of `scripts/evs_flag_test_gcc.py` described an encoded-reference control that the code does not
   have. The new docstring keeps the description of the test and says the code has no such control.
-- The 21 NumPy 2 errors of the full test suite (see "Code checks"). Status 2026-12-11, after the pass: fixed at the
-  owner's request by an edit of `scripts/evs_direct_fd_bwe.py` and `scripts/evs_direct_tbe.py` that changes no
-  output; the full suite now runs without error (see
-  [the NumPy 2 edit](../scripts/README.md#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11)).
+- The 21 NumPy 2 errors of the full test suite (see "Code checks").
 - The pass broke three standing rules (see "Protection checks"). Three searches read the clean-room files, without
   printing a line of them. Three commands listed whole commits that touch `contrib/`. One of them printed the names of
   15 files under the sealed folders, which also broke the constraint on those folders, and a fixer of this record
@@ -219,10 +222,7 @@ way in `docs/news.md`, where the entry moved.
   part above the earlier page is 142 lines. About 20 of these lines are the registered wording that has to stand
   beside each result (the honest label with the ROLE1 failure counts, both RR1 sentences, the music caveat). The owner
   may want it shorter, for example by moving the policy paragraph to the glossary and keeping only the M1 standing on
-  the front page. Status 2026-12-11, after the pass: done at the owner's request. The policy section left the front
-  page, which now points to the glossary; the glossary entries [Policy table](glossary.md#policy-table) and
-  [Role-1 fill](glossary.md#role-1-fill) took the facts of that section they did not already give. The part above
-  the earlier page is now 128 lines.
+  the front page.
 
 The work the brief puts after this pass (the two D1b (i) amendments, the D4 block-3 cells and Upstream Preparation)
 was not started.
