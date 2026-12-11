@@ -159,8 +159,9 @@ input; I decide.
   `*/MANIFEST.json`, in a pin table of `ANALYSIS-SPEC.md`, `ROLE1-TRUTH-SPEC.md` or `LISTEN-SESSION-SPEC.md`, or in any
   committed `MANIFEST.sha256`. In practice this includes most of `scripts/` that the M1 pipeline uses
   (`group_key_audit.py`, `group_store.py`, `keyed_listen.py`, the EVS helper scripts and others). Treat the whole of
-  `examples/dec05/m1-capture/` as not to be changed, pinned or not: it is the registered pipeline. Write a short script that collects these paths before you edit, and keep its output in
-  the scratchpad. Do not print any path under the sealed folders.
+  `examples/dec05/m1-capture/` as not to be changed, pinned or not: it is the registered pipeline. Write a short script
+  that collects these paths before you edit, and keep its output in the scratchpad. Do not print any path under the
+  sealed folders.
 - Clean-room files (listed in the prompt): do not read them, and so do not document them beyond their file names.
 - Dated records: handoffs, consult briefings and replies, owner-decision files, the M1 protocol, capture plan,
   amendments and specs, block records, review notes, the M1 report and earlier next-session briefs. A short status line

@@ -7,10 +7,10 @@ reviews it first and brings any change of plan to the owner.
 It follows owner decisions D6 to D8 (M1 report section 10;
 [`owner-decisions-2026-12-11.md`](owner-decisions-2026-12-11.md)), the architecture in
 [`upstream-hosts-2026-12-05.md`](upstream-hosts-2026-12-05.md), and the licence desk study
-[`upstream-koryofront-licence-2026-12-05.md`](upstream-koryofront-licence-2026-12-05.md). Codec-free and key-free
-first (D7). No maintainer contact before the shared core is tested (D8), and no external issue or PR and nothing
-pushed outside this repository without the owner's approval (standing rule). Heavy builds pause while a recorder runs
-(the owner's rule beside A7; no recording is scheduled).
+[`upstream-koryofront-licence-2026-12-05.md`](upstream-koryofront-licence-2026-12-05.md). Codec-free and key-free first
+(D7). No maintainer contact before the shared core is tested (D8), and no external issue or PR and nothing pushed
+outside this repository without the owner's approval (standing rule). Heavy build and test runs pause while a recorder
+runs (the owner's rule beside A7; no recording is scheduled).
 
 ## Where the new code lives
 
