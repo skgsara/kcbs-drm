@@ -199,7 +199,9 @@ from `core/`, which stays frozen under GPL-3.0-only.
   `scripts/merge_transports.py`, `scripts/group_store.py`, and the `write_g192` function of
   `scripts/group_key_audit.py`. The KoryoFront desk study,
   [`upstream-koryofront-licence-2026-12-05.md`](upstream-koryofront-licence-2026-12-05.md), says the three scripts
-  look clean and calls `write_g192` clean and trivial.
+  look clean and calls `write_g192` clean and trivial. A comment in `scripts/merge_transports.py` (lines 29-30)
+  describes lines 176-179 of the clean-room `salvage_msc_packets.py` (what it saves in a `data_units.npz`). The spec
+  takes that layout from a black-box run, not from the comment.
 - May run as black boxes: `scripts/salvage_msc_packets.py` and the other clean-room scripts.
 - Never reads: the nine clean-room sources, `contrib/kcbsdrm` (any part of it), anything from KoryoFront, PWxDev's
   decoder sources or embedded data headers, and any code in `core/` (its C sources and header, its Makefile and its
