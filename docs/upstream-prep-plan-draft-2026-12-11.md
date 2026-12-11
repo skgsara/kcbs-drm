@@ -8,7 +8,9 @@ It follows owner decisions D6 to D8 (M1 report section 10;
 [`owner-decisions-2026-12-11.md`](owner-decisions-2026-12-11.md)), the architecture in
 [`upstream-hosts-2026-12-05.md`](upstream-hosts-2026-12-05.md), and the licence desk study
 [`upstream-koryofront-licence-2026-12-05.md`](upstream-koryofront-licence-2026-12-05.md). Codec-free and key-free
-first (D7). No maintainer contact, no external issue or PR, nothing pushed outside this repository (D8). Heavy builds pause while a recorder runs (A7; none is scheduled).
+first (D7). No maintainer contact before the shared core is tested (D8), and no external issue or PR and nothing
+pushed outside this repository without the owner's approval (standing rule). Heavy builds pause while a recorder runs
+(the owner's rule beside A7; no recording is scheduled).
 
 ## Where the new code lives
 
@@ -43,7 +45,7 @@ first (D7). No maintainer contact, no external issue or PR, nothing pushed outsi
 ## Order
 
 1. onair desk study, matching `docs/upstream-hosts-2026-12-05.md` (integration point, licence fit, reach,
-   maintainer), plus whether UberSDR should be a host (PWxDev note).
+   maintainer), plus whether UberSDR deserves a kcbsd input adapter or a host entry (PWxDev review note, section 2).
 2. Spec and vectors (A): `kcbs.h` ABI v1, KCBX wire format, status JSON (a superset of Dream 2.2), the
    `kcbs-receiver` process contract, the EVS plug-in ABI, and the L1 format: CRC, packets, units, salvage, merge,
    quarantine, the 60-word extraction, G.192/MIME.

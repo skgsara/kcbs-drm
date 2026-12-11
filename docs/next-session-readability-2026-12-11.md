@@ -37,8 +37,11 @@ links, and the writing patterns; label a batch "WIP (unreviewed)" until a verifi
 DO NOT CHANGE (summary; the full list is in the brief file): frozen or hash-pinned files; dated records (handoffs,
 consult replies, owner decisions, the M1 protocol, plan, amendments, specs, block records, the M1 report and the review
 notes), except for a short dated status line where a reader would otherwise be misled; file names and locations (no
-renames or moves: records cite paths); the registered fixed wording ("single listener, aware of the hypotheses; not a
-blind test", the label of report section 8.1, the [derived] marks).
+renames or moves: records cite paths); the registered fixed wording (the listener statement "single listener, aware of
+the policy, the arms and the hypotheses; not a blind test", the short form "single listener, aware of the hypotheses"
+that every sentence about the listening result carries, the label of report section 8.1, the frozen music caveat that
+goes with every music figure, the RR1 sentences and the [derived] marks). Where a new page describes the role-1 fill
+policy, it prints both RR1 sentences and never calls role-1 fill "supported" (D2).
 
 AFTER THIS SESSION (do not start them here unless I ask): the two D1b (i) amendments for the music path, the D4
 block-3 cells, and Upstream Preparation (onair desk study, interface
@@ -91,12 +94,16 @@ input; I decide.
   honest label (report section 8.1; its revised wording was confirmed on 2026-12-11). Condition 2 has two halves: the estimator-alone half passed (6 of 6 programmes, 20 of 20 excerpts;
   single listener, aware of the hypotheses; not a blind test) and the conceal-only half was not measured, because no
   listened programme had the three excerpts with at least 12 role-1 fill slots that a conceal-only trial needs (the
-  two arms differ only in ACELP words inside music: role-1 fill and solved role-2/3 slots; report section 4.3).
-- The ROLE1 audit fired RR1 on both frequencies. The role-1 fill row stays unchanged for this registration, and
-  role-1 fill is never called "supported" (D2).
-- The listening session stands as VALID with the 63 s gap between sittings recorded as a deviation (D3).
+  two arms differ only in ACELP (and inactive) words inside music, in M8-usable keyed groups: role-1 fill and solved
+  role-2/3 slots; report section 4.3).
+- The ROLE1 audit fired RR1 on both frequencies. The role-1 fill row stays unchanged for this registration, both RR1
+  sentences (one per frequency, line 15 of `examples/dec05/m1-capture/results/role1/role1_report_<kHz>.txt`) are
+  printed wherever the policy is documented, and role-1 fill is never called "supported". Any change to the fill rule
+  needs a new numbered amendment and a fresh registered audit (D2).
+- The listening session is VALID. The break of at most 63 s between sittings is recorded as a deviation, and no
+  replication is claimed (D3).
 - Licences (owner decision of 2026-12-11): the new shared decoder core (libkcbs-core, libkcbs-keys, kcbsd) will be
-  GPL-2.0-or-later; the EVS plug-in wrapper and the KCBX format are MIT; the research code stays GPL-3.0-only.
+  GPL-2.0-or-later; the EVS plug-in wrapper and the KCBX format are MIT; the research code stays GPL-3.0-only for now.
   `scripts/group_text_keys.py` is also offered under GPL-2.0-or-later through the sidecar file
   `scripts/group_text_keys.py.license`. Licence texts are in `LICENSES/`.
 - A group member's player (PWxDev/kcbs2-drm-player) was reviewed for ideas: see
@@ -131,7 +138,7 @@ input; I decide.
      approval.
    A draft work plan (not reviewed, not decided) is in
    [`upstream-prep-plan-draft-2026-12-11.md`](upstream-prep-plan-draft-2026-12-11.md); the points taken from the
-   PWxDev player are in section 4 of the review note.
+   PWxDev player are in sections 2 (ideas) and 4 (points to keep in mind) of the review note.
 4. M2 (good I/Q-only music) stays a research goal on hold ([`roadmap.md`](roadmap.md)).
 
 ## The readability session
@@ -151,8 +158,8 @@ input; I decide.
 - Hash-pinned files: any path listed in `examples/dec05/m1-capture/results/spec-evidence/*/pins.json` or
   `*/MANIFEST.json`, in a pin table of `ANALYSIS-SPEC.md`, `ROLE1-TRUTH-SPEC.md` or `LISTEN-SESSION-SPEC.md`, or in any
   committed `MANIFEST.sha256`. In practice this includes most of `scripts/` that the M1 pipeline uses
-  (`group_key_audit.py`, `group_store.py`, `keyed_listen.py`, the EVS helper scripts and others) and the whole of
-  `examples/dec05/m1-capture/`. Write a short script that collects these paths before you edit, and keep its output in
+  (`group_key_audit.py`, `group_store.py`, `keyed_listen.py`, the EVS helper scripts and others). Treat the whole of
+  `examples/dec05/m1-capture/` as not to be changed, pinned or not: it is the registered pipeline. Write a short script that collects these paths before you edit, and keep its output in
   the scratchpad. Do not print any path under the sealed folders.
 - Clean-room files (listed in the prompt): do not read them, and so do not document them beyond their file names.
 - Dated records: handoffs, consult briefings and replies, owner-decision files, the M1 protocol, capture plan,
@@ -160,8 +167,16 @@ input; I decide.
   at the top, marked with the date it was added, is allowed where a reader would otherwise be misled; the docs index
   is the preferred place for status.
 - File names and locations. Records cite paths, so nothing is renamed or moved.
-- The registered fixed wording: "single listener, aware of the hypotheses; not a blind test", the label text of report
-  section 8.1, the RR sentences, and the [derived] marks.
+- The registered fixed wording:
+  - the listener statement "single listener, aware of the policy, the arms and the hypotheses; not a blind test"
+    (LISTEN-SESSION-SPEC 11.6 and 12);
+  - the short form "single listener, aware of the hypotheses", which every sentence about the listening result
+    carries (LISTEN-SESSION-SPEC 0.1, D15; amendment A-7); the result is never called blind;
+  - the label text of report section 8.1;
+  - the frozen music caveat (report section 5.3), which goes with every music figure;
+  - the RR1 sentences (D2: printed wherever the role-1 fill policy is documented; role-1 fill is never called
+    "supported");
+  - the [derived] marks of the report.
 - Anything under `contrib/kcbsdrm/keys` and `contrib/kcbsdrm/reference` (sealed; never open, list, hash or grep).
 
 ### Writing
@@ -187,9 +202,9 @@ removing the signs mechanically only hides them.
 
 ### Checks
 
-- Before and after each code batch, run the tests that cover the files touched (for example
-  `examples/dec05/m1-capture/tests/` for the pin tools, and the `tests/` folders next to the scripts). If a test needs
-  data or a build that the container lacks, say so and do not touch that file.
+- Before and after each code batch, run the tests that cover the files touched: the `test_*.py` files next to the
+  scripts (for example `scripts/test_<name>.py`) and any `tests/` folder beside an example. If a test needs data or a
+  build that the container lacks, say so and do not touch that file.
 - Do not touch a script whose output is part of a registered result. If you are unsure, leave it.
 - After each docs batch, check every relative link in the changed files resolves.
 - A separate verifier agent reads each batch and checks: the meaning of every changed sentence is unchanged, no number

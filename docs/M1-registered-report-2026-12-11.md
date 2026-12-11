@@ -1,6 +1,7 @@
 # M1 Registered Report (revision 3, owner decisions of 2026-12-11)
 
-**Status: revision 3, accepted by an independent verifier on 2026-12-11.** The owner answered the decisions of section 10 on 2026-12-11 (record in
+**Status: revision 3, accepted by an independent verifier on 2026-12-11; the later edits that record the owner's
+confirmation of the label were checked again before the merge.** The owner answered the decisions of section 10 on 2026-12-11 (record in
 [`owner-decisions-2026-12-11.md`](owner-decisions-2026-12-11.md)). This report changes no registered result, no frozen
 text and no policy. Revision 2 applied the findings of four independent verifiers and four fact extractors and weighed
 an adviser consult ([`consult/mythos-m1-report-reply-2026-12-11.md`](consult/mythos-m1-report-reply-2026-12-11.md);

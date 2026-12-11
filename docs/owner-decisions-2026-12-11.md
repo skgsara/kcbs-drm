@@ -86,9 +86,10 @@ options behind each M1 decision.
   upstream preparation, I would like to start a separate session to solely focus on improve the readability of all
   aspects of this project to human"; on the label, "yes, I confirm the label, go ahead and merge".
 - **Decided, label (D5):** the revised label now in report section 8.1 is confirmed. Condition 6 is met on that text.
-- **Decided, order of work:** the next session is a readability pass over the documentation and the code, which
-  changes no result, no frozen or hash-pinned file and no dated record. Upstream preparation (D1b (iii), D7) starts
-  after it. The brief is [`next-session-readability-2026-12-11.md`](next-session-readability-2026-12-11.md).
+- **Decided, order of work:** the next session is a readability pass over the documentation and the code; upstream
+  preparation (D1b (iii), D7) starts after it. Its limits (no change to any result or to a frozen or hash-pinned file;
+  dated records get at most a short dated status line) are set in the brief,
+  [`next-session-readability-2026-12-11.md`](next-session-readability-2026-12-11.md).
 - **Decided, merge:** the working branch of this session is merged into `main` as a merge commit, without a pull
   request.
 - **What this does not change:** no registered number, frozen text or policy row; the approvals still needed under
