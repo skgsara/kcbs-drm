@@ -2,7 +2,7 @@
  "license": "SPDX-License-Identifier: GPL-2.0-or-later",
  "id": "D13-packet-id-1",
  "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
- "description": "packet id 1: not part of the match",
+ "description": "packet id 1: L1 takes only packet id 0, so no match",
  "input": {
   "service_id": 10485762,
   "short_id": 0,
@@ -16,6 +16,6 @@
   "app_data": "0000"
  },
  "expected": {
-  "kcbs2": true
+  "kcbs2": false
  }
 }

@@ -1,10 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # KCBX: a wire format for KCBS-2 records
 
-Status: WIP (unreviewed).
+Status: WIP (work in progress, unreviewed).
 
-KCBX carries KCBS-2 (Korean Central Broadcasting Station, second programme) records between programs: over pipes,
-TCP, UDP or files. A receiver adapter writes KCBX, and `kcbsd` reads it; `kcbsd` can also forward what it receives.
+KCBX carries the records of KCBS-2, the Digital Radio Mondiale (DRM) shortwave service of North Korea's Korean Central
+Broadcasting Station, between programs: over pipes, TCP (Transmission Control Protocol) connections, UDP (User Datagram
+Protocol) or files. A receiver adapter writes KCBX, and `kcbsd` reads it; `kcbsd` can also forward what it receives.
 This page and [`kcbx.h`](kcbx.h) are under the MIT licence, so that any host project can read and write KCBX whatever
 its own licence. The page is self-contained: it needs no other file of this folder. Where `kcbs.h` shares a field with
 KCBX, `kcbs.h` follows this page.
@@ -12,9 +13,9 @@ KCBX, `kcbs.h` follows this page.
 Every rule on this page is [design] (see [`README.md`](README.md), "Evidence labels"); KCBX has no older
 implementation to observe. Its vectors are in [`../vectors/kcbx/`](../vectors/kcbx/).
 
-Terms: a record in KCBX is one header and one payload. An MSC record is the 728 bytes that a DRM (Digital Radio
-Mondiale) receiver takes from the main service channel (MSC) for one 400 ms frame of the KCBS-2 data stream. A unit
-is the 716-byte data unit carried by four packets. A source is one receiver, file or stream of records.
+Terms: a record in KCBX is one header and one payload. An MSC (main service channel) record is the 728 bytes that a DRM
+(Digital Radio Mondiale) receiver takes from the main service channel (MSC) for one 400 ms frame of the KCBS-2 data
+stream. A unit is the 716-byte data unit carried by four packets. A source is one receiver, file or stream of records.
 
 ## 1. Byte order and framing
 
@@ -31,25 +32,46 @@ Every record starts with a 32-byte header:
 
 | Offset | Size | Field | Value |
 |---:|---:|---|---|
-| 0 | 4 | `magic` | the ASCII bytes `KCBX` (`4b 43 42 58`) |
+| 0 | 4 | `magic` | the ASCII (American Standard Code for Information Interchange) bytes `KCBX` (`4b 43 42 58`) |
 | 4 | 1 | `version` | 1 |
 | 5 | 1 | `kind` | section 3 |
 | 6 | 2 | `header_bytes` | 32 in version 1 |
 | 8 | 4 | `payload_bytes` | the length of the payload that follows the header |
 | 12 | 4 | `source_id` | section 4; 0 only in records that belong to no source |
-| 16 | 4 | `seq` | the frame number at the source: +1 per 400 ms DRM frame, counting lost frames |
-| 20 | 8 | `rx_time_us` | receive time, microseconds since 1970-01-01 00:00 UTC; 0 when unknown |
+| 16 | 4 | `seq` | in `MSC` and `UNIT` records, the frame number at the source: +1 per 400 ms DRM frame, counting lost frames; in other kinds, see below |
+| 20 | 8 | `rx_time_us` | signed; in `MSC` and `UNIT` records, the receive time in microseconds since 1970-01-01 00:00 UTC (Coordinated Universal Time); 0 when unknown |
 | 28 | 4 | `crc32` | section 5 |
 
-A reader of version 1:
+`seq` and `rx_time_us` have the meaning above in `MSC` and `UNIT` records only. In a `GROUP` record, `seq` counts the
+`GROUP` records that the same source sent before it, from 0, and `rx_time_us` is the receive time of the group's last
+record, or 0. In `SERVICE`, `HELLO` and `END` records both are 0 or the values of the source's latest `MSC` or `UNIT`
+record; a reader does not use them.
 
-1. stops with an error when `magic` is wrong or `version` is not 1;
-2. stops with an error when `header_bytes` is below 32, and skips header bytes beyond 32 (later versions may add
-   fields there; they are covered by the CRC);
-3. stops with an error when `payload_bytes` is above 1,048,592 (the largest MSC payload, section 3.1);
-4. drops a record whose CRC is wrong, counts it, and goes on with the next record (on a byte stream the length fields
-   of a record with a wrong CRC cannot be trusted, so a stream reader stops there instead);
-5. skips a record of an unknown kind by its `payload_bytes`, and counts it.
+A reader of version 1 takes each record through these steps, in order:
+
+1. Header. Once the first 32 bytes of a record are there, the reader checks `magic`, `version` (1), `header_bytes` (at
+   least 32) and `payload_bytes` (at most 1,048,592, the largest `MSC` payload: 16 + 1,048,576, sections 3 and 3.2).
+   On a byte stream a failed check stops the reader with the error `bad_magic`, `bad_version`, `bad_header_bytes` or
+   `bad_payload_bytes`, because the record boundaries are lost. On a datagram transport the datagram is dropped and
+   counted in `dropped_datagrams`, and the reader goes on. Header bytes beyond 32 are skipped: later versions may add
+   fields there, and the CRC (cyclic redundancy check, section 5) covers them.
+2. Length, on a datagram transport only. A datagram whose length is not `header_bytes + payload_bytes` is dropped and
+   counted in `dropped_datagrams`.
+3. CRC. A record whose CRC is wrong is counted in `dropped_crc`. On a datagram transport it is dropped and the reader
+   goes on. On a byte stream the reader stops with the error `bad_crc`, because the length fields of such a record
+   cannot be trusted.
+4. Kind. A record of an unknown kind is skipped by its `payload_bytes` and counted in `skipped_unknown`.
+5. Layout. A record of a known kind whose `payload_bytes` does not fit its layout (section 3) is dropped and counted in
+   `dropped_layout`: `MSC` below 17 bytes; `UNIT` other than 736; `SERVICE` below 22, or below 22 plus its
+   `app_data_len`; `END` other than 4; `GROUP` other than 2,528. `HELLO` has no length rule.
+6. Otherwise the record is delivered.
+
+A byte stream that ends inside a record, with fewer than 32 bytes or fewer than `header_bytes + payload_bytes` bytes of
+it left, ends there without an error. The partial record is dropped, its bytes are counted in `truncated_bytes`, and the
+stream's sources end as section 3.6 says.
+
+The vectors in [`../vectors/kcbx/`](../vectors/kcbx/) give a reader's result as the records delivered, the error (or
+none) and the five counters named above.
 
 ## 3. Kinds and payloads
 
@@ -76,7 +98,7 @@ A reader of version 1:
 | 4 | 2 | `snr_cdb` | signal-to-noise ratio in hundredths of a dB, signed; -32768 when unknown |
 | 6 | 1 | `robustness` | DRM robustness mode, 0 to 3 for A to D; 255 when unknown |
 | 7 | 1 | reserved | 0 |
-| 8 | 4 | `flags` | bit 0: the receive time comes from a disciplined clock (NTP or GPS); bit 1: the source is a recording; bit 2: `seq` does not count lost frames reliably; bits 3 to 31: 0 |
+| 8 | 4 | `flags` | bit 0: the receive time comes from a disciplined clock (NTP, the Network Time Protocol, or GPS, the Global Positioning System); bit 1: the source is a recording; bit 2: `seq` does not count lost frames reliably; bits 3 to 31: 0 |
 | 12 | 4 | reserved | 0 |
 
 A reader ignores the reserved fields and flag bits 3 to 31. NTP is the Network Time Protocol and GPS the Global
@@ -85,7 +107,8 @@ Positioning System.
 ### 3.2 MSC
 
 The meta block, then the MSC record exactly as received, normally 728 bytes. A record of another length is carried
-unchanged; the receiver of the record decides what to do with it. `payload_bytes` is 16 plus the record length.
+unchanged; the receiver of the record decides what to do with it. `payload_bytes` is 16 plus the record length, so 17
+to 1,048,592.
 
 ### 3.3 UNIT
 
@@ -153,14 +176,15 @@ The words of one group, for hosts that want them without running the library:
 | 8 | 60 x 42 | words | for each word w = 0 to 59: 1 byte state, 33 bytes word, 8 bytes known mask |
 
 The word states are 0 lost, 1 exact, 2 masked-unknown, 3 partial and 4 estimated. Bit i of the known mask is set when
-byte i of the word is known. `payload_bytes` is 2,528. The header's `source_id` is 0 when the group was merged from
-several sources.
+byte i of the word is known. `payload_bytes` is 2,528. The header's `source_id` is that of the program that formed
+the group: a program that merges several sources, such as `kcbsd`, sends the groups under its own id and announces
+that id with `HELLO`.
 
 ## 4. Source id
 
-`source_id` is the 32-bit FNV-1a hash of the source name, taken as UTF-8 bytes: start from `0x811C9DC5`; for each
-byte, XOR the byte into the hash and multiply by `0x01000193` modulo 2^32. A result of 0 becomes 1, since 0 means "no
-source".
+`source_id` is the 32-bit FNV-1a (Fowler-Noll-Vo, variant 1a) hash of the source name, taken as UTF-8 bytes: start from
+`0x811C9DC5`; for each byte, XOR the byte into the hash and multiply by `0x01000193` modulo 2^32. A result of 0 becomes
+1, since 0 means "no source".
 
 A source name should say where the records come from. Suggested forms: `kiwi:<host>:<port>/<kHz>`,
 `ubersdr:<site>/<kHz>`, `dream:<host>/<kHz>`, `file:<file name>`. Two sources with the same name are one source to a
@@ -169,9 +193,9 @@ checks its names for collisions when it starts them.
 
 ## 5. CRC
 
-`crc32` is the CRC-32 of IEEE 802.3: reflected polynomial `0xEDB88320`, initial value `0xFFFFFFFF`, final XOR
-`0xFFFFFFFF`. It is computed over the header with the `crc32` field set to zero, followed by the payload. The CRC of
-the nine ASCII bytes `123456789` is `0xCBF43926`.
+`crc32` is the CRC-32 of IEEE (Institute of Electrical and Electronics Engineers) 802.3: reflected polynomial
+`0xEDB88320`, initial value `0xFFFFFFFF`, final XOR `0xFFFFFFFF`. It is computed over the header with the `crc32` field
+set to zero, followed by the payload. The CRC of the nine ASCII bytes `123456789` is `0xCBF43926`.
 
 ## 6. Mapping to kcbs.h
 
@@ -189,4 +213,4 @@ the nine ASCII bytes `123456789` is `0xCBF43926`.
 ## 7. Versions
 
 A later version that keeps the meaning of every version-1 field keeps `version` 1 and may lengthen the header (section
-2, rule 2), add kinds from 7 to 127, and add keys to `HELLO`. Any other change sets `version` to 2.
+2, step 1), add kinds from 7 to 127, and add keys to `HELLO`. Any other change sets `version` to 2.

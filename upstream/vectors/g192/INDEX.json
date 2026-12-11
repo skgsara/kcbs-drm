@@ -5,37 +5,44 @@
   {
    "id": "G01-one-group-masked",
    "description": "one complete group from L1 alone: no word is exact, so 60 bad frames",
-   "spec": "L1-FORMAT.md sections 10.1 and 10.2"
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "3b4cf5cb64319c40c3640bbd09f3aa9e8846ce838b40056440f13d1de31cbc8c"
   },
   {
    "id": "G02-three-exact-words",
    "description": "words 0, 1 and 59 marked exact by a later stage: three good frames",
-   "spec": "L1-FORMAT.md sections 10.1 and 10.2"
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "bf6ac871615540da3fcfab5efef043c0b680e7b4c31381b10998db23043f7d1d"
   },
   {
    "id": "G03-gap-of-two",
    "description": "groups 7000 and 7003: groups 7001 and 7002 give 120 bad frames between them",
-   "spec": "L1-FORMAT.md sections 10.1 and 10.2"
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "925b4e7a0945a0c07527cb1823bcac8924df172ab2c2eff873fb6ee23fc29efe"
   },
   {
    "id": "G04-counter-wrap",
    "description": "groups 0xFFFFFFFF and 0 are consecutive: no fill",
-   "spec": "L1-FORMAT.md sections 10.1 and 10.2"
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "938d0831d4fb522d9223325dc6c2315a344527b80bc5ca417ce6732f79052833"
   },
   {
    "id": "G05-jump-too-large",
    "description": "groups 7000 and 7066: 65 missing groups exceed the fill limit of 64, so no fill",
-   "spec": "L1-FORMAT.md sections 10.1 and 10.2"
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "3d28b5b0c515def1f2b8e0675ed6f57778f5838e8eddb80c455c15cb4fc7898b"
   },
   {
    "id": "G06-fill-limit",
    "description": "groups 7000 and 7065: 64 missing groups are filled (3,840 bad frames)",
-   "spec": "L1-FORMAT.md sections 10.1 and 10.2"
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "7076b5998a32dc608c12574ac510d76ed852592b05611b3e814ed076beea000a"
   },
   {
    "id": "G07-backward-step",
    "description": "groups 7000 and 6990: a step backward inserts nothing",
-   "spec": "L1-FORMAT.md sections 10.1 and 10.2"
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "2bf2a47f17000c35390edc0816069a27d53ca8a9e815c0dbdfc137dacb541c28"
   }
  ]
 }

@@ -178,7 +178,7 @@ OBSERVED = {'service_id': 0xA00002, 'short_id': 0, 'packet_mode': 1, 'data_unit_
 def is_kcbs2(f):
     data = bytes.fromhex(f['app_data'])
     return (f['packet_mode'] == 1 and f['data_unit_indicator'] == 1 and f['packet_len'] == 179
-            and f['app_domain'] == 1 and len(data) >= 2 and data[:2] == b'\x00\x00'
+            and f['packet_id'] == 0 and f['app_domain'] == 1 and len(data) >= 2 and data[:2] == b'\x00\x00'
             and f['stream_len_a'] + f['stream_len_b'] == 728)
 
 
@@ -197,7 +197,7 @@ def detect_cases():
         ('D11-stream-split', 'part A 100 and part B 628 bytes: the sum is 728', {'stream_len_a': 100,
                                                                                  'stream_len_b': 628}),
         ('D12-other-service-id', 'service identifier 0x123456: not part of the match', {'service_id': 0x123456}),
-        ('D13-packet-id-1', 'packet id 1: not part of the match', {'packet_id': 1}),
+        ('D13-packet-id-1', 'packet id 1: L1 takes only packet id 0, so no match', {'packet_id': 1}),
         ('D14-short-id-3', 'short id 3: not part of the match', {'short_id': 3}),
     ]
     out = []
@@ -271,8 +271,8 @@ def kcbx_cases():
                         service_payload(OBSERVED, label), sid, 0, 0),
         'K04-hello': ('a HELLO object naming the source', 4, hello, sid, 0, 0),
         'K05-end': ('END with reason 1 (connection lost)', 5, struct.pack('<I', 1), sid, 2, 0),
-        'K06-group': ('a GROUP record of a complete group, merged from several sources (source_id 0)', 6,
-                      group_payload(9000, 0x3, words, states, masks), 0, 0, 0),
+        'K06-group': ('a GROUP record of a complete group, sent by kcbsd under its own source id', 6,
+                      group_payload(9000, 0x3, words, states, masks), source_id('kcbsd'), 0, 0),
         'K07-msc-short': ('an MSC record of 100 bytes: carried unchanged', 1,
                           meta_block(meta) + rec[:100], sid, 3, 0),
     }
@@ -287,43 +287,72 @@ def kcbx_cases():
                     'payload_hex': payload.hex(), 'record_hex': b.hex()})
 
     # reader cases: a byte stream or one datagram, and what a version-1 reader must do with it
+    def res(records, error=None, skipped_unknown=0, dropped_crc=0, dropped_datagrams=0, dropped_layout=0,
+            truncated_bytes=0):
+        return {'records': records, 'error': error, 'skipped_unknown': skipped_unknown, 'dropped_crc': dropped_crc,
+                'dropped_datagrams': dropped_datagrams, 'dropped_layout': dropped_layout,
+                'truncated_bytes': truncated_bytes}
+
     def reader(rid, desc, transport, data, result):
         out.append({'license': MIT, 'id': rid, 'spec': 'KCBX.md sections 1 and 2', 'description': desc,
                     'transport': transport, 'input_hex': data.hex(), 'expected': result})
 
     ok_stream = encoded['K04-hello'] + encoded['K03-service'] + encoded['K01-msc'] + encoded['K05-end']
+    end = encoded['K05-end']
     reader('R01-stream', 'HELLO, SERVICE, MSC and END on one byte stream', 'stream', ok_stream,
-           {'records': ['K04-hello', 'K03-service', 'K01-msc', 'K05-end'], 'error': None, 'skipped_unknown': 0,
-            'dropped_crc': 0})
-    bad_magic = b'KCBY' + encoded['K05-end'][4:]
-    reader('R02-bad-magic', 'wrong magic: the reader stops', 'stream', bad_magic,
-           {'records': [], 'error': 'bad_magic', 'skipped_unknown': 0, 'dropped_crc': 0})
+           res(['K04-hello', 'K03-service', 'K01-msc', 'K05-end']))
+    bad_magic = b'KCBY' + end[4:]
+    reader('R02-bad-magic', 'wrong magic on a byte stream: the reader stops', 'stream', bad_magic,
+           res([], 'bad_magic'))
     v2 = kcbx_record(5, struct.pack('<I', 0), sid, 0, 0, version=2)
-    reader('R03-version-2', 'version 2: the reader stops', 'stream', v2,
-           {'records': [], 'error': 'bad_version', 'skipped_unknown': 0, 'dropped_crc': 0})
-    short_head = bytearray(encoded['K05-end'])
+    reader('R03-version-2', 'version 2 on a byte stream: the reader stops', 'stream', v2, res([], 'bad_version'))
+    short_head = bytearray(end)
     short_head[6:8] = struct.pack('<H', 16)
-    reader('R04-header-too-short', 'header_bytes 16: the reader stops', 'stream', bytes(short_head),
-           {'records': [], 'error': 'bad_header_bytes', 'skipped_unknown': 0, 'dropped_crc': 0})
-    big = bytearray(encoded['K05-end'])
+    reader('R04-header-too-short', 'header_bytes 16 on a byte stream: the reader stops', 'stream', bytes(short_head),
+           res([], 'bad_header_bytes'))
+    big = bytearray(end)
     big[8:12] = struct.pack('<I', 1048593)
-    reader('R05-payload-too-large', 'payload_bytes 1,048,593: the reader stops', 'stream', bytes(big),
-           {'records': [], 'error': 'bad_payload_bytes', 'skipped_unknown': 0, 'dropped_crc': 0})
+    reader('R05-payload-too-large', 'payload_bytes 1,048,593 on a byte stream: the reader stops', 'stream', bytes(big),
+           res([], 'bad_payload_bytes'))
     bad_crc = kcbx_record(5, struct.pack('<I', 0), sid, 0, 0, crc_xor=1)
     reader('R06-bad-crc-datagram', 'one datagram with a wrong CRC: dropped and counted', 'datagram', bad_crc,
-           {'records': [], 'error': None, 'skipped_unknown': 0, 'dropped_crc': 1})
-    reader('R07-bad-crc-stream', 'a wrong CRC on a byte stream: the reader stops', 'stream',
-           bad_crc + encoded['K05-end'],
-           {'records': [], 'error': 'bad_crc', 'skipped_unknown': 0, 'dropped_crc': 1})
+           res([], dropped_crc=1))
+    reader('R07-bad-crc-stream', 'a wrong CRC on a byte stream: the reader stops', 'stream', bad_crc + end,
+           res([], 'bad_crc', dropped_crc=1))
     unknown = kcbx_record(7, b'\x01\x02\x03', sid, 0, 0)
-    reader('R08-unknown-kind', 'kind 7 is skipped and counted, the next record is read', 'stream',
-           unknown + encoded['K05-end'],
-           {'records': ['K05-end'], 'error': None, 'skipped_unknown': 1, 'dropped_crc': 0})
+    reader('R08-unknown-kind', 'kind 7 is skipped and counted, the next record is read', 'stream', unknown + end,
+           res(['K05-end'], skipped_unknown=1))
     long_head = kcbx_record(5, struct.pack('<I', 1), sid, 2, 0, header_bytes=40, extra=b'\xAA' * 8)
     reader('R09-longer-header', 'header_bytes 40: the 8 extra header bytes are covered by the CRC and skipped',
-           'stream', long_head, {'records': [{'kind': 5, 'source_id': sid, 'seq': 2, 'rx_time_us': 0,
-                                              'payload_hex': '01000000'}],
-                                 'error': None, 'skipped_unknown': 0, 'dropped_crc': 0})
+           'stream', long_head, res([{'kind': 5, 'source_id': sid, 'seq': 2, 'rx_time_us': 0,
+                                      'payload_hex': '01000000'}]))
+    reader('R10-stream-ends-in-header', 'a byte stream that ends 10 bytes into a header: the partial record is '
+           'dropped and its bytes counted', 'stream', end + end[:10], res(['K05-end'], truncated_bytes=10))
+    msc = encoded['K01-msc']
+    reader('R11-stream-ends-in-payload', 'a byte stream that ends 100 bytes before the end of a payload', 'stream',
+           end + msc[:-100], res(['K05-end'], truncated_bytes=len(msc) - 100))
+    reader('R12-datagram-length', 'a datagram with 2 bytes after its payload: dropped and counted', 'datagram',
+           end + b'\x00\x00', res([], dropped_datagrams=1))
+    reader('R13-datagram-bad-magic', 'a datagram with a wrong magic: dropped and counted; the reader goes on',
+           'datagram', bad_magic, res([], dropped_datagrams=1))
+    reader('R14-datagram-version-2', 'a datagram of version 2: dropped and counted; the reader goes on', 'datagram',
+           v2, res([], dropped_datagrams=1))
+    unit_short = kcbx_record(2, meta_block(meta_unknown) + bytes([0b1011, 0, 0, 0]) + du[:715], sid, 1, 0)
+    reader('R15-unit-735-bytes', 'a UNIT payload of 735 bytes (the CRC is right): dropped and counted, the next '
+           'record is read', 'stream', unit_short + end, res(['K05-end'], dropped_layout=1))
+    end3 = kcbx_record(5, b'\x00\x00\x00', sid, 2, 0)
+    reader('R16-end-3-bytes', 'an END payload of 3 bytes: dropped and counted', 'stream', end3 + end,
+           res(['K05-end'], dropped_layout=1))
+    svc = bytearray(service_payload(OBSERVED, ''))
+    svc[20:22] = struct.pack('<H', 50)
+    reader('R17-service-app-data-overrun', 'a SERVICE whose app_data_len (50) runs past its payload: dropped and '
+           'counted', 'stream', kcbx_record(3, bytes(svc), sid, 0, 0) + end, res(['K05-end'], dropped_layout=1))
+    msc_empty = kcbx_record(1, meta_block(meta), sid, 0, 0)
+    reader('R18-msc-no-record', 'an MSC payload of 16 bytes, a meta block with no record: dropped and counted',
+           'stream', msc_empty + end, res(['K05-end'], dropped_layout=1))
+    grp_short = kcbx_record(6, group_payload(9000, 0x3, words, states, masks)[:-1], source_id('kcbsd'), 0, 0)
+    reader('R19-group-2527-bytes', 'a GROUP payload of 2,527 bytes: dropped and counted', 'stream', grp_short + end,
+           res(['K05-end'], dropped_layout=1))
 
     names = [name, 'kiwi:example.org:8073/3205', 'ubersdr:edo/6140', '', 'file:zero-481232604']
     ids = [{'name': n, 'fnv1a32': fnv1a32(n.encode('utf-8')), 'source_id': source_id(n)} for n in names]
@@ -365,10 +394,11 @@ def write(sets):
         index = []
         for v in vs:
             path = os.path.join(d, v['id'] + '.json')
-            with open(path, 'w', encoding='utf-8') as f:
-                json.dump(v, f, indent=1, ensure_ascii=False)
-                f.write('\n')
-            index.append({'id': v['id'], 'description': v['description'], 'spec': v['spec']})
+            data = (json.dumps(v, indent=1, ensure_ascii=False) + '\n').encode('utf-8')
+            with open(path, 'wb') as f:
+                f.write(data)
+            index.append({'id': v['id'], 'description': v['description'], 'spec': v['spec'],
+                          'sha256': hashlib.sha256(data).hexdigest()})
         lic = MIT if name == 'kcbx' else GPL
         with open(os.path.join(d, 'INDEX.json'), 'w', encoding='utf-8') as f:
             json.dump({'license': lic, 'generator': 'gen_formats.py', 'vectors': index}, f, indent=1,

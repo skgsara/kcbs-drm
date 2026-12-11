@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # The status JSON of kcbsd and kcbs-receiver
 
-Status: WIP (unreviewed).
+Status: WIP (work in progress, unreviewed).
 
 `kcbsd` and `kcbs-receiver` (see [`KCBSD-CLI.md`](KCBSD-CLI.md) and [`KCBS-RECEIVER.md`](KCBS-RECEIVER.md)) report
 their state as JSON (JavaScript Object Notation) lines. The format is a superset of the status output of the Dream 2.2
@@ -9,30 +9,32 @@ fork that OpenWebRX+ uses, so that OpenWebRX+'s DRM (Digital Radio Mondiale) pan
 unchanged, and it adds one object, `kcbs`, for everything specific to KCBS-2. The library `libkcbs-core` writes no
 JSON; it gives the counters through `kcbs_get_stats()` ([`KCBS-ABI.md`](KCBS-ABI.md) section 8).
 
-Evidence labels are as in [`README.md`](README.md). The Dream keys are [documented: the Dream 2.2.4 fork
-`github.com/wwek/dream` at commit `fddf0cc6`, `src/util/StatusBroadcast.cpp`, read for key names, types and timing
-only; OpenWebRX+ `github.com/luarvique/openwebrx` at commit `9bfc9212`, `owrx/monitor.py`, `csdr/chain/drm.py` and
-`htdocs/lib/MetaPanel.js`]. Everything under `kcbs` is [design].
+Evidence labels are as in [`README.md`](README.md) section 2. The key names of section 3 are [documented: the Dream
+2.2.4 fork `github.com/wwek/dream` at commit `fddf0cc6`, `src/util/StatusBroadcast.cpp`], the one host source that
+the owner allowed, for its JSON key names. Facts about types, timing, sockets and OpenWebRX+ come from a wider reading
+that the owner has not confirmed; they carry the label [documented beyond permission], and [`README.md`](README.md)
+section 5.1, item 14, asks the owner about them. Everything under `kcbs` is [design].
 
 ## 1. Framing and transport
 
 - Each status is one JSON object in UTF-8 on one line, ended by one line feed (LF). No other line feeds appear in it.
-  [documented: Dream writes one object per line; OpenWebRX+ splits on LF and parses each line]
+  [documented beyond permission: Dream writes one object per line; OpenWebRX+ splits on LF and parses each line]
 - Numbers are finite: a value that is not known is `null` or left out, never NaN or infinity. [design]
 - With `--status-socket PATH`, the program is the server: it creates a Unix-domain stream socket at PATH (removing a
   stale file first), accepts any number of clients, sends every object to all of them, and removes the file when it
-  exits. A client that cannot take a whole line is dropped, never sent a part of a line. [documented: Dream's socket
-  roles and stale-file handling] [design: whole lines only]
+  exits. A client that cannot take a whole line is dropped, never sent a part of a line. [documented beyond
+  permission: Dream's socket roles and stale-file handling] [design: whole lines only]
 - With `--status-file FILE` the lines go to FILE, or to standard output for `-`. [design]
 
 ## 2. Cadence
 
 - Live input: one object every 500 ms by the host's monotonic clock, sent whether or not anything changed. A new
-  client gets its first object within 500 ms. [documented: Dream sends every 500 ms] [design: monotonic clock]
+  client gets its first object within 500 ms. [documented beyond permission: Dream sends every 500 ms] [design:
+  monotonic clock]
 - Replay (`kcbsd --replay`): one object each time a group becomes final, plus one at the end of the run. The
   replay output therefore depends only on the input, not on the speed of the machine. [design]
 
-The key `kcbs.cadence` says which applies: `"wall-500ms"` or `"group"`.
+The key `kcbs.cadence` says which applies: `"host-500ms"` or `"group"`.
 
 ## 3. Dream keys
 
@@ -40,7 +42,7 @@ The key `kcbs.cadence` says which applies: `"wall-500ms"` or `"group"`.
 |---|---|---|
 | `timestamp` | yes | integer, host Unix time in seconds when the object was built; in replay, the receive time of the last record in seconds, or 0 when unknown |
 | `drm_time` | yes | `{"valid": false}` unless the receiver passes the DRM time; then as Dream: `valid`, `year`, `month`, `day`, `hour`, `min`, `timestamp`, `has_local_offset`, `offset_min` |
-| `status` | yes | `io`, `time`, `frame`, `fac`, `sdc`, `msc`: integers, 0 OK, 1 CRC error, 2 data error, -1 not present |
+| `status` | yes | `io`, `time`, `frame`, `fac`, `sdc`, `msc`: integers, 0 OK, 1 CRC (cyclic redundancy check) error, 2 data error, -1 not present |
 | `signal` | yes | `if_level_db`, `snr_db` (numbers; 0.0 when no signal); `wmer_db`, `mer_db`, `doppler_hz`, `delay_min_ms`, `delay_max_ms` only when known |
 | `frequency` | yes | `dc_offset_hz`, `sample_offset_hz` (numbers), `sample_offset_ppm` (integer) |
 | `mode` | with signal | `robustness`, `bandwidth`, `bandwidth_khz`, `interleaver` |
@@ -50,24 +52,28 @@ The key `kcbs.cadence` says which applies: `"wall-500ms"` or `"group"`.
 | `media` | yes | `program_guide`, `journaline`, `slideshow`: booleans |
 | `media_content` | no | never sent by `kcbsd` |
 
-[documented: the key names and types, which keys are always present, and that `mode`, `coding`, `services` and
-`service_list` come only with a signal]
+[documented: the key names] [documented beyond permission: their types, which keys are always present, and that
+`mode`, `coding`, `services` and `service_list` come only with a signal]
 
 Rules for `kcbsd` [design]:
 
 - `kcbs-receiver` runs a DRM demodulator; it passes that demodulator's values for these keys unchanged.
 - `kcbsd` on dumps or KCBX input has no demodulator. It sends `status` with -1 for `io`, `time`, `frame`, `fac` and
-  `sdc`; `signal` with `snr_db` from the mean `snr_cdb` of the sources over the last 500 ms (or 0.0), and `if_level_db`
-  0.0; `frequency` with zeros; `media` with three `false`; and no `mode`, `coding`, `services` or `service_list`.
-- `status.msc` in every case: 0 when the last final group gave at least one unit; 1 when it gave packets but no unit;
-  -1 when no packet arrived in the last two groups or no group is final yet. Dream's `msc` is the status of an audio
-  service; for KCBS-2 there is no audio service in L1, so the KCBS-2 meaning replaces it.
+  `sdc`; `signal` with `snr_db` the mean of the known `snr_cdb` values of the records pushed since the previous status
+  object, in dB, or 0.0 when none is known; `if_level_db` 0.0; `frequency` with zeros; `media` with three `false`; and
+  no `mode`, `coding`, `services` or `service_list`.
+- `status.msc` in every case, by the first rule that holds: -1 when no group is final yet, or, with live input only,
+  when no record was pushed in the last 2.4 s of host time (two groups); 0 when the last final group has at least one
+  unit; 1 otherwise (the last final group has packets but no unit). In replay the 2.4 s rule does not apply. Dream's
+  `msc` is the status of an audio service; for KCBS-2 there is no audio service in L1, so the KCBS-2 meaning replaces
+  it.
 - When `service_list` is present, the KCBS-2 service has `id` `"A00002"`, `is_audio` `false`, and the label from the
   signalling.
 
 OpenWebRX+ renames `mode` to `drm_mode` and sets `mode` to `"DRM"` before its panel sees the object, and its panel
 reads `status`, `signal` and `media` without checking that they exist. Both are why those three objects are always
-sent. [documented: OpenWebRX+ `csdr/chain/drm.py` and `MetaPanel.js`]
+sent. [documented beyond permission: OpenWebRX+ `github.com/luarvique/openwebrx` at commit `9bfc9212`,
+`csdr/chain/drm.py` and `htdocs/lib/MetaPanel.js`]
 
 ## 4. The kcbs object
 
@@ -77,11 +83,11 @@ Always present. Keys:
 |---|---|---|
 | `schema` | string | `"kcbs-status-1"` |
 | `cadence` | string | section 2 |
-| `build` | object | `library` (`kcbs_version()`), `program` (for example `"kcbsd 1.0.0"`), `git` (the `git describe` output of the build, or `null`), `keys` and `evs` (booleans: built with the key layer, EVS plug-in loaded) |
-| `service` | object | `id` (string, as in `service_list`, or `null`), `label` (string or `null`), `detected` (`"signalling"` when `kcbs_is_kcbs2()` matched, `"bytes"` when a unit with a right unit CRC arrived, `"unconfirmed"` otherwise; L1-FORMAT section 4) |
+| `build` | object | `library` (`kcbs_version()`), `program` (for example `"kcbsd 1.0.0"`), `git` (the `git describe` output of the build, or `null`), `keys` and `evs` (booleans with the meaning of the `--version` line, `KCBSD-CLI.md` section 8: the build has the key layer; the build has the EVS (Enhanced Voice Services) plug-in loader) |
+| `service` | object | `id` (string, as in `service_list`, or `null`), `label` (string or `null`), `detected` (`"signalling"` when `kcbs_is_kcbs2()` matched, `"bytes"` when a unit with a right unit CRC arrived, `"unconfirmed"` otherwise; `L1-FORMAT.md` section 4) |
 | `stages` | array | one object per processing stage: `name`, `active` (boolean), `default` (boolean); section 4.1 |
 | `horizon` | object | `set` (boolean), `counter` (integer or `null`) |
-| `counters` | object | every counter of `kcbs_stats` except the horizon, by its name in `kcbs.h`, as integers |
+| `counters` | object | the counters of `kcbs_stats` by their names in `kcbs.h`, as integers: `records_read` to `words_partial` (the L1 counters) and `packets_offered` to `counters_confirmed` (the live counters); `struct_size`, `reserved0`, `horizon_set` and `horizon` are not in it |
 | `words` | object | `exact`, `masked_unknown`, `partial`, `lost`, `estimated`: word counts over the groups handed out so far |
 | `last_group` | object or `null` | `counter`, `complete` (boolean), `words` (the five counts for this group alone) |
 | `keys` | object | section 4.2 |
@@ -118,24 +124,29 @@ Later specs add per-stage figures under the stage's name. [design]
 
 ### 4.4 Sources
 
-One object per source, in the order the sources started:
+One object per source, in the order the sources started. A source that ends and starts again under the same id keeps
+its object, and its `ended` goes back to `null`. `kcbsd` keeps the object of a source whose slot the library has given
+to another source (`KCBS-ABI.md` section 3.1), with the last counters it read.
 
 | Key | Type | Meaning |
 |---|---|---|
 | `id` | string | `source_id` as 8 lower-case hex digits |
-| `name` | string or `null` | from KCBX `HELLO`, or `file:<name>` for a dump |
+| `name` | string or `null` | from KCBX `HELLO`; `file:<name>` for a dump; `kcbs-receiver` in `kcbs-receiver` |
 | `ended` | `null` or string | `null` while open; `"normal"`, `"disconnect"` or `"error"` after its end |
 | `last_seq` | integer or `null` | the last accepted `seq` |
 | `last_rx_time_us` | integer or `null` | its receive time; `null` when unknown |
 | `freq_hz`, `snr_cdb` | integer or `null` | from the last record's metadata; `null` when unknown |
 | `records_read`, `records_assigned`, `seq_gaps`, `seq_frames_lost`, `seq_duplicates`, `seq_backward`, `seq_resyncs`, `units_contributed` | integers | `kcbs_source_stats` |
 | `drops` | integer | records of this source dropped by `kcbsd`'s input queue because the queue was full (live input only) |
+| `rejected_input` | integer | records of this source that the library refused with an error, which `kcbsd` dropped (`KCBSD-CLI.md` section 3.2) |
 
 `kcbsd` never drops records in replay: its input waits instead. [design]
 
 ## 5. Example
 
-A replay of one dump, at the end of the run (one line in the real output; wrapped here):
+The last status line of `kcbsd --dump hl5ntr.ddns.net_2026-03-16T19_49_43Z_3205.000__c000.msc.bin --status-file -`,
+a replay with the default at-flush finality, of the dump of recorded vector R01 (one line in the real output; wrapped
+here):
 
 ```json
 {"timestamp": 0, "drm_time": {"valid": false},
@@ -148,16 +159,20 @@ A replay of one dump, at the end of the run (one line in the real output; wrappe
   "service": {"id": null, "label": null, "detected": "bytes"},
   "stages": [{"name": "salvage", "active": true, "default": true}, {"name": "pool", "active": true, "default": true}],
   "horizon": {"set": false, "counter": null},
-  "counters": {"records_read": 388, "records_assigned": 210, "units": 210, "...": 0},
-  "words": {"exact": 0, "masked_unknown": 4140, "partial": 0, "lost": 0, "estimated": 0},
-  "last_group": {"counter": 123, "complete": true,
-                 "words": {"exact": 0, "masked_unknown": 60, "partial": 0, "lost": 0, "estimated": 0}},
+  "counters": {"records_read": 388, "records_assigned": 373, "units": 210, "packet_rows": 211,
+               "complete_groups": 69, "baseline_groups": 69, "...": 0},
+  "words": {"exact": 0, "masked_unknown": 4214, "partial": 3, "lost": 43, "estimated": 0},
+  "last_group": {"counter": 25463853, "complete": false,
+                 "words": {"exact": 0, "masked_unknown": 20, "partial": 0, "lost": 40, "estimated": 0}},
   "keys": {"enabled": false}, "latency_ms": {"group_final": null, "end_to_end": null},
-  "sources": [{"id": "1a2b3c4d", "name": "file:example.msc.bin", "ended": "normal", "last_seq": 387,
-               "last_rx_time_us": null, "freq_hz": null, "snr_cdb": null, "records_read": 388,
-               "records_assigned": 210, "seq_gaps": 0, "seq_frames_lost": 0, "seq_duplicates": 0,
-               "seq_backward": 0, "seq_resyncs": 0, "units_contributed": 210, "drops": 0}],
+  "sources": [{"id": "dd0b4217", "name": "file:hl5ntr.ddns.net_2026-03-16T19_49_43Z_3205.000__c000.msc.bin",
+               "ended": "normal", "last_seq": 387, "last_rx_time_us": null, "freq_hz": null, "snr_cdb": null,
+               "records_read": 388, "records_assigned": 373, "seq_gaps": 0, "seq_frames_lost": 0,
+               "seq_duplicates": 0, "seq_backward": 0, "seq_resyncs": 0, "units_contributed": 210, "drops": 0,
+               "rejected_input": 0}],
   "drops": 0}}
 ```
 
-The numbers are illustrative, not a vector; `"...": 0` stands for the other counters.
+The counts are those of R01: 388 records, 373 of them assigned, 210 units, 211 packet rows and 69 complete groups; 71
+groups are handed out (4,260 words), and in at-flush mode they come out in counter order, so the last is the highest
+counter, which holds only a phase-0 unit. `"...": 0` stands for the other counters, which are left out here.

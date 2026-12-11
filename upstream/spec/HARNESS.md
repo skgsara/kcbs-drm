@@ -1,11 +1,12 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Test harness output and vector files
 
-Status: WIP (unreviewed).
+Status: WIP (work in progress, unreviewed).
 
 This file says what an implementation's test harness prints, so that its output can be compared with the vectors in
-[`../vectors/`](../vectors/). It also gives the digests that the vectors use. The rules being tested are in
-[`L1-FORMAT.md`](L1-FORMAT.md).
+[`../vectors/`](../vectors/). It also gives the digests that the vectors use and the form of the vector files. The
+rules being tested are in [`L1-FORMAT.md`](L1-FORMAT.md). Results and vectors are JSON (JavaScript Object Notation);
+digests are lower-case hex SHA-256 (Secure Hash Algorithm, 256 bits).
 
 ## 1. The harness program
 
@@ -20,7 +21,8 @@ and the result. [design]
 
 ## 2. The result
 
-On success the result is:
+On success the result has four keys. The example is vector `S01-rule-b-intact-group`, with each digest shortened to
+`...`:
 
 ```json
 {
@@ -40,10 +42,14 @@ On success the result is:
     "truncated_tails": []
   },
   "units": [
-    {"counter": 1000, "phase": 0, "du_sha256": "..."}
+    {"counter": 1000, "phase": 0, "du_sha256": "..."},
+    {"counter": 1000, "phase": 1, "du_sha256": "..."},
+    {"counter": 1000, "phase": 2, "du_sha256": "..."}
   ],
   "packet_rows": [
-    {"counter": 1000, "phase": 0, "ok": 15, "bodies_sha256": ["...", "...", "...", "..."]}
+    {"counter": 1000, "phase": 0, "ok": 15, "bodies_sha256": ["...", "...", "...", "..."]},
+    {"counter": 1000, "phase": 1, "ok": 15, "bodies_sha256": ["...", "...", "...", "..."]},
+    {"counter": 1000, "phase": 2, "ok": 15, "bodies_sha256": ["...", "...", "...", "..."]}
   ],
   "digests": {"units": "...", "packet_rows": "...", "words": "..."}
 }
@@ -52,7 +58,7 @@ On success the result is:
 - `report`: the fields of `L1-FORMAT.md` section 7. `conflicts` is a list of `[counter, phase]` pairs.
   `truncated_tails` is a list of objects `{"source", "record", "kind", "declared", "bytes"}`, where `source` is the
   index of the dump in the input list, and `declared` is present only when `kind` is `"payload"`.
-- `units`: one object per unit, in output order; `du_sha256` is the lower-case hex SHA-256 of the 716 bytes.
+- `units`: one object per unit, in output order; `du_sha256` is the SHA-256 of the 716 bytes.
 - `packet_rows`: one object per packet row, in output order; `ok` is the 4-bit mask; `bodies_sha256[k]` is the
   SHA-256 of body `k`, or `null` when bit `k` of `ok` is clear.
 - `digests`: section 3.
@@ -61,11 +67,15 @@ On failure (a container error of `L1-FORMAT.md` section 3) the result is `{"erro
 `"bad_record_length"`, `"truncated_header"` or `"truncated_record"`, and the harness exits with a status other than 0.
 [design]
 
-Two results are equal when they are equal as JSON values: key order and white space do not matter.
+The equality rule: a result matches a vector's `expected` value when every top-level key present in `expected` is
+present in the result with an equal value. Values are compared as JSON values, so key order and white space do not
+matter. A case vector's `expected` holds all four keys, so the whole result must be equal. A set run's and a recorded
+vector's `expected` hold only `report` and `digests`, so the `units` and `packet_rows` lists are not compared there.
+An `expected` of `{"error": CODE}` matches only the result `{"error": CODE}`. [design]
 
 ## 3. Digests
 
-All digests are lower-case hex SHA-256. "BE32(x)" is x as 4 bytes, big-endian.
+"BE32(x)" is x as 4 bytes, big-endian.
 
 - `units`: over the units in output order, the bytes BE32(counter), phase (1 byte), the 716 bytes of the unit.
 - `packet_rows`: over the rows in output order, the bytes BE32(counter), phase (1 byte), `ok` (1 byte), then the 179
@@ -84,22 +94,54 @@ Each file is one JSON object:
 
 | Key | Meaning |
 |---|---|
-| `id` | the vector id, for example `S05-intact-bad-unit-crc` |
-| `spec` | the sections of `L1-FORMAT.md` the vector tests |
+| `license` | the SPDX (Software Package Data Exchange) line of the file's licence |
+| `id` | the vector id, for example `S05-all-good-bad-unit-crc` |
+| `spec` | a list of the sections of `L1-FORMAT.md` the vector tests |
 | `description` | one or two sentences |
 | `allow_truncated_tail` | the switch of section 1 |
 | `sources` | a list of `{"name", "hex"}`: each source is a dump file whose bytes are the hex string |
 | `expected` | the result of section 2 |
 
-A test writes each source to a file (or passes the bytes directly), runs the harness and compares its result with
-`expected`. `../vectors/l1/INDEX.json` lists the vectors with the SHA-256 of each file.
+A test writes each source to a file (or passes the bytes directly), in list order, runs the harness and compares its
+result with `expected`. `../vectors/l1/INDEX.json` lists the vectors with the SHA-256 of each file.
 
 ### 4.2 Generated sets (`../vectors/l1/sets/*.json`)
 
 The exhaustive and random sets are too large to store as hex. Their inputs are rebuilt by the generator
-`../vectors/gen_vectors.py` in a synthetic mode, which needs no tool outside `../vectors/` (see
-`../vectors/README.md`). Each set file lists its runs. A run is one call of the harness over a list of dump files that
-the generator writes; its `expected` holds `report` and `digests` only, without the per-unit and per-row lists.
+`../vectors/gen_vectors.py` in its synthetic mode `inputs`, which needs no tool outside `../vectors/`:
+
+```
+python3 gen_vectors.py inputs SET OUTDIR
+```
+
+SET is `x3`, `x4`, `fuzz` or `pool`, and OUTDIR must not exist. The generator writes one folder per run,
+`OUTDIR/RUN/`, holding that run's dump files, and the file `OUTDIR/runs.json`:
+
+```json
+{"set": "fuzz", "runs": [
+  {"run": "fuzz-1000", "files": ["s0.msc.bin", "s1.msc.bin"], "allow_truncated_tail": true, "seed": 1000}
+]}
+```
+
+The example shows the first of the 300 runs of set `fuzz`.
+
+A test passes the files of a run to the harness in the order of its `files` list, which fixes the `source` index of a
+truncated tail, with the run's `allow_truncated_tail`. The `first` and `count` (sets `x3` and `x4`) or `seed` (`fuzz`
+and `pool`) of a run only say how the generator made it.
+
+Each set file is one JSON object:
+
+| Key | Meaning |
+|---|---|
+| `license` | the SPDX line of the file's licence |
+| `set` | the set name |
+| `spec` | a list of the sections of `L1-FORMAT.md` the set tests |
+| `description` | one or two sentences; the record kinds it names are listed in `../vectors/README.md` section 3.5 |
+| `inputs` | the command that writes the inputs |
+| `runs` | a list of runs, each with `run` (its id, the name of its folder), `allow_truncated_tail`, `first` and `count` or `seed` as in `runs.json`, and `expected` |
+
+A run's `expected` holds `report` and `digests` only, or `{"error": CODE}` for a run that ends in a container error.
+The SHA-256 of each set file is in `../vectors/l1/INDEX.json`, under `sets`.
 
 ### 4.3 Recorded vectors (`../vectors/recorded/*.json`)
 
@@ -108,8 +150,9 @@ skips a recorded vector when the dump is absent or its SHA-256 differs. They are
 
 ### 4.4 Other vectors
 
-The vectors for detection, words, G.192, MIME, KCBX and the live interface have their own formats, given in
-`../vectors/README.md` next to each folder.
+The vectors for detection, words, G.192, MIME (Multipurpose Internet Mail Extensions) storage and KCBX have their own
+formats, given in `../vectors/README.md` section 3. Vectors for the live interface, as call scripts, are not written yet
+([`README.md`](README.md) section 5.1, item 11).
 
 ## 5. The implementer's provenance file
 

@@ -5,7 +5,7 @@
   "L1-FORMAT 5.2",
   "L1-FORMAT 5.4"
  ],
- "description": "An intact phase-0 record with a bad unit CRC after a 0, 1, 2 run does not stop rule B.",
+ "description": "A phase-0 record whose four packets are good but whose unit CRC fails, after a 0, 1, 2 run, does not stop rule B.",
  "allow_truncated_tail": false,
  "sources": [
   {

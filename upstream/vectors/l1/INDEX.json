@@ -19,8 +19,8 @@
    "sha256": "ff4a229fd04bc1566a0ffe9b20522a380c11d5ab5a498a068bc6e5aedc57ba32"
   },
   {
-   "id": "S05-intact-bad-unit-crc",
-   "sha256": "9bc17b577a12b402fa5f8edb3372c8f9b4b9dec5aa31ee6e924e5005ae31d097"
+   "id": "S05-all-good-bad-unit-crc",
+   "sha256": "71b1a83fe44504a2381c83b86e7b0d963db3e6afd5719d1c14072da6bc992435"
   },
   {
    "id": "S06-header-anomaly",
@@ -80,11 +80,11 @@
   },
   {
    "id": "S20-rule-b-ignores-fourth",
-   "sha256": "8e4ea6f4b3c2aecb94712588f3da422aa3e5dfe904b6825ae8162f7251180876"
+   "sha256": "196369aa0dc89d272bcf64cb71d41f59ed9051e9c5033f2fc1f7c213903ae08b"
   },
   {
    "id": "S21-unusable-middle-breaks-rule-c",
-   "sha256": "a23961e3203e38057e55c80cd1a7ed585baee0465b6380692c0bda54a71e96e1"
+   "sha256": "fb0a986c8b04a47e8a500d4a7b4f96e6f779c9832d948717d274133cedc736ab"
   },
   {
    "id": "S22-rejected-reason-precedence",
@@ -117,23 +117,44 @@
   {
    "id": "S29-short-header-tail-allowed",
    "sha256": "87628566e331e8a4a5bbd76fae6238f850e3cbb232915bccf8c0ce8ea9224bea"
+  },
+  {
+   "id": "S30-first-error-in-source-order",
+   "sha256": "04ac6ea19494e85cffd66252ce81bb1bc637d98da9a74918c037cb92a0044b8c"
+  },
+  {
+   "id": "S31-first-error-swapped",
+   "sha256": "64ab6e93bfdeee5fd1e0d801e9b98d5383e30fca0a21d21332174af2e53a94d7"
+  },
+  {
+   "id": "S32-allowed-tail-then-bad-length",
+   "sha256": "e8ee743c28a1ff32caaedbfcfddb3e036cf94732a022b609243ab2b7d75dfcab"
+  },
+  {
+   "id": "S33-tail-in-second-source",
+   "sha256": "f43763b6993b956b977e2056a1998a13b4f697d057245c58432c4433549e41d7"
   }
  ],
  "sets": [
   {
    "set": "x3",
    "runs": 33,
-   "sha256": "02e6bd1cf353547e6bbb205a9c48031bca59248f695a69d8b42360d28937a393"
+   "sha256": "e3d6db845ba2fcac163b4ee50836afddef9dc13c4b1ecb8dcf3b7b8a7ffc9def"
   },
   {
    "set": "x4",
    "runs": 79,
-   "sha256": "2cf37c3009c67dec0c627927c472f89a8395311997b55d08e6f03d707ab65c4e"
+   "sha256": "0f5c530ae44d0e09a6641cb6ad31e3d91151b934dc52272d04820893cffb6620"
   },
   {
    "set": "fuzz",
    "runs": 300,
-   "sha256": "5c8674be23c328f86f4a148664874b60016a4263642cba68453e52ab12f505b5"
+   "sha256": "39a9ea36d750a792d4895f048341c7ac54e5bd158271a9eb89f2a9093f59c4f7"
+  },
+  {
+   "set": "pool",
+   "runs": 300,
+   "sha256": "33749d2845249f295e9739315d2aac644d4abf9a89a791a452e9902acbe5821a"
   }
  ]
 }

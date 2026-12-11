@@ -5,7 +5,7 @@
   "L1-FORMAT 5.2",
   "L1-FORMAT 5.5"
  ],
- "description": "An intact phase-1 record with a bad unit CRC in a 0, 1, 2, 0 run breaks the run.",
+ "description": "A phase-1 record whose four packets are good but whose unit CRC fails breaks a 0, 1, 2, 0 run.",
  "allow_truncated_tail": false,
  "sources": [
   {

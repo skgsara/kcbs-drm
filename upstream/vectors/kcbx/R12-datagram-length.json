@@ -1,0 +1,17 @@
+{
+ "license": "SPDX-License-Identifier: MIT",
+ "id": "R12-datagram-length",
+ "spec": "KCBX.md sections 1 and 2",
+ "description": "a datagram with 2 bytes after its payload: dropped and counted",
+ "transport": "datagram",
+ "input_hex": "4b4342580105200004000000b411aa7602000000000000000000000081862b79010000000000",
+ "expected": {
+  "records": [],
+  "error": null,
+  "skipped_unknown": 0,
+  "dropped_crc": 0,
+  "dropped_datagrams": 1,
+  "dropped_layout": 0,
+  "truncated_bytes": 0
+ }
+}

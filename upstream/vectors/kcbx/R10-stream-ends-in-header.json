@@ -1,0 +1,19 @@
+{
+ "license": "SPDX-License-Identifier: MIT",
+ "id": "R10-stream-ends-in-header",
+ "spec": "KCBX.md sections 1 and 2",
+ "description": "a byte stream that ends 10 bytes into a header: the partial record is dropped and its bytes counted",
+ "transport": "stream",
+ "input_hex": "4b4342580105200004000000b411aa7602000000000000000000000081862b79010000004b434258010520000400",
+ "expected": {
+  "records": [
+   "K05-end"
+  ],
+  "error": null,
+  "skipped_unknown": 0,
+  "dropped_crc": 0,
+  "dropped_datagrams": 0,
+  "dropped_layout": 0,
+  "truncated_bytes": 10
+ }
+}

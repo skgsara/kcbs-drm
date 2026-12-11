@@ -7,7 +7,7 @@
  * by name. This header includes only <stddef.h> and <stdint.h>; it never
  * includes kcbs.h or any 3GPP header.
  *
- * Status: WIP (unreviewed).
+ * Status: WIP (work in progress, unreviewed).
  */
 #ifndef KCBS_EVS_H
 #define KCBS_EVS_H
@@ -38,8 +38,9 @@ extern "C" {
 #define KCBS_EVS_SYM_OPEN "kcbs_evs_open"
 #define KCBS_EVS_SYM_FRAME "kcbs_evs_frame"
 #define KCBS_EVS_SYM_CLOSE "kcbs_evs_close"
-/* Reserved for a later version (EVS-PLUGIN.md section 6). A version-1
- * plug-in does not export it, and a version-1 host does not look it up. */
+/* Reserved for an optional entry that a later spec defines (EVS-PLUGIN.md
+ * section 6). A plug-in may export it once that spec exists, without a new
+ * ABI version; a version-1 host does not look it up. */
 #define KCBS_EVS_SYM_AUDIT_RESERVED "kcbs_evs_audit"
 
 typedef struct kcbs_evs kcbs_evs;

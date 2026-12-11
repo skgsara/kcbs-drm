@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Generate the L1 salvage vectors of upstream/vectors/l1/ and upstream/vectors/recorded/.
 
-Each hand-written case (S01 to S29) is built here from the rules of upstream/spec/L1-FORMAT.md and carries an
-intent: the units, packet rows, conflicts and counters the rules predict. The generated sets (x3, x4, fuzz) are
-built from symbols and seeds and have no intent; the oracle's output is their expectation.
+Each hand-written case (S01 to S33) is built here from the rules of upstream/spec/L1-FORMAT.md and carries an
+intent: the units, packet rows, conflicts and counters the rules predict. The generated sets (x3, x4, fuzz,
+pool) are built from record kinds and seeds and have no intent; the oracle's output is their expectation.
 
 Synthetic modes (they run no tool outside this folder):
   python3 gen_vectors.py check                build the cases and their intents, and compare each stored l1/ case file
                                               with the case and its intent
-  python3 gen_vectors.py inputs SET OUTDIR    write the input files of set x3, x4 or fuzz, one folder per run,
-                                              and OUTDIR/runs.json (OUTDIR must not exist)
+  python3 gen_vectors.py inputs SET OUTDIR    write the input files of set x3, x4, fuzz or pool, one folder per
+                                              run, and OUTDIR/runs.json (OUTDIR must not exist)
 
 Differential modes (they run the salvage oracle, scripts/salvage_msc_packets.py, through blackbox.sh and convert its
 output with oracle_convert.py; WORKDIR must not exist):
@@ -35,6 +35,8 @@ C = 1000
 LICENSE = 'SPDX-License-Identifier: GPL-2.0-or-later'
 BATCH = 250
 FUZZ_SEEDS = range(1000, 1300)
+POOL_SEEDS = range(2000, 2300)
+SETS = ('x3', 'x4', 'fuzz', 'pool')
 
 
 class Unit:
@@ -124,8 +126,8 @@ def cases():
         [[R(U(0, C), '1000'), R(U(0, C + 1), '0001'), R(U(0, C + 2), '0111')]],
         intent(records_read=3))
 
-    add('S05-intact-bad-unit-crc', ['L1-FORMAT 5.2'],
-        'An intact record whose unit CRC fails is unusable and counted as rejected.',
+    add('S05-all-good-bad-unit-crc', ['L1-FORMAT 5.2'],
+        'A record whose four packets are good but whose unit CRC fails is unusable and counted as rejected.',
         [[R(U(0, C, unit_crc_ok=False))]],
         intent(records_read=1, bad_unit_crc=1))
 
@@ -225,13 +227,14 @@ def cases():
                records_read=11, assigned=11, baseline=1, complete=2, extra=1, files=2))
 
     add('S20-rule-b-ignores-fourth', ['L1-FORMAT 5.2', 'L1-FORMAT 5.4'],
-        'An intact phase-0 record with a bad unit CRC after a 0, 1, 2 run does not stop rule B.',
+        'A phase-0 record whose four packets are good but whose unit CRC fails, after a 0, 1, 2 run, does not stop '
+        'rule B.',
         [[R(g0), R(g1), R(g2), R(U(0, C + 1, unit_crc_ok=False))]],
         intent([g0, g1, g2], [full(g0), full(g1), full(g2)], records_read=4, assigned=3, baseline=1, complete=1,
                bad_unit_crc=1))
 
     add('S21-unusable-middle-breaks-rule-c', ['L1-FORMAT 5.2', 'L1-FORMAT 5.5'],
-        'An intact phase-1 record with a bad unit CRC in a 0, 1, 2, 0 run breaks the run.',
+        'A phase-1 record whose four packets are good but whose unit CRC fails breaks a 0, 1, 2, 0 run.',
         [[R(c0, '1001'), R(U(1, C, unit_crc_ok=False)), R(c2, '1000'), R(c3, '1001')]],
         intent([], [row(c0, '1001'), row(c3, '1001')], records_read=4, assigned=2, bad_unit_crc=1))
 
@@ -266,6 +269,28 @@ def cases():
         [{'raw': K.container([R(g0)], b'\x01\x02')}],
         intent([g0], [full(g0)], records_read=1, assigned=1,
                tails=[{'source': 0, 'record': 1, 'kind': 'header', 'bytes': 2}]),
+        allow_tail=True)
+
+    # Several sources: the first container error in source order is the result.
+    zero = (0).to_bytes(4, 'little')
+    add('S30-first-error-in-source-order', ['L1-FORMAT 3'],
+        'Source 0 ends in a truncated header and source 1 has a record length of 0: the error of source 0 is the '
+        'result.',
+        [{'raw': b'\x01\x02'}, {'raw': zero}], None, error='truncated_header')
+    add('S31-first-error-swapped', ['L1-FORMAT 3'],
+        'S30 with the sources in the other order: the error of the new source 0, a bad record length, is the result.',
+        [{'raw': zero}, {'raw': b'\x01\x02'}], None, error='bad_record_length')
+    add('S32-allowed-tail-then-bad-length', ['L1-FORMAT 3'],
+        'S30 with truncated tails allowed and a record before the tail: the tail is no error, so the bad record '
+        'length of source 1 is the result.',
+        [{'raw': K.container([R(g0)], b'\x01\x02')}, {'raw': zero}], None, allow_tail=True,
+        error='bad_record_length')
+    add('S33-tail-in-second-source', ['L1-FORMAT 3', 'L1-FORMAT 5', 'L1-FORMAT 7'],
+        'Truncated tails allowed: phases 0 and 1 in source 0, and phase 2 then a truncated header in source 1. '
+        'The tail is listed with source 1, and no window spans the two sources.',
+        [[R(g0), R(g1)], {'raw': K.container([R(g2)], b'\x01\x02')}],
+        intent([g0], [full(g0)], records_read=3, assigned=1, files=2,
+               tails=[{'source': 1, 'record': 1, 'kind': 'header', 'bytes': 2}]),
         allow_tail=True)
     return out
 
@@ -353,6 +378,71 @@ def fuzz_case(seed):
     return sources, allow
 
 
+def pool_case(seed):
+    """One random case of two to four sources that receive the same broadcast with different damage.
+
+    Some coordinates have a second version of their unit, either whole or in one or two packets, which some sources
+    receive instead of the first; a source may also step back and repeat earlier records byte for byte. One group may be
+    received intact by no source. The set aims at conflicts, reassembly failures, extra groups and missing baseline groups."""
+    import random
+    rnd = random.Random(seed)
+    base = 400000 + 100 * (seed % 1000)
+    n_slots = 3 * rnd.randrange(2, 6) + 1
+    n_src = rnd.choice((2, 2, 3, 3, 4))
+    alt = {}
+    for slot in range(n_slots):
+        if rnd.random() < ALT_P:
+            positions = rnd.choice(([0, 1, 2, 3], [0, 1, 2, 3], [1], [2], [1, 2], [3]))
+            if len(positions) < 4:
+                deviants = set(range(n_src))
+            else:
+                deviants = {si for si in range(n_src) if rnd.random() < 0.5}
+            alt[slot] = (positions, deviants)
+    # a group that no source receives intact, so that only pooling can complete it
+    pooled = rnd.randrange(n_slots // 3) if rnd.random() < 0.6 else None
+    sources = []
+    for si in range(n_src):
+        q = rnd.choice(DAMAGE)
+        cache = {}
+
+        def record(slot):
+            if slot not in cache:
+                phase, counter = slot % 3, base + slot // 3
+                unit = U(phase, counter)
+                stale = slot in alt and si in alt[slot][1] and len(alt[slot][0]) < 4
+                if slot in alt and si in alt[slot][1]:
+                    unit = with_bodies(unit, U(phase, counter, 'alt'), alt[slot][0])
+                x = rnd.random()
+                if x < 0.02:
+                    cache[slot] = K.stream('pool/%d/%d/%d' % (seed, si, slot), 729)
+                else:
+                    ok = ''.join('0' if rnd.random() < q else '1' for _ in range(4))
+                    if pooled == slot // 3 and slot not in alt:
+                        options = (1, 2) if phase == 0 else (1, 2, 3)
+                        bad = options[(si + slot) % len(options)]
+                        ok = ''.join('0' if k == bad else '1' for k in range(4))
+                    if stale and rnd.random() < 0.8:
+                        # a stale copy that stays usable: one packet outside the second version is bad
+                        bad = rnd.choice([k for k in range(4) if k not in alt[slot][0] and k not in (0, 3)] or [1])
+                        ok = ''.join('0' if k == bad else '1' for k in range(4))
+                    headers = None
+                    if x > 0.97 and '1' in ok:
+                        headers = {rnd.choice([k for k in range(4) if ok[k] == '1']): 0x55}
+                    cache[slot] = None if rnd.random() < 0.06 else R(unit, ok, headers)
+            return cache[slot]
+        start = rnd.choice((0, 0, 0, 1, 2))
+        order = list(range(start, n_slots - rnd.choice((0, 0, 1, 2))))
+        if rnd.random() < 0.25 and len(order) > 4:
+            k = rnd.randrange(2, len(order) - 1)
+            order = order[:k] + order[k - rnd.randrange(1, k + 1):]
+        sources.append(K.container([r for r in (record(s) for s in order) if r is not None]))
+    return sources
+
+
+ALT_P = 0.25
+DAMAGE = (0.05, 0.1, 0.15)
+
+
 def intent_result(case):
     """The neutral result the intent predicts, in the form oracle_convert.convert returns."""
     if case['error']:
@@ -417,17 +507,28 @@ def set_runs(name):
         for seed in FUZZ_SEEDS:
             srcs, allow = fuzz_case(seed)
             yield 'fuzz-%d' % seed, [('s%d.msc.bin' % k, b) for k, b in enumerate(srcs)], allow, {'seed': seed}
+    elif name == 'pool':
+        for seed in POOL_SEEDS:
+            yield 'pool-%d' % seed, [('s%d.msc.bin' % k, b) for k, b in enumerate(pool_case(seed))], False, \
+                {'seed': seed}
     else:
-        raise SystemExit('unknown set %r (x3, x4 or fuzz)' % name)
+        raise SystemExit('unknown set %r (x3, x4, fuzz or pool)' % name)
 
 
 SET_SPEC = {
-    'x3': (['L1-FORMAT 5', 'L1-FORMAT 6'], 'Every sequence of three records over the 14 symbols of SYMBOLS at each of '
-           'the three group offsets (8,232 files, one source each, disjoint counters), in runs of 250 files.'),
-    'x4': (['L1-FORMAT 5', 'L1-FORMAT 6'], 'Every sequence of four records over the symbols F A P Q T D H N and a '
-           'missing record at each of the three group offsets (19,683 files), in runs of 250 files.'),
-    'fuzz': (['L1-FORMAT 3', 'L1-FORMAT 5', 'L1-FORMAT 6'], 'Random cases of one to three sources with conflicting '
-             'and stale copies and some truncated tails, seeds 1000 to 1299, one run per seed.'),
+    'x3': (['L1-FORMAT 5', 'L1-FORMAT 6'], 'Every sequence of three records over 14 record kinds (13 kinds and a '
+           'missing record; ../README.md section 3.5) at each of the three group offsets (8,232 files, one source '
+           'each, disjoint counters), in runs of 250 files.'),
+    'x4': (['L1-FORMAT 5', 'L1-FORMAT 6'], 'Every sequence of four records over 9 record kinds (F A P Q T D H N and a '
+           'missing record; ../README.md section 3.5) at each of the three group offsets (19,683 files), in runs of '
+           '250 files.'),
+    'fuzz': (['L1-FORMAT 3', 'L1-FORMAT 5', 'L1-FORMAT 6'], 'Random cases of one to three sources, mostly with '
+             'disjoint records, a few conflicting copies and some truncated tails; seeds 1000 to 1299, one run per '
+             'seed.'),
+    'pool': (['L1-FORMAT 5', 'L1-FORMAT 6', 'L1-FORMAT 7'], 'Random cases of two to four sources that receive the '
+             'same groups with different damage, second versions of some units or packets, and repeated records; '
+             'they give conflicts, reassembly failures, extra groups and missing baseline groups. Seeds 2000 to '
+             '2299, one run per seed.'),
 }
 
 
@@ -472,7 +573,7 @@ def write_sets(workdir):
     outdir = os.path.join(HERE, 'l1', 'sets')
     os.makedirs(outdir, exist_ok=True)
     index = []
-    for name in ('x3', 'x4', 'fuzz'):
+    for name in SETS:
         sdir = os.path.join(workdir, 'set-' + name)
         write_inputs(name, sdir)
         runs = json.load(open(os.path.join(sdir, 'runs.json')))['runs']

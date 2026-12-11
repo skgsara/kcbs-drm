@@ -5,92 +5,170 @@
   {
    "id": "K01-msc",
    "description": "an MSC record of 728 bytes with its meta block",
-   "spec": "KCBX.md sections 2 to 5"
+   "spec": "KCBX.md sections 2 to 5",
+   "sha256": "9a919f1989f5a1f9563382b817981454d861d54722350a95ca5a322ef038b68a"
   },
   {
    "id": "K02-unit",
    "description": "a unit whose packet 2 failed its CRC (ok_mask 0b1011)",
-   "spec": "KCBX.md sections 2 to 5"
+   "spec": "KCBX.md sections 2 to 5",
+   "sha256": "6eba0a58def5911daefb674e3c96d443abab043fbe1c28e4cd1c727a5fa3a1bc"
   },
   {
    "id": "K03-service",
    "description": "the KCBS-2 signalling of L1-FORMAT.md section 4.1 with its label",
-   "spec": "KCBX.md sections 2 to 5"
+   "spec": "KCBX.md sections 2 to 5",
+   "sha256": "5940ebc68ab20d7d61f12ac32fdba0d12e29ac09ad23ff727014662784a8c625"
   },
   {
    "id": "K04-hello",
    "description": "a HELLO object naming the source",
-   "spec": "KCBX.md sections 2 to 5"
+   "spec": "KCBX.md sections 2 to 5",
+   "sha256": "c20e5979ca2d15490498db9d818fc34f7458fb5db399f481eb2da9fae6864bee"
   },
   {
    "id": "K05-end",
    "description": "END with reason 1 (connection lost)",
-   "spec": "KCBX.md sections 2 to 5"
+   "spec": "KCBX.md sections 2 to 5",
+   "sha256": "899c7d25c71381181eb2213ac62c0b8facdc957085d5e913c4a8164e86d79a6e"
   },
   {
    "id": "K06-group",
-   "description": "a GROUP record of a complete group, merged from several sources (source_id 0)",
-   "spec": "KCBX.md sections 2 to 5"
+   "description": "a GROUP record of a complete group, sent by kcbsd under its own source id",
+   "spec": "KCBX.md sections 2 to 5",
+   "sha256": "e08dadaded6c9e6c7efd8d540ea4815623167406defe1d1519019b912ab0a8b4"
   },
   {
    "id": "K07-msc-short",
    "description": "an MSC record of 100 bytes: carried unchanged",
-   "spec": "KCBX.md sections 2 to 5"
+   "spec": "KCBX.md sections 2 to 5",
+   "sha256": "4bf0d5e699bc843ee24737b0d4fce23a251a40e9b1dc30b4f4f81855e6812668"
   },
   {
    "id": "R01-stream",
    "description": "HELLO, SERVICE, MSC and END on one byte stream",
-   "spec": "KCBX.md sections 1 and 2"
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "780ca5f04ba06a0ed1653f178f7ebec1559c13bb526d50a4060bd47de7608189"
   },
   {
    "id": "R02-bad-magic",
-   "description": "wrong magic: the reader stops",
-   "spec": "KCBX.md sections 1 and 2"
+   "description": "wrong magic on a byte stream: the reader stops",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "4f235e070f46f46c5a6ac5b66a0d88807265710b7be0063cebbda07ccdc3fd26"
   },
   {
    "id": "R03-version-2",
-   "description": "version 2: the reader stops",
-   "spec": "KCBX.md sections 1 and 2"
+   "description": "version 2 on a byte stream: the reader stops",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "b044188a88600bb43e3c59104c1ff0de4bfcf7ef85c03ba739438c693f670dbd"
   },
   {
    "id": "R04-header-too-short",
-   "description": "header_bytes 16: the reader stops",
-   "spec": "KCBX.md sections 1 and 2"
+   "description": "header_bytes 16 on a byte stream: the reader stops",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "1ace556bbfeca075fbe75a527a9398a5fd8792874259ada3f6e551b4f06b4a7c"
   },
   {
    "id": "R05-payload-too-large",
-   "description": "payload_bytes 1,048,593: the reader stops",
-   "spec": "KCBX.md sections 1 and 2"
+   "description": "payload_bytes 1,048,593 on a byte stream: the reader stops",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "4390552047daf81c8b3bc787c6833e33b3f6849f73248a0cb99b9874c3d07557"
   },
   {
    "id": "R06-bad-crc-datagram",
    "description": "one datagram with a wrong CRC: dropped and counted",
-   "spec": "KCBX.md sections 1 and 2"
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "49c8227f7ebcb37ddef4fe5e99328b6e3cbd9ab843b0543ff4401a43cb5d4238"
   },
   {
    "id": "R07-bad-crc-stream",
    "description": "a wrong CRC on a byte stream: the reader stops",
-   "spec": "KCBX.md sections 1 and 2"
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "2c0ef6a6ea59b39b8fba81ca7ea2febebdc2691a3e75afa4da2c26767ecb801f"
   },
   {
    "id": "R08-unknown-kind",
    "description": "kind 7 is skipped and counted, the next record is read",
-   "spec": "KCBX.md sections 1 and 2"
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "4868d8ea0e06c1943175e06483ba00b54f4d332f30d48906cd07e05edd7563e9"
   },
   {
    "id": "R09-longer-header",
    "description": "header_bytes 40: the 8 extra header bytes are covered by the CRC and skipped",
-   "spec": "KCBX.md sections 1 and 2"
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "e14409352e0cca0bb80dc9f2b7d71bc04f5052d1a8298970339758183eb0d099"
+  },
+  {
+   "id": "R10-stream-ends-in-header",
+   "description": "a byte stream that ends 10 bytes into a header: the partial record is dropped and its bytes counted",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "daf7e30386a6b71a4be94cf66ab7cf0b55543161a80b4e36cc18ef6ec8dfb5fb"
+  },
+  {
+   "id": "R11-stream-ends-in-payload",
+   "description": "a byte stream that ends 100 bytes before the end of a payload",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "58af6a8cc521289710b5f6575ac8c66e293458282de60d5d0d408a2dc7b526f9"
+  },
+  {
+   "id": "R12-datagram-length",
+   "description": "a datagram with 2 bytes after its payload: dropped and counted",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "91389aebc736020de7a71c6a6ac7cb481112ee89f02ac39850bdde0a90f1ed87"
+  },
+  {
+   "id": "R13-datagram-bad-magic",
+   "description": "a datagram with a wrong magic: dropped and counted; the reader goes on",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "694fdce6a933494b3c5df1821ad1243d058f21efc838cfca8f0dfa11b32a0d7f"
+  },
+  {
+   "id": "R14-datagram-version-2",
+   "description": "a datagram of version 2: dropped and counted; the reader goes on",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "11fbd66318f5c9148639c092eb39a9f72688300a7ff7bf3ebe0560ffbc5a094f"
+  },
+  {
+   "id": "R15-unit-735-bytes",
+   "description": "a UNIT payload of 735 bytes (the CRC is right): dropped and counted, the next record is read",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "8dbf28fbd4ac1dd7fa550fc0c81fa51c7df2586992388ea7986da32e97b7adad"
+  },
+  {
+   "id": "R16-end-3-bytes",
+   "description": "an END payload of 3 bytes: dropped and counted",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "7c2fc1de8dd9e5b991d107296d4aee7ff0aff6a624256deac91e942b616c7991"
+  },
+  {
+   "id": "R17-service-app-data-overrun",
+   "description": "a SERVICE whose app_data_len (50) runs past its payload: dropped and counted",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "9532e789350891d22241eb7457b4f9785102ecc210cf7d23791b39ab8bd2b276"
+  },
+  {
+   "id": "R18-msc-no-record",
+   "description": "an MSC payload of 16 bytes, a meta block with no record: dropped and counted",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "20d4764f2603cab89b66fb718bffee047a8e67c64ddd1e4bb584dbd282280635"
+  },
+  {
+   "id": "R19-group-2527-bytes",
+   "description": "a GROUP payload of 2,527 bytes: dropped and counted",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "8c3780cdf8ca3016760942107d2f8bedc76ead96af217aa3a4943be35d8f98c9"
   },
   {
    "id": "S01-source-ids",
    "description": "source ids of five names; the last name hashes to 0, so its source id is 1",
-   "spec": "KCBX.md section 4"
+   "spec": "KCBX.md section 4",
+   "sha256": "717846ad769e4195970f47b0efccafc89c3d595311f3bcbef9b754030519d59f"
   },
   {
    "id": "C01-crc32-check",
    "description": "the CRC-32 of the ASCII bytes 123456789",
-   "spec": "KCBX.md section 5"
+   "spec": "KCBX.md section 5",
+   "sha256": "b119035c96122ea1ebb165506d31fb20cd30b70db9515d3aa4fd7789e9030092"
   }
  ]
 }

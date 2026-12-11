@@ -2,7 +2,7 @@
 /*
  * kcbs.h - the C interface of libkcbs-core, ABI v1.
  *
- * Status: WIP (unreviewed). The behaviour behind every declaration is in
+ * Status: WIP (work in progress, unreviewed). The behaviour behind every declaration is in
  * KCBS-ABI.md; the byte formats are in L1-FORMAT.md. Where this header and
  * KCBS-ABI.md differ, KCBS-ABI.md wins.
  *
@@ -56,7 +56,7 @@ typedef struct kcbs_config {
     uint32_t epoch_backward;   /* E, default 512 */
     uint32_t tombstone_groups; /* T, default 512 */
     uint32_t max_sources;      /* default 16 */
-    uint32_t max_held_groups;  /* default 64; 0 = no limit */
+    uint32_t max_held_groups;  /* default 64; 0 = no limit; 0 in at-flush mode */
     uint32_t resync_backward;  /* N, default 4 */
     uint32_t reserved[6];      /* must be 0 */
 } kcbs_config;
@@ -66,8 +66,9 @@ typedef struct kcbs_config {
 #define KCBS_META_FROM_FILE 0x2u
 #define KCBS_META_SEQ_NOT_FRAME_ACCURATE 0x4u
 
-/* KCBS-ABI.md section 3.1. 32 bytes; the same fields as a KCBX record
- * header (KCBX.md). */
+/* KCBS-ABI.md section 3.1. 32 bytes. source_id, seq and rx_time_us are the
+ * KCBX header fields of the same names (KCBX.md section 2); freq_hz, snr_cdb,
+ * robustness and flags are the KCBX meta block (KCBX.md section 3.1). */
 typedef struct kcbs_meta {
     uint32_t source_id;  /* non-zero */
     uint32_t seq;        /* DRM frame number at this source */
@@ -104,8 +105,9 @@ typedef struct kcbs_meta {
 #define KCBS_WORD_PARTIAL 3u
 #define KCBS_WORD_ESTIMATED 4u
 
-/* One event. The host sets struct_size before kcbs_poll(); the library
- * fills the fields that fit. Pointers stay valid until the next call on the
+/* One event. The host sets struct_size before kcbs_poll(): below the v1
+ * size gives KCBS_E_ARG; above it, the library fills the v1 fields only
+ * (KCBS-ABI.md section 2). Pointers stay valid until the next call on the
  * same context. Fields that an event type does not use are 0 or NULL. */
 typedef struct kcbs_event {
     uint32_t struct_size;
@@ -159,7 +161,7 @@ typedef struct kcbs_stats {
     uint64_t groups_final;
     uint64_t groups_held;
     uint64_t epochs;
-    uint64_t cap_finalisations;
+    uint64_t groups_final_by_limit;
     uint64_t counters_confirmed;
 } kcbs_stats;
 
@@ -196,11 +198,11 @@ typedef struct kcbs_sdc_info {
 /* Contexts (KCBS-ABI.md section 2). */
 void kcbs_config_default(kcbs_config *cfg);
 int kcbs_open(const kcbs_config *cfg, kcbs_ctx **out);
-void kcbs_close(kcbs_ctx *ctx);
+void kcbs_close(kcbs_ctx *ctx);                          /* NULL: does nothing */
 
 /* Input (KCBS-ABI.md sections 3 and 9). */
 int kcbs_push_msc(kcbs_ctx *ctx, const kcbs_meta *meta, const uint8_t *rec, size_t len);
-int kcbs_push_unit(kcbs_ctx *ctx, const kcbs_meta *meta, const uint8_t *du, uint32_t ok_mask);
+int kcbs_push_unit(kcbs_ctx *ctx, const kcbs_meta *meta, const uint8_t *du, uint32_t ok_mask); /* ok_mask <= 15 */
 
 /* Finality (KCBS-ABI.md section 4). */
 int kcbs_end_source(kcbs_ctx *ctx, uint32_t source_id);
@@ -214,7 +216,7 @@ int kcbs_get_stats(const kcbs_ctx *ctx, kcbs_stats *st);
 int kcbs_get_source_stats(const kcbs_ctx *ctx, uint32_t source_id, kcbs_source_stats *st);
 
 /* Helpers that need no context. */
-int kcbs_is_kcbs2(const kcbs_sdc_info *info);            /* 1 match, 0 no match */
+int kcbs_is_kcbs2(const kcbs_sdc_info *info);            /* 1 match, 0 no match or bad input */
 uint32_t kcbs_source_id(const uint8_t *name, size_t len); /* KCBX.md section 4 */
 uint16_t kcbs_crc16(const uint8_t *data, size_t len);     /* L1-FORMAT.md 2.1 */
 const char *kcbs_strerror(int code);

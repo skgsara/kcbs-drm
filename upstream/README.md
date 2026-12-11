@@ -1,10 +1,11 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # upstream: code and specifications meant for other receiver projects
 
-Status: WIP (unreviewed). The folder was started on 2026-12-11.
+Status: WIP (work in progress, unreviewed). The folder was started on 2026-12-11.
 
 This folder holds the work that this project plans to offer to open receiver projects (Dream, DecDRM, OpenWebRX and
-OpenWebRX+, KiwiSDR, OnAir): a C library that recovers the KCBS-2 data units and EVS (Enhanced Voice Services) frames
+OpenWebRX+, KiwiSDR, OnAir): a C library that recovers the data units and EVS (Enhanced Voice Services) frames of
+KCBS-2, the Digital Radio Mondiale (DRM) shortwave service of North Korea's Korean Central Broadcasting Station (KCBS),
 without a key or a codec, and the formats and programs around it. Nothing here has been offered to anyone yet; each
 contact needs the owner's approval, one by one.
 
@@ -15,9 +16,10 @@ contact needs the owner's approval, one by one.
 | `libkcbs-core/` | the library, written from `spec/` and `vectors/` only | GPL-2.0-or-later | not started |
 | `kcbsd/` | the command-line receiver and `kcbs-receiver` | GPL-2.0-or-later | not started |
 | `libkcbs-keys/` | the key layer, behind a build switch | GPL-2.0-or-later | not started |
-| `evs-plugin/` | the EVS plug-in wrapper that users build with the 3GPP decoder; never proposed upstream | MIT | not started |
+| `evs-plugin/` | the EVS plug-in wrapper that users build with the EVS decoder of the 3GPP (3rd Generation Partnership Project); never proposed upstream | MIT | not started |
 | `adapters/<host>/` | glue for each host | the host's licence, decided per host | not started |
 
 The rules of the work, among them the two-person clean room and what each agent may read, are in the work plan
 [`../docs/upstream-prep-plan-draft-2026-12-11.md`](../docs/upstream-prep-plan-draft-2026-12-11.md). No EVS source or
-binary and no FDK-AAC goes into anything in this folder that is distributed or proposed upstream.
+binary and no FDK-AAC (the Fraunhofer decoder of AAC, Advanced Audio Coding) goes into anything in this folder that is
+distributed or proposed upstream.

@@ -2,13 +2,16 @@
  "license": "SPDX-License-Identifier: MIT",
  "id": "R02-bad-magic",
  "spec": "KCBX.md sections 1 and 2",
- "description": "wrong magic: the reader stops",
+ "description": "wrong magic on a byte stream: the reader stops",
  "transport": "stream",
  "input_hex": "4b4342590105200004000000b411aa7602000000000000000000000081862b7901000000",
  "expected": {
   "records": [],
   "error": "bad_magic",
   "skipped_unknown": 0,
-  "dropped_crc": 0
+  "dropped_crc": 0,
+  "dropped_datagrams": 0,
+  "dropped_layout": 0,
+  "truncated_bytes": 0
  }
 }

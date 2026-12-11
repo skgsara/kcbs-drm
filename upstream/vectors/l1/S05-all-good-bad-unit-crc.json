@@ -1,10 +1,10 @@
 {
  "license": "SPDX-License-Identifier: GPL-2.0-or-later",
- "id": "S05-intact-bad-unit-crc",
+ "id": "S05-all-good-bad-unit-crc",
  "spec": [
   "L1-FORMAT 5.2"
  ],
- "description": "An intact record whose unit CRC fails is unusable and counted as rejected.",
+ "description": "A record whose four packets are good but whose unit CRC fails is unusable and counted as rejected.",
  "allow_truncated_tail": false,
  "sources": [
   {

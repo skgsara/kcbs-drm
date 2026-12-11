@@ -2,13 +2,16 @@
  "license": "SPDX-License-Identifier: MIT",
  "id": "R04-header-too-short",
  "spec": "KCBX.md sections 1 and 2",
- "description": "header_bytes 16: the reader stops",
+ "description": "header_bytes 16 on a byte stream: the reader stops",
  "transport": "stream",
  "input_hex": "4b4342580105100004000000b411aa7602000000000000000000000081862b7901000000",
  "expected": {
   "records": [],
   "error": "bad_header_bytes",
   "skipped_unknown": 0,
-  "dropped_crc": 0
+  "dropped_crc": 0,
+  "dropped_datagrams": 0,
+  "dropped_layout": 0,
+  "truncated_bytes": 0
  }
 }

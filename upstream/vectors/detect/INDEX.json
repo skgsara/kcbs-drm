@@ -5,72 +5,86 @@
   {
    "id": "D01-observed",
    "description": "the signalling of L1-FORMAT.md section 4.1",
-   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+   "sha256": "e4f926d86a74ceb9a6fb5d5f97f4144003af1e0b2b0b70c21a29fe1be4265b64"
   },
   {
    "id": "D02-domain-0",
    "description": "application domain 0 (DRM) instead of 1 (DAB)",
-   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+   "sha256": "5d35bd95379ce9ff166d8e92eea5350402dd2902e40ae2c1c53bd927b4d39141"
   },
   {
    "id": "D03-packet-length-180",
    "description": "packet length 180",
-   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+   "sha256": "434bf89f02f4b2c396f4c75d27f74c00be41645735cfb994d921a0f81fd8fdf2"
   },
   {
    "id": "D04-data-unit-indicator-0",
    "description": "data unit indicator 0",
-   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+   "sha256": "8660561b82db88815a5103a2edf08ac30158869457914c9cdc441133f9938fca"
   },
   {
    "id": "D05-stream-mode",
    "description": "packet mode 0",
-   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+   "sha256": "be72457364fac56c9127151f7ba6edb5f33c43c2ebfa8ec628444fa362fdc1c2"
   },
   {
    "id": "D06-app-data-0001",
    "description": "application data 00 01",
-   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+   "sha256": "0adfc2d42139311d87a63da0d46ad450a20389d8ea451d174fc731acc8003ac7"
   },
   {
    "id": "D07-app-data-empty",
    "description": "no application data",
-   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+   "sha256": "45cca223d323e1c3a8dc100ab78bc69cfa851a2cf0084591d72c3bea7d359317"
   },
   {
    "id": "D08-app-data-one-byte",
    "description": "one byte of application data, 00",
-   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+   "sha256": "2b371237329acdaf0d4fa9318ef31bad17a05946cac50476cf079ee0a91b1d70"
   },
   {
    "id": "D09-app-data-longer",
    "description": "application data 00 00 ff: only the first two bytes count",
-   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+   "sha256": "42f74da7d78cb24d218f62b35bdbb2e29e764822306067c0d082bf5f2b104117"
   },
   {
    "id": "D10-stream-727",
    "description": "stream of 727 bytes",
-   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+   "sha256": "b0a70349ebe87912db59c1d5fd7f9faef24bf98703db3663867b2b0845a140ae"
   },
   {
    "id": "D11-stream-split",
    "description": "part A 100 and part B 628 bytes: the sum is 728",
-   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+   "sha256": "82df195b8acd0be9cc4fc80c8c2f5d03b74d923d7eaefd402eb22a9108ea349c"
   },
   {
    "id": "D12-other-service-id",
    "description": "service identifier 0x123456: not part of the match",
-   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+   "sha256": "b39b358ec2f5972aaad447ddf1a80794eaa3fd1cfc332f4d3202f7cce56f0cab"
   },
   {
    "id": "D13-packet-id-1",
-   "description": "packet id 1: not part of the match",
-   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+   "description": "packet id 1: L1 takes only packet id 0, so no match",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+   "sha256": "40bfd6f32438febedde2ec66251e0ce810692a4e80318033c0959421f7d19cb2"
   },
   {
    "id": "D14-short-id-3",
    "description": "short id 3: not part of the match",
-   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+   "sha256": "abd42b9053382039e54aad4afb4367418d95274f594c7e52d4a6be437c8b2b2c"
   }
  ]
 }
