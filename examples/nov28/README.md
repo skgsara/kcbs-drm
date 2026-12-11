@@ -1,6 +1,6 @@
 # examples/nov28/
 
-This folder holds the development work of 2026-11-28 (UTC). Two studies ran on to November 29 or 30, and one label set was built on November 29. It has field receptions of KCBS-2 on 3205 and 6140 kHz from the public receivers JL1EDU in Yokohama and 7L4IOU in Edogawa. It has checks of EVS field rules on stock encoder output and on received words. It has the pre-registered mask-byte benchmark and its label sets. It also has a review of the KoryoFront receiver update, two audits and a note on two member-reported counters. The receiver work of the day is described in [docs/receiver-handoff-2026-11-28.md](../../docs/receiver-handoff-2026-11-28.md). The benchmark and the scoring of its four mask methods are described in [docs/mask-benchmark-handoff-2026-11-30.md](../../docs/mask-benchmark-handoff-2026-11-30.md).
+This folder holds the development work of 2026-11-28 (UTC). Two studies ran on to November 29 or 30. The label set whose seal manifest is in `release-sample-set/` was built on November 29. It has field receptions of KCBS-2 on 3205 and 6140 kHz from the public receivers JL1EDU in Yokohama and 7L4IOU in Edogawa. It has checks of EVS field rules on stock encoder output and on received words. It has the pre-registered mask-byte benchmark and its label sets. It also has a review of the KoryoFront receiver update, two audits and a note on two member-reported counters. The receiver work of the day is described in [docs/receiver-handoff-2026-11-28.md](../../docs/receiver-handoff-2026-11-28.md). The benchmark and the scoring of its four mask methods are described in [docs/mask-benchmark-handoff-2026-11-30.md](../../docs/mask-benchmark-handoff-2026-11-30.md).
 
 ## Status
 
@@ -20,7 +20,7 @@ Rows are in date order. Rows with the same start date are in alphabetical order.
 
 | Folder or file | Date | What it holds |
 |---|---|---|
-| [airspy-150-gap/](airspy-150-gap/README.md) | 2026-11-28 | Is a test that counter 43288730 came from seconds 150 to 154 of the November 19 Airspy recording: those 4 s alone passed all 12 packet CRCs, with zero complete clear EVS words. |
+| [airspy-150-gap/](airspy-150-gap/README.md) | 2026-11-28 | Is a test that counter 43288730 came from seconds 150 to 154 of the November 19 Airspy recording: from those 4 s alone, the three data units of that counter passed all 12 packet CRCs, and the receiver gave zero complete clear EVS words. |
 | [bit-evidence/](bit-evidence/README.md) | 2026-11-28 | Is a bit-evidence reporter test on the last 7.34456 s of the November 19 6140 kHz recording labelled 17:31:39: 12 data units passed CRC, and primary counter 43288873 gave zero complete clear EVS words. |
 | [blind-mask-benchmark/](blind-mask-benchmark/) | 2026-11-28 to 11-29 | Is the mask-byte recovery benchmark pre-registered in `protocol.md`, its panel of four methods, and the single sealed TEST run of November 29 in `test-results.md`: params top-1 0.426 over 9,015 items, rated "weakened". |
 | [clear-evs-controls/](clear-evs-controls/README.md) | 2026-11-28 | Is a check of six public receiver field rules on 12,480 known words from nine official EVS streams: the rules excluded other values in 1,098 words and never rejected the actual value. |
