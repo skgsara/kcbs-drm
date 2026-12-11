@@ -1,11 +1,11 @@
 # M1 Registered Report (revision 3, owner decisions of 2026-12-11)
 
-**Status: WIP (unreviewed), revision 3.** The owner answered the decisions of section 10 on 2026-12-11 (record in
+**Status: revision 3, accepted by an independent verifier on 2026-12-11.** The owner answered the decisions of section 10 on 2026-12-11 (record in
 [`owner-decisions-2026-12-11.md`](owner-decisions-2026-12-11.md)). This report changes no registered result, no frozen
 text and no policy. Revision 2 applied the findings of four independent verifiers and four fact extractors and weighed
 an adviser consult ([`consult/mythos-m1-report-reply-2026-12-11.md`](consult/mythos-m1-report-reply-2026-12-11.md);
-advice, not a decision). Revision 3 applies a role-1 verifier and a completeness verifier on revision 2 and records
-the owner's answers. After the owner accepted the label of revision 2 (commit `bf54d44`), revision 3 narrowed and
+advice, not a decision). Revision 3 applies a role-1 verifier and a completeness verifier on revision 2, then two
+rounds of final checks, and records the owner's answers. After the owner accepted the label of revision 2 (commit `bf54d44`), revision 3 narrowed and
 qualified it in five places, adding no figure that is not elsewhere in this report (section 8.1, notes); the revised
 label goes to the owner for confirmation.
 
@@ -833,7 +833,7 @@ the branch as it is. Related: the per-slot decision files of the replay (`work/m
 hash) and the ROLE1 status CSVs (sha256 pinned in `role1_manifest.json`) were not committed either; if the owner still has `work/m1-out/`,
 the same go-ahead could cover adding them to a data branch, which would let D1b (ii) be counted without a re-run.
 
-**D5. The honest label.** DECIDED: signed off (the revision-2 text, commit `bf54d44`). The text of section 8.1: "one word in four (role 0) is exact when the
+**D5. The honest label.** DECIDED: signed off (the revision-2 text, commit `bf54d44`). The text of section 8.1 as revised (see the notes there): "one word in four (role 0) is exact when the
 group key is right", with the figure inside keyed groups, the key coverage, the role-0 share of airtime (about 5.6 %
 and 8.1 %, exact where the group key was right) and the key failures the ROLE1 audit observed beside it. The
 protocol's unconditional "one word in four is exact" is not used (section 9 item 17). Condition 6 is met on that
