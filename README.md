@@ -40,26 +40,11 @@ record CRC (cyclic redundancy check). Of the accepted groups with usable role-1 
 5,095 and 72 of 8,108 failed the full 16-byte key check in the conservative count (report sections 8.1 and 8.3). No
 error bound is claimed for the live key gate.
 
-### ACELP words and the role-1 fill
-
-Under the policy table of the
-[M1 protocol, section 1](docs/M1-protocol-2026-12-05.md#1-complete-policy-table-condition-1), ACELP and inactive words
-of role 1 in a keyed group are filled: j0 to j4 unmasked with the group key, the rest copied from the role-0 word
-before them, plus gain bits where they are solved. Those of roles 2 and 3 are solved by the frozen hidden-role
-listener v3 where its gate passes. Both are used only in M8-usable groups: keyed groups whose eight-column key margin
-M8 is at least 5.0, or whose key comes from the fixed idle message (rule RF; protocol section 7 asks for M8 >= 5.0
-wherever role-1 key bytes are used). Role-0 words of keyed groups are unmasked in full, exact when the group key is
-right; all other words are concealed, and missing groups get EVS packet-loss concealment. The ROLE1 audit fired rule
-RR1 on both frequencies. The role-1 fill row of the policy is unchanged for this registration, and any change needs a
-new numbered amendment and a fresh registered audit (owner decision D2). The two RR1 sentences follow, verbatim from
-line 15 of `examples/dec05/m1-capture/results/role1/role1_report_<kHz>.txt`. In them,
-[M8HI](docs/glossary.md#m8hi-and-m8lo) groups are accepted groups, other than idle ones, whose M8 is at least 5.0;
-[n_crc](docs/glossary.md#f-f_cons-and-n_crc) is the number of CRC-checked groups; and
-[contract C-8](docs/glossary.md#contracts-c-1-to-c-13) says that the audit's read-out changes no policy row.
-
-> The audit does not support default-on role-1 fill from M8HI groups at 3205 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
-
-> The audit does not support default-on role-1 fill from M8HI groups at 6140 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
+How each word is treated (exact, filled, solved or concealed) is set by the policy table of the
+[M1 protocol, section 1](docs/M1-protocol-2026-12-05.md#1-complete-policy-table-condition-1). The glossary section
+[Decoding policy and listeners](docs/glossary.md#decoding-policy-and-listeners) explains each treatment; its entry
+[Role-1 fill](docs/glossary.md#role-1-fill) gives the status of the role-1 fill row, with the two RR1 sentences of the
+ROLE1 audit.
 
 ### Milestone M1 is not met
 
@@ -92,10 +77,11 @@ The owner's decisions are in [owner-decisions-2026-12-11.md](docs/owner-decision
 [road map of the next-session brief](docs/next-session-readability-2026-12-11.md#road-map). A readability pass on
 2026-12-11 wrote this page, the [docs index](docs/README.md), the glossary and the folder notes.
 
-1. When the owner asks: two numbered amendments for the music path (D1b (i)). The first turns role-1 fill and solved
-   role-2/3 slots off inside music, with a definition of "inside music" that a live receiver can compute, so that the
-   shipped audio equals conceal-only there. The second changes the listening rules so that this identity can stand for
-   the conceal-only half. Both are frozen before a fresh registered capture.
+1. When the owner asks: two numbered amendments for the music path (D1b (i)). The first turns
+   [role-1 fill](docs/glossary.md#role-1-fill) and solved role-2/3 slots off inside music, with a definition of
+   "inside music" that a live receiver can compute, so that the shipped audio equals conceal-only there. The second
+   changes the listening rules so that this identity can stand for the conceal-only half. Both are frozen before a
+   fresh registered capture.
 2. If the two block-3 cells (short recordings of about 34 s) that are not on the data branch still exist on the
    recording machine, they are added to it, with the owner's go-ahead (D4).
 3. Upstream preparation, after this readability pass; it does not wait for M1 (D1b (iii)). The steps are the onair

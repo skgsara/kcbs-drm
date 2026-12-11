@@ -219,7 +219,10 @@ way in `docs/news.md`, where the entry moved.
   part above the earlier page is 142 lines. About 20 of these lines are the registered wording that has to stand
   beside each result (the honest label with the ROLE1 failure counts, both RR1 sentences, the music caveat). The owner
   may want it shorter, for example by moving the policy paragraph to the glossary and keeping only the M1 standing on
-  the front page.
+  the front page. Status 2026-12-11, after the pass: done at the owner's request. The policy section left the front
+  page, which now points to the glossary; the glossary entries [Policy table](glossary.md#policy-table) and
+  [Role-1 fill](glossary.md#role-1-fill) took the facts of that section they did not already give. The part above
+  the earlier page is now 128 lines.
 
 The work the brief puts after this pass (the two D1b (i) amendments, the D4 block-3 cells and Upstream Preparation)
 was not started.

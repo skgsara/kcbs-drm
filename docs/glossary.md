@@ -654,12 +654,13 @@ Formal definition:
 ### Policy table
 
 The table of protocol section 1 that names a rule for every cell of (role, family, key state, gap); no slot is left to
-a decoder default. Role 0 of a keyed group gets the exact treatment. Role-1 ACELP and inactive words get the fill row
-([Role-1 fill](#role-1-fill) gives its status); other role-1 words are concealed (the TCX20
-[committer](#committer) may commit there only when switched on, and it ships off). Roles 2 and 3 are solved for ACELP
-and inactive words when the group is live (keyed and complete, so the hidden-role solvers ran), the role is solved and
-the v3 gate passes. All other role-2 and role-3 words are concealed. A received-unkeyed group is concealed and a
-missing group gets EVS PLC.
+a decoder default. Role 0 of a keyed group gets the exact treatment: its words are unmasked in full and are exact
+when the group key is right. Role-1 ACELP and inactive words get the fill row ([Role-1 fill](#role-1-fill) gives its
+status); other role-1 words are concealed (the TCX20 [committer](#committer) may commit there only when switched on,
+and it ships off). Roles 2 and 3 are solved for ACELP and inactive words when the group is live (keyed and complete,
+so the hidden-role solvers ran), the role is solved and the v3 gate passes. Under [Rule RF](#rule-rf), role-1 fill
+and solved role-2/3 slots are used only in [M8-usable](#m8-usable) groups. All other role-2 and role-3 words are
+concealed. A received-unkeyed group is concealed and a missing group gets EVS PLC.
 
 Also called: policy row (one line of the table).\
 Formal definition:
@@ -672,7 +673,11 @@ copied from the role-0 word before it, and solved gain bits are added where the 
 [Rule RF](#rule-rf) it is used only in M8-usable groups; in the registered capture the role-1 fill words of M8LO
 groups, 1,861 at 3205 kHz and 2,451 at 6140 kHz, were concealed.
 
-Status. The ROLE1 audit read RR1 on both frequencies, and the ROLE1 report prints these two fixed sentences:
+Status. The ROLE1 audit read RR1 on both frequencies. Line 15 of the ROLE1 report,
+`examples/dec05/m1-capture/results/role1/role1_report_<kHz>.txt`, prints these two fixed sentences. In them,
+[M8HI](#m8hi-and-m8lo) groups are accepted groups, other than idle ones, whose M8 is at least 5.0;
+[n_crc](#f-f_cons-and-n_crc) is the number of CRC-checked groups; and [contract C-8](#contracts-c-1-to-c-13) says
+that the audit's read-out changes no policy row.
 
 > The audit does not support default-on role-1 fill from M8HI groups at 3205 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
 
