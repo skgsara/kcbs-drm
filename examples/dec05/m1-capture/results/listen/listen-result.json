@@ -1,0 +1,727 @@
+{
+ "alt_preferences": [],
+ "answers_sha256": "05d1c3d1a905f5c11135aede1bed26d98ed34f9fc92bec2062996569b9066350",
+ "attempt": 1,
+ "c_tested_programmes": 0,
+ "condition2_detail": "NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20)",
+ "condition2_listen": "NOT_MEASURED",
+ "counts_by_kind": {
+  "T-C": {
+   "non_void": 0,
+   "total": 0,
+   "void": 0
+  },
+  "T-E": {
+   "non_void": 20,
+   "total": 20,
+   "void": 0
+  },
+  "VF-R": {
+   "non_void": 4,
+   "total": 4,
+   "void": 0
+  },
+  "VF-S": {
+   "non_void": 4,
+   "total": 4,
+   "void": 0
+  },
+  "VI": {
+   "non_void": 6,
+   "total": 6,
+   "void": 0
+  },
+  "VR": {
+   "non_void": 6,
+   "total": 6,
+   "void": 0
+  }
+ },
+ "custody_action": "publish_key_and_selection",
+ "disposition_note": "VALID (NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20)): key.json and selection.json published (9.7 item 1).",
+ "excerpt_totals": {
+  "fill_m8lo": 4,
+  "m8lo_removed_fill": 4,
+  "m8lo_removed_solved": {
+   "2": 5,
+   "3": 0
+  },
+  "mixed_receiver": 1,
+  "other_e8_f7": 0,
+  "padded_groups": 1
+ },
+ "families": {
+  "listened": [
+   "music-HQ-heavy",
+   "music-TCX-heavy",
+   "music-mixed"
+  ],
+  "present": [
+   "music-HQ-heavy",
+   "music-TCX-heavy",
+   "music-mixed"
+  ],
+  "present_not_listened": []
+ },
+ "frequencies": [
+  {
+   "blocks_measured": {
+    "m": 3,
+    "n": 3
+   },
+   "frequency_khz": 3205,
+   "mixed_receiver_all": [
+    {
+     "block_id": "20261206T085500Z",
+     "complete_in": 6898,
+     "mixed_receiver": 31
+    },
+    {
+     "block_id": "20261206T204500Z",
+     "complete_in": 1988,
+     "mixed_receiver": 2
+    },
+    {
+     "block_id": "20261208T204500Z",
+     "complete_in": 498,
+     "mixed_receiver": 0
+    }
+   ],
+   "music_caveat": "Music figures cover well-received music only: windows with at least 2,000 received words, in programmes with at least two such windows. Music heard through weaker reception is not in this row; 17 of 50 music windows qualified.",
+   "music_qualified": {
+    "m": 50,
+    "n": 17
+   },
+   "rr_result": "RR1",
+   "rr_sentence": "The audit does not support default-on role-1 fill from M8HI groups at 3205 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8)."
+  },
+  {
+   "blocks_measured": {
+    "m": 3,
+    "n": 3
+   },
+   "frequency_khz": 6140,
+   "mixed_receiver_all": [
+    {
+     "block_id": "20261206T085500Z",
+     "complete_in": 8034,
+     "mixed_receiver": 15
+    },
+    {
+     "block_id": "20261206T204500Z",
+     "complete_in": 3996,
+     "mixed_receiver": 14
+    },
+    {
+     "block_id": "20261208T204500Z",
+     "complete_in": 1290,
+     "mixed_receiver": 1
+    }
+   ],
+   "music_caveat": "Music figures cover well-received music only: windows with at least 2,000 received words, in programmes with at least two such windows. Music heard through weaker reception is not in this row; 20 of 58 music windows qualified.",
+   "music_qualified": {
+    "m": 58,
+    "n": 20
+   },
+   "rr_result": "RR1",
+   "rr_sentence": "The audit does not support default-on role-1 fill from M8HI groups at 6140 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8)."
+  }
+ ],
+ "halves_count": {
+  "both": 0,
+  "c_only": 0,
+  "e_only": 6,
+  "neither": 0
+ },
+ "key_sha256": "929b173cfc0c65ffeffa036ce66ef469f29b42be2a5362124296f3858728a396",
+ "listener_statement": "single listener, aware of the policy, the arms and the hypotheses; not a blind test",
+ "n3_solved_sample": {
+  "eligible": 192,
+  "solved": 86
+ },
+ "n_c_min": 20,
+ "n_info": 0,
+ "null_by_construction_total": 0,
+ "order_sha256": "c5e933fedf5cd62e081f70e2bca2d1381f5cd8d3ff8fbd790ae5cca4f90a5a0e",
+ "panel": {
+  "label": null,
+  "list": "5.1",
+  "panel_fresh": 10
+ },
+ "position_bias": {
+  "first": 18,
+  "first_share_among_non_tie": 0.5294117647058824,
+  "second": 16,
+  "total_non_tie": 34
+ },
+ "programmes": [
+  {
+   "C": {
+    "alt": 0,
+    "n": 0,
+    "null_trials": 0,
+    "p_noise_fail": null,
+    "shipped": 0,
+    "tie": 0,
+    "verdict": "C_NOT_TESTED"
+   },
+   "E": {
+    "alt": 0,
+    "n": 4,
+    "p_noise_fail": 0.22979359567901236,
+    "shipped": 4,
+    "split_pairs": [],
+    "tie": 0,
+    "trials_te": 4,
+    "verdict": "PASS"
+   },
+   "a_p": 4,
+   "block_id": "20261206T085500Z",
+   "c_tested": false,
+   "eligible_slots": {
+    "2": 0,
+    "3": 0
+   },
+   "fill_m8lo": 0,
+   "fill_slots": 0,
+   "frequency_khz": 6140,
+   "halves": "E_ONLY",
+   "label": "music-mixed",
+   "m8lo_removed_fill": 0,
+   "m8lo_removed_solved": {
+    "2": 0,
+    "3": 0
+   },
+   "minutes": 15.0,
+   "mixed_receiver": 0,
+   "n_excerpts": 4,
+   "null_by_construction": 0,
+   "other_e8_f7": 0,
+   "padded_groups": 1,
+   "programme_index": 0,
+   "programme_start_utc": "2026-12-06T10:20:00Z",
+   "programme_verdict": "PASS",
+   "solved_slots": {
+    "2": 0,
+    "3": 0
+   },
+   "thin": false
+  },
+  {
+   "C": {
+    "alt": 0,
+    "n": 0,
+    "null_trials": 0,
+    "p_noise_fail": null,
+    "shipped": 0,
+    "tie": 0,
+    "verdict": "C_NOT_TESTED"
+   },
+   "E": {
+    "alt": 0,
+    "n": 4,
+    "p_noise_fail": 0.22979359567901236,
+    "shipped": 4,
+    "split_pairs": [],
+    "tie": 0,
+    "trials_te": 4,
+    "verdict": "PASS"
+   },
+   "a_p": 4,
+   "block_id": "20261206T085500Z",
+   "c_tested": false,
+   "eligible_slots": {
+    "2": 0,
+    "3": 0
+   },
+   "fill_m8lo": 0,
+   "fill_slots": 0,
+   "frequency_khz": 6140,
+   "halves": "E_ONLY",
+   "label": "music-TCX-heavy",
+   "m8lo_removed_fill": 0,
+   "m8lo_removed_solved": {
+    "2": 0,
+    "3": 0
+   },
+   "minutes": 15.0,
+   "mixed_receiver": 0,
+   "n_excerpts": 4,
+   "null_by_construction": 0,
+   "other_e8_f7": 0,
+   "padded_groups": 0,
+   "programme_index": 1,
+   "programme_start_utc": "2026-12-06T11:45:00Z",
+   "programme_verdict": "PASS",
+   "solved_slots": {
+    "2": 0,
+    "3": 0
+   },
+   "thin": false
+  },
+  {
+   "C": {
+    "alt": 0,
+    "n": 0,
+    "null_trials": 0,
+    "p_noise_fail": null,
+    "shipped": 0,
+    "tie": 0,
+    "verdict": "C_NOT_TESTED"
+   },
+   "E": {
+    "alt": 0,
+    "n": 3,
+    "p_noise_fail": 0.19328703703703706,
+    "shipped": 3,
+    "split_pairs": [],
+    "tie": 0,
+    "trials_te": 3,
+    "verdict": "PASS"
+   },
+   "a_p": 3,
+   "block_id": "20261206T085500Z",
+   "c_tested": false,
+   "eligible_slots": {
+    "2": 1,
+    "3": 2
+   },
+   "fill_m8lo": 0,
+   "fill_slots": 1,
+   "frequency_khz": 3205,
+   "halves": "E_ONLY",
+   "label": "music-HQ-heavy",
+   "m8lo_removed_fill": 0,
+   "m8lo_removed_solved": {
+    "2": 0,
+    "3": 0
+   },
+   "minutes": 15.0,
+   "mixed_receiver": 0,
+   "n_excerpts": 3,
+   "null_by_construction": 0,
+   "other_e8_f7": 0,
+   "padded_groups": 0,
+   "programme_index": 2,
+   "programme_start_utc": "2026-12-06T12:40:00Z",
+   "programme_verdict": "PASS",
+   "solved_slots": {
+    "2": 0,
+    "3": 0
+   },
+   "thin": false
+  },
+  {
+   "C": {
+    "alt": 0,
+    "n": 0,
+    "null_trials": 0,
+    "p_noise_fail": null,
+    "shipped": 0,
+    "tie": 0,
+    "verdict": "C_NOT_TESTED"
+   },
+   "E": {
+    "alt": 0,
+    "n": 3,
+    "p_noise_fail": 0.19328703703703706,
+    "shipped": 3,
+    "split_pairs": [],
+    "tie": 0,
+    "trials_te": 3,
+    "verdict": "PASS"
+   },
+   "a_p": 3,
+   "block_id": "20261206T085500Z",
+   "c_tested": false,
+   "eligible_slots": {
+    "2": 29,
+    "3": 28
+   },
+   "fill_m8lo": 0,
+   "fill_slots": 26,
+   "frequency_khz": 3205,
+   "halves": "E_ONLY",
+   "label": "music-TCX-heavy",
+   "m8lo_removed_fill": 0,
+   "m8lo_removed_solved": {
+    "2": 0,
+    "3": 0
+   },
+   "minutes": 10.0,
+   "mixed_receiver": 0,
+   "n_excerpts": 3,
+   "null_by_construction": 0,
+   "other_e8_f7": 0,
+   "padded_groups": 0,
+   "programme_index": 3,
+   "programme_start_utc": "2026-12-06T10:10:00Z",
+   "programme_verdict": "PASS",
+   "solved_slots": {
+    "2": 9,
+    "3": 25
+   },
+   "thin": false
+  },
+  {
+   "C": {
+    "alt": 0,
+    "n": 0,
+    "null_trials": 0,
+    "p_noise_fail": null,
+    "shipped": 0,
+    "tie": 0,
+    "verdict": "C_NOT_TESTED"
+   },
+   "E": {
+    "alt": 0,
+    "n": 3,
+    "p_noise_fail": 0.19328703703703706,
+    "shipped": 3,
+    "split_pairs": [],
+    "tie": 0,
+    "trials_te": 3,
+    "verdict": "PASS"
+   },
+   "a_p": 3,
+   "block_id": "20261206T085500Z",
+   "c_tested": false,
+   "eligible_slots": {
+    "2": 32,
+    "3": 31
+   },
+   "fill_m8lo": 0,
+   "fill_slots": 30,
+   "frequency_khz": 6140,
+   "halves": "E_ONLY",
+   "label": "music-TCX-heavy",
+   "m8lo_removed_fill": 0,
+   "m8lo_removed_solved": {
+    "2": 0,
+    "3": 0
+   },
+   "minutes": 10.0,
+   "mixed_receiver": 1,
+   "n_excerpts": 3,
+   "null_by_construction": 0,
+   "other_e8_f7": 0,
+   "padded_groups": 0,
+   "programme_index": 4,
+   "programme_start_utc": "2026-12-06T10:10:00Z",
+   "programme_verdict": "PASS",
+   "solved_slots": {
+    "2": 12,
+    "3": 25
+   },
+   "thin": false
+  },
+  {
+   "C": {
+    "alt": 0,
+    "n": 0,
+    "null_trials": 0,
+    "p_noise_fail": null,
+    "shipped": 0,
+    "tie": 0,
+    "verdict": "C_NOT_TESTED"
+   },
+   "E": {
+    "alt": 0,
+    "n": 3,
+    "p_noise_fail": 0.19328703703703706,
+    "shipped": 3,
+    "split_pairs": [],
+    "tie": 0,
+    "trials_te": 3,
+    "verdict": "PASS"
+   },
+   "a_p": 3,
+   "block_id": "20261206T085500Z",
+   "c_tested": false,
+   "eligible_slots": {
+    "2": 34,
+    "3": 35
+   },
+   "fill_m8lo": 4,
+   "fill_slots": 35,
+   "frequency_khz": 3205,
+   "halves": "E_ONLY",
+   "label": "music-mixed",
+   "m8lo_removed_fill": 4,
+   "m8lo_removed_solved": {
+    "2": 5,
+    "3": 0
+   },
+   "minutes": 10.0,
+   "mixed_receiver": 0,
+   "n_excerpts": 3,
+   "null_by_construction": 0,
+   "other_e8_f7": 0,
+   "padded_groups": 0,
+   "programme_index": 5,
+   "programme_start_utc": "2026-12-06T10:20:00Z",
+   "programme_verdict": "PASS",
+   "solved_slots": {
+    "2": 15,
+    "3": 0
+   },
+   "thin": false
+  }
+ ],
+ "programmes_listened": {
+  "K": 17,
+  "k": 6
+ },
+ "qualifiers": [
+  {
+   "block_id": "20261206T085500Z",
+   "frequency_khz": 3205,
+   "kind": "unused",
+   "label": "music-TCX-heavy",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T12:25:00Z"
+  },
+  {
+   "block_id": "20261206T085500Z",
+   "frequency_khz": 3205,
+   "kind": "unused",
+   "label": "music-mixed",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T13:10:00Z"
+  },
+  {
+   "block_id": "20261206T085500Z",
+   "frequency_khz": 3205,
+   "kind": "unused",
+   "label": "music-TCX-heavy",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T13:40:00Z"
+  },
+  {
+   "block_id": "20261206T085500Z",
+   "frequency_khz": 6140,
+   "kind": "unused",
+   "label": "music-mixed",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T12:50:00Z"
+  },
+  {
+   "block_id": "20261206T085500Z",
+   "frequency_khz": 6140,
+   "kind": "unused",
+   "label": "music-mixed",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T13:10:00Z"
+  },
+  {
+   "block_id": "20261206T085500Z",
+   "frequency_khz": 6140,
+   "kind": "unused",
+   "label": "music-TCX-heavy",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T13:40:00Z"
+  },
+  {
+   "block_id": "20261206T204500Z",
+   "frequency_khz": 3205,
+   "kind": "unused",
+   "label": "music-mixed",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T20:50:00Z"
+  },
+  {
+   "block_id": "20261206T204500Z",
+   "frequency_khz": 6140,
+   "kind": "unused",
+   "label": "music-mixed",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T21:25:00Z"
+  },
+  {
+   "block_id": "20261206T204500Z",
+   "frequency_khz": 6140,
+   "kind": "unused",
+   "label": "music-mixed",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T22:40:00Z"
+  },
+  {
+   "block_id": "20261208T204500Z",
+   "frequency_khz": 3205,
+   "kind": "unused",
+   "label": "music-TCX-heavy",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-08T21:30:00Z"
+  },
+  {
+   "block_id": "20261208T204500Z",
+   "frequency_khz": 6140,
+   "kind": "unused",
+   "label": "music-HQ-heavy",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-08T23:15:00Z"
+  }
+ ],
+ "r_hat": {
+  "null_upper95": null,
+  "null_value": null,
+  "upper95": 0.5818034092520259,
+  "value": 0.16666666666666666
+ },
+ "reason": "ok",
+ "refused": [],
+ "selection_sha256": "245217413fb6c42beef5aa459246223aa7a375b04c07afc41a1cedf51d718417",
+ "session_line": "CONDITION2_LISTEN = NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20) | single listener, aware of the policy, the arms and the hypotheses; not a blind test\nhalves_beside_not_measured: E_halves=[p0:PASS(4/0/0), p1:PASS(4/0/0), p2:PASS(3/0/0), p3:PASS(3/0/0), p4:PASS(3/0/0), p5:PASS(3/0/0)] C_halves=[p0:C_NOT_TESTED(0/0/0), p1:C_NOT_TESTED(0/0/0), p2:C_NOT_TESTED(0/0/0), p3:C_NOT_TESTED(0/0/0), p4:C_NOT_TESTED(0/0/0), p5:C_NOT_TESTED(0/0/0)]\nprogrammes_listened: 6 of K=17 | halves: BOTH=0 E_ONLY=6 NEITHER=0 | C_TESTED=0 | n_info=0 of N_C_MIN=20 | total_excerpts=20 of 20 | null_by_construction=0\nper_programme_counts: p0(music-mixed:E_ONLY C=C_NOT_TESTED[n=0,null=0] E=PASS[n=4] verdict=PASS); p1(music-TCX-heavy:E_ONLY C=C_NOT_TESTED[n=0,null=0] E=PASS[n=4] verdict=PASS); p2(music-HQ-heavy:E_ONLY C=C_NOT_TESTED[n=0,null=0] E=PASS[n=3] verdict=PASS); p3(music-TCX-heavy:E_ONLY C=C_NOT_TESTED[n=0,null=0] E=PASS[n=3] verdict=PASS); p4(music-TCX-heavy:E_ONLY C=C_NOT_TESTED[n=0,null=0] E=PASS[n=3] verdict=PASS); p5(music-mixed:E_ONLY C=C_NOT_TESTED[n=0,null=0] E=PASS[n=3] verdict=PASS)\nfamilies: listened=[music-HQ-heavy, music-TCX-heavy, music-mixed] present_not_listened=[none]\nqualifiers: unused=11 refused=0 thin_programmes=0\nunused: 20261206T085500Z 3205 kHz 2026-12-06T12:25:00Z (beyond_P_MAX); 20261206T085500Z 3205 kHz 2026-12-06T13:10:00Z (beyond_P_MAX); 20261206T085500Z 3205 kHz 2026-12-06T13:40:00Z (beyond_P_MAX); 20261206T085500Z 6140 kHz 2026-12-06T12:50:00Z (beyond_P_MAX); 20261206T085500Z 6140 kHz 2026-12-06T13:10:00Z (beyond_P_MAX); 20261206T085500Z 6140 kHz 2026-12-06T13:40:00Z (beyond_P_MAX); 20261206T204500Z 3205 kHz 2026-12-06T20:50:00Z (beyond_P_MAX); 20261206T204500Z 6140 kHz 2026-12-06T21:25:00Z (beyond_P_MAX); 20261206T204500Z 6140 kHz 2026-12-06T22:40:00Z (beyond_P_MAX); 20261208T204500Z 3205 kHz 2026-12-08T21:30:00Z (beyond_P_MAX); 20261208T204500Z 6140 kHz 2026-12-08T23:15:00Z (beyond_P_MAX)\nvoids: total=0 (T-C=0 T-E=0 VF-R=0 VF-S=0 VI=0 VR=0)\nr_hat: 0.1667 (upper95=0.5818, n_id=6, pref=1) | null_r_hat=None (n_null=0, pref_null=0)\nexcerpt_totals: fill_m8lo=4 m8lo_removed_fill=4 m8lo_removed_solved=(5,0) padded_groups=1 mixed_receiver=1 other_e8_f7=0 | strata: S1_m8hi=100 S1_idle=0 S1_m8lo=13\nfrequency 3205 kHz: 3 of 3 blocks measured | Music figures cover well-received music only: windows with at least 2,000 received words, in programmes with at least two such windows. Music heard through weaker reception is not in this row; 17 of 50 music windows qualified. | mixed_receiver_all=[20261206T085500Z:31/6898, 20261206T204500Z:2/1988, 20261208T204500Z:0/498] | RR1 The audit does not support default-on role-1 fill from M8HI groups at 3205 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).\nfrequency 6140 kHz: 3 of 3 blocks measured | Music figures cover well-received music only: windows with at least 2,000 received words, in programmes with at least two such windows. Music heard through weaker reception is not in this row; 20 of 58 music windows qualified. | mixed_receiver_all=[20261206T085500Z:15/8034, 20261206T204500Z:14/3996, 20261208T204500Z:1/1290] | RR1 The audit does not support default-on role-1 fill from M8HI groups at 6140 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).\nlisten.n3_solved_sample: 86 solved of 192 eligible slots (sample over excerpt windows; outside every coverage sum)",
+ "status": "VALID",
+ "strata": {
+  "s1_idle": 0,
+  "s1_m8hi": 100,
+  "s1_m8lo": 13
+ },
+ "structure_errors": [],
+ "supplementary": false,
+ "thin_programmes": [],
+ "total_excerpts": 20,
+ "unused": [
+  {
+   "block_id": "20261206T085500Z",
+   "frequency_khz": 3205,
+   "label": "music-TCX-heavy",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T12:25:00Z"
+  },
+  {
+   "block_id": "20261206T085500Z",
+   "frequency_khz": 3205,
+   "label": "music-mixed",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T13:10:00Z"
+  },
+  {
+   "block_id": "20261206T085500Z",
+   "frequency_khz": 3205,
+   "label": "music-TCX-heavy",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T13:40:00Z"
+  },
+  {
+   "block_id": "20261206T085500Z",
+   "frequency_khz": 6140,
+   "label": "music-mixed",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T12:50:00Z"
+  },
+  {
+   "block_id": "20261206T085500Z",
+   "frequency_khz": 6140,
+   "label": "music-mixed",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T13:10:00Z"
+  },
+  {
+   "block_id": "20261206T085500Z",
+   "frequency_khz": 6140,
+   "label": "music-TCX-heavy",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T13:40:00Z"
+  },
+  {
+   "block_id": "20261206T204500Z",
+   "frequency_khz": 3205,
+   "label": "music-mixed",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T20:50:00Z"
+  },
+  {
+   "block_id": "20261206T204500Z",
+   "frequency_khz": 6140,
+   "label": "music-mixed",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T21:25:00Z"
+  },
+  {
+   "block_id": "20261206T204500Z",
+   "frequency_khz": 6140,
+   "label": "music-mixed",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-06T22:40:00Z"
+  },
+  {
+   "block_id": "20261208T204500Z",
+   "frequency_khz": 3205,
+   "label": "music-TCX-heavy",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-08T21:30:00Z"
+  },
+  {
+   "block_id": "20261208T204500Z",
+   "frequency_khz": 6140,
+   "label": "music-HQ-heavy",
+   "minutes": 10.0,
+   "reason": "beyond_P_MAX",
+   "start_utc": "2026-12-08T23:15:00Z"
+  }
+ ],
+ "validity": {
+  "G1": {
+   "c1": 7,
+   "n1": 8,
+   "pass": true,
+   "vfr": 4,
+   "vfr_n": 4,
+   "vfs": 3,
+   "vfs_n": 4
+  },
+  "G2": {
+   "n": 6,
+   "pass": true,
+   "ref": 6,
+   "sdev": 0,
+   "tie": 0
+  },
+  "G3": {
+   "g3_max": 1,
+   "n_id": 6,
+   "pass": true,
+   "pref": 1
+  },
+  "all_pass": true,
+  "failed_gates": [],
+  "null_pairs": {
+   "n": 0,
+   "pref": 0
+  }
+ },
+ "voids": {
+  "by_kind": {
+   "T-C": 0,
+   "T-E": 0,
+   "VF-R": 0,
+   "VF-S": 0,
+   "VI": 0,
+   "VR": 0
+  },
+  "total": 0
+ }
+}
