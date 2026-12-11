@@ -163,7 +163,8 @@ In round 3 it also read the contents entries and the text of clause 6.6.1.0 of t
 Telecommunications Standards Institute) ES (ETSI Standard) 201 980 V4.3.1 (for the label of `L1-FORMAT.md` section
 2.2), which the permission covers, and listed its own `outside` folder with the names of the Dream and OpenWebRX+
 folders filtered out. In round 4 it read the text of four of its own earlier commands in the session transcript, to
-save the one-off script of section "Black-box runs".
+save the one-off script of section "Black-box runs", and the results of the design panel of section "Design advice
+weighed": the three proposals, the judge's verdict and the judge's replacement text.
 
 ### Outside sources
 
@@ -280,12 +281,12 @@ every repeated phase-0 unit byte-identical to its first copy.
 
 ## Checks
 
-Checks that agent A ran on the batch of round 3, after B8 and B9 and after the round-3 program changes, on
-2026-12-11. The scripts named are in the session's scratch folder.
+Checks that agent A ran on the batch of round 4, after the round-4 program changes and the rules of the design panel,
+on 2026-12-11. The scripts named are in the session's scratch folder.
 
 | Check | Command or method | Result |
 |---|---|---|
-| L1 cases and set inputs | `python3 -I -B upstream/vectors/gen_vectors.py check` | 33 cases built, 33 stored files compared, 0 differ; the inputs of x3 (33 runs), x4 (79), fuzz (300) and pool (300) rebuilt, 0 `inputs_sha256` differ from the set files; status 0 |
+| L1 cases and set inputs | `python3 -I -B upstream/vectors/gen_vectors.py check` | 33 cases built, 33 stored files compared, 0 differ or are missing, 0 extra; the inputs of x3 (33 runs), x4 (79), fuzz (300) and pool (300) rebuilt, 0 `inputs_sha256` and 0 other keys differ from the set files; status 0. In a scratch copy with one case file removed and one extra case file and one extra set file added, it reported all three and ended with status 1 |
 | Format vectors | `python3 -I -B upstream/vectors/gen_formats.py check`, which builds every vector and compares it and each `INDEX.json` with the stored file byte for byte | words 5, G.192 7, MIME 7, detection 14 and KCBX 29 vectors, check values right; 67 files compared (the vectors and five `INDEX.json`), 0 differ, 0 missing, 0 extra; status 0 |
 | Index digests | a script that hashes every file listed in an `INDEX.json` | all 102 listed files and the 4 set files match their digests; no file in a vector folder is unlisted |
 | KCBX reader | `r2/kcbxcheck/reader.py` (SHA-256 `73013724d629ddbd14e2645b1e63ab8f2129aba5499b36b137fcd28833ea8240`), a reader agent A wrote from the steps of `KCBX.md` section 2 alone | all 20 reader vectors reproduced, R20 included |
@@ -302,10 +303,13 @@ Checks that agent A ran on the batch of round 3, after B8 and B9 and after the r
 | 2 | `wf_2b769c96-ba5` | accepted: 6 should, 10 nits | accepted: 11 nits | accepted: 4 should, 9 nits |
 | 3 | `wf_0e15e23b-d4e` | accepted: 5 should, 6 nits | accepted: 8 nits | accepted: 2 should, 11 nits |
 
-Commit `7e8435c` applied every finding of round 1. Round 3 applied every finding of round 2 before the batch was
-committed as accepted, as the plan's round 4 did. The design-level findings of round 2 became items 23 and 24 of
-[`README.md`](README.md) section 5.1. One should finding of round 2, on the reading beyond the permission, stays open
-until the owner answers item 14.
+Commit `7e8435c` applied every finding of round 1, and commit `f1f3e92` every finding of round 2. The design-level
+findings of round 2 became items 23 and 24 of [`README.md`](README.md) section 5.1. One should finding of round 2, on
+the reading beyond the permission, stays open until the owner answers item 14. Round 3 accepted the batch and found
+four findings of round 2 applied only in part (IN2-1, WR2-4, WR2-9 and L12-11). Commit `d2fcbda` applied every
+finding of round 3 except the five on closed counters and the old band (IN2-1, IN3-1, IN3-2, IN3-6 and WR3-1). A
+design panel (section "Design advice weighed") wrote the rules for those five, and the next commit applied them. Round
+4 checks every change made after round 3.
 
 ## Design advice weighed
 
@@ -341,6 +345,27 @@ Changed or left:
   the other fields is left to the live call scripts.
 
 The owner decides on each ([`README.md`](README.md) section 5.1, items 3, 4, 11, 15 and 16).
+
+A design panel (`wf_2e2023e9-ced`) wrote the rules on closed counters, reopened groups and the old band, for the
+round-3 findings IN2-1, IN3-1, IN3-2, IN3-6 and WR3-1. Three designers each revised `KCBS-ABI.md` section 4 from one
+angle (fewest changes, most robust, smallest state) and checked the revision with a simulation of their own. A judge
+then wrote its own model of the round-3 rules and of the three revisions, ran the same scenarios (restarts with lagging
+receivers, losses of reception, backward steps, flushes, at-flush batches, small and large E) and a random check of
+invariant 2 and of conservation, and chose one revision with parts of the other two. In the judge's model the round-3
+rules lost 516 groups after a loss of reception of 5 to 60 s that ended at the band's first counter, and up to 40
+groups lost and 49 handed out twice after a restart that lands ahead of H; the chosen rules lost none and handed out
+none twice in those scenarios, every remaining loss stayed within the bound the page now states, and invariant 2 held
+in 231 of 231 random runs where its conditions held (the round-3 invariant failed in 26 of 302). The models are files
+of agent A's scratch folder, not part of the spec.
+
+Taken: `kcbs_flush()` in horizon mode first does `kcbs_finalize_through(ctx, H)`; a push after `kcbs_flush()` in
+at-flush mode returns `KCBS_E_STATE`; the old band of 2L counters (L = E / 2) that loses a counter for each counter H
+moves and is also set by a move of H ahead by more than E; the closed range of rule 1 and the epoch test ending at
+2^31; the band test made before the step that moves H; the bounds for confirmed false counters; E of at least twice
+the largest lag; and the condition on GROUP events in invariant 2. Left: a stats counter of dropped tombstones of
+counters still open (a header change for a count of risk, not of events); one closing counter in place of rules 1 and
+2, with a flush that closes up to W ahead of H; a band aged by each source's record count; and a band of E / 4, which
+holds back half the lag. Item 23 of [`README.md`](README.md) section 5.1 gives the options for the owner.
 
 ## Workflows of this session
 
@@ -529,4 +554,12 @@ the spec.
   the session transcript. After round 3 it changed its search wrapper (now SHA-256
   `ba16bcd69e2e0675466a66121bb0d013d2bfc76b2af3e49f9d2f9433aecce2be`): it excludes `examples/dec05/live-map/` and
   refuses a pathspec of the caller. It ran `gen_vectors.py check`, in the repository and in a changed scratch copy, and
-  the one-off script of section "Black-box runs"; it ran no oracle.
+  the one-off script of section "Black-box runs"; it ran no oracle. It read the design panel's results, which quote
+  no file outside `upstream/spec/`, the findings file and the "Writing" section of the readability document.
+- Design panel, round 4 (three designers and a judge): each read `KCBS-ABI.md`, parts of the other spec pages, the
+  findings file and the "Writing" section of `docs/next-session-readability-2026-12-11.md`; one designer also read
+  lines 270 to 330 of the plan. Two listed the headings of the readability document, and one printed its "Checks"
+  section with the "Writing" section. One ran `git log --oneline -3`, `git diff --stat` and `git status --short` on
+  the spec folder. Some outputs went without the sealed-path filter (`ls` of `upstream/spec/`, `wc -l`, their own
+  programs' output); none held a sealed path. None opened anything under `contrib/`, `core/`, `scripts/` or
+  `examples/`, none used the web, and none ran an oracle.
