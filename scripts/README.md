@@ -32,8 +32,9 @@ tests run before and after.
 | clean room | Under the clean-room rule: no agent reads its source (hashing and running it as a black box are allowed), so it is listed by name only. Four of them are also hash-pinned and marked "clean room, pinned": `parse_text_records.py`, `recover_carousel_keys.py`, `salvage_msc_packets.py` and `tail_fill_audit.py` (in `examples/dec01/b0-carousel/MANIFEST.sha256`; `tail_fill_audit.py` also in the M1 listening-session pins). | 9 |
 | free | None of the above. It may be edited, with its tests run before and after. | 36 |
 
-The status was computed from the pin tables and manifests on 2026-12-11. The full rules are in the brief,
-[`../docs/next-session-readability-2026-12-11.md`](../docs/next-session-readability-2026-12-11.md) ("Do not change").
+The status was computed from the pin tables and manifests on 2026-12-11. The full rules are in the current brief,
+[`../docs/next-session-upstream-prep-2026-12-11.md`](../docs/next-session-upstream-prep-2026-12-11.md) ("Do not
+change").
 
 ### Two hash-recorded scripts edited for NumPy 2 (2026-12-11)
 

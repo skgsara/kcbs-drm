@@ -13,8 +13,8 @@ written on 2026-12-11 by the readability pass and is kept up to date. Terms are 
    summary, section 10 the decisions).
 4. [`owner-decisions-2026-12-11.md`](owner-decisions-2026-12-11.md): the owner's decisions on that report, on licences
    and on the order of work.
-5. [`next-session-readability-2026-12-11.md`](next-session-readability-2026-12-11.md): the current brief, with the road
-   map and the rules on what may not be changed.
+5. [`next-session-upstream-prep-2026-12-11.md`](next-session-upstream-prep-2026-12-11.md): the current brief, with the
+   prompt for the next session, the road map and the rules on what may not be changed.
 
 ## Status words
 
@@ -26,19 +26,20 @@ written on 2026-12-11 by the readability pass and is kept up to date. Terms are 
   dated record and is not edited.
 
 Records are not edited afterwards. The current brief
-([`next-session-readability-2026-12-11.md`](next-session-readability-2026-12-11.md), "Do not change") allows one
+([`next-session-upstream-prep-2026-12-11.md`](next-session-upstream-prep-2026-12-11.md), "Do not change") allows one
 exception: a short status line at the top, marked with the date it was added, where a reader would otherwise be
-misled. `next-session-2026-12-11.md` and `readability-review-2026-12-11.md` have one. Some records are hash-pinned:
-the M1 report's provenance table (section 11) holds the sha256 of the M1 protocol, the capture plan, the amendments
-and the owner decisions of 2026-12-06. Records cite each other by path, so none is renamed or moved. This index is
-where their status is kept.
+misled. `next-session-2026-12-11.md`, `next-session-readability-2026-12-11.md` and `readability-review-2026-12-11.md`
+have one. Some records are hash-pinned: the M1 report's provenance table (section 11) holds the sha256 of the M1
+protocol, the capture plan, the amendments and the owner decisions of 2026-12-06. Records cite each other by path, so
+none is renamed or moved. This index is where their status is kept.
 
 ## Plan, status and briefs
 
 | File | Date | Status | What it holds |
 |---|---|---|---|
 | [`roadmap.md`](roadmap.md) | kept up to date | current | The top-level plan: the goal, the companion documents, the M1 status table as of 2026-12-11, the quality bar for each kind of content, and the remaining work. |
-| [`next-session-readability-2026-12-11.md`](next-session-readability-2026-12-11.md) | 2026-12-11 | current | The brief for the readability pass: the prompt, where the project stands, the road map, the "do not change" list, the writing rules and the checks. |
+| [`next-session-upstream-prep-2026-12-11.md`](next-session-upstream-prep-2026-12-11.md) | 2026-12-11 | current | The brief for the first upstream-preparation session (spec side of the two-person clean room): the prompt, where the project stands, the road map, what the spec side may read, the "do not change" list, the checks and the fresh-container notes. |
+| [`next-session-readability-2026-12-11.md`](next-session-readability-2026-12-11.md) | 2026-12-11 | superseded by `next-session-upstream-prep-2026-12-11.md` | The brief for the readability pass: the prompt, where the project stands, the road map, the "do not change" list, the writing rules and the checks. Its writing rules still apply. |
 | [`upstream-prep-plan-draft-2026-12-11.md`](upstream-prep-plan-draft-2026-12-11.md) | 2026-12-11 | current (draft, not reviewed and not decided) | A draft plan for the upstream work: where new code lives under `upstream/`, the two-person clean room (M1 report D6), and six steps from the onair desk study to the host adapters. |
 | [`next-session-2026-12-11.md`](next-session-2026-12-11.md) | 2026-12-11 | superseded by `next-session-readability-2026-12-11.md` | The brief for the session that wrote the M1 Registered Report: the prompt, the stage 2 and 3 state, the standing of the six conditions, open owner items, and a later correction of two X1a slot counts that had added the two frequencies together (X1a is the condition-1 check against the policy table; see [X1a, X1b, X1c and step 7](glossary.md#x1a-x1b-x1c-and-step-7)). |
 | [`next-session-2026-12-06.md`](next-session-2026-12-06.md) | 2026-12-06 | superseded by `next-session-2026-12-11.md` | The brief for building M1 before the freeze: capture block state, stage-2 units and open owner items. Still the reference for the fresh-container rebuild recipe. |

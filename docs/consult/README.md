@@ -16,8 +16,9 @@ and a one-line summary of each are in the [docs index](../README.md#consults-wit
 The replies name two consult sessions: `session_01Afh4hYqss1t5fEUnJtg1CL` (the keying and specs consults of
 2026-12-05) and `session_01Afh4hZYYrQWLfNb49XQxSu` (the consult of 2026-12-11 on the report of
 [milestone M1](../glossary.md#m1), the bar for shipping the music path). The December 5 handoff names
-`session_01Afh4hVmJhaKtZDyxndKuT1` for the next-direction memo. The brief
-[`../next-session-readability-2026-12-11.md`](../next-session-readability-2026-12-11.md) says how to start a new one.
+`session_01Afh4hVmJhaKtZDyxndKuT1` for the next-direction memo. The current brief,
+[`../next-session-upstream-prep-2026-12-11.md`](../next-session-upstream-prep-2026-12-11.md), says how to start a new
+one.
 
 ## Files, in the order of the consults
 

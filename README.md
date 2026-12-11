@@ -74,7 +74,7 @@ records M1 as not met on the registered capture (owner decision D1a, 2026-12-11)
 
 The owner's decisions are in [owner-decisions-2026-12-11.md](docs/owner-decisions-2026-12-11.md) and report section
 10; the order of work is in the
-[road map of the next-session brief](docs/next-session-readability-2026-12-11.md#road-map). A readability pass on
+[road map of the next-session brief](docs/next-session-upstream-prep-2026-12-11.md#road-map). A readability pass on
 2026-12-11 wrote this page, the [docs index](docs/README.md), the glossary and the folder notes.
 
 1. When the owner asks: two numbered amendments for the music path (D1b (i)). The first turns
@@ -84,12 +84,12 @@ The owner's decisions are in [owner-decisions-2026-12-11.md](docs/owner-decision
    fresh registered capture.
 2. If the two block-3 cells (short recordings of about 34 s) that are not on the data branch still exist on the
    recording machine, they are added to it, with the owner's go-ahead (D4).
-3. Upstream preparation, after this readability pass; it does not wait for M1 (D1b (iii)). The steps are the onair
-   desk study, an interface specification, a shared C99 core (`libkcbs-core`) written in a two-person clean room, a
-   port of the per-group key solver (`libkcbs-keys`), a daemon (`kcbsd`) and thin adapters for the receiver projects.
-   The first upstream contributions are codec-free and key-free: key recovery and unmasking (the key layer) are
-   offered as a separate build switch only after a maintainer agrees, and no EVS code goes upstream (D7). A draft
-   plan, not reviewed and not decided, is in
+3. Upstream preparation, which the next session starts now that the readability pass is done; it does not wait for M1
+   (D1b (iii)). The steps are the onair desk study, an interface specification, a shared C99 core (`libkcbs-core`)
+   written in a two-person clean room, a port of the per-group key solver (`libkcbs-keys`), a daemon (`kcbsd`) and
+   thin adapters for the receiver projects. The first upstream contributions are codec-free and key-free: key recovery
+   and unmasking (the key layer) are offered as a separate build switch only after a maintainer agrees, and no EVS
+   code goes upstream (D7). A draft plan, not reviewed and not decided, is in
    [upstream-prep-plan-draft-2026-12-11.md](docs/upstream-prep-plan-draft-2026-12-11.md). No upstream maintainer is
    contacted until `libkcbs-core` and `kcbsd` exist and are tested in this repository and a short proposal per host is
    drafted; then each contact needs the owner's approval, one by one (D8).
@@ -102,7 +102,7 @@ The owner's decisions are in [owner-decisions-2026-12-11.md](docs/owner-decision
 | Every document, with its status (current, record, superseded) | [docs/README.md](docs/README.md) |
 | A project term | [docs/glossary.md](docs/glossary.md) |
 | The M1 result, and the decisions on it | [M1 Registered Report](docs/M1-registered-report-2026-12-11.md), [owner decisions of 2026-12-11](docs/owner-decisions-2026-12-11.md) |
-| The plan and the current brief | [roadmap](docs/roadmap.md), [next-session brief](docs/next-session-readability-2026-12-11.md) |
+| The plan and the current brief | [roadmap](docs/roadmap.md), [next-session brief](docs/next-session-upstream-prep-2026-12-11.md) |
 | Dated news entries that used to be on this page | [docs/news.md](docs/news.md) |
 | What each script does, and which are frozen | [scripts/README.md](scripts/README.md) |
 | Experiments and results, by date | [examples/README.md](examples/README.md) |
