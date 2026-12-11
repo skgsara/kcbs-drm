@@ -145,7 +145,8 @@ the choice given here.
 3. Defaults of W, E, T and N (`KCBS-ABI.md` section 2): horizon 4 groups, epoch 512, tombstones 512, resync after 4
    backward records. A consult on 2026-12-11 suggested 16 groups for the epoch threshold; this spec takes 512 because
    every bundled dump steps back 66 to 243 counters and then repeats 54 to 81 earlier groups byte for byte, which 16
-   would treat as restarts (`KCBS-ABI.md` section 4.4).
+   would treat as restarts (`KCBS-ABI.md` section 4.4). E must be at least 2W, so that L, E / 2 rounded down, is at
+   least W (`KCBS-ABI.md` sections 2 and 4.4).
 4. The stall deadline of `kcbsd`. Default 4000 ms, applied on the host's monotonic clock in real-time mode, and not at
    all in replay (`KCBSD-CLI.md` section 6). The consult suggested running a deadline from the receive times in the
    metadata instead; this spec keeps replay free of any deadline so that it equals the batch result.
@@ -154,7 +155,8 @@ the choice given here.
    payload bytes (`L1-FORMAT.md` section 10.3) are this spec's reading of 3GPP TS 26.445, a technical specification of
    the 3rd Generation Partnership Project; none is stated outright there. Checking them against a decoder is open.
 7. Gap fill limit. Up to 64 missing groups (about 77 s) are filled with bad frames; a larger jump inserts nothing
-   (`L1-FORMAT.md` section 10.1).
+   (`L1-FORMAT.md` section 10.1). A group with the same counter as the last one (a group handed out a second time) is
+   written again and inserts nothing; the alternative is to skip it.
 8. `status.msc` for KCBS-2 (`STATUS-JSON.md` section 3), by the first rule that holds: -1 when no group is final yet,
    or, in real-time mode, when no record came in the last 2.4 s; 0 when the last final group has a unit; 1 otherwise.
    Dream uses the key for an audio service.
@@ -205,10 +207,10 @@ the choice given here.
 18. How `kcbs-receiver` takes Dream's place (`KCBS-RECEIVER.md` section 2). The spec gives it Dream's command line,
     streams and status, picks its behaviour from the name it is called by, and allows two installs: a new OpenWebRX+
     mode that starts `kcbs-receiver` (the integration that `docs/upstream-hosts-2026-12-05.md` proposes), or, for a
-    test, a link named `dream`. Which install to propose is open. The `--version` line has a third field, `demod:
-    yes|no`, beyond the two of the plan and of `docs/upstream-hosts-2026-12-05.md`, so that a host can tell a build
-    without the demodulator; a host parser written for two fields must allow it. Options: keep the field; drop it and
-    have a build without the demodulator fail `--version` too.
+    test, a link named `dream`. Which install to propose is open. The `--version` line has a third field,
+    `demod: yes|no`, beyond the two of the plan and of `docs/upstream-hosts-2026-12-05.md`, so that a host can tell a
+    build without the demodulator; a host parser written for two fields must allow it. Options: keep the field; drop it
+    and have a build without the demodulator fail `--version` too.
 19. The EVS audit entry. A plug-in may export the optional entry `kcbs_evs_audit` once a later spec defines it,
     without a new ABI version; a version-1 host does not look it up (`EVS-PLUGIN.md` section 6). The alternative is a
     new ABI version for it.
@@ -219,28 +221,33 @@ the choice given here.
 22. Records the library refuses. `kcbsd` clears flag bits 3 to 31 before a push, and drops and counts a record that
     the library refuses with `KCBS_E_ARG`, `KCBS_E_UNSUPPORTED` or `KCBS_E_LIMIT`, so that one bad sender cannot stop
     it (`KCBSD-CLI.md` section 3.2).
-23. Closed counters and the old band (`KCBS-ABI.md` sections 4, 4.4, 4.5 and 4.7). The context knows that a counter is
-    closed only by four rules: W to 2^31 behind the horizon H; at or before the counter F kept from
-    `kcbs_finalize_through()`, which `kcbs_flush()` calls with H in horizon mode and which is forgotten once H is W past
-    it or when H is first set; a kept tombstone; or the old band. A group made final by the limit of held groups while
-    less than W behind H, or by the limit or a flush while ahead of H, or that became final while H was unset, is known
-    only by its tombstone. A packet for it that comes after T more groups have become final (about 10 min at T = 512),
-    and before H is W or more ahead of it, starts a new group, which is handed out a second time; the library cannot
-    count that, and a host sees two `KCBS_EV_GROUP` events with one counter. In at-flush mode a push after
-    `kcbs_flush()` returns `KCBS_E_STATE`. An epoch, or a move of H ahead by more than L counters, sets an old band of
-    2L counters around the old H, where L is E / 2 rounded down, and the band loses its first counter for each counter
-    that H moves. A receiver that lags by L groups or fewer (256 groups, about 5 min) cannot move H back or start an
-    epoch. The new count meets the band only after a loss of reception of at least L groups in the first 2L groups after
-    the restart, and then loses at most 2L groups (about 10 min); a confirmed false counter can cost up to E + L groups.
-    Options: keep this; (a) a band of G groups on each side, from a new configuration field in `reserved[0]` of
-    `kcbs_config` (0 means E / 2), for example G = 64 (about 77 s), which lowers the worst loss to 2G groups and the lag
-    it holds back to G groups; (b) track per source whether it has confirmed a counter of the new count since the epoch,
-    and treat the old count of a source that has not as late, instead of a band of counters: any lag is covered, for one
-    bit per source slot and a rule for a source that never confirms one; (c) in at-flush mode, take pushes after
-    `kcbs_flush()` and keep the tombstone of every final group until `kcbs_close()`, so that data for a group already
-    final is always late; that memory grows with the input, as the pool's does; (d) a `kcbs_stats` counter of tombstones
-    dropped while their counter is still open (a header change), so that the library reports the risk of a second
-    hand-out, though not the hand-out itself.
+23. Closed counters and the old band (`KCBS-ABI.md` sections 2, 4, 4.3, 4.4, 4.5 and 4.7). The context knows that a
+    counter is closed only by four rules: W to 2^31 behind the horizon H; at or before the counter F that the context
+    keeps from `kcbs_finalize_through()` (`kcbs_flush()` calls it with H in horizon mode with H set); a kept tombstone;
+    or the old band. The context forgets F once H is W or more ahead of it, when H is first set, or at an epoch. A group
+    made final by the limit of held groups while less than W behind H, by the limit or a flush while ahead of H, by an
+    epoch while less than W behind the new H, or by a move of H by nearly 2^31 once the band of that move is dropped, or
+    that became final while H was unset, is known only by its tombstone. A packet for it that comes after T more groups
+    have become final (about 10 min at T = 512), and before H is W or more ahead of it, starts a new group, which is
+    handed out a second time; the library cannot count that, and a host sees two `KCBS_EV_GROUP` events with one counter
+    and no `KCBS_EV_EPOCH` event between them. In at-flush mode a push after `kcbs_flush()` returns `KCBS_E_STATE`. An
+    epoch, or a move of H ahead by more than L counters, sets an old band of 2L counters around the old H, where L is
+    E / 2 rounded down, and the band loses its first counter for each counter that H moves. An epoch drops every
+    tombstone except those less than W behind the new H, and E is at least 2W, so L is at least W: without these two
+    rules a rare group would be handed out a second time with an EPOCH event between the two GROUP events, which a host
+    cannot tell from a counter that the new count uses again. A receiver that lags by L groups or fewer (256 groups,
+    about 5 min) cannot move H back or start an epoch. The new count meets the band only after a loss of reception of at
+    least L groups in the first 2L groups after the restart, and then loses at most 2L groups (about 10 min); a
+    confirmed false counter can cost up to E + L groups. Options: keep this; (a) a band of G groups on each side (G at
+    least W), from a new configuration field in `reserved[0]` of `kcbs_config` (0 means E / 2), for example G = 64
+    (about 77 s), which lowers the worst loss to 2G groups and the lag it holds back to G groups; (b) track per source
+    whether it has confirmed a counter of the new count since the epoch, and treat the old count of a source that has
+    not as late, instead of a band of counters: any lag is covered, for one bit per source slot and a rule for a source
+    that never confirms one; (c) in at-flush mode, take pushes after `kcbs_flush()` and keep the tombstone of every
+    final group until `kcbs_close()`, so that data for a group already final is always late; that memory grows with the
+    input, as the pool's does; (d) a `kcbs_stats` counter of tombstones dropped while their counter is still open (a
+    header change), so that the library reports the risk that a group is handed out a second time, though not each such
+    group.
 24. KCBX senders and limits (`KCBSD-CLI.md` sections 3.2, 4.2 and 6). Senders are trusted for finality, since any sender
     can build an intact record that confirms any counter. `kcbsd` listens on loopback unless the command line names
     another address, ends a KCBX source after 10 s without an `MSC` or `UNIT` record (`--idle-ms`), takes
@@ -287,9 +294,9 @@ may still change any of them.
 | Counter comparison | unsigned, with "ahead" meaning a difference from 1 to 2^31 - 1 | `KCBS-ABI.md` 3.4 |
 | Finality modes | horizon and at-flush | `KCBS-ABI.md` 4.1 |
 | Confirmation | four conditions; only confirmed counters move H or start an epoch | `KCBS-ABI.md` 4.2 |
-| Horizon | counters W or more behind H close; W = 4 matches the registered playout deadline of 4 s | `KCBS-ABI.md` 4.3 |
-| New epoch | every held group final, all tombstones dropped, one EPOCH event, H set to the new counter; a move of H ahead by more than L keeps the tombstones and emits no event; both set the old band of item 23 of 5.1 | `KCBS-ABI.md` 4.3 and 4.4 |
-| Host-driven finality | `kcbs_finalize_through()` closes counters at or behind c in the order of section 7.2; the context forgets its counter F once H is W past it or when H is first set | `KCBS-ABI.md` 4.5 |
+| Horizon | counters W or more behind H close; W = 4 matches the registered playout deadline of 4 s; a move of H by nearly 2^31 also makes final the held groups it leaves more than 2^31 behind | `KCBS-ABI.md` 4.3 |
+| New epoch | every held group final; F and every tombstone dropped, except the tombstones less than W behind the new H; one EPOCH event; H set to the new counter; E at least 2W; a move of H ahead by more than L keeps the tombstones and F and emits no event; both set the old band of item 23 of 5.1 | `KCBS-ABI.md` 2, 4.3 and 4.4 |
+| Host-driven finality | `kcbs_finalize_through()` closes counters at or behind c in the order of section 7.2; the context forgets its counter F once H is W or more ahead of it, when H is first set, or at an epoch | `KCBS-ABI.md` 4.5 |
 | Limit of held groups | the group furthest behind becomes final first | `KCBS-ABI.md` 4.6 |
 | End of a source, flush | the window's unassigned records stay unassigned; ending an unknown or ended id does nothing, and id 0 is an error; flush makes every held group final and, in horizon mode with H set, closes the counters at or behind H; in at-flush mode a push after the flush returns `KCBS_E_STATE` | `KCBS-ABI.md` 4.7 |
 | Order of work in a push | sequence checks, epoch check, window rules and offers, confirmation | `KCBS-ABI.md` 4.8 |

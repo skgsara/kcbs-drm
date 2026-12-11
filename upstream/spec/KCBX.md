@@ -147,9 +147,9 @@ source sends it at its start and whenever the signalling changes.
 ### 3.5 HELLO
 
 A UTF-8 JSON (JavaScript Object Notation) object, not terminated, that describes the source of the header's `source_id`.
-A source sends it at its start and at the start of every new connection. On a datagram transport it also sends it again
-from time to time (for example every 10 s), because a reader can start late or lose a datagram. A reader keeps the
-latest name for each `source_id`; it may bound the number of names it keeps. Keys:
+A source sends it at its start and at the start of every new connection. A source that runs in real time on a datagram
+transport also sends it again from time to time (for example every 10 s), because a reader can start late or lose a
+datagram. A reader keeps the latest name for each `source_id`; it may bound the number of names it keeps. Keys:
 
 | Key | Type | Meaning |
 |---|---|---|

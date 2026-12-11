@@ -386,7 +386,8 @@ def pool_case(seed):
 
     Some coordinates have a second version of their unit, either whole or in one or two packets, which some sources
     receive instead of the first; a source may also step back and repeat earlier records byte for byte. One group may be
-    received intact by no source. The set aims at conflicts, reassembly failures, extra groups and missing baseline groups."""
+    received intact by no source. The set aims at conflicts, reassembly failures, extra groups and missing baseline
+    groups."""
     import random
     rnd = random.Random(seed)
     base = 400000 + 100 * (seed % 1000)

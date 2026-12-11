@@ -152,6 +152,8 @@ def output_cases():
         ('O06-fill-limit', 'groups 7000 and 7065: 64 missing groups are filled (3,840 bad frames)',
          [grp(7000), grp(7065)]),
         ('O07-backward-step', 'groups 7000 and 6990: a step backward inserts nothing', [grp(7000), grp(6990)]),
+        ('O08-same-counter', 'groups 7000 and 7000: a group with the same counter as the last one inserts nothing and '
+         'is written again', [grp(7000, exact=(0,)), grp(7000, exact=(0,))]),
     ]
     g192, mime = [], []
     for name, desc, groups in cases:
@@ -386,6 +388,7 @@ def check(sets):
     assert o['G05-jump-too-large']['expected']['frames'] == 120
     assert o['G06-fill-limit']['expected']['frames'] == 120 + 64 * 60
     assert o['G07-backward-step']['expected']['frames'] == 120
+    assert o['G08-same-counter']['expected']['frames'] == 120
     for name, vs in sets.items():
         print('%-7s %d vectors' % (name, len(vs)))
 

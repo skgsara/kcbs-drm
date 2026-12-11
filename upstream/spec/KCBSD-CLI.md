@@ -160,11 +160,11 @@ group in real-time mode.
 ### 4.2 KCBX output
 
 `--kcbx-out SPEC` takes `FILE`, `-`, `tcp:ADDR:PORT` (connect to a listener), `unix:PATH` (connect to a listener) or
-`udp:ADDR:PORT` (send one datagram per record); SPEC is read as in section 3.2, so ADDR left out is `127.0.0.1`. Every
-record `kcbsd` sends carries the `source_id` of `kcbs_source_id(NAME)`, where NAME is the value of `--kcbx-name`
-(default `kcbsd`), because `kcbsd` forms the groups from all its sources (`KCBX.md` section 3.7). Two instances that
-send to one reader need different names: a reader takes records with the same name as one source (`KCBX.md` section 4).
-It sends:
+`udp:ADDR:PORT` (send one datagram per record); SPEC is read as in section 3.2, with `-` for standard output, so ADDR
+left out is `127.0.0.1`. Every record `kcbsd` sends carries the `source_id` of `kcbs_source_id(NAME)`, where NAME is the
+value of `--kcbx-name` (default `kcbsd`), because `kcbsd` forms the groups from all its sources (`KCBX.md` section 3.7).
+Two instances that send to one reader need different names: a reader takes records with the same name as one source
+(`KCBX.md` section 4). It sends:
 
 1. a `HELLO` record at the start of the output and at the start of every new connection, and on a `udp:` output also
    every 10 s in real-time mode (a replay sends it only at the start), with `name` NAME, `host` set to the program and
@@ -262,8 +262,9 @@ space and the vector id.
   groups, records dropped from input queues, records the library refused, KCBX records dropped on output, and the five
   KCBX reader counters (`KCBX.md` section 2) summed over the KCBX inputs.
 - SIGINT and SIGTERM end the run as at the end of input (section 6): `kcbsd` stops reading its inputs and pushes nothing
-  more, flushes the context, writes the last frames, groups and status, sends `END`, removes its status socket and exits
-  with status 0. A second signal exits at once with status 130 for SIGINT and 143 for SIGTERM.
+  more; in real-time mode the records still in an input queue are dropped and counted in the source's `drops` and in the
+  total `drops`. It then flushes the context, writes the last frames, groups and status, sends `END`, removes its status
+  socket and exits with status 0. A second signal exits at once with status 130 for SIGINT and 143 for SIGTERM.
 - SIGPIPE on an output is an output error (section 9) for that output in replay mode. In real-time mode the output is
   closed, a message goes to standard error, and the run goes on.
 

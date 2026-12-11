@@ -459,9 +459,9 @@ rule for packet rows]
 
 ### 10.1 Which frames are good
 
-An output stream has one frame per 20 ms slot, in time order: the 60 words of each group in word order, and the groups
-in the order they are handed out. When the next group's counter is ahead of the last one's by d (as unsigned 32-bit
-numbers, 1 < d < 2^31), the d - 1 missing groups give 60 bad frames each, so that time is kept, but only when d - 1 is
+An output stream holds one frame per word: the 60 words of each group in word order, and the groups in the order they
+are handed out. Short gaps are filled so that time is kept: when the next group's counter is ahead of the last one's by
+d (as unsigned 32-bit numbers, 1 < d < 2^31), the d - 1 missing groups give 60 bad frames each, but only when d - 1 is
 at most 64 (about 77 s). A larger jump forward, or a step backward, inserts nothing. A group with the same counter as
 the last one (d = 0, a group handed out a second time, `KCBS-ABI.md` section 4) inserts nothing, and its frames are
 written like any other group's. [design]
@@ -485,8 +485,9 @@ both come from the project's writer.
 
 ### 10.3 MIME storage
 
-The file starts with the 11 ASCII bytes `#!EVS_MC1.0` and a line feed, 12 bytes in all (`23 21 45 56 53 5f 4d 43 31 2e
-30 0a`), then the channel count as an unsigned 32-bit big-endian integer, `00 00 00 01`. Then each frame, in order:
+The file starts with the 11 ASCII bytes `#!EVS_MC1.0` and a line feed, 12 bytes in all
+(`23 21 45 56 53 5f 4d 43 31 2e 30 0a`), then the channel count as an unsigned 32-bit big-endian integer, `00 00 00 01`.
+Then each frame, in order:
 
 - good frame: the table-of-contents byte `0x04`, then the 33 bytes;
 - bad frame: the table-of-contents byte `0x0E` alone.

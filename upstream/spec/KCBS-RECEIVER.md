@@ -19,11 +19,11 @@ rest is [design].
 
 ## 1. How OpenWebRX+ runs Dream
 
-- For each user who picks DRM, OpenWebRX+ starts one process with the command line `dream -c 6 --sigsrate 48000
-  --audsrate 48000 -I - -O -`, and adds `--status-socket PATH` when it has a socket path. Standard input carries I/Q
-  (in-phase and quadrature) samples as signed 16-bit pairs at 48,000 pairs per second, centred on 0 Hz. [documented:
-  docs/upstream-hosts-2026-12-05.md] Dream's help text gives `-c 6` as I/Q input with a 0 Hz IF (intermediate
-  frequency). [documented beyond permission]
+- For each user who picks DRM, OpenWebRX+ starts one process with the command line
+  `dream -c 6 --sigsrate 48000 --audsrate 48000 -I - -O -`, and adds `--status-socket PATH` when it has a socket path.
+  Standard input carries I/Q (in-phase and quadrature) samples as signed 16-bit pairs at 48,000 pairs per second,
+  centred on 0 Hz. [documented: docs/upstream-hosts-2026-12-05.md] Dream's help text gives `-c 6` as I/Q input with a
+  0 Hz IF (intermediate frequency). [documented beyond permission]
 - Standard output carries interleaved signed 16-bit samples in pairs (OpenWebRX+'s `COMPLEX_SHORT` format), two audio
   channels at 48,000 pairs per second. [documented beyond permission] The process contract sketched in
   `docs/upstream-hosts-2026-12-05.md` gives mono output instead; this page follows OpenWebRX+'s chain, which reads

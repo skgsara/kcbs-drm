@@ -30,7 +30,7 @@ JSON (JavaScript Object Notation) files; digests are SHA-256 (Secure Hash Algori
 Synthetic modes run nothing outside this folder and need only Python 3 and its standard library:
 
 ```
-python3 gen_vectors.py check                 # build cases S01 to S33 and compare the stored files; check set inputs
+python3 gen_vectors.py check                 # build S01 to S33; compare the case files, the set runs and l1/INDEX.json
 python3 gen_vectors.py inputs SET OUTDIR     # write the input files of set x3, x4, fuzz or pool
 python3 gen_formats.py check                 # build the format vectors and compare the stored files
 python3 gen_formats.py write                 # write words/, g192/, mime/, detect/ and kcbx/
@@ -76,10 +76,11 @@ packet row, each body 179 bytes in hex or `null`). `expected` has `words` (60 he
 
 ### 3.2 G.192 and MIME
 
-`input.groups` is the list of groups in the order they are handed out; each has `counter`, `words` (60 hex strings)
-and `states` (60 values). `expected` has `frames`, `good_frames`, `bytes`, `sha256` and `hex` of the whole output
-file; `hex` is `null` when the file is longer than 8,192 bytes. The same seven inputs are used for G.192 and for the
-storage format of MIME type `audio/evs` (`G01` to `G07`, `M01` to `M07`).
+`input.groups` is the list of groups in the order they are handed out; each has `counter`, `words` (60 hex strings) and
+`states` (60 values). `expected` has `frames`, `good_frames`, `bytes`, `sha256` and `hex` of the whole output file;
+`hex` is `null` when the file is longer than 8,192 bytes. The same eight inputs are used for G.192 and for the storage
+format of MIME type `audio/evs` (`G01` to `G08`, `M01` to `M08`); `G08` and `M08` hand out one counter twice
+(`L1-FORMAT.md` section 10.1).
 
 ### 3.3 Detection
 
@@ -192,7 +193,7 @@ python3 upstream/vectors/gen_vectors.py check
 
 `gen_vectors.py check` builds the 33 cases and their intents and compares each stored `l1/` case file with them; it also
 rebuilds the inputs of the four sets and compares every key of each run except `expected` (its id,
-`allow_truncated_tail`, `first` and `count` or `seed`, and `inputs_sha256`, `HARNESS.md` section 4.2) and the set file's
+`allow_truncated_tail`, `first` and `count` or `seed`, and `inputs_sha256`; `HARNESS.md` section 4.2) and the set file's
 other keys with the set file, and checks every digest of `l1/INDEX.json`. A missing or extra case or set file counts as
 a difference. It exits 0 when nothing differs. `gen_formats.py check` builds every format vector, checks the CRC-16,
 CRC-32 and FNV-1a check values and the frame counts, and compares every stored file of its five folders, `INDEX.json`
