@@ -55,6 +55,18 @@
    "description": "groups 0xFFFFFFFE and 1: groups 0xFFFFFFFF and 0 give 120 bad frames between them",
    "spec": "L1-FORMAT.md sections 10.1 and 10.3",
    "sha256": "329ff0363536601f59ac57adbc275216629346a80fe5307d7ad92b3cdd272f66"
+  },
+  {
+   "id": "M10-step-back-then-forward",
+   "description": "groups 5, 7, 6 and 8: nothing before 5, one bad group before 7, nothing before the step backward to 6, and one bad group before 8, which is compared with 6",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.3",
+   "sha256": "07108a90d2c2b137a5ee28a0c7f40b1477fb6db5709760f4c660ffc6a4967965"
+  },
+  {
+   "id": "M11-new-count",
+   "description": "groups 7000 and 7002, the writer told before 7002 that a new count starts: nothing is inserted",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.3",
+   "sha256": "48a35bf07ad3c129633a10d823e1ab05b27e85bed787feca1c72b7e315241639"
   }
  ]
 }

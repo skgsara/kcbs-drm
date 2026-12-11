@@ -43,8 +43,9 @@ primary frame has 264 bits), read for interface facts only, never the EVS refere
   `KCBS_EVS_E_ARG` and changes no state.
 - A host calls `kcbs_evs_frame()` once for each frame of its G.192 output (`L1-FORMAT.md` section 10.1), in that order,
   with a bad frame as `bfi` 1. That output fills a gap of up to 64 groups with bad frames, so the calls keep time across
-  such a gap; after a larger gap, a step backward, a new epoch or a group handed out a second time, they do not. Which
-  words a host sends as good is a policy of a later spec; with L1 alone every word is sent as a bad frame.
+  such a gap; after a larger gap, a step backward, a new epoch (`KCBS-ABI.md` section 4.4) or a group handed out a
+  second time (`KCBS-ABI.md` section 4), they do not. Which words a host sends as good is a policy of a later spec; with
+  L1 alone every word is sent as a bad frame.
 
 ## 3. Functions
 

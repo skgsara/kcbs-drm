@@ -109,11 +109,12 @@ MIME_HEADER = b'#!EVS_MC1.0\n' + struct.pack('>I', 1)
 
 
 def frames_of(groups):
-    """groups: list of (counter, words, states) in output order. Returns (frames, good) with gap fill."""
+    """groups: list of (counter, words, states, new_count) in output order. Returns (frames, good) with gap fill;
+    new_count true means the writer was told that a new count starts before this group."""
     frames, good = [], []
     last = None
-    for counter, words, states in groups:
-        if last is not None:
+    for counter, words, states, new_count in groups:
+        if last is not None and not new_count:
             d = (counter - last) & 0xFFFFFFFF
             if 1 < d < 2 ** 31 and d - 1 <= MAX_FILL:
                 for _ in range(60 * (d - 1)):
@@ -134,10 +135,10 @@ def mime_bytes(frames, good):
 
 
 def output_cases():
-    def grp(counter, exact=(), variant='o'):
+    def grp(counter, exact=(), variant='o', new_count=False):
         words, states, _ = group_words([('unit', K.make_unit(p, counter, variant)) for p in range(3)])
         states = [EXACT if i in exact else s for i, s in enumerate(states)]
-        return counter, words, states
+        return counter, words, states, new_count
 
     cases = [
         ('O01-one-group-masked', 'one complete group from L1 alone: no word is exact, so 60 bad frames', [grp(7000)]),
@@ -157,11 +158,17 @@ def output_cases():
          [grp(7000, exact=(0,)), grp(7000, exact=(1,), variant='p')]),
         ('O09-gap-across-wrap', 'groups 0xFFFFFFFE and 1: groups 0xFFFFFFFF and 0 give 120 bad frames between them',
          [grp(0xFFFFFFFE, exact=(0,)), grp(1, exact=(0,))]),
+        ('O10-step-back-then-forward', 'groups 5, 7, 6 and 8: nothing before 5, one bad group before 7, nothing before '
+         'the step backward to 6, and one bad group before 8, which is compared with 6',
+         [grp(5, exact=(0,)), grp(7, exact=(0,)), grp(6, exact=(0,)), grp(8, exact=(0,))]),
+        ('O11-new-count', 'groups 7000 and 7002, the writer told before 7002 that a new count starts: nothing is '
+         'inserted', [grp(7000, exact=(0,)), grp(7002, exact=(0,), new_count=True)]),
     ]
     g192, mime = [], []
     for name, desc, groups in cases:
         frames, good = frames_of(groups)
-        inp = {'groups': [{'counter': c, 'words': [w.hex() for w in ws], 'states': st} for c, ws, st in groups]}
+        inp = {'groups': [dict({'counter': c, 'words': [w.hex() for w in ws], 'states': st},
+                               **({'new_count': True} if nc else {})) for c, ws, st, nc in groups]}
         gb, mb = K.g192_bytes(frames, good), mime_bytes(frames, good)
         common = {'description': desc, 'input': inp}
         g192.append({'license': GPL, 'id': name.replace('O', 'G', 1), 'spec': 'L1-FORMAT.md sections 10.1 and 10.2',
@@ -393,6 +400,8 @@ def check(sets):
     assert o['G07-backward-step']['expected']['frames'] == 120
     assert o['G08-same-counter']['expected']['frames'] == 120
     assert o['G09-gap-across-wrap']['expected']['frames'] == 240
+    assert o['G10-step-back-then-forward']['expected']['frames'] == 360
+    assert o['G11-new-count']['expected']['frames'] == 120
     for name, vs in sets.items():
         print('%-7s %d vectors' % (name, len(vs)))
 

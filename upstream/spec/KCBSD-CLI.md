@@ -217,7 +217,7 @@ end by itself, so a run with a socket input ends only by a signal (section 8).
 |---|---|---|
 | `--finality MODE` | `at-flush` in replay mode, `horizon` in real-time mode | `at-flush` gives `KCBS_FINAL_AT_FLUSH` and `horizon` gives `KCBS_FINAL_HORIZON` (`KCBS-ABI.md` section 4.1); `at-flush` with real-time mode is a usage error |
 | `--horizon-groups W` | 4 | `horizon_groups` of the context, 1 to 256, since `kcbsd` keeps `epoch_backward` at 512 and `KCBS-ABI.md` section 2 requires it to be at least 2W; horizon mode only |
-| `--max-held-groups M` | 64 in horizon mode, 0 in at-flush mode | `max_held_groups` of the context; a value other than 0 with at-flush is a usage error |
+| `--max-held-groups M` | 64 in horizon mode, 0 in at-flush mode | `max_held_groups` of the context, 0 (no limit) or 1 to 1,048,576 (`KCBS-ABI.md` section 2); a value other than 0 with at-flush is a usage error |
 | `--deadline-ms MS` | 4000 | the stall deadline in milliseconds; real-time mode only; 0 turns it off |
 | `--max-sources N` | 16 | `max_sources` of the context, 1 to 1024 |
 | `--idle-ms MS` | 10000 | a KCBX source with no `MSC` or `UNIT` record for MS milliseconds is ended (section 3.2); real-time mode only; a usage error without a `--kcbx` input; 0 turns it off |
@@ -230,10 +230,12 @@ end to flush at, and at-flush would hold every group in memory, so real-time mod
 
 In real-time mode, when MS milliseconds of host monotonic time pass without a push that confirmed a counter
 (`counters_confirmed` did not grow), `kcbsd` calls `kcbs_flush()`, so held groups do not wait for input that has
-stopped. While the input moves, the horizon makes groups final: with W = 4, about 4.0 s after the last unit of a group
-reaches the first receiver (`KCBS-ABI.md` section 4.3), which matches the playout deadline D = 4 s of the registered
-live receiver. The default of the stall deadline is an open question for the owner ([`README.md`](README.md)
-section 5.1, item 4).
+stopped. The deadline also runs out while records still come in but all fall in an old band, since a push confirms no
+counter there (`KCBS-ABI.md` sections 4.2 and 4.4). After a false counter ahead of H, that flush closes the false
+counter before the true count reaches it, and the true records there are late. While the input moves, the horizon makes
+groups final: with W = 4, about 4.0 s after the last unit of a group reaches the first receiver (`KCBS-ABI.md`
+section 4.3), which matches the playout deadline D = 4 s of the registered live receiver. The default of the stall
+deadline is an open question for the owner ([`README.md`](README.md) section 5.1, item 4).
 
 In replay mode there is no stall deadline. At the end of input (section 5) `kcbsd` calls `kcbs_flush()`, polls the
 last events and ends the run. In real-time mode it does the same at the end of input or at a signal.

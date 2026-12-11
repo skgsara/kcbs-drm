@@ -77,11 +77,13 @@ packet row, each body 179 bytes in hex or `null`). `expected` has `words` (60 he
 ### 3.2 G.192 and MIME
 
 `input.groups` is the list of groups in the order they are handed out; each has `counter`, `words` (60 hex strings) and
-`states` (60 values). `expected` has `frames`, `good_frames`, `bytes`, `sha256` and `hex` of the whole output file;
-`hex` is `null` when the file is longer than 8,192 bytes. The same nine inputs are used for G.192 and for the storage
-format of MIME type `audio/evs` (`G01` to `G09`, `M01` to `M09`). `G08` and `M08` hold two groups with one counter and
-different words, a group handed out a second time; `G09` and `M09` fill a gap across the counter wrap (`L1-FORMAT.md`
-section 10.1).
+`states` (60 values), and may have `new_count`: `true` when the writer is told before that group that a new count starts
+(`L1-FORMAT.md` section 10.1). `expected` has `frames`, `good_frames`, `bytes`, `sha256` and `hex` of the whole output
+file; `hex` is `null` when the file is longer than 8,192 bytes. The same eleven inputs are used for G.192 and for the
+storage format of MIME type `audio/evs` (`G01` to `G11`, `M01` to `M11`). `G08` and `M08` hold two groups with one
+counter and different words, a group handed out a second time; `G09` and `M09` fill a gap across the counter wrap; `G10`
+and `M10` start at counter 5 and step back from 7 to 6, so that 8 is compared with 6; `G11` and `M11` start a new count
+(`L1-FORMAT.md` section 10.1).
 
 ### 3.3 Detection
 

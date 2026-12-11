@@ -158,19 +158,19 @@ listed, hashed or searched.
 
 Agent A also read files of the session's scratch folder: the outside-facts report of the workflow `wf_d3f8ab0a-586` (its
 facts, and in round 2 its source and incident entries, with e-mail addresses filtered out), the text extract of G.192,
-the results of the plan reviews and verifications, and the results of the spec verification rounds 1 to 6. In round 3 it
+the results of the plan reviews and verifications, and the results of the spec verification rounds 1 to 7. In round 3 it
 also read the contents entries and the text of clause 6.6.1.0 of the text extract of ETSI (European Telecommunications
 Standards Institute) ES (ETSI Standard) 201 980 V4.3.1 (for the label of `L1-FORMAT.md` section 2.2), which the
 permission covers, and listed its own `outside` folder with the names of the Dream and OpenWebRX+ folders filtered out.
 In round 4 it read the text of four of its own earlier commands in the session transcript, to save the one-off script of
 section "Black-box runs", and the results of the design panel of section "Design advice weighed": the three proposals,
 the judge's verdict and the judge's replacement text. In round 5 it read the round-4 verification results, in round 6
-the round-5 results, and in round 7 the round-6 results. In round 7 it also searched its own session transcript by
-program for the "name.py:N" tokens that the round-6 writing verifier found there: those of `salvage_msc_packets.py` come
-from its reading of `examples/dec05/live-map/README.md` and from plan-review results that quote that file, and the one
-of `recover_carousel_keys.py` is part of the name `scripts/test_recover_carousel_keys.py` in
-`docs/upstream-koryofront-licence-2026-12-05.md`; it printed the context of each token, through the sealed-path filter,
-and the commands that produced them.
+the round-5 results, in round 7 the round-6 results, and in round 8 the round-7 results. In round 7 it also searched its
+own session transcript by program for the "name.py:N" tokens that the round-6 writing verifier found there: those of
+`salvage_msc_packets.py` come from its reading of `examples/dec05/live-map/README.md` and from plan-review results that
+quote that file, and the one of `recover_carousel_keys.py` is part of the name `scripts/test_recover_carousel_keys.py`
+in `docs/upstream-koryofront-licence-2026-12-05.md`; it printed the context of each token, through the sealed-path
+filter, and the commands that produced them.
 
 ### Outside sources
 
@@ -272,9 +272,12 @@ one line of its docstring (SHA-256 `de3b4ca249f484ecce1ac8acb09343d75f38ac88dae6
 `b849b3e`), which changes no output. In round 6, `gen_formats.py` (SHA-256
 `e019675c049c1302b871b1908a2c8fde042ab4482f8a07ce562aa358cbe5441a` at commit `b849b3e`) gained the vectors G08 and M08,
 in which a group is handed out a second time, and their entries in the two `INDEX.json` files; no other vector file
-changed. In round 7 it changed again (now SHA-256 `20dd7468af37dab3a81ad298818ca3db3107438bb6f3a0237d6c38ca392bf837`):
-the two groups of G08 and M08 now have different words, and the vectors G09 and M09 fill a gap across the counter wrap;
-only these four vectors and the two `INDEX.json` files changed.
+changed. In round 7 it changed again (SHA-256 `20dd7468af37dab3a81ad298818ca3db3107438bb6f3a0237d6c38ca392bf837` at
+commit `f43e6a8`): the two groups of G08 and M08 now have different words, and the vectors G09 and M09 fill a gap across
+the counter wrap; only these four vectors and the two `INDEX.json` files changed. In round 8 it changed again (now
+SHA-256 `5fceb56334174a218350412483beebdeaa83d38dac4865777cc9169777a57042`): an input group may carry the key
+`new_count`, and the vectors G10 and M10 (a step backward and then forward, from counter 5) and G11 and M11 (a new
+count) were added; only these four vectors and the two `INDEX.json` files changed.
 
 The recorded vectors give, per dump, 210, 267, 726, 732, 674 and 241 units, and 2,646 units and 865 complete groups
 for all six together.
@@ -298,14 +301,14 @@ every repeated phase-0 unit byte-identical to its first copy.
 
 ## Checks
 
-Checks that agent A ran on the batch of round 7, after the changes that answer the round-6 findings, on 2026-12-11. The
+Checks that agent A ran on the batch of round 8, after the changes that answer the round-7 findings, on 2026-12-11. The
 scripts named are in the session's scratch folder.
 
 | Check | Command or method | Result |
 |---|---|---|
 | L1 cases and set inputs | `python3 -I -B upstream/vectors/gen_vectors.py check` | 33 cases built, 33 stored files compared, 0 differ or are missing, 0 extra; the inputs of x3 (33 runs), x4 (79), fuzz (300) and pool (300) rebuilt, 0 runs (every key but `expected`) and 0 other keys differ from the set files; the 37 entries of `l1/INDEX.json` match; status 0. In a scratch copy with one case file removed and one extra case file and one extra set file added, it reported all three and ended with status 1 (round 4); in a copy with three run keys and one index digest changed, it reported all four and ended with status 1 (round 5) |
-| Format vectors | `python3 -I -B upstream/vectors/gen_formats.py check`, which builds every vector and compares it and each `INDEX.json` with the stored file byte for byte | words 5, G.192 9, MIME 9, detection 14 and KCBX 29 vectors, check values right; 71 files compared (the vectors and five `INDEX.json`), 0 differ, 0 missing, 0 extra; status 0 |
-| Index digests | a script that hashes every file listed in an `INDEX.json` | all 106 listed files and the 4 set files match their digests; no file in a vector folder is unlisted |
+| Format vectors | `python3 -I -B upstream/vectors/gen_formats.py check`, which builds every vector and compares it and each `INDEX.json` with the stored file byte for byte | words 5, G.192 11, MIME 11, detection 14 and KCBX 29 vectors, check values right; 75 files compared (the vectors and five `INDEX.json`), 0 differ, 0 missing, 0 extra; status 0 |
+| Index digests | a script that hashes every file listed in an `INDEX.json` | all 110 listed files and the 4 set files match their digests; no file in a vector folder is unlisted |
 | KCBX reader | `r2/kcbxcheck/reader.py` (SHA-256 `73013724d629ddbd14e2645b1e63ab8f2129aba5499b36b137fcd28833ea8240`), a reader agent A wrote from the steps of `KCBX.md` section 2 alone | all 20 reader vectors reproduced, R20 included |
 | Groups handed out | `model/l1model.py` on dump R01, counted by the definition of `L1-FORMAT.md` section 11 | 210 units, 211 rows, 69 complete groups, 0 reassembly failures, 0 conflicts; 71 counters handed out, as in the example of `STATUS-JSON.md` section 5 (71 groups, 4,260 words) |
 | Headers | each of `kcbs.h`, `kcbx.h` and `kcbs_evs.h` alone and the three together, with GCC (the GNU Compiler Collection) 13.3.0 and Clang 18.1.3, `-std=c99` and `-std=c++11`, each with `-Wall -Wextra -pedantic -Werror` | no warning, no error |
@@ -322,6 +325,7 @@ scripts named are in the session's scratch folder.
 | 4 | `wf_b19b9345-682` | rejected: 1 must, 1 should, 6 nits | accepted: 6 nits | accepted: 1 should, 13 nits | not run |
 | 5 | `wf_f35cde59-81f` | accepted: 1 should, 10 nits | accepted: 5 nits | accepted: 2 should, 8 nits | rejected: 5 must, 1 should, 2 nits |
 | 6 | `wf_23599e9d-4ad` | rejected: 1 must, 6 should, 4 nits | accepted: 1 should, 4 nits | accepted: 2 should, 10 nits | rejected: 3 must, 3 should, 1 nit |
+| 7 | `wf_775172d0-3ee` | accepted: 5 nits | accepted: 3 nits | accepted: 10 nits | rejected: 5 must, 2 should, 2 nits |
 
 Commit `7e8435c` applied every finding of round 1, and commit `f1f3e92` every finding of round 2, four of them only in
 part (IN2-1, WR2-4, WR2-9 and L12-11), as round 3 found. The design-level findings of round 2 became items 23 and 24 of
@@ -340,14 +344,23 @@ the old one; two rare cases hand a group out a second time with an EPOCH event b
 counter far ahead or far behind H also leads to an epoch of the true count; and after a move of H by nearly 2^31, held
 groups can stay held until a flush. Commit `b849b3e` applied every finding of round 5, with the three rule changes that
 the verifier tested in its model (section "Design advice weighed"), and added the vectors G08 and M08. Round 6 found
-three more contradictions in `KCBS-ABI.md` section 4 (must): with `tombstone_groups` 0, or small with a small
-`max_held_groups`, a group could still be handed out a second time with an EPOCH event between the two GROUP events
-(SIM5-4, fixed in part); a lagging receiver can detect a restart that the page called undetected (SIM6-1); and at L = 1
-the false-counter thresholds were off by one (SIM6-2). The next commit applied every finding of round 6: the page states
-the one case with an EPOCH event between two GROUP events, an epoch keeps only the tombstones of counters that were
-ahead of the old H (SIM6-3), the order of section 7.2 takes B from the H before the call moved it (SIM6-4), and the
-false-counter bounds are stated from the first counter that the true count confirms after the band; it added the vectors
-G09 and M09 and changed G08 and M08. Round 7 checks every change made after round 6.
+three more contradictions in `KCBS-ABI.md` section 4 (must): with `tombstone_groups` 0 or below W - 1, a group could
+still be handed out a second time with an EPOCH event between the two GROUP events (SIM5-4, fixed in part); a lagging
+receiver can detect a restart that the page called undetected (SIM6-1); and at L = 1 the false-counter thresholds were
+off by one (SIM6-2). Commit `f43e6a8` applied every finding of round 6: the page states the one case with an EPOCH event
+between two GROUP events, an epoch keeps only the tombstones of counters that were ahead of the old H (SIM6-3), the
+order of section 7.2 takes B from H as it was before the call made any group final (SIM6-4), and the false-counter
+bounds are stated from the first counter that the true count confirms after the band; it added the vectors G09 and M09
+and changed G08 and M08. Round 7 accepted the interfaces, L1 and writing lenses with nits only. The simulation verifier
+found five more statements of `KCBS-ABI.md` section 4.4 that its model contradicts (must), none of them a loss bound: a
+lagging receiver can start the epoch back to the true count with a counter other than t (SIM7-1), which item 23 of
+`README.md` said it could not (SIM7-3); t is f - W + 1 when that comes before H_old + L (SIM7-4); when packet 3 of the
+phase-0 record of group f is changed in every receiver, group f is handed out with the carrier's units and no event
+(SIM7-5); and the lag claims fail with two events that set a band closer together than a receiver lags, or with a lag of
+exactly L groups (SIM7-6). The next commit applied every finding of round 7 as text: the lag claims need a lag of fewer
+than L groups and no two events that set a band within the largest lag, the false-counter list is stated for one
+receiver with a paragraph on other receivers and flushes, and the limit of held groups follows the order of section 7.2;
+it added the vectors G10, M10, G11 and M11. Round 8 checks every change made after round 7.
 
 ## Design advice weighed
 
@@ -423,6 +436,18 @@ after the band, which holds at L = 1 too; and kept tombstones that do not count 
 `tombstone_groups` (SIM5-4), since section 4 now states the one case with an EPOCH event between two GROUP events, which
 needs an epoch that steps back by nearly 2^31 counters and a small T.
 
+In round 7 the simulation verifier offered text for its five must findings and tested it in its model, where no bound
+broke; the page takes that text, reworded in places. For SIM7-6 it also named rule changes that it did not try: keep the
+previous band until its p reaches 2L, so that at most two bands are kept; start the band one counter further back; or
+option (b) of item 23 of `README.md`. None is taken: the page narrows the claim, and item 23 keeps options (a) to (d).
+The page states no loss bound for several receivers; in the verifier's runs none lost more than E + L groups. Taken from
+the interfaces verifier: the limit of held groups makes final the held group that comes first in the order of
+`KCBS-ABI.md` section 7.2, and the group being added is not a candidate (IN7-4). For a call that sets H for the first
+time, B in that order comes from the H that the call sets, not 0 as IN6-1 proposed, so that the groups behind the first
+H come out oldest first (WR7-5). Left from the L1 verifier: limiting "skip it" of item 7 to `tombstone_groups` 0, or
+skipping a group whose counter was written in the last N groups (L17-3); the G.192 writer keeps comparing each group
+with the one written just before it, and item 7 names comparing with the counter furthest ahead as the alternative.
+
 ## Workflows of this session
 
 | Workflow | Purpose | Agents |
@@ -442,6 +467,7 @@ needs an epoch that steps back by nearly 2^31 counters and a small T.
 | `wf_b19b9345-682` | verification of the spec batch, round 4, with the same three lenses | 3 |
 | `wf_f35cde59-81f` | verification of the spec batch, round 5: the three lenses and a simulation of `KCBS-ABI.md` section 4 | 4 |
 | `wf_23599e9d-4ad` | verification of the spec batch, round 6, with the same four lenses | 4 |
+| `wf_775172d0-3ee` | verification of the spec batch, round 7, with the same four lenses | 4 |
 
 ## Accidental exposures
 
@@ -584,15 +610,15 @@ the spec.
   of the search wrapper, and read `gen_vectors.py` lines 579-598 and 628-656 beyond the diffs, after its own code was
   done; both stayed in agent A's batch. Its own Python read the six bundled dumps at the paths the recorded vectors
   name, after a SHA-256 check, and printed no dump bytes. It listed eleven `es201980` folder names of agent A's
-  `outside` folder and the contents of two of them, and read the first 600 bytes, the clause 6.6 headings and lines
-  5355-5400 of the ES 201 980 V4.3.1 text extract; it opened no Dream or OpenWebRX+ folder. It ran `gen_vectors.py`
-  (`inputs` and `check`) and `gen_formats.py check`, in the repository and in changed scratch copies, and no oracle, and
-  read the set files of commit `7e8435c` with `git show`. A few outputs went without the sealed-path filter
-  (`git status`, `find`, listings of its own scratch inputs, a `cmp` line); none held a sealed path.
+  `outside` folder and the contents of two of them, and read the first 600 bytes, the clause 6.6 headings and
+  lines 5355-5400 of the ES 201 980 V4.3.1 text extract; it opened no Dream or OpenWebRX+ folder. It ran
+  `gen_vectors.py` (`inputs` and `check`) and `gen_formats.py check`, in the repository and in changed scratch copies,
+  and no oracle, and read the set files of commit `7e8435c` with `git show`. A few outputs went without the sealed-path
+  filter (`git status`, `find`, listings of its own scratch inputs, a `cmp` line); none held a sealed path.
 - Verifier of the interfaces, round 3: one search through the search wrapper also printed four lines of permitted
   Markdown documents under `examples/dec04/` and `examples/dec05/m1-capture/spec-reviews/`, and two lines of
-  `gen_formats.py`. It read the outside-facts report by grep, with e-mail addresses filtered (parts of fact lines
-  127-131, 161-164, 168-170, 177, 182 and 185-186, and line 129 in full), and lines of
+  `gen_formats.py`. It read the outside-facts report by grep, with e-mail addresses filtered (parts of fact
+  lines 127-131, 161-164, 168-170, 177, 182 and 185-186, and line 129 in full), and lines of
   `docs/upstream-hosts-2026-12-05.md`. Several outputs went without the sealed-path filter (listings of `upstream/spec`,
   hashes, its own programs' output, compiler runs, `git status`); none held a sealed path. It ran `gen_formats.py check`
   and no oracle.
@@ -617,9 +643,9 @@ the spec.
   the one-off script of section "Black-box runs"; it ran no oracle. It read the design panel's results, which quote
   no file outside `upstream/spec/`, the findings file and the "Writing" section of the readability document.
 - Design panel, round 4 (three designers and a judge): each read `KCBS-ABI.md`, parts of the other spec pages, the
-  findings file and the "Writing" section of `docs/next-session-readability-2026-12-11.md`; one designer also read lines
-  270 to 330 of the plan and searched the plan and the readability document, each as one file. Two listed the headings
-  of the readability document, and one printed its "Checks" section with the "Writing" section. One ran
+  findings file and the "Writing" section of `docs/next-session-readability-2026-12-11.md`; one designer also read
+  lines 270 to 330 of the plan and searched the plan and the readability document, each as one file. Two listed the
+  headings of the readability document, and one printed its "Checks" section with the "Writing" section. One ran
   `git log --oneline -3`, `git diff --stat` and `git status --short` on the spec folder. Some outputs went without the
   sealed-path filter (`ls` of `upstream/spec/`, `wc -l`, their own programs' output); none held a sealed path. None
   opened anything under `contrib/`, `core/`, `scripts/` or `examples/`, none used the web, and none ran an oracle.
@@ -695,25 +721,29 @@ the spec.
   lines 140-315, which hold the two RR1 sentences; `L1-FORMAT.md` lines 194-198, which hold the Korean station label;
   and the added lines of the `PROVENANCE.md` diff and its lines 280-418 (filtered), which name a test script of a
   clean-room script, commit subjects, a dump and agent A's scratch scripts, none opened. It hashed two of agent A's
-  scratch scripts and the two generators without opening them, read the G01 to G08 and M01 to M08 vector files with its
-  own Python, wrote model and check scripts in its scratch folder and compiled the headers; one `gcc -m32` attempt
-  failed. It ran no program of the repository and no oracle. Some outputs went without the sealed-path filter
-  (`git status`, `git log --oneline -3`, line counts, compiler versions); none held a sealed path.
+  scratch scripts and the two generators without opening them, read the generator hunks of the path-limited diff, read
+  the G01 to G08 and M01 to M08 vector files with its own Python, wrote model and check scripts in its scratch folder
+  and compiled the headers; one `gcc -m32` attempt failed. It ran no program of the repository and no oracle. Some
+  outputs went without the sealed-path filter (`git status`, `git log --oneline -3`, line counts, compiler versions);
+  none held a sealed path.
 - Verifier of L1 and the vectors, round 6: it printed the expected values of G08 and M08 before it wrote its own writer
   from `L1-FORMAT.md` section 10 alone, and read `gen_formats.py` (its definitions, lines 111-128 and its diff)
   afterwards. It used plain `grep` on several named batch files at once, and the search wrapper three times. It read
   batch text outside its lens, the plan's lines 121-320, the headings and the "Writing" section of the readability
   document, and parts of the round-5 results (filtered), whose incidents name an earlier verifier's scratch folders, not
-  opened; it printed `README.md` lines 201-206 cut at 150 characters, the start of the two RR1 sentences. Its own Python
-  read every JSON vector file as a class (keys, counts and digests printed), and one print showed the oracle's script
-  name from `l1/INDEX.json`; one traceback of its own code was printed. It hashed agent A's scratch scripts without
-  opening them, ran `gen_vectors.py check` once and `gen_formats.py check` twice in the repository and once in a scratch
-  copy, and ran no oracle. Some outputs went without the sealed-path filter (`git log --oneline -3`, branch names,
-  hashes, line widths, counts); none held a sealed path.
+  opened; a regex search over the round-1 to round-5 results printed fragments of three earlier findings; it printed
+  `README.md` lines 201-206 cut at 150 characters, the start of the two RR1 sentences. Its own Python read every JSON
+  vector file as a class (keys, counts and digests printed), and one print showed the oracle's script name from
+  `l1/INDEX.json`; one traceback of its own code was printed. It hashed agent A's scratch scripts without opening them,
+  ran `gen_vectors.py check` once and `gen_formats.py check` twice in the repository and once in a scratch copy, and ran
+  no oracle. Some outputs went without the sealed-path filter (`git log --oneline -3`, branch names, hashes, line
+  widths, counts); none held a sealed path.
 - Verifier of writing and the clean room, round 6: one command of its own ran `git archive --help` with its output
   discarded; no archive was made. Its traceback search printed the two invented frame-header lines of the round-2
-  writing verifier, with counts. It probed agent A's transcript by program for "name.py:N" tokens and for strings in
-  agent A's commands, printing counts, line numbers and booleans, and compared tokens with
+  writing verifier, with counts, and the line numbers of the frame lines; it also printed the 17 workflow ids of the
+  transcript, 50-character cuts of `PROVENANCE.md` lines 66-79, and the ids, descriptions, counters and expected sizes
+  of G08 and M08. It probed agent A's transcript by program for "name.py:N" tokens and for strings in agent A's
+  commands, printing counts, line numbers and booleans, and compared tokens with
   `docs/upstream-koryofront-licence-2026-12-05.md`, `examples/dec01/b0-carousel/protocol.md`, `core/PROVENANCE.md` and
   `core/SPEC.md` by program, printing none of their lines. One count-only search through the search wrapper printed two
   document names with counts; otherwise it used plain `grep` on batch files and a recursive `grep` over `upstream/`
@@ -730,9 +760,57 @@ the spec.
 - Verifier of the simulation of section 4, round 6: it read the plan's lines 121-320, the round-5 results and the batch
   at commit `b849b3e`, with outputs filtered, used the search wrapper once, and printed the two RR1 lines cut to 200
   characters. It wrote its model and batteries in its scratch folder from the page text alone and ran them with
-  `python3 -I -B`; it stopped one of its own runs with `pkill` and ran it again smaller. It ran no program of the
-  repository and no oracle, and fetched nothing.
+  `python3 -I -B`; it stopped one of its own runs with `pkill` and ran it again smaller, and importing one of its own
+  scripts ran that script's main code again. It ran no program of the repository and no oracle, and fetched nothing.
 - Agent A, round 7: it read the round-6 verification results (sealed-path lines and e-mail addresses filtered) and
   searched its own transcript as section "Files read by agent A" says; that printed the name of a folder under
   `/home/user/quarantine` from the licence study, which it did not open. It changed `gen_formats.py`, ran it in its
   `write` and `check` modes, and ran `gen_vectors.py check`; it ran no oracle.
+- Verifier of the interfaces, round 7: it searched batch files with `awk` loops over globs and plain `grep` over several
+  named batch files at once, and used the search wrapper twice with its output limited to `upstream/` lines; it hashed
+  the wrapper without opening it. It printed the plan's lines 121-232 and 277-330 (filtered), which name the nine
+  clean-room scripts and the PWxDev files never read, and the round-6 results, some of them filtered for sealed paths
+  only, which name earlier verifiers' scratch folders and scripts, none opened. It read `KCBS-ABI.md`, `KCBSD-CLI.md`
+  and `KCBS-RECEIVER.md` in full and parts of the other pages, `README.md` lines 191-192 included, and the path-limited
+  diff with its `gen_formats.py` hunk. Its own Python read the vector JSON files, and it built one C program of its own.
+  It ran no program of the repository and no oracle. Some outputs went without the sealed-path filter (`git rev-parse`,
+  hashes, compiler versions, counts); none held a sealed path.
+- Verifier of L1 and the vectors, round 7: it wrote its G.192 and MIME writer and its mutation tests before it read
+  `gen_formats.py` (its diff, its definitions, lines 108-134 and 383-399). It read the plan's headings and
+  lines 121-200, 216-232 and 264-330, the headings and the "Writing" section of the readability document, parts of the
+  round-6 results (filtered), and batch text outside its lens, among them `README.md` lines 196-204 cut at 200
+  characters, which end just before the RR1 sentences. It used plain `grep` on named files, `ls` on vector folders and
+  the search wrapper three times (filtered, limited to `upstream/` lines). One print showed the oracle's script name
+  from `l1/INDEX.json`, and one traceback of its own code was printed. It hashed the five vector programs at nine
+  commits and agent A's scratch scripts without opening them, ran `gen_vectors.py check` once in the background, which
+  left an empty task output file of the harness that it did not open, and `gen_formats.py check` in the repository and
+  in a scratch copy; it ran no oracle. Some outputs went without the sealed-path filter (`git status`, hashes, counts);
+  none held a sealed path.
+- Verifier of writing and the clean room, round 7: it printed the plan's lines 121-232 and 264-330 and the readability
+  document's lines 188-208, the round-6 results and the round-5 simulation findings cut to 110 characters (filtered),
+  which name earlier verifiers' scratch folders, harness paths, two `outside` folder names and the design panel's
+  results path, none opened, and `README.md` lines 203-210 cut to 100 characters, the start of the RR1 sentences. A few
+  git commands went without the sealed-path filter (`git status`, `git log --oneline -3`, two path-limited `git log`);
+  none printed a sealed path. It used plain `grep` in loops over the batch pages and count-only searches over all of
+  `upstream/`, and a search of `PROVENANCE.md` for "live-map" printed a line that names a file under
+  `examples/dec05/live-map/prototypes/`. Its list-marker check printed 50-character cuts of `PROVENANCE.md` lines 66-79.
+  It read `core/SPEC.md` by program only, line 15 of the two role-1 reports by path (lengths and booleans printed), and
+  tested by `os.path` whether four link targets outside `upstream/` exist. In agent A's transcript it printed the two
+  invented frame-header lines, the workflow ids and line numbers, five of agent A's commands cut to 300 characters, and
+  30 characters on each side of the eight "name.py:N" tokens. One of those contexts is a fragment of the part of
+  `examples/dec05/live-map/README.md` that paraphrases the salvage rules, which its task forbade; it did not open that
+  folder. Another is cut before the folder name under `/home/user/quarantine` in the licence study. It hashed agent A's
+  scratch scripts and the vector programs by reading their bytes, ran `gen_formats.py check` once in the repository and
+  ran no oracle. Some outputs went without the sealed-path filter (`ls`, hashes, counts); none held a sealed path.
+- Verifier of the simulation of section 4, round 7: it read `KCBS-ABI.md` sections 1 to 8, parts of `README.md`,
+  `L1-FORMAT.md`, `KCBSD-CLI.md` and `PROVENANCE.md`, the path-limited diff of the spec pages, the plan's lines 121-320,
+  the "Writing" section of the readability document and the round-6 results (filtered). It printed `L1-FORMAT.md`
+  line 196, which holds the Korean station label, while it checked line widths. It wrote its model and batteries in its
+  scratch folder from the page text alone and ran them with `python3 -I -B`; it stopped one of its own runs with `pkill`
+  and ran it again, and one crashed and was run again. It ran no program of the repository and no oracle, and fetched
+  nothing.
+- Agent A, round 8: it read the round-7 verification results, which held no sealed path and no e-mail address, and
+  printed the incidents of all four lenses in full; they quote the fragments of `examples/dec05/live-map/README.md` and
+  of the licence study named above, a harness task-output path and earlier verifiers' scratch file names, none opened.
+  It changed `gen_formats.py`, ran it in its `write` and `check` modes, and ran `gen_vectors.py check`; it ran no
+  oracle.
