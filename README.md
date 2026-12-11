@@ -1,28 +1,112 @@
 # KCBS-2 DRM decoder
 
-Tools for decoding the **KCBS-2** Digital Radio Mondiale shortwave broadcast
-from stereo WAV/FLAC, signed 8-bit IQ and interleaved float32 IQ recordings. The receiver extracts
-DRM service information, checks received data packets, recovers Korean
-scrolling text and decodes supported audio frames using the 3GPP EVS reference
-decoder. Recovery varies with radio reception and the available text evidence.
+This repository holds a receiver and research tools for KCBS-2, the Digital Radio Mondiale (DRM) shortwave service of
+North Korea's Korean Central Broadcasting Station (KCBS), heard on 3205 and 6140 kHz. The receiver reads I/Q
+recordings as stereo WAV or FLAC, signed 8-bit or interleaved float32. It extracts the DRM service information,
+checks the received data packets, recovers the Korean scrolling text and decodes the audio words it can with the 3GPP
+EVS (Enhanced Voice Services) reference decoder, which each user builds; the EVS code is not in this repository. How
+much it recovers depends on reception.
 
-**December 11: M1 is recorded as not met on the registered capture; a readability pass comes next, then the codec-free, key-free upstream work.** The [M1 Registered Report](docs/M1-registered-report-2026-12-11.md) and the [owner's decisions](docs/owner-decisions-2026-12-11.md) give the details. Five of the six conditions hold (condition 4 vacuously, since the committer ships off). Condition 2's conceal-only half was not tested: no listened programme had three excerpts with at least 12 role-1 fill slots, so it reads `NOT_MEASURED`. The owner signed off the honest label (one word in four, role 0, is exact when the group key is right, with coverage and the observed key failures beside it), and then confirmed its revised wording. The music path waits for a fresh registration under a prospective amendment. Earlier that day: All three registered capture blocks (`20261206T085500Z`, `20261206T204500Z`, and replacement block 3 `20261208T204500Z` across two UTC nights) have been replayed under freeze commit `dba4e55`: Condition 5 holds on both frequencies (`3205 kHz`: 8 programmes, HQ share `43.92 %`, `N1 = 25.36 %`, `N2 = 88.71 %`; `6140 kHz`: 9 programmes, HQ share `45.40 %`, `N1 = 36.00 %`, `N2 = 89.47 %`), Step 7 `X1a` recorded `0` unnamed and `0` inconsistent slots (`1,693,740` decided slots on 3205 kHz and `2,047,500` on 6140 kHz), and `ROLE1` (`--rf-gate gated`) triggered `RR1 (F_ge_1)` on both bands (leaving the role-1 fill policy row unchanged). In the registered listening session (`status: VALID`, `0` voids, `G1`/`G2`/`G3` all passed, one informed listener, 63 s inter-sitting gap preserved verbatim in `answers-m1.csv`), shipped audio was preferred `20/20` (single listener, aware of the hypotheses; `0` alt preferences) against estimator-alone across all 6 listened programmes (`music-TCX-heavy`, `music-HQ-heavy`, `music-mixed`), while `CONDITION2_LISTEN` reads `NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20)` (`C_TESTED = 0`: no programme had the three excerpts with at least 12 role-1 fill slots that a conceal-only trial needs). [Roadmap and M1 status](docs/roadmap.md) · [Next-session brief](docs/next-session-readability-2026-12-11.md) · [Stage 3 results](examples/dec05/m1-capture/results/)
+The goal is to decode the broadcast from the raw I/Q alone, to give good audio for each kind of content it carries
+(speech in EVS ACELP frames, music in EVS TCX20 and HQ transform frames), and to contribute the decoder to the open
+receiver projects Dream, DecDRM, OpenWebRX and OpenWebRX+, KiwiSDR and onair. Project terms are defined in the
+[glossary](docs/glossary.md).
 
-**December 6: the M1 registered capture is under way.** A four-round scout (JL1EDU and Edogawa, 6140 and 3205 kHz) placed two whole capture blocks; block 1 (08:55 to 14:55 UTC) is recorded and packed as lossless FLAC on the `data-dec06-m1-block1` branch, block 2 (20:45 to 23:55 UTC the same day) is recorded and packed on `data-dec06-m1-block2`, and a third block on 2026-12-07 (08:55 to 14:55 UTC) gives the second session the programme rule needs (blocks 1 and 2 count as one session under owner decision A2). Nothing registered has been decoded or listened to yet: the analysis pieces (stage 2) are being built and verified first, then frozen by one commit. [Roadmap and M1 status](docs/roadmap.md) · [Next-session brief](docs/next-session-2026-12-06.md)
+## Where the project stands (2026-12-11)
 
-**December 5: on the real broadcast, the IQ-only listener scores 0.70 eSTOI against a clean copy of the programme, and its hidden-role LSF keys are 98% right.** On December 4, 22:00–22:26 UTC, the DRM aired the KCBS-3 stream's programme near-live. A development study used that stream as a clean reference. It is descriptive and decides nothing. It labelled the hidden-role LSF keys on the real broadcast. On keys whose truth the text gives, 885 of 886 accepted labels were exact. With the reference shifted by a few seconds, none of 1,968 were accepted. Frozen listener v3 agrees with 98.3% of 765 labelled roles on two receivers. Scored against the stream on 29 labelled speech windows of one receiver, eSTOI is 0.455 for keyed audio and **0.699 for v3 from the IQ alone** (95% interval 0.664–0.737). With the labels' LSF keys it is 0.701, and an error-free EVS 13.2 kb/s chain on the same audio scores 0.922. On the other receiver's 45 windows the scores are 0.485, **0.750**, 0.752 and 0.942. The controls score about 0 (shifted reference) and 0.30–0.34 (shuffled keys). This reproduces the synthetic ladder, so what remains is the fixed-codebook bits, for which no IQ-only evidence is known, and coverage. Complete groups cover 22% of the time on the better receiver and 33% when both receivers' data units are merged (`scripts/merge_transports.py`). The labelled hidden key bytes show no GF(2) relation to the known key bytes. A daytime probe found the DRM on air but undecodable from Japan. [Results](examples/dec05/reflabel/README.md) · [Listen: keyed](examples/dec05/reflabel/listen/keyed-220825.flac) · [Listen: v3](examples/dec05/reflabel/listen/v3-220825.flac) · [Next-direction memo](docs/consult/mythos-next-direction.md) · [December 5 handoff](docs/handoff-2026-12-05.md)
+**Keys and exact words.** The audio arrives in groups. A group is 1.2 s of audio: 60 EVS words (frames) in a row,
+and a word's role is its position modulo 4, so each group has 15 words of each role, 0 to 3. Each group is masked with
+its own 43-byte key, `ks[0..42]`, 11 bytes per role. The receiver recovers the first 16 key bytes, `ks[0..15]`, from
+the group's own scrolling-text tails, with no carousel repeats or outside text. These bytes unmask every role-0 word
+and the first five masked positions (j0 to j4) of each role-1 word. The other 27 key bytes are not recovered.
 
-**December 4 evening: the DRM carried the KCBS-3 stream's programme near-live at 07:00–07:26 KST, and not in the tested windows of 05:05–06:17 KST.** A development probe (20:00–22:30 UTC, two receivers, three Koryo Front radio streams) compared the keyed DRM audio and 6100 kHz AM with the streams. From 22:00 to 22:26:18 UTC the DRM aired the programme of the stream labelled KCBS-3 (the third programme) item by item, about 30 s before the stream arrived here: 36 of 37 informative windows and 35 of 36 weaker ones match, and none match Pyongyang FM. 6100 kHz aired the same programme two minutes later. An hour earlier (06:17–06:24 KST) the DRM aired a recorded item that KCBS-3 aired twice, at a lag about 102 s different. In the tested windows of 05:05–06:17 KST it aired neither stream's programme near-live. The DRM's match ended at the point in the programme where 6100 kHz's did, and the delays between the three paths changed by about 17 to 102 s between the two airings of a repeated item. So a programme shared by several channels fits at least as well as a relay of the third programme. The DRM's label still says second programme. The KCBS stream was idle. The analyses were chosen after the data were seen, so this decides nothing, and a registered test would need fresh recordings. Three other development lines finished. The v4 K=256 preparation is a STOP (guard G2 fails). An HQ envelope-beam study did not reproduce issue #6's 90% claim on synthetic music (25.1% exact; 84.85% on DEV, inconclusive), and found the envelope evidence for the speech key real but costly. A per-frame scheduled receiver was merged after review; it is an integration step, not an evaluation. [Probe results](examples/dec04/streams/probe-2000.md) · [K=256](examples/dec04/v4-k256-prep/README.md) · [HQ beam](examples/dec04/hq-beam/README.md) · [Scheduler](examples/dec04/scheduler/README.md)
+For music, the honest label of the registered capture
+([M1 report, section 8.1](docs/M1-registered-report-2026-12-11.md#81-the-honest-label-text-for-the-documentation-the-owner-accepted-the-revision-2-text-under-d5-and-then-confirmed-this-revised-text-both-on-2026-12-11))
+says "one word in four (role 0) is exact when the group key is right", inside keyed groups; the other three are
+concealed, because no hidden transform byte is recovered on the broadcast and the committer is off. In that capture
+(two receivers in Japan, merged; the nights of 2026-12-06 and 2026-12-08), complete groups covered 25.36 % of airtime
+at 3205 kHz and 36.00 % at 6140 kHz (one receiver alone: at most 20.45 % and 25.98 %), and 88.71 % and 89.47 % of the
+received groups were keyed. The key is not always right: the ROLE1 audit found record CRC failures among accepted
+groups (report section 8.3), and no error bound is claimed for the live key gate.
 
-**December 4: the live capture test of the hidden-role listener ends with no evaluation.** Four registered capture sessions on two Japanese receivers produced no scoreable passage, so listener v3 is neither supported nor refuted on a live broadcast. Reception stopped five of the eight runs. In the other three, KCBS's own 6100 kHz carrier was clean and a passage was valid, yet the AM programme did not align with the keyed DRM audio. The alignment peaks were 0.058–0.098 against 0.45, where a matching programme at those carrier levels would give about 0.47–0.52. A reviewed, descriptive diagnosis on development data finds those three peaks at chance. Both receivers heard one stable AM programme where this was checked, and for most of the tested time (about 58 minutes of DRM broadcast) the DRM service carried a different programme from 6100 kHz AM. The two shared one recorded item of about 9–10 minutes in session 2, with the AM 260 s ahead (0.409 against chance levels of at most about 0.18). A second stretch of about 77 s in session 4, with the DRM 714 s ahead, is probable, found post hoc. Both lie outside the ±30 s search, and clock error is excluded. Which programme 6100 kHz carries is not measured. Clock-grid recording (amendment 3) limited a single receiver drop to one lost 20-minute cell (JL1EDU paired 12 of 13 segments). A wider key list (K=64) for the hidden-role search was measured on development data and stopped. On synthetic development sets, with the true key class removed, frozen v3's 0.7 confidence gate still accepts 77–83% of roles (58% on DEV). [Capture result](examples/dec03/capture/results.md) · [Reference-check diagnosis](examples/dec04/refdiag/README.md) · [K=64 measurement](examples/dec03/v4-k64/README.md) · [December 4 handoff](docs/handoff-2026-12-04.md)
+**ACELP words and the role-1 fill.** Under the M1 policy table (protocol section 1), ACELP and inactive words of role
+1 in a keyed group are filled: j0 to j4 exact, the rest copied from the role-0 word before them, plus solved gain bits
+where solved. Those of roles 2 and 3 are solved by the frozen hidden-role listener v3 where its gate passes. Both are
+used only in M8-usable groups: keyed groups whose eight-column key margin M8 is at least 5.0, or whose key comes from
+the fixed idle message (rule RF; protocol section 7 asks for M8 >= 5.0 wherever role-1 key bytes are used). All other
+words are concealed, and missing groups get EVS packet-loss concealment. The ROLE1 audit of role-1 key bytes 12 to 15
+fired rule RR1 on both frequencies. The role-1 fill row of the policy is unchanged for this registration, and any
+change needs a new numbered amendment and a fresh registered audit (D2). The two RR1 sentences, verbatim from line 15
+of `examples/dec05/m1-capture/results/role1/role1_report_<kHz>.txt`:
 
-**December 3: exact audio words from one IQ.** A per-group text-tail key solver now recovers `ks[0..15]` for 93.8% of complete groups (2,272 of 2,423 on the sealed TEST captures, 0 adjudicated errors). It needs no carousel repeats or outside text, so the receiver can decode the exact role-0 EVS words. On the November 28 broadcast, keyed speech scores **0.411 / 0.411 eSTOI** against 0.306 / 0.269 for the shipped estimator. Music does not improve, and the 27 hidden key bytes per group remain unknown. [December 3 handoff](docs/handoff-2026-12-03.md) · [Results and scripts](examples/dec02/README.md)
+> The audit does not support default-on role-1 fill from M8HI groups at 3205 kHz (rule RR1, reason: F_ge_1): at least
+> one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The
+> protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
 
-```sh
-work/venv311/bin/python scripts/keyed_listen.py recording.wav work/keyed-out
-```
+> The audit does not support default-on role-1 fill from M8HI groups at 6140 kHz (rule RR1, reason: F_ge_1): at least
+> one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The
+> protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
 
-[December 2 session handoff, verified IQ audio and next experiments](docs/handoff-2026-12-02.md)
+**Milestone M1 is not met.** M1 is the bar for shipping the music path; its six conditions are in the
+[M1 protocol](docs/M1-protocol-2026-12-05.md). The [M1 Registered Report](docs/M1-registered-report-2026-12-11.md)
+records M1 as not met on the registered capture (owner decision D1a, 2026-12-11):
+
+- Conditions 1 and 5 are met. Condition 3's numbers are reported and the owner reads them as met. Condition 6, the
+  honest label, is met on the owner's sign-off. Condition 4 is met vacuously: the committer ships off, so nothing was
+  committed.
+- Condition 2, "never worse than conceal-only and estimator-alone" in a listening check, reads `NOT_MEASURED`: its
+  estimator-alone half passed in 6 of 6 listened programmes, 20 of 20 excerpts (single listener, aware of the
+  hypotheses; not a blind test), and its conceal-only half was not tested, because no listened programme had the three
+  excerpts with at least 12 role-1 fill slots that a conceal-only trial needs (report section 4.3).
+
+**What comes next.** The owner's decisions are in [owner-decisions-2026-12-11.md](docs/owner-decisions-2026-12-11.md)
+and report section 10; the order of work is in the [road map](docs/next-session-readability-2026-12-11.md#road-map).
+A readability pass on 2026-12-11 wrote this page, the [docs index](docs/README.md), the glossary and the folder notes.
+
+1. When the owner asks: two numbered amendments for the music path (D1b (i)). The first turns role-1 fill and solved
+   role-2/3 slots off inside music, so that the shipped audio equals conceal-only there. The second changes the
+   listening rules so that this identity can stand for the conceal-only half. Both are frozen before a fresh
+   registered capture.
+2. If the two block-3 recordings that are not on the data branch still exist on the recording machine, they are added
+   to it, with the owner's go-ahead (D4).
+3. Upstream preparation, codec-free and key-free work first (D1b (iii), D7): the onair desk study, an interface
+   specification, a shared C99 core (`libkcbs-core`) written in a two-person clean room, a port of the text-key solver
+   (`libkcbs-keys`), a daemon (`kcbsd`) and thin adapters for the receiver projects. A draft plan, not reviewed and
+   not decided, is in [upstream-prep-plan-draft-2026-12-11.md](docs/upstream-prep-plan-draft-2026-12-11.md). No
+   upstream maintainer is contacted before the shared core is tested, and each contact needs the owner's approval
+   (D8).
+4. M2, good music from the I/Q alone, stays a research goal on hold ([roadmap](docs/roadmap.md)).
+
+## How to find things
+
+| Looking for | Read |
+|---|---|
+| Every document, with its status (current, record, superseded) | [docs/README.md](docs/README.md) |
+| A project term | [docs/glossary.md](docs/glossary.md) |
+| The M1 result, and the decisions on it | [M1 Registered Report](docs/M1-registered-report-2026-12-11.md), [owner decisions of 2026-12-11](docs/owner-decisions-2026-12-11.md) |
+| The plan and the current brief | [roadmap](docs/roadmap.md), [next-session brief](docs/next-session-readability-2026-12-11.md) |
+| Dated news entries that used to be on this page | [docs/news.md](docs/news.md) |
+| What each script does, and which are frozen | [scripts/README.md](scripts/README.md) |
+| Experiments and results, by date | [examples/README.md](examples/README.md) |
+| Building the Dream receiver and the EVS decoder | [build/README.md](build/README.md) |
+| The packaged models | [models/README.md](models/README.md) |
+| Credits and third-party notices | [docs/CREDITS.md](docs/CREDITS.md), [docs/NOTICE.md](docs/NOTICE.md) |
+| Licences | [Tests and licensing](#tests-and-licensing) below |
+
+The rest of this page is the earlier front page: how to run the receiver, and results on particular recordings. Its
+dated news entries moved to [docs/news.md](docs/news.md) on 2026-12-11; nothing else in it changed. Sections:
+[Receive a recording from IQ](#receive-a-recording-from-iq) ·
+[November 27 dual-frequency recording](#november-27-dual-frequency-recording) ·
+[November 19 recordings on 6140 kHz](#november-19-recordings-on-6140-khz) ·
+[Play or render the bundled 19:06 recording](#play-or-render-the-bundled-1906-recording) ·
+[Record and decode your own captures](#record-and-decode-your-own-captures) ·
+[Render the contributed November recording](#render-the-contributed-november-recording) ·
+[Container and partial mask](#container-and-partial-mask) ·
+[Text recovery and validation](#text-recovery-and-validation) ·
+[Audio evidence and limitations](#audio-evidence-and-limitations) ·
+[Playback controls](#playback-controls) ·
+[Can this run live?](#can-this-run-live) ·
+[Tests and licensing](#tests-and-licensing)
 
 ## Receive a recording from IQ
 
@@ -119,18 +203,6 @@ The same command decodes the authored clear-service recording with the [EVS refe
 ```sh
 python scripts/receive_drm_iq.py examples/receiver-control/counter-discovery/iq48.flac work/my-control
 ```
-
-**November 28 handoff.** The receiver can verify frame positions on air. Recovering all 60 clear EVS words at a previously unseen broadcast counter remains open. [Verified results, recordings and the next field test](docs/receiver-handoff-2026-11-28.md)
-
-**November 30 review of a group member's HQ blind-recovery handoff.** Its claimed key for one HQ music group survives an exact encoder-consistency gate and a continuity statistic it never selected on. Only the 3 fine-gain bits it flags itself remain open. It is still one group with no ground truth, and its six gates have no false-pass rates. The pure-HQ extension would reach about 26% of groups. Follow-up development studies found three things. On synthetic music, TCX20 role-1 bytes j5–j8 can be identified from continuity on prefix-determined spectral lines, far better than A2's scores managed. The blind pure-HQ pipeline fails at its Stage 2. Exact HQ commits are worth having in HQ-heavy music. A second round built a blind TCX20 role-1 pipeline. On synthetic music it commits exact j5–j8 in 132 of 170 roles with at least 4 gate frames (n_gate ≥ 4, a scope chosen after the results; the frozen n_gate ≥ 2 let wrong j5–j8 through in stress tests), with no wrong j5–j8. A value study found that even oracle-exact role-1 bytes do not reach A1's 25% line. A new HQ Stage 2 hands the truth on in 13 of 20 roles, but the HQ acceptance rule now abstains on almost all of them. [Review, results and next steps](docs/handoff-review-2026-11-30.md)
-
-**November 30 mask-benchmark handoff.** The four frozen mask methods have been scored on live, prospective and sealed sets, including the one sealed TEST run. Params' high-confidence byte calls held on every set with enough calls. Its top-1 (0.29–0.55 on held-out sets) tracks the audio mode class. Whole-role mask recovery is next. [Results, sealed-data status and next steps](docs/mask-benchmark-handoff-2026-11-30.md)
-
-**December 1: the key sweep (C) is closed.** No weak or trivially keyed construction reproduces the revealed keystream bytes. That covers about 5.0 × 10^12 tuples in four cipher and generator families, and every 32-bit seed of 18 library random-number generators (5.24 × 10^13 windows as enumerated). All are null and independently reviewed, so the 27 hidden bytes per group are treated as not derivable from the counter. [Key-sweep results](examples/nov30/key-sweep/results.md) · [IQ-only roadmap](docs/iq-only-roadmap.md)
-
-**December 1 session.** The blind TCX20 role-1 rule, A3.1-T version 2, is frozen with a recorded hash. So is E1, its test on broadcast DEV captures with simulated masks. E1 has 1,297 of 2,441 planned instances and is to be resumed; no verdict yet. A mode-aware role-1 fill is also frozen, a carousel-edit test is ready to freeze, and a roles 2–3 design note is complete. The fill and carousel-edit runs wait for E1 and the user's go-ahead. [Start here: status, resume steps and open decisions](docs/handoff-2026-12-01.md)
-
-**December 3 session.** The per-group key solver was frozen before its one sealed TEST run. That run accepted 89.9–95.9% of complete groups per capture. All ten disagreements with the contributed labels were label errors. On November 27 all 285 role-0 words the keyed listener emitted equal the published programme octet for octet. Filling hidden roles 2–3 from neighbouring words lowered speech eSTOI. Role-0 words alone left the November 27 music at 14.28 dB, worse than the estimator's 8.92 dB. The A3 hidden-byte pipelines were developed in "condition B" (text-known role 0 and role-1 j0–j4). That condition now holds live for about 94% of groups, so they can run on real broadcasts next. [Handoff and resume points](docs/handoff-2026-12-03.md)
 
 Download the **23 original radio recordings** individually from the November 28 collection.
 The JSON index gives each recording’s original name, size, SHA-256 and direct download URL.
