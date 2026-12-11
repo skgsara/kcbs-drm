@@ -1,0 +1,14 @@
+{
+ "license": "SPDX-License-Identifier: MIT",
+ "id": "R06-bad-crc-datagram",
+ "spec": "KCBX.md sections 1 and 2",
+ "description": "one datagram with a wrong CRC: dropped and counted",
+ "transport": "datagram",
+ "input_hex": "4b4342580105200004000000b411aa760000000000000000000000006997590b00000000",
+ "expected": {
+  "records": [],
+  "error": null,
+  "skipped_unknown": 0,
+  "dropped_crc": 1
+ }
+}

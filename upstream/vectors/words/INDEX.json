@@ -1,0 +1,31 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "generator": "gen_formats.py",
+ "vectors": [
+  {
+   "id": "W01-complete-group",
+   "description": "three units: every word masked-unknown, every byte known",
+   "spec": "L1-FORMAT.md section 9 and 9.1"
+  },
+  {
+   "id": "W02-row-without-packet-2",
+   "description": "phase 1 has packets 0, 1 and 3 only: its words are partial, masked-unknown or lost by where their bytes lie",
+   "spec": "L1-FORMAT.md section 9 and 9.1"
+  },
+  {
+   "id": "W03-phase-2-missing",
+   "description": "phase 2 has nothing: its 20 words are lost",
+   "spec": "L1-FORMAT.md section 9 and 9.1"
+  },
+  {
+   "id": "W04-single-packets",
+   "description": "each phase has one packet only (0, 2, 3)",
+   "spec": "L1-FORMAT.md section 9 and 9.1"
+  },
+  {
+   "id": "W05-nothing",
+   "description": "no coordinate of the group has anything: 60 lost words",
+   "spec": "L1-FORMAT.md section 9 and 9.1"
+  }
+ ]
+}

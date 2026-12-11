@@ -1,0 +1,139 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "oracle": "scripts/salvage_msc_packets.py",
+ "vectors": [
+  {
+   "id": "S01-rule-b-intact-group",
+   "sha256": "7245f9806f88027d664c62d43994894f2eca576ab2a9d885594aaf631b37fd07"
+  },
+  {
+   "id": "S02-empty-source",
+   "sha256": "166bca4e684f01bfdbbd51858a42d45729df6257b64de409f6e4f14732c4d933"
+  },
+  {
+   "id": "S03-rule-a-standalone",
+   "sha256": "e142d52141a258a34940ece6acf431d8e3ba165043e03755919e60bc146795db"
+  },
+  {
+   "id": "S04-phase0-needs-packets-0-and-3",
+   "sha256": "ff4a229fd04bc1566a0ffe9b20522a380c11d5ab5a498a068bc6e5aedc57ba32"
+  },
+  {
+   "id": "S05-intact-bad-unit-crc",
+   "sha256": "9bc17b577a12b402fa5f8edb3372c8f9b4b9dec5aa31ee6e924e5005ae31d097"
+  },
+  {
+   "id": "S06-header-anomaly",
+   "sha256": "65cd66c7e71832eda26ea84b08e741e9837e5f43f36246f80b03ddb59604d1d9"
+  },
+  {
+   "id": "S07-rule-c-run",
+   "sha256": "41e625e6d10234b2b2ff249753a6cf16b97ad3fa49a72d1e544ebadce208d745"
+  },
+  {
+   "id": "S08-rule-c-wrong-delta",
+   "sha256": "849e74e3529f8f40d83b6dc06ece6dec2c9c33e01304b52a23fd7f60bd0937b4"
+  },
+  {
+   "id": "S09-rule-c-counter-wrap",
+   "sha256": "d4a8f5e263acfb071e622e47d1b60ab35ea2ee6a08851ea7a12c3d7aae957549"
+  },
+  {
+   "id": "S10-odd-length-breaks-run",
+   "sha256": "a9f8493a0f8df09b420c0dee25d8e3653179c532006b6423153dcca9cc6f4b0a"
+  },
+  {
+   "id": "S11-same-group-two-sources",
+   "sha256": "59d7c2c9f77c217c748b3483fccebed22ecb2b6308c2124785e1d066444d228e"
+  },
+  {
+   "id": "S12-complementary-packets",
+   "sha256": "c93e85a5d849bc842aad4d6a8e94961cc5546cd917383a69ae66bfee48f546ea"
+  },
+  {
+   "id": "S13-conflicting-groups",
+   "sha256": "72e3501df96f7b33b94c46134937600921851c55e97538aa49dd61f69836f6f0"
+  },
+  {
+   "id": "S14-conflicting-groups-swapped",
+   "sha256": "f1e36ff1a64dbbccfec422e047211b443d52ca42c1f5cc0c4bf6d0b71c1b49e5"
+  },
+  {
+   "id": "S15-conflict-one-packet",
+   "sha256": "65a3f0190be5d93f3ec03b6c1eed9bc6a5b541e068d8ca50a853e44cc0e2a138"
+  },
+  {
+   "id": "S16-reassembly-failure",
+   "sha256": "9a0475dec92c56d35b13132ddd6299604ea2e6a506e651b042adbd437297f8ea"
+  },
+  {
+   "id": "S17-phase-nibble-3",
+   "sha256": "2aad3e669ab9aca5811b3f1652149d5883a38a982b8b8fa14f2db48d4354ce48"
+  },
+  {
+   "id": "S18-run-across-sources",
+   "sha256": "24553653700676f8d297efb1234a68994f50d4012b572dbdd2e5c421c7bcb8a6"
+  },
+  {
+   "id": "S19-extra-group",
+   "sha256": "49f1a8f9c77b04f5b3e70ed96b7b4e4053ccacd47d23df212e3aa9a8f2ce1126"
+  },
+  {
+   "id": "S20-rule-b-ignores-fourth",
+   "sha256": "8e4ea6f4b3c2aecb94712588f3da422aa3e5dfe904b6825ae8162f7251180876"
+  },
+  {
+   "id": "S21-unusable-middle-breaks-rule-c",
+   "sha256": "a23961e3203e38057e55c80cd1a7ed585baee0465b6380692c0bda54a71e96e1"
+  },
+  {
+   "id": "S22-rejected-reason-precedence",
+   "sha256": "0f42ed7a87ee859d5af40dec035c51fe00d44c8c0a1f020db4c36a2151579fd5"
+  },
+  {
+   "id": "S23-odd-lengths-accepted",
+   "sha256": "150372589f0e22b3d535ad4a8b4a589e02ff066c51b5234e9acbab7441a49d43"
+  },
+  {
+   "id": "S24-zero-length-record",
+   "sha256": "2c79e024cbe89fa8d694bfaac299ce0a7c10d028c782430210bd65a1857ecf50"
+  },
+  {
+   "id": "S25-length-over-limit",
+   "sha256": "40b4d69929994835a6904e5c4331e7a8f125575ea5a641b34490c2693b00256b"
+  },
+  {
+   "id": "S26-max-length-truncated",
+   "sha256": "2b69eeb85b972fb6d8fa01284c49e23499d5051227297cd976b25092e8d30f72"
+  },
+  {
+   "id": "S27-max-length-truncated-allowed",
+   "sha256": "d79cf76ee2926fe627a8a5d57aed2959e17950bde69483ed5c3f66f7c6110624"
+  },
+  {
+   "id": "S28-short-header-tail",
+   "sha256": "2f4a7d571a7d1a33b983c403ee873887741ac21a32fc248496ea80a10dcbfda4"
+  },
+  {
+   "id": "S29-short-header-tail-allowed",
+   "sha256": "87628566e331e8a4a5bbd76fae6238f850e3cbb232915bccf8c0ce8ea9224bea"
+  }
+ ],
+ "sets": [
+  {
+   "set": "x3",
+   "runs": 33,
+   "sha256": "02e6bd1cf353547e6bbb205a9c48031bca59248f695a69d8b42360d28937a393"
+  },
+  {
+   "set": "x4",
+   "runs": 79,
+   "sha256": "2cf37c3009c67dec0c627927c472f89a8395311997b55d08e6f03d707ab65c4e"
+  },
+  {
+   "set": "fuzz",
+   "runs": 300,
+   "sha256": "5c8674be23c328f86f4a148664874b60016a4263642cba68453e52ab12f505b5"
+  }
+ ]
+}

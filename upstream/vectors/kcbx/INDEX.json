@@ -1,0 +1,96 @@
+{
+ "license": "SPDX-License-Identifier: MIT",
+ "generator": "gen_formats.py",
+ "vectors": [
+  {
+   "id": "K01-msc",
+   "description": "an MSC record of 728 bytes with its meta block",
+   "spec": "KCBX.md sections 2 to 5"
+  },
+  {
+   "id": "K02-unit",
+   "description": "a unit whose packet 2 failed its CRC (ok_mask 0b1011)",
+   "spec": "KCBX.md sections 2 to 5"
+  },
+  {
+   "id": "K03-service",
+   "description": "the KCBS-2 signalling of L1-FORMAT.md section 4.1 with its label",
+   "spec": "KCBX.md sections 2 to 5"
+  },
+  {
+   "id": "K04-hello",
+   "description": "a HELLO object naming the source",
+   "spec": "KCBX.md sections 2 to 5"
+  },
+  {
+   "id": "K05-end",
+   "description": "END with reason 1 (connection lost)",
+   "spec": "KCBX.md sections 2 to 5"
+  },
+  {
+   "id": "K06-group",
+   "description": "a GROUP record of a complete group, merged from several sources (source_id 0)",
+   "spec": "KCBX.md sections 2 to 5"
+  },
+  {
+   "id": "K07-msc-short",
+   "description": "an MSC record of 100 bytes: carried unchanged",
+   "spec": "KCBX.md sections 2 to 5"
+  },
+  {
+   "id": "R01-stream",
+   "description": "HELLO, SERVICE, MSC and END on one byte stream",
+   "spec": "KCBX.md sections 1 and 2"
+  },
+  {
+   "id": "R02-bad-magic",
+   "description": "wrong magic: the reader stops",
+   "spec": "KCBX.md sections 1 and 2"
+  },
+  {
+   "id": "R03-version-2",
+   "description": "version 2: the reader stops",
+   "spec": "KCBX.md sections 1 and 2"
+  },
+  {
+   "id": "R04-header-too-short",
+   "description": "header_bytes 16: the reader stops",
+   "spec": "KCBX.md sections 1 and 2"
+  },
+  {
+   "id": "R05-payload-too-large",
+   "description": "payload_bytes 1,048,593: the reader stops",
+   "spec": "KCBX.md sections 1 and 2"
+  },
+  {
+   "id": "R06-bad-crc-datagram",
+   "description": "one datagram with a wrong CRC: dropped and counted",
+   "spec": "KCBX.md sections 1 and 2"
+  },
+  {
+   "id": "R07-bad-crc-stream",
+   "description": "a wrong CRC on a byte stream: the reader stops",
+   "spec": "KCBX.md sections 1 and 2"
+  },
+  {
+   "id": "R08-unknown-kind",
+   "description": "kind 7 is skipped and counted, the next record is read",
+   "spec": "KCBX.md sections 1 and 2"
+  },
+  {
+   "id": "R09-longer-header",
+   "description": "header_bytes 40: the 8 extra header bytes are covered by the CRC and skipped",
+   "spec": "KCBX.md sections 1 and 2"
+  },
+  {
+   "id": "S01-source-ids",
+   "description": "source ids of five names; the last name hashes to 0, so its source id is 1",
+   "spec": "KCBX.md section 4"
+  },
+  {
+   "id": "C01-crc32-check",
+   "description": "the CRC-32 of the ASCII bytes 123456789",
+   "spec": "KCBX.md section 5"
+  }
+ ]
+}

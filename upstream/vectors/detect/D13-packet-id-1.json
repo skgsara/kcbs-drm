@@ -1,0 +1,21 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "D13-packet-id-1",
+ "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10",
+ "description": "packet id 1: not part of the match",
+ "input": {
+  "service_id": 10485762,
+  "short_id": 0,
+  "packet_mode": 1,
+  "data_unit_indicator": 1,
+  "packet_id": 1,
+  "app_domain": 1,
+  "packet_len": 179,
+  "stream_len_a": 0,
+  "stream_len_b": 728,
+  "app_data": "0000"
+ },
+ "expected": {
+  "kcbs2": true
+ }
+}

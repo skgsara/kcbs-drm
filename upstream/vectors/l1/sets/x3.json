@@ -1,0 +1,1035 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "set": "x3",
+ "spec": [
+  "L1-FORMAT 5",
+  "L1-FORMAT 6"
+ ],
+ "description": "Every sequence of three records over the 14 symbols of SYMBOLS at each of the three group offsets (8,232 files, one source each, disjoint counters), in runs of 250 files.",
+ "inputs": "python3 gen_vectors.py inputs x3 OUTDIR",
+ "runs": [
+  {
+   "run": "x3-000",
+   "allow_truncated_tail": false,
+   "first": 0,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 719,
+     "records_assigned": 252,
+     "units": 198,
+     "packet_rows": 252,
+     "complete_groups": 1,
+     "baseline_groups": 1,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 32,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "d730bd55b22c2644ddece738f72adfaa95720d222fd4e891105514da923a26b6",
+     "packet_rows": "7967e83faeeb0a5942cccd9d0d0d4974c7c09c802f2cda15071becd0cf6a5398",
+     "words": "83144fce483135b05c098b12acac0b59fb52c60c8b75b23578b0bf63db2498ed"
+    }
+   }
+  },
+  {
+   "run": "x3-001",
+   "allow_truncated_tail": false,
+   "first": 250,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 142,
+     "units": 0,
+     "packet_rows": 142,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 32,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "packet_rows": "813e2645f8f15fd9c8c6584184961393c0f8a4547e74fa8320bf9a36a9e18a33",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-002",
+   "allow_truncated_tail": false,
+   "first": 500,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 0,
+     "units": 0,
+     "packet_rows": 0,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 45,
+      "unexpected_header": 45
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "packet_rows": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-003",
+   "allow_truncated_tail": false,
+   "first": 750,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 704,
+     "records_assigned": 216,
+     "units": 0,
+     "packet_rows": 216,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 32,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "packet_rows": "cda595c4d21634774b05de26288590cf63b12138c4d4bad83ea23ba823ecd7bd",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-004",
+   "allow_truncated_tail": false,
+   "first": 1000,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 176,
+     "units": 0,
+     "packet_rows": 176,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 32,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "packet_rows": "6ba2ee019a74bd735cbc9f40c9ce5366434e21fa32cdfc777de4969018cb7eb2",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-005",
+   "allow_truncated_tail": false,
+   "first": 1250,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 0,
+     "units": 0,
+     "packet_rows": 0,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 46,
+      "unexpected_header": 34
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "packet_rows": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-006",
+   "allow_truncated_tail": false,
+   "first": 1500,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 0,
+     "units": 0,
+     "packet_rows": 0,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 214,
+      "unexpected_header": 44
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "packet_rows": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-007",
+   "allow_truncated_tail": false,
+   "first": 1750,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 705,
+     "records_assigned": 40,
+     "units": 0,
+     "packet_rows": 40,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 46,
+      "unexpected_header": 228
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "packet_rows": "4ea2d1391fc9fa6606c169d93b70219e068c8068a7cc50f6dd768ce7bec6e817",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-008",
+   "allow_truncated_tail": false,
+   "first": 2000,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 156,
+     "units": 0,
+     "packet_rows": 156,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 32,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "packet_rows": "6e371559813853559d7c14c7b51711768b9e8f1ad6c362a8a3cbd9502388c3d9",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-009",
+   "allow_truncated_tail": false,
+   "first": 2250,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 0,
+     "units": 0,
+     "packet_rows": 0,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 45,
+      "unexpected_header": 45
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "packet_rows": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-010",
+   "allow_truncated_tail": false,
+   "first": 2500,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 508,
+     "records_assigned": 4,
+     "units": 1,
+     "packet_rows": 4,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 32,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "e71ff24f0dbebacb39721fe4c637f7d1502a521af17ff8f1fb8544e4698ed1ff",
+     "packet_rows": "c2ca5e6ee5564835dac8b619005a57a190b0ecbab39af52253157e5dadf95571",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-011",
+   "allow_truncated_tail": false,
+   "first": 2750,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 88,
+     "units": 18,
+     "packet_rows": 88,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 32,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "78d84db985e2f4bd250b2e81934d64e2ffec881857fd19d0f78b5cfaf9b54f4a",
+     "packet_rows": "5dd737ab22a39db03f42dbc485475f953a535c5533f182f73a4c5af50ff165e6",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-012",
+   "allow_truncated_tail": false,
+   "first": 3000,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 90,
+     "units": 18,
+     "packet_rows": 90,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 34,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "0b7c15dddb4adff1b05686f637a83127b6062c5c9efe4e18ef468b125d5cef99",
+     "packet_rows": "d6a06274ef28611fb47759871af56fff39fc814554ea6330b9dac5c4bd05d365",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-013",
+   "allow_truncated_tail": false,
+   "first": 3250,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 88,
+     "units": 17,
+     "packet_rows": 88,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 44,
+      "unexpected_header": 46
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "6a5430181b157226db102c63b2ca8557566642b20dab1e08188d3a50fdf8b916",
+     "packet_rows": "356cd0ba58e0668fd17a8b2e2a3c409d85c589f224b5683cc7ff805dc1361b32",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-014",
+   "allow_truncated_tail": false,
+   "first": 3500,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 705,
+     "records_assigned": 90,
+     "units": 18,
+     "packet_rows": 90,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 32,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "add25717c4ca71f7dae5cff6691509f0bff5dcd2c3f9cd1c033dd8a03d02af12",
+     "packet_rows": "3049abe3562f145fbbd6eaa98170e828eb201b8beae1ab4ad0e07218cca3b2b9",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-015",
+   "allow_truncated_tail": false,
+   "first": 3750,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 89,
+     "units": 18,
+     "packet_rows": 89,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 32,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "2c26f1f13e3982a67a67ef8ce9a887b7db7a66d300ac6712c18952330e01b60e",
+     "packet_rows": "0794be0b27a853cad9315f5014ea0c3e57a2424da972eef13bf72435d8c8a67a",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-016",
+   "allow_truncated_tail": false,
+   "first": 4000,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 90,
+     "units": 18,
+     "packet_rows": 90,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 45,
+      "unexpected_header": 39
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "1b76cbd952a8d061555b6cfadc04e92bf52edd07d36432fad0fa9223b55010e5",
+     "packet_rows": "75d1798b660062709e52ebf705db019f519d6115b0b6619c2bfe68d06d6a1d86",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-017",
+   "allow_truncated_tail": false,
+   "first": 4250,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 712,
+     "records_assigned": 90,
+     "units": 18,
+     "packet_rows": 90,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 220,
+      "unexpected_header": 38
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "ce5abfe18342b151b5e8cd15da4bf2e2fd89990b3f987a41e4d69e5a8ac6470a",
+     "packet_rows": "8c6d77b3b195aa04799567c346f3add151fe37c1a178d1cbba440f218c65e33a",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-018",
+   "allow_truncated_tail": false,
+   "first": 4500,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 710,
+     "records_assigned": 88,
+     "units": 18,
+     "packet_rows": 88,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 40,
+      "unexpected_header": 228
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "6791d76ffa9776040bef98dcb1a10408a0f4a55697a0034ea089512f45b50bed",
+     "packet_rows": "151e204a7f4888cfe06c4f95c868840e61185ff6a622c949548834690ad93399",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-019",
+   "allow_truncated_tail": false,
+   "first": 4750,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 90,
+     "units": 18,
+     "packet_rows": 90,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 32,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "ef5c23215d9bc3201d3e3b6dfd6e55adf12731836d1b77e5d207a45c3bd7a49e",
+     "packet_rows": "37170abaccabe293931d776c5540434426a51593f999b27639e0d01ae4000009",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-020",
+   "allow_truncated_tail": false,
+   "first": 5000,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 88,
+     "units": 17,
+     "packet_rows": 88,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 46,
+      "unexpected_header": 46
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "1eaa4c15d0849d61e916f85893483194ff18fc826ceab5f0c13d46dcc9b4bc7e",
+     "packet_rows": "eb9363053ef2e74dd2028d885cdc0ba3b1d6eb891261c668bc37e570f4724163",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-021",
+   "allow_truncated_tail": false,
+   "first": 5250,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 509,
+     "records_assigned": 97,
+     "units": 29,
+     "packet_rows": 97,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 32,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "773d818f30bc51051a6c51f8e9abe57dfdd42e75dd92f3274eb734e70fca7dc1",
+     "packet_rows": "de9516a0c715582cceaa32b5ddba841bcf5de556271bb3adcc726080bd52c8db",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-022",
+   "allow_truncated_tail": false,
+   "first": 5500,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 96,
+     "units": 16,
+     "packet_rows": 96,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 32,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "3068af0eb4bd020f1a55fecc6df55471baf92c1c1c1ec09e00d536c304ee28f6",
+     "packet_rows": "795e2e37b9ee7f9d8f4e6670bb6f8d78976ffbb9d6ef606c842ad8a4b70e96df",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-023",
+   "allow_truncated_tail": false,
+   "first": 5750,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 88,
+     "units": 14,
+     "packet_rows": 88,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 39,
+      "unexpected_header": 31
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "71a2a80380764aa62476ca3049b451e2e96c6238b0926940108738664961b851",
+     "packet_rows": "9bb0735b56f240a0dc937061671499a4f903a6a2a51ccf5394a0a0d78d1ca84e",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-024",
+   "allow_truncated_tail": false,
+   "first": 6000,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 84,
+     "units": 14,
+     "packet_rows": 84,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 38,
+      "unexpected_header": 46
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "8308b596e9ce13921872ea531906a45a5a454313cfdc80b83b7baac18826efdc",
+     "packet_rows": "3a687f11c7a5ff1c16480d71f60456da2af6e00b7fe722481b1404069a04787a",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-025",
+   "allow_truncated_tail": false,
+   "first": 6250,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 704,
+     "records_assigned": 98,
+     "units": 28,
+     "packet_rows": 98,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 32,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "424a8c929e50a95b17603e4fdd2101cd6a5829ccdbc3a7c0cbef0b5cfbd94634",
+     "packet_rows": "656ab7a2c3ecf013190bcdf6d5c1a55be06cf3d5f744ed48bb502b7f09017ec2",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-026",
+   "allow_truncated_tail": false,
+   "first": 6500,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 98,
+     "units": 14,
+     "packet_rows": 98,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 32,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "84d13a9548ff20430a8ee501612d18467e0d5e1f513c7030bb1a6c82b73e1876",
+     "packet_rows": "8bb7d7b7f3da77403648671d51dbcb5f036254b7049bfdaa52c77481af944777",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-027",
+   "allow_truncated_tail": false,
+   "first": 6750,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 70,
+     "units": 14,
+     "packet_rows": 70,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 46,
+      "unexpected_header": 46
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "093c773c80944399cdbc471816c9258de9625bc2dfee7e6b1df9d8b7026b1803",
+     "packet_rows": "6bbb021b99d440717a6a1ff19b03902cc4da87e1092f59d4781e27c2bb8263a3",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-028",
+   "allow_truncated_tail": false,
+   "first": 7000,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 707,
+     "records_assigned": 84,
+     "units": 14,
+     "packet_rows": 84,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 226,
+      "unexpected_header": 32
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "5b52129811361f5b0cd431f5ad9ffebce87372498998261ee0f3e1c798213972",
+     "packet_rows": "7643a8b0cb3982acd1de5a2bfe053bb8ca4290f830755c26965fb88b9264666b",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-029",
+   "allow_truncated_tail": false,
+   "first": 7250,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 716,
+     "records_assigned": 98,
+     "units": 28,
+     "packet_rows": 98,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 34,
+      "unexpected_header": 228
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "c05316f25a9eaf7492cbd5435097872e941e156722a31b19f2602c742e60f67d",
+     "packet_rows": "501ef9b78a7408ed0672584e6d8d5c2b6d570a073fc237ef2a8f241816e2aefb",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-030",
+   "allow_truncated_tail": false,
+   "first": 7500,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 98,
+     "units": 14,
+     "packet_rows": 98,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 31,
+      "unexpected_header": 31
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "bb4a652c87d0ae598cd3992d9175c31fbed018b74f5f2ee7454efd7ce85f27b2",
+     "packet_rows": "310ff77b177135b5a57ef7f9bb662099206a9961a42344d125e30caffcd2226a",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-031",
+   "allow_truncated_tail": false,
+   "first": 7750,
+   "count": 250,
+   "expected": {
+    "report": {
+     "files": 250,
+     "records_read": 718,
+     "records_assigned": 84,
+     "units": 14,
+     "packet_rows": 84,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 46,
+      "unexpected_header": 46
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "7e0365009a3dde359b5bbc78e2c507d6d3b9fdb3f122ebe516f133b11324c4a5",
+     "packet_rows": "4fa17fa9a02794fb297f086b68faa8e6e6c9ffd71c67dd8a4feec0d9ad9f05dc",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "run": "x3-032",
+   "allow_truncated_tail": false,
+   "first": 8000,
+   "count": 232,
+   "expected": {
+    "report": {
+     "files": 232,
+     "records_read": 455,
+     "records_assigned": 70,
+     "units": 14,
+     "packet_rows": 70,
+     "complete_groups": 0,
+     "baseline_groups": 0,
+     "extra_groups": 0,
+     "missing_baseline": [],
+     "conflicts": [],
+     "reassembly_failures": 0,
+     "rejected": {
+      "bad_unit_crc": 31,
+      "unexpected_header": 31
+     },
+     "truncated_tails": []
+    },
+    "digests": {
+     "units": "f72cde99b1f135b73c372de42b0be9c859ec470f3728d3320a6a9fd0d904faf8",
+     "packet_rows": "bd72fda24817ec91e7a0b7c7eb1266d6ec69157ea007a392b6aeebcc45657d67",
+     "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "license": "SPDX-License-Identifier: MIT",
+ "id": "R08-unknown-kind",
+ "spec": "KCBX.md sections 1 and 2",
+ "description": "kind 7 is skipped and counted, the next record is read",
+ "transport": "stream",
+ "input_hex": "4b4342580107200003000000b411aa7600000000000000000000000070e0cb8d0102034b4342580105200004000000b411aa7602000000000000000000000081862b7901000000",
+ "expected": {
+  "records": [
+   "K05-end"
+  ],
+  "error": null,
+  "skipped_unknown": 1,
+  "dropped_crc": 0
+ }
+}

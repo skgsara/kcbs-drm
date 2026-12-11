@@ -1,0 +1,76 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "generator": "gen_formats.py",
+ "vectors": [
+  {
+   "id": "D01-observed",
+   "description": "the signalling of L1-FORMAT.md section 4.1",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+  },
+  {
+   "id": "D02-domain-0",
+   "description": "application domain 0 (DRM) instead of 1 (DAB)",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+  },
+  {
+   "id": "D03-packet-length-180",
+   "description": "packet length 180",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+  },
+  {
+   "id": "D04-data-unit-indicator-0",
+   "description": "data unit indicator 0",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+  },
+  {
+   "id": "D05-stream-mode",
+   "description": "packet mode 0",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+  },
+  {
+   "id": "D06-app-data-0001",
+   "description": "application data 00 01",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+  },
+  {
+   "id": "D07-app-data-empty",
+   "description": "no application data",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+  },
+  {
+   "id": "D08-app-data-one-byte",
+   "description": "one byte of application data, 00",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+  },
+  {
+   "id": "D09-app-data-longer",
+   "description": "application data 00 00 ff: only the first two bytes count",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+  },
+  {
+   "id": "D10-stream-727",
+   "description": "stream of 727 bytes",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+  },
+  {
+   "id": "D11-stream-split",
+   "description": "part A 100 and part B 628 bytes: the sum is 728",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+  },
+  {
+   "id": "D12-other-service-id",
+   "description": "service identifier 0x123456: not part of the match",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+  },
+  {
+   "id": "D13-packet-id-1",
+   "description": "packet id 1: not part of the match",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+  },
+  {
+   "id": "D14-short-id-3",
+   "description": "short id 3: not part of the match",
+   "spec": "L1-FORMAT.md section 4.2; KCBS-ABI.md section 10"
+  }
+ ]
+}

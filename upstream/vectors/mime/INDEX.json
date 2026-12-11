@@ -1,0 +1,41 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "generator": "gen_formats.py",
+ "vectors": [
+  {
+   "id": "M01-one-group-masked",
+   "description": "one complete group from L1 alone: no word is exact, so 60 bad frames",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.3"
+  },
+  {
+   "id": "M02-three-exact-words",
+   "description": "words 0, 1 and 59 marked exact by a later stage: three good frames",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.3"
+  },
+  {
+   "id": "M03-gap-of-two",
+   "description": "groups 7000 and 7003: groups 7001 and 7002 give 120 bad frames between them",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.3"
+  },
+  {
+   "id": "M04-counter-wrap",
+   "description": "groups 0xFFFFFFFF and 0 are consecutive: no fill",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.3"
+  },
+  {
+   "id": "M05-jump-too-large",
+   "description": "groups 7000 and 7066: 65 missing groups exceed the fill limit of 64, so no fill",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.3"
+  },
+  {
+   "id": "M06-fill-limit",
+   "description": "groups 7000 and 7065: 64 missing groups are filled (3,840 bad frames)",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.3"
+  },
+  {
+   "id": "M07-backward-step",
+   "description": "groups 7000 and 6990: a step backward inserts nothing",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.3"
+  }
+ ]
+}

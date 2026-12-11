@@ -1,0 +1,192 @@
+<!-- SPDX-License-Identifier: MIT -->
+# KCBX: a wire format for KCBS-2 records
+
+Status: WIP (unreviewed).
+
+KCBX carries KCBS-2 (Korean Central Broadcasting Station, second programme) records between programs: over pipes,
+TCP, UDP or files. A receiver adapter writes KCBX, and `kcbsd` reads it; `kcbsd` can also forward what it receives.
+This page and [`kcbx.h`](kcbx.h) are under the MIT licence, so that any host project can read and write KCBX whatever
+its own licence. The page is self-contained: it needs no other file of this folder. Where `kcbs.h` shares a field with
+KCBX, `kcbs.h` follows this page.
+
+Every rule on this page is [design] (see [`README.md`](README.md), "Evidence labels"); KCBX has no older
+implementation to observe. Its vectors are in [`../vectors/kcbx/`](../vectors/kcbx/).
+
+Terms: a record in KCBX is one header and one payload. An MSC record is the 728 bytes that a DRM (Digital Radio
+Mondiale) receiver takes from the main service channel (MSC) for one 400 ms frame of the KCBS-2 data stream. A unit
+is the 716-byte data unit carried by four packets. A source is one receiver, file or stream of records.
+
+## 1. Byte order and framing
+
+All integers are little-endian. Signed integers are two's complement.
+
+- On a byte stream (a pipe, a TCP connection, a file), records follow each other with no gap and no stream header.
+- On UDP, each datagram holds exactly one record.
+
+A KCBX file has no required extension; `.kcbx` is suggested.
+
+## 2. Header
+
+Every record starts with a 32-byte header:
+
+| Offset | Size | Field | Value |
+|---:|---:|---|---|
+| 0 | 4 | `magic` | the ASCII bytes `KCBX` (`4b 43 42 58`) |
+| 4 | 1 | `version` | 1 |
+| 5 | 1 | `kind` | section 3 |
+| 6 | 2 | `header_bytes` | 32 in version 1 |
+| 8 | 4 | `payload_bytes` | the length of the payload that follows the header |
+| 12 | 4 | `source_id` | section 4; 0 only in records that belong to no source |
+| 16 | 4 | `seq` | the frame number at the source: +1 per 400 ms DRM frame, counting lost frames |
+| 20 | 8 | `rx_time_us` | receive time, microseconds since 1970-01-01 00:00 UTC; 0 when unknown |
+| 28 | 4 | `crc32` | section 5 |
+
+A reader of version 1:
+
+1. stops with an error when `magic` is wrong or `version` is not 1;
+2. stops with an error when `header_bytes` is below 32, and skips header bytes beyond 32 (later versions may add
+   fields there; they are covered by the CRC);
+3. stops with an error when `payload_bytes` is above 1,048,592 (the largest MSC payload, section 3.1);
+4. drops a record whose CRC is wrong, counts it, and goes on with the next record (on a byte stream the length fields
+   of a record with a wrong CRC cannot be trusted, so a stream reader stops there instead);
+5. skips a record of an unknown kind by its `payload_bytes`, and counts it.
+
+## 3. Kinds and payloads
+
+| Kind | Name | Payload |
+|---:|---|---|
+| 0 | | reserved; a reader treats it as unknown |
+| 1 | `MSC` | meta block, then one MSC record of 1 to 1,048,576 bytes |
+| 2 | `UNIT` | meta block, then the packet mask and the unit |
+| 3 | `SERVICE` | the DRM signalling of the service |
+| 4 | `HELLO` | the source's name and description |
+| 5 | `END` | the end of a source |
+| 6 | `GROUP` | the 60 words of one group and their states |
+| 7 to 127 | | reserved for later versions of this page |
+| 128 to 255 | | private use; never sent between projects |
+
+### 3.1 The meta block
+
+`MSC` and `UNIT` payloads start with a 16-byte meta block. Together with the header it carries every field of a
+`kcbs_meta`, so a record that goes from `kcbs.h` to KCBX and back keeps its metadata.
+
+| Offset | Size | Field | Value |
+|---:|---:|---|---|
+| 0 | 4 | `freq_hz` | tuned frequency in Hz; 0 when unknown |
+| 4 | 2 | `snr_cdb` | signal-to-noise ratio in hundredths of a dB, signed; -32768 when unknown |
+| 6 | 1 | `robustness` | DRM robustness mode, 0 to 3 for A to D; 255 when unknown |
+| 7 | 1 | reserved | 0 |
+| 8 | 4 | `flags` | bit 0: the receive time comes from a disciplined clock (NTP or GPS); bit 1: the source is a recording; bit 2: `seq` does not count lost frames reliably; bits 3 to 31: 0 |
+| 12 | 4 | reserved | 0 |
+
+A reader ignores the reserved fields and flag bits 3 to 31. NTP is the Network Time Protocol and GPS the Global
+Positioning System.
+
+### 3.2 MSC
+
+The meta block, then the MSC record exactly as received, normally 728 bytes. A record of another length is carried
+unchanged; the receiver of the record decides what to do with it. `payload_bytes` is 16 plus the record length.
+
+### 3.3 UNIT
+
+For a host that has only reassembled units:
+
+| Offset | Size | Field | Value |
+|---:|---:|---|---|
+| 0 | 16 | meta block | section 3.1 |
+| 16 | 1 | `ok_mask` | bit k set when packet k of the unit passed its own CRC, k = 0 to 3; bits 4 to 7: 0 |
+| 17 | 3 | reserved | 0 |
+| 20 | 716 | `unit` | the four 179-byte packet bodies joined; a body whose bit is clear may hold anything |
+
+`payload_bytes` is 736.
+
+### 3.4 SERVICE
+
+The signalling of the service, so that a reader can check that the stream is KCBS-2 without its own DRM decoder. A
+source sends it at its start and whenever the signalling changes.
+
+| Offset | Size | Field | Value |
+|---:|---:|---|---|
+| 0 | 4 | `service_id` | the 24-bit service identifier from the fast access channel (FAC); bits 24 to 31: 0 |
+| 4 | 1 | `short_id` | 0 to 3 |
+| 5 | 1 | `packet_mode` | from the application-information entity (SDC type 5) of the service description channel |
+| 6 | 1 | `data_unit_indicator` | SDC type 5 |
+| 7 | 1 | `packet_id` | SDC type 5 |
+| 8 | 1 | `app_domain` | SDC type 5 |
+| 9 | 1 | reserved | 0 |
+| 10 | 2 | `packet_len` | SDC type 5, bytes in a packet's data field |
+| 12 | 4 | `stream_len_a` | SDC type 0, part A bytes of the service's stream |
+| 16 | 4 | `stream_len_b` | SDC type 0, part B bytes |
+| 20 | 2 | `app_data_len` | n |
+| 22 | n | `app_data` | the application data bytes of SDC type 5 |
+| 22 + n | rest | `label` | the service label in UTF-8, not terminated; may be empty |
+
+### 3.5 HELLO
+
+A UTF-8 JSON (JavaScript Object Notation) object, not terminated, that describes the source of the header's
+`source_id`. A source sends it once at its start. Keys:
+
+| Key | Type | Meaning |
+|---|---|---|
+| `name` | string | the source name; `source_id` is computed from it (section 4) |
+| `host` | string | the program that produced the records and its version, for example `"Dream 2.2.4"` |
+| `freq_hz` | integer | the tuned frequency, or 0 |
+| `clock` | string | `"ntp"`, `"gps"` or `"none"`: what disciplines `rx_time_us` |
+
+A reader ignores keys it does not know.
+
+### 3.6 END
+
+Four bytes: the reason, an unsigned 32-bit integer. 0: the stream ended normally (for example the end of a file);
+1: the connection was lost; 2: the source stopped with an error. A reader that gets END for a source ends that source.
+A reader also ends every source of a byte stream when the stream ends; then the reason is 0 for a file and 1 for a
+connection.
+
+### 3.7 GROUP
+
+The words of one group, for hosts that want them without running the library:
+
+| Offset | Size | Field | Value |
+|---:|---:|---|---|
+| 0 | 4 | `counter` | the group counter |
+| 4 | 4 | `group_flags` | bit 0: complete; bit 1: baseline group |
+| 8 | 60 x 42 | words | for each word w = 0 to 59: 1 byte state, 33 bytes word, 8 bytes known mask |
+
+The word states are 0 lost, 1 exact, 2 masked-unknown, 3 partial and 4 estimated. Bit i of the known mask is set when
+byte i of the word is known. `payload_bytes` is 2,528. The header's `source_id` is 0 when the group was merged from
+several sources.
+
+## 4. Source id
+
+`source_id` is the 32-bit FNV-1a hash of the source name, taken as UTF-8 bytes: start from `0x811C9DC5`; for each
+byte, XOR the byte into the hash and multiply by `0x01000193` modulo 2^32. A result of 0 becomes 1, since 0 means "no
+source".
+
+A source name should say where the records come from. Suggested forms: `kiwi:<host>:<port>/<kHz>`,
+`ubersdr:<site>/<kHz>`, `dream:<host>/<kHz>`, `file:<file name>`. Two sources with the same name are one source to a
+reader, and two names with the same hash are a collision that the reader cannot see; a host that runs many sources
+checks its names for collisions when it starts them.
+
+## 5. CRC
+
+`crc32` is the CRC-32 of IEEE 802.3: reflected polynomial `0xEDB88320`, initial value `0xFFFFFFFF`, final XOR
+`0xFFFFFFFF`. It is computed over the header with the `crc32` field set to zero, followed by the payload. The CRC of
+the nine ASCII bytes `123456789` is `0xCBF43926`.
+
+## 6. Mapping to kcbs.h
+
+| KCBX | `kcbs.h` |
+|---|---|
+| `MSC` record | `kcbs_push_msc()` with the record bytes |
+| `UNIT` record | `kcbs_push_unit()` with `unit` and `ok_mask` |
+| header and meta block | the fields of `kcbs_meta` with the same names; `kcbs_meta`'s reserved fields are 0 |
+| `SERVICE` record | the fields of `kcbs_sdc_info` with the same names |
+| `END` record | `kcbs_end_source()` |
+| `GROUP` record | a `KCBS_EV_GROUP` event |
+
+`HELLO` has no counterpart in `kcbs.h`: the library knows sources only by id.
+
+## 7. Versions
+
+A later version that keeps the meaning of every version-1 field keeps `version` 1 and may lengthen the header (section
+2, rule 2), add kinds from 7 to 127, and add keys to `HELLO`. Any other change sets `version` to 2.
