@@ -259,14 +259,15 @@ Two test files are hash-pinned in
 under `examples/dec01/direct-acoustics/`, so they are left unchanged: `test_estimated_voiced_pitch.py`,
 `test_evs_direct_subframe_pitch.py`, `test_received_hq_ranked_gains.py` and `test_received_transition_tbe.py`.
 
-On 2026-12-11 the full suite (Python 3.13, numpy 2.5.3) was run before and after the readability pass, 601 tests
-each time. In both runs 15 were skipped and 21 stopped with the error `Python integer -1 out of bounds for uint8`,
+On 2026-12-11 the full suite (Python 3.13, numpy 2.5.5) was run before and after the readability pass, 601 tests
+each time. In every run 15 were skipped and 21 stopped with the error `Python integer -1 out of bounds for uint8`,
 which numpy 2 raises. The 21 are in `test_evs_direct_fd_bwe.py`, `test_evs_direct_tbe.py`, `test_receive_drm_iq.py`,
 `test_received_acoustic_fields.py`, `test_received_hq_ranked_gains.py` and `test_receiver_acelp_layout.py`; the pass
-did not touch the scripts they test. The run after the pass also had one failure: the `rate=11998` case of
-`test_flac_preserves_signed_precision_through_native_channel_filter` in `test_drm_sample_clock.py`, where the filtered
-outputs of the WAV and FLAC copies of one input differed. The pass did not edit `drm_sample_clock.py`,
-`receive_drm_iq.py` or that test.
+did not touch the scripts they test. The first run after the pass, made while other jobs loaded the machine, also had
+one failure: the `rate=11998` case of `test_flac_preserves_signed_precision_through_native_channel_filter` in
+`test_drm_sample_clock.py`, where the filtered outputs of the WAV and FLAC copies of one input differed. That test
+passed in four runs of its own file and in two later runs of the full suite, which matched the run before the pass.
+The pass did not edit `drm_sample_clock.py`, `receive_drm_iq.py` or that test.
 
 A test file named `test_<name>.py` covers `<name>.py`. These 19 test files have no script of the same
 name. Most cover the scripts they import. Three of them test code under `examples/` instead: `test_same_carrier_receipt.py`
