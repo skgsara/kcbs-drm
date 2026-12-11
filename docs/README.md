@@ -28,9 +28,10 @@ written on 2026-12-11 by the readability pass and is kept up to date. Terms are 
 Records are not edited afterwards. The current brief
 ([`next-session-readability-2026-12-11.md`](next-session-readability-2026-12-11.md), "Do not change") allows one
 exception: a short status line at the top, marked with the date it was added, where a reader would otherwise be
-misled. `next-session-2026-12-11.md` has one. Some records are hash-pinned: the M1 report's provenance table (section
-11) holds the sha256 of the M1 protocol, the capture plan, the amendments and the owner decisions of 2026-12-06.
-Records cite each other by path, so none is renamed or moved. This index is where their status is kept.
+misled. `next-session-2026-12-11.md` and `readability-review-2026-12-11.md` have one. Some records are hash-pinned:
+the M1 report's provenance table (section 11) holds the sha256 of the M1 protocol, the capture plan, the amendments
+and the owner decisions of 2026-12-06. Records cite each other by path, so none is renamed or moved. This index is
+where their status is kept.
 
 ## Plan, status and briefs
 

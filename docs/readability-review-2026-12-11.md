@@ -1,10 +1,8 @@
 # Review record of the readability pass (2026-12-11)
 
-Status, added 2026-12-11 after the pass: two open items below are closed. With the owner's go-ahead, the 21 NumPy 2
-errors were fixed by an edit of two scripts that changes no output
-([NumPy 2 edit](../scripts/README.md#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11)). With the owner's
-agreement, the front page's policy section, with its two RR1 sentences, moved to the glossary; the part above the
-earlier page is now 128 lines.
+Status, added 2026-12-11 after the pass: with the owner's agreement, the 21 NumPy 2 errors were fixed without a change
+of output ([NumPy 2 edit](../scripts/README.md#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11)), and the
+front page's policy section was replaced by a pointer to the glossary, which shortens its new top part to 128 lines.
 
 This is the record of the readability pass that the
 [next-session brief](next-session-readability-2026-12-11.md) asked for. The project terms used here, such as M1, RR1,

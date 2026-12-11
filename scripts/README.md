@@ -40,10 +40,10 @@ The status was computed from the pin tables and manifests on 2026-12-11. The ful
 With the owner's go-ahead, two hash-recorded scripts were edited on 2026-12-11 so that they run under NumPy 2:
 `evs_direct_fd_bwe.py` and `evs_direct_tbe.py`. Both read fields from `uint8` octets with `np.where` and used -1 to
 mark an absent field. NumPy 1 widened the result to a signed type. NumPy 2 keeps `uint8`, so every call to
-`fd_bwe_fields` and `superhighband_spectral_tail` stopped with
-`OverflowError: Python integer -1 out of bounds for uint8`. Through `received_acoustic_fields.py`, this also stopped
-`receive_drm_iq.py` where it writes the acoustic fields. The edit casts the octets to `int16` before the four
-`np.where` calls in each file that pair a `uint8` field with -1, and adds a comment. Nothing else changed.
+`fd_bwe_fields` and `superhighband_spectral_tail` stopped with `OverflowError: Python integer -1 out of bounds for
+uint8`. Through `received_acoustic_fields.py`, this also stopped `receive_drm_iq.py` where it writes the acoustic
+fields. The edit casts the octets to `int16` before the four `np.where` calls in each file that pair a `uint8` field
+with -1, and adds a comment. Nothing else changed.
 
 | Script | sha256 before the edit | sha256 after the edit |
 |---|---|---|
