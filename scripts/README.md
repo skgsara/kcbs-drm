@@ -1,20 +1,27 @@
 # scripts/
 
-This folder has the project's Python tools. It has no subfolders. The tools read I/Q recordings and receiver dumps, rebuild data units
-and groups, recover the scrolling text and the text keys, read and decode EVS words, render audio, and run the
-audits and benchmarks that the results under [`../examples/`](../examples/) cite. Most scripts are run from the
-repository root, for example `python scripts/receive_drm_iq.py recording.wav work/my-reception`; how to run the
-receiver is on the [front page](../README.md#receive-a-recording-from-iq). Terms are defined in the
-[glossary](../docs/glossary.md).
+This folder has the project's Python tools. It has no subfolders. The tools work on
+[KCBS-2](../docs/glossary.md#kcbs-2), the DRM (Digital Radio Mondiale) shortwave service of North Korea's Korean
+Central Broadcasting Station (KCBS). They read I/Q (in-phase and quadrature) recordings and receiver dumps, rebuild
+data units and groups, recover the scrolling text and the text keys, read and decode EVS (Enhanced Voice Services)
+words, render audio, and run the audits and benchmarks that the results under [`../examples/`](../examples/) cite.
+Most scripts are run from the repository root, for example
+`python scripts/receive_drm_iq.py recording.wav work/my-reception`; how to run the receiver is on the
+[front page](../README.md#receive-a-recording-from-iq). Terms are defined in the [glossary](../docs/glossary.md).
+The terms this page uses most are [group](../docs/glossary.md#group), [data unit](../docs/glossary.md#data-unit),
+[word](../docs/glossary.md#word), [role](../docs/glossary.md#role), [key](../docs/glossary.md#key) and
+[mask](../docs/glossary.md#mask).
 
-This page was generated on 2026-12-11 from each script's own docstring. A script's docstring is the authority; if the
-two differ, trust the docstring and correct this page.
+This page was generated on 2026-12-11 from each script's own docstring. For three scripts whose docstring is one line,
+`estimate_kcbs_music.py`, `estimate_kcbs_speech.py` and `kcbs_music_waveform.py`, the row also uses facts from the
+code. A script's docstring is the authority; if the two differ, trust the docstring and correct this page.
 
 ## What may be changed
 
 Every script has one of these statuses. Frozen, pinned and M1-pipeline scripts are not edited, and clean-room scripts
-are not read (rules in the brief named below). The readability pass of 2026-12-11 edited only free scripts, and only
-their docstrings, with their tests run before and after.
+are not read (rules in the brief named below). [M1](../docs/glossary.md#m1) is the project milestone for shipping
+the music path. The readability pass of 2026-12-11 edited only free scripts, and only their docstrings, with their
+tests run before and after.
 
 | Status | Meaning | Count |
 |---|---|---|
@@ -30,16 +37,28 @@ The status was computed from the pin tables and manifests on 2026-12-11. The ful
 
 ## Scripts by purpose
 
-The "Test" column names the test file named after the script, where one exists. Clean-room scripts are listed by name
-only.
+The "Test" column names the test file named after the script, where one exists. Other test files can cover a script
+too; where a docstring has a "Tests:" line, it names them. Twelve free scripts have a blank "Test" column and such a
+line:
+
+- [`test_aio_pipeline.py`](test_aio_pipeline.py) covers `kcbs_decode_audio.py` and `partial_frame_quality.py`.
+- [`test_capture_layout.py`](test_capture_layout.py) covers `audit_capture_layout.py` and `rf_pulse_check.py`.
+- [`test_drm_diversity.py`](test_drm_diversity.py) also covers `drm_msc_cells.py`.
+- [`test_key_recovery.py`](test_key_recovery.py) covers `exact_frame_key_attack.py` and `mode_key_attack.py`.
+- [`test_march_playback.py`](test_march_playback.py) covers `march_listening_filter.py`.
+- [`test_november_recovery.py`](test_november_recovery.py) covers `align_november_evs.py`, `expand_verified_text.py`
+  and `repeated_text_keys.py`.
+- [`test_speech_reconstruction.py`](test_speech_reconstruction.py) covers `november_speech_reconstruction.py`.
+
+Clean-room scripts are listed by name only.
 
 ### Receiver: from I/Q to data units
 
 | Script | What it does | Status | Test |
 |---|---|---|---|
-| [`demod_iq_window.py`](demod_iq_window.py) | Demodulates an I/Q window or a whole recording and keeps source sample provenance; a Dream timeout is recorded, not taken as proof of reception. | hash recorded |  |
+| [`demod_iq_window.py`](demod_iq_window.py) | Demodulates an I/Q window or a whole recording and keeps source sample provenance; a timeout of the [Dream](../docs/glossary.md#dream) receiver is recorded, not taken as proof of reception. | hash recorded |  |
 | [`drm_diversity.py`](drm_diversity.py) | Clean-room file; not documented here. | clean room | [`test_drm_diversity.py`](test_drm_diversity.py) |
-| [`drm_msc_cells.py`](drm_msc_cells.py) | Reads deinterleaved Dream MSC observer blocks ('MSCObs1' format), combines equalized cells and runs the stock 16-QAM decoder. | free |  |
+| [`drm_msc_cells.py`](drm_msc_cells.py) | Reads deinterleaved Dream MSC (Main Service Channel) observer blocks ('MSCObs1' format), combines equalized cells and runs the stock 16-QAM decoder. | free |  |
 | [`drm_narrow_lines.py`](drm_narrow_lines.py) | Measures persistent off-grid carriers and subtracts them from pilot-centred DRM I/Q. | hash recorded | [`test_drm_narrow_lines.py`](test_drm_narrow_lines.py) |
 | [`drm_row_alignment.py`](drm_row_alignment.py) | Clean-room file; not documented here. | clean room | [`test_drm_row_alignment.py`](test_drm_row_alignment.py) |
 | [`drm_sample_clock.py`](drm_sample_clock.py) | Corrects the sample clock of signed 12 kHz pilot-centred I/Q while keeping sample zero. | hash recorded | [`test_drm_sample_clock.py`](test_drm_sample_clock.py) |
@@ -56,7 +75,7 @@ only.
 
 | Script | What it does | Status | Test |
 |---|---|---|---|
-| [`compare_dus.py`](compare_dus.py) | Compares complete CRC-checked 716-byte DRM data units from two archives by (counter, phase) and writes a receipt of matches, disagreements and one-sided coordinates. | free | [`test_compare_dus.py`](test_compare_dus.py) |
+| [`compare_dus.py`](compare_dus.py) | Compares complete 716-byte DRM data units, each checked by its CRC (cyclic redundancy check), from two archives by (counter, phase) and writes a receipt of matches, disagreements and one-sided coordinates. | free | [`test_compare_dus.py`](test_compare_dus.py) |
 | [`du_groups.py`](du_groups.py) | Assembles complete three-phase groups (counters, du N x 3 x 716) from per-data-unit archives and drops conflicting copies. | free |  |
 | [`kcbs_decode_fast.py`](kcbs_decode_fast.py) | Clean-room file; not documented here. | clean room |  |
 | [`locate_evs_slots.py`](locate_evs_slots.py) | Locates supplied EVS words using the mode octet and 21 directly transmitted payload octets. | free | [`test_locate_evs_slots.py`](test_locate_evs_slots.py) |
@@ -74,7 +93,7 @@ only.
 | [`exact_frame_key_attack.py`](exact_frame_key_attack.py) | Tests exact clear-byte codeword reuse against CRC-supported March keys. It reports held-out tests and collisions, and proposes key bytes for roles 1, 2 and 3 that are not verified. | free |  |
 | [`expand_verified_text.py`](expand_verified_text.py) | Expands CRC-supported 92-byte text cribs across the November data-unit corpus, needing 24 or more agreeing redundant bytes and full 96-byte header/CRC checks. | free |  |
 | [`hangul_key_filter.py`](hangul_key_filter.py) | Validates fill-crib keys by requiring at least 18 (the default) of the 24 code units of a group's decrypted text tails to be Hangul syllables. It propagates passing keys to carousel repeats, then CRC-16 checks 112-byte segments. | free |  |
-| [`kcbs_tail_key.py`](kcbs_tail_key.py) | Recovers ks[0..15] of the KCBS-2 audio keystream from the March idle text tail and decrypts role 0 and role-1 packet bytes 0, 3, 6, 9 and 12 from an MSC dump. | free |  |
+| [`kcbs_tail_key.py`](kcbs_tail_key.py) | Recovers ks[0..15] of the KCBS-2 audio keystream from the March idle text tail and decrypts all 11 keyed bytes of role 0 and payload bytes 0, 3, 6, 9 and 12 of role 1 from an MSC dump. | free |  |
 | [`mask_method_acoustic.py`](mask_method_acoustic.py) | Recovers mask bytes by trying all 256 values per byte with the exact EVS decoder and scoring acoustic continuity at frame boundaries. | hash recorded | [`test_mask_method_acoustic.py`](test_mask_method_acoustic.py) |
 | [`mask_method_learned_disc.py`](mask_method_learned_disc.py) | Ranks the 256 candidate values of each mask byte with a learned conditional-logit discriminator on per-candidate inputs. | hash recorded | [`test_mask_method_learned_disc.py`](test_mask_method_learned_disc.py) |
 | [`mask_method_params.py`](mask_method_params.py) | Recovers mask bytes by codec-parameter likelihood, using an instrumented build of patched copies of EVS reference files. | pinned | [`test_mask_method_params.py`](test_mask_method_params.py) |
@@ -84,13 +103,20 @@ only.
 | [`parse_text_records.py`](parse_text_records.py) | Clean-room file; not documented here. | clean room, pinned |  |
 | [`phrase_text_keys.py`](phrase_text_keys.py) | Proposes per-group text prefixes from earlier bulletins and checks them against received record CRCs to set 16-byte masks. | free | [`test_phrase_text_keys.py`](test_phrase_text_keys.py) |
 | [`recover_carousel_keys.py`](recover_carousel_keys.py) | Clean-room file; not documented here. | clean room, pinned | [`test_recover_carousel_keys.py`](test_recover_carousel_keys.py) |
-| [`repeated_text_keys.py`](repeated_text_keys.py) | Tests repeated text segments with key-cancelling XOR byte differences; keys that only 0xBB fill blocks or repetition support stay candidates. | free |  |
+| [`repeated_text_keys.py`](repeated_text_keys.py) | Tests repeated text segments with key-cancelling XOR byte differences; a key backed only by 0xBB fill blocks or by repetition stays a candidate. | free |  |
 
 ### EVS words and the codec
 
+The rows use these EVS codec abbreviations. ACELP (algebraic code-excited linear prediction) is the EVS
+speech coder. TCX (transform coded excitation) and HQ (high quality) are the two transform modes, used for music. The
+others are GSC (generic signal coding), SWB (super-wideband), TBE (time-domain bandwidth extension), FD-BWE
+(frequency-domain bandwidth extension), LSF (line spectral frequency), LTP (long-term prediction), FEC (frame-erasure
+concealment) and PVQ (pyramid vector quantization). The glossary has
+[ACELP and inactive](../docs/glossary.md#acelp-and-inactive) and [TCX20 and HQ](../docs/glossary.md#tcx20-and-hq).
+
 | Script | What it does | Status | Test |
 |---|---|---|---|
-| [`benchmark_loss_handling.py`](benchmark_loss_handling.py) | Compares 7 offline frame-loss handling methods (PLC, replay, packing) on genuine EVS control encodes from 32 kHz input. Speech controls are scored with STOI and eSTOI, instrumental controls with spectral similarity. | free |  |
+| [`benchmark_loss_handling.py`](benchmark_loss_handling.py) | Compares 7 offline frame-loss handling methods (EVS packet-loss concealment, replay, packing) on genuine EVS control encodes from 32 kHz input. Speech controls are scored with STOI (short-time objective intelligibility) and eSTOI (extended STOI), instrumental controls with spectral similarity. | free |  |
 | [`build_evs_candidate_decoder.py`](build_evs_candidate_decoder.py) | Builds the EVS candidate decoder from evs_candidate_decoder.c and the unmodified 3GPP EVS float reference into work/evs_candidate/, with a build.json of SHA-256 hashes. | hash recorded |  |
 | [`build_evs_gcc_independent.py`](build_evs_gcc_independent.py) | Builds the unmodified EVS reference C code with GCC outside the source tree. | pinned |  |
 | [`check_evs_group_boundary.py`](check_evs_group_boundary.py) | Checks the directly carried HQ predecessor flag at adjacent EVS group boundaries from data-unit or packet archives. | free | [`test_check_evs_group_boundary.py`](test_check_evs_group_boundary.py) |
@@ -165,9 +191,9 @@ only.
 | [`march_listening_filter.py`](march_listening_filter.py) | Attenuates repetitive four-slot loudness variation in the March listening render. | free |  |
 | [`render_continuous.py`](render_continuous.py) | Renders one capture as a single continuous decode, mixing keyed, unkeyed and erased evidence tiers recorded per group. | pinned |  |
 | [`render_measured_evs.py`](render_measured_evs.py) | Replays measured November DRM frames into an uninterrupted 16 kHz EVS decode, with G.192 erasures for unavailable slots. | hash recorded | [`test_render_measured_evs.py`](test_render_measured_evs.py) |
-| [`render_partial_variants.py`](render_partial_variants.py) | Renders November runs with each role-1 fill strategy confirmed by partial_frame_quality.py on held-out controls. | free |  |
+| [`render_partial_variants.py`](render_partial_variants.py) | Renders November runs with each role-1 fill strategy that a partial_frame_quality.py report lists as confirmed on held-out genuine-speech controls. These controls are not the [ROLE1 audit](../docs/glossary.md#role1-audit) of the registered M1 capture; its result is under [Role-1 fill](../docs/glossary.md#role-1-fill). | free |  |
 | [`render_supported_nonidle.py`](render_supported_nonidle.py) | Clean-room file; not documented here. | clean room |  |
-| [`render_window_best.py`](render_window_best.py) | Decodes one counter window as a continuous stream, with role 0 exact and the six unknown role-1 bytes filled by the continuity choice that scored best on held-out genuine controls; the filled bytes are substitutes, not keys. | free |  |
+| [`render_window_best.py`](render_window_best.py) | Decodes one counter window as a continuous stream, with role 0 exact and the six unknown role-1 bytes filled by the continuity choice that scored best on held-out genuine controls; the filled bytes are substitutes, not keys. As committed, a window with a keyed group stops with an AttributeError before the decode: smooth_fill calls role1_key_search.decode_batch, which role1_key_search.py does not define (caveat in the docstring). | free |  |
 | [`tcx_music_level.py`](tcx_music_level.py) | Estimates 20 ms TCX music levels in dB relative to each complete reception run. | hash recorded | [`test_tcx_music_level.py`](test_tcx_music_level.py) |
 
 ### Used by the M1 pipeline
@@ -209,11 +235,11 @@ only.
 | Script | What it does | Status | Test |
 |---|---|---|---|
 | [`align_november_evs.py`](align_november_evs.py) | Exploratory November EVS-to-reference alignment test that scores log spectral shape correlation at role-0 frame times, with wrong-key controls and one counter-derived offset. | free |  |
-| [`november_speech_reconstruction.py`](november_speech_reconstruction.py) | Tests packet-loss reconstruction for November audio by copying whole CRC-supported role-0 packets, scored by STOI/eSTOI against controls. | free |  |
+| [`november_speech_reconstruction.py`](november_speech_reconstruction.py) | Tests packet-loss reconstruction for November audio by copying whole role-0 words of groups whose key bytes ks[0..10] are CRC-supported, scored by STOI/eSTOI against controls. | free |  |
 | [`partial_frame_quality.py`](partial_frame_quality.py) | Tests strategies that fill unknown keyed bytes instead of erasing frames, judged by STOI/eSTOI on genuine 13.2 kb/s reference speech. | free |  |
 | [`rf_pulse_check.py`](rf_pulse_check.py) | Looks for a repeated, shared amplitude pulse in two overlapping RF I/Q recordings. | free |  |
 | [`role1_key_search.py`](role1_key_search.py) | Tests on genuine encoded speech whether role 1's six unknown key bytes can be recovered exactly, scoring each value on decoder flags and log-mel roughness over 15 frames. | free | [`test_role1_key_search.py`](test_role1_key_search.py) |
-| [`role1_smooth_fill.py`](role1_smooth_fill.py) | Picks per-group role-1 substitute bytes that minimise log-mel discontinuity and checks STOI/eSTOI on genuine speech; it does not recover keys. | free |  |
+| [`role1_smooth_fill.py`](role1_smooth_fill.py) | Is meant to pick per-group role-1 substitute bytes that minimise log-mel discontinuity and to check STOI/eSTOI on genuine speech; it does not recover keys. As committed, main() stops with a TypeError at the first excerpt, and smooth_fill() calls role1_key_search.decode_batch, which role1_key_search.py does not define (caveat in the docstring). | free |  |
 
 ## Tests
 
@@ -233,14 +259,17 @@ Two test files are hash-pinned in
 under `examples/dec01/direct-acoustics/`, so they are left unchanged: `test_estimated_voiced_pitch.py`,
 `test_evs_direct_subframe_pitch.py`, `test_received_hq_ranked_gains.py` and `test_received_transition_tbe.py`.
 
-On 2026-12-11 a full run (Python 3.13, numpy 2.5.5) ran 601 tests: 15 were skipped and 21 stopped with the error
-`Python integer -1 out of bounds for uint8`, which numpy 2 raises. The 21 are in `test_evs_direct_fd_bwe.py`,
-`test_evs_direct_tbe.py`, `test_receive_drm_iq.py`, `test_received_acoustic_fields.py`,
-`test_received_hq_ranked_gains.py` and `test_receiver_acelp_layout.py`. They failed the same way before the readability
-pass, which did not touch the scripts they test.
+On 2026-12-11 the full suite (Python 3.13, numpy 2.5.5) was run before and after the readability pass, 601 tests
+each time. In both runs 15 were skipped and 21 stopped with the error `Python integer -1 out of bounds for uint8`,
+which numpy 2 raises. The 21 are in `test_evs_direct_fd_bwe.py`, `test_evs_direct_tbe.py`, `test_receive_drm_iq.py`,
+`test_received_acoustic_fields.py`, `test_received_hq_ranked_gains.py` and `test_receiver_acelp_layout.py`; the pass
+did not touch the scripts they test. The run after the pass also had one failure: the `rate=11998` case of
+`test_flac_preserves_signed_precision_through_native_channel_filter` in `test_drm_sample_clock.py`, where the filtered
+outputs of the WAV and FLAC copies of one input differed. The pass did not edit `drm_sample_clock.py`,
+`receive_drm_iq.py` or that test.
 
 A test file named `test_<name>.py` covers `<name>.py`. These 19 test files have no script of the same
-name. Most cover the scripts they import. Three test code under `examples/` instead: `test_same_carrier_receipt.py`
+name. Most cover the scripts they import. Three of them test code under `examples/` instead: `test_same_carrier_receipt.py`
 runs `examples/nov28/same-6140-1232/check.py`, `test_stable_music_phase.py` loads `anchor.py` under
 `examples/dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/bass-phase-origin/`, and
 `test_utc_iq_window.py` imports `examples/nov28/yokohama-1300/window_bounds.py`. The 19 files are: [`test_aio_pipeline.py`](test_aio_pipeline.py), [`test_capture_layout.py`](test_capture_layout.py), [`test_demod_iq_real_if.py`](test_demod_iq_real_if.py), [`test_discover_ef0201.py`](test_discover_ef0201.py), [`test_evs_clear_frame_control.py`](test_evs_clear_frame_control.py), [`test_evs_storage.py`](test_evs_storage.py), [`test_key_recovery.py`](test_key_recovery.py), [`test_long_iq.py`](test_long_iq.py), [`test_march_playback.py`](test_march_playback.py), [`test_november_recovery.py`](test_november_recovery.py), [`test_packet_projection.py`](test_packet_projection.py), [`test_receive_cf32.py`](test_receive_cf32.py), [`test_receive_cs8.py`](test_receive_cs8.py), [`test_same_carrier_receipt.py`](test_same_carrier_receipt.py), [`test_speech_reconstruction.py`](test_speech_reconstruction.py), [`test_stable_music_phase.py`](test_stable_music_phase.py), [`test_supplied_records.py`](test_supplied_records.py), [`test_text_records.py`](test_text_records.py), [`test_utc_iq_window.py`](test_utc_iq_window.py).
@@ -249,7 +278,7 @@ runs `examples/nov28/same-6140-1232/check.py`, `test_stable_music_phase.py` load
 
 | File | What it is |
 |---|---|
-| [`evs_candidate_decoder.c`](evs_candidate_decoder.c) | The C harness of the persistent EVS candidate decoder: it decodes many alternative frame sequences from one shared decoder state, bit-exactly. It links against the unmodified 3GPP EVS reference, which is not in this repository; `build_evs_candidate_decoder.py` builds it. |
+| [`evs_candidate_decoder.c`](evs_candidate_decoder.c) | The C harness of the persistent EVS candidate decoder: it decodes many alternative frame sequences from one shared decoder state, bit-exactly. It links against the unmodified 3GPP EVS reference, which is not in this repository; `build_evs_candidate_decoder.py` builds it. Its sha256 is recorded as `harness_sha256` in `examples/nov28/blind-mask-benchmark/method-panel/params.freeze.json`, so it is not edited. |
 | [`evs_fd_bwe_levels.npz`](evs_fd_bwe_levels.npz) | A lookup table read by `evs_direct_fd_bwe.py` and by `examples/dec01/direct-acoustics/hq-harmonic-suffix/clean.py`. Its sha256 is recorded in results files, for example `examples/dec01/direct-acoustics/hq-harmonic-suffix/runtime-manifests.json`, so it is not edited. |
 | [`evs_lsf_endpoint_limits.npz`](evs_lsf_endpoint_limits.npz) | LSF endpoint limits read by `evs_lsf_endpoint_bounds.py`, rebuilt and compared in [`examples/dec01/direct-acoustics/lsf-trajectory/README.md`](../examples/dec01/direct-acoustics/lsf-trajectory/README.md). Its sha256 is recorded in results files, for example `examples/dec01/direct-acoustics/lsf-trajectory/portable.json`, so it is not edited. |
 | [`group_text_keys.py.license`](group_text_keys.py.license) | The licence sidecar of `group_text_keys.py`: `GPL-3.0-only OR GPL-2.0-or-later` (owner decision of 2026-12-11). |

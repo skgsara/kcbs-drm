@@ -23,8 +23,8 @@ the 15 words of the role; role 3 masks only the first 10 and sends the eleventh 
 can key, the receiver recovers the first 16 key bytes, `ks[0..15]`, from the group's own three scrolling-text tails
 with a Korean character model. When the previous group was complete in time, its last text unit is also used as a
 hint ([ANALYSIS-SPEC section 3.5](examples/dec05/m1-capture/ANALYSIS-SPEC.md#3-causal-replay-and-keying-semantics)).
-No carousel repeat or bulletin template is used. These bytes unmask every role-0 word and the first five masked
-positions (j0 to j4) of each role-1 word. The other 27 key bytes are not recovered from the text.
+No carousel repeat or bulletin template is used. The 16 recovered bytes unmask every role-0 word and the first five
+masked positions (j0 to j4) of each role-1 word. The other 27 key bytes are not recovered from the text.
 
 For music, the honest label of the [registered](docs/glossary.md#registered-and-registration) capture for milestone
 [M1](#milestone-m1-is-not-met)
@@ -35,9 +35,10 @@ off". In that capture (two receivers in Japan, merged; the nights of 2026-12-06 
 covered 25.36 % of all airtime (all content, not music alone) at 3205 kHz and 36.00 % at 6140 kHz (one receiver alone:
 at most 20.45 % and 25.98 %), and 88.71 % and 89.47 % of the received groups were keyed. The key is not always right.
 The [ROLE1 audit](docs/glossary.md#role1-audit) (of role-1 key bytes 12 to 15) checked accepted groups against the
-record CRC (cyclic redundancy check). Of the accepted groups with usable role-1 bytes, the CRC could check 63 % at
-3205 kHz and 70 % at 6140 kHz; of those, 48 of 5,095 and 72 of 8,108 failed the full 16-byte key check in the
-conservative count (report sections 8.1 and 8.3). No error bound is claimed for the live key gate.
+record CRC (cyclic redundancy check). Of the accepted groups with usable role-1 bytes (eight-column key margin
+[M8](docs/glossary.md#m8) at least 5.0), the CRC could check 63 % at 3205 kHz and 70 % at 6140 kHz; of those, 48 of
+5,095 and 72 of 8,108 failed the full 16-byte key check in the conservative count (report sections 8.1 and 8.3). No
+error bound is claimed for the live key gate.
 
 ### ACELP words and the role-1 fill
 
@@ -70,13 +71,13 @@ records M1 as not met on the registered capture (owner decision D1a, 2026-12-11)
   honest label, is met on the owner's sign-off. Condition 4 is met vacuously: the
   [committer](docs/glossary.md#committer) (the solver that would commit guessed hidden TCX20 role-1 bytes j5 to j8)
   ships off, so nothing was committed.
-- Condition 2, "never worse than conceal-only and estimator-alone" in a listening check, reads `NOT_MEASURED`.
-  Conceal-only is the shipped audio with every fill and solved slot concealed; estimator-alone plays the music
-  estimator alone, which was retired as a gap fill on 2026-12-05 (see
-  [arms S, C and E](docs/glossary.md#arms-s-c-and-e)). The estimator-alone half passed in 6 of 6 listened programmes,
-  20 of 20 excerpts (single listener, aware of the hypotheses; not a blind test), and the conceal-only half was not
-  tested, because no listened programme had the three excerpts with at least 12 role-1 fill slots that a conceal-only
-  trial needs (report section 4.3). The listened programmes are music programmes, so the frozen music caveat of
+- Condition 2 is "never worse than conceal-only and estimator-alone" in a listening check. Conceal-only is the shipped
+  audio with every fill and solved slot concealed; estimator-alone plays the music estimator alone, which was retired
+  as a gap fill on 2026-12-05 (see [arms S, C and E](docs/glossary.md#arms-s-c-and-e)). Condition 2 reads
+  `NOT_MEASURED`: its estimator-alone half passed in 6 of 6 listened programmes, 20 of 20 excerpts (single listener,
+  aware of the hypotheses; not a blind test), and its conceal-only half was not tested, because no listened programme
+  had the three excerpts with at least 12 role-1 fill slots that a conceal-only trial needs (report section 4.3). The
+  listened programmes are music programmes, so the frozen music caveat of
   [report section 5.3](docs/M1-registered-report-2026-12-11.md#53-the-music-label-caveat-verbatim-and-what-it-covers)
   goes with this result (single listener, aware of the hypotheses). The caveat follows, verbatim for 3205 kHz (on
   6140 kHz the last sentence ends "20 of 58 music windows qualified"):

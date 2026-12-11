@@ -12,7 +12,7 @@ checked, and what was left for the owner. The pass changed no result, no record 
 | 1. Front page | `README.md` (new top part; the earlier page below it kept), `docs/news.md` (new) | `993d3a4`, `b3431c0`, `e08cea5`, FINAL_FRONT |
 | 2. Docs index | `docs/README.md` (new), `docs/consult/README.md` (new) | as batch 1 |
 | 3. Glossary | `docs/glossary.md` (new) | `25b1cab`, FINAL_GLOSS |
-| 4. Folder pages | `scripts/README.md`, `examples/README.md`, `contrib/README.md`, `dumps/README.md`, `patches/README.md`, `recordings/README.md`, and a `README.md` in `examples/` folders `dec01`, `dec04`, `dec05`, `jun16`, `nov15`, `nov19`, `nov27`, `nov28` and `nov30` (all new) | `33cbc0b`, FINAL_FOLDERS |
+| 4. Folder pages | `scripts/README.md`, `examples/README.md`, `contrib/README.md`, `dumps/README.md`, `patches/README.md`, `recordings/README.md`, and a `README.md` in `examples/` folders `dec01`, `dec04`, `dec05`, `jun16`, `nov15`, `nov19`, `nov27`, `nov28` and `nov30` (all new) | `33cbc0b`, FINAL_SCRIPTS (`scripts/README.md`); `18b566e`, `3630ce1`, `7d11e92`, `d8d84ca` (the other pages) |
 | 5. Docstrings | the module docstrings of 36 scripts in `scripts/` | `56d8638` |
 
 Batch 1 moved the dated news entries from the front page to `docs/news.md` without rewording them; only their link
@@ -37,7 +37,7 @@ ended when a verifier accepted the batch. Each commit was labelled "WIP (unrevie
 |---|---|---|
 | 1 and 2 | Round 1: front page 14, news page 5, docs index 24, consult README 4. Round 2: front page 8, news page accepted, docs index 7, consult README accepted. FINAL_R12 | accepted |
 | 3 | Round 1: two verifiers, 20 and 15 findings. Round 2: 5 findings. FINAL_R3 | accepted |
-| 4 | `scripts/README.md`: round 1, two verifiers, 21 and 15 findings. FINAL_R4S. Folder pages: FINAL_R4F | accepted |
+| 4 | `scripts/README.md`: round 1, two verifiers, 21 and 15 findings. FINAL_R4S. Folder pages: up to five rounds per page. `examples/README.md` was written by the main session; the other 13 pages by writer agents. Accepted in round 1: `examples/dec04`, `examples/nov15`; round 2: `examples/nov19`, `examples/jun16`; round 3: `examples/nov27`, `examples/nov30`, `contrib`; round 4: `examples/dec01`, `examples/dec05`, `dumps`, `recordings`; round 5: `examples/README.md`, `examples/nov28`, `patches` | accepted |
 | 5 | Five rounds over six groups of about six scripts. Every file was accepted by round 5; the last findings were a missing NumPy requirement, a printed-line detail and an edge case in `benchmark_loss_handling.py`. | accepted |
 
 The registered wording that every page had to keep is listed in the brief's section "Do not change": the listener
