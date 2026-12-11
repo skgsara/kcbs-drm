@@ -24,22 +24,26 @@ THIS SESSION: UPSTREAM PREPARATION, SPEC SIDE. You are the spec side (agent A) o
 D6). In order:
 0. Review the draft plan docs/upstream-prep-plan-draft-2026-12-11.md (not reviewed, not decided). Bring any change you
    want to make to me before you act on it.
-1. The onair desk study, matching docs/upstream-hosts-2026-12-05.md (integration point, licence fit, reach,
-   maintainer), plus whether UberSDR deserves a kcbsd input adapter or a host entry (section 2 of
+1. The onair desk study, with the same fields as docs/upstream-hosts-2026-12-05.md (best integration, DRM path today,
+   licence fit, acceptance risk, reach near Korea). The repository does not say which project "onair" is: no document
+   gives a URL, and the November 19 I/Q samples are named onair_drm_*.cs8. Ask me which project is meant before you
+   study it. Also check whether UberSDR deserves a kcbsd input adapter or a host entry (section 2 of
    docs/review-pwxdev-kcbs2-drm-player-2026-12-11.md). Read public sources only; contact nobody.
 2. The specification and test vectors under upstream/spec/ and upstream/vectors/: the kcbs.h ABI v1, the KCBX wire
    format, the status JSON, the kcbs-receiver process contract, the EVS plug-in ABI, and the L1 format (CRC, packets,
    units, salvage, merge, quarantine, the 60-word extraction, G.192/MIME), with a provenance file listing everything
-   you read.
+   you read. For the ABI, the status JSON and kcbsd, weigh the ideas in section 2 and the points in section 4 of
+   docs/review-pwxdev-kcbs2-drm-player-2026-12-11.md (ideas only; copy no code).
 
 Stop there and ask me to review the spec. The implementation (libkcbs-core, agent B) is for a later session, started
 from a prompt that names only upstream/spec/ and upstream/vectors/, so that the implementer has read nothing else. The
-spec side reads this repository's documents, core/SPEC.md and core/PROVENANCE.md (not the code in core/),
-scripts/group_text_keys.py, scripts/merge_transports.py, scripts/group_store.py and the write_g192 function of
-scripts/group_key_audit.py, and runs the clean-room scripts only as black boxes. It never reads the clean-room
-sources, contrib/kcbsdrm, anything from KoryoFront, PWxDev's decoder sources or embedded data headers, or core/*.c.
-Have an independent verifier (a separate agent that did not write the batch) check each batch; label a batch
-"WIP (unreviewed)" until a verifier accepts it.
+spec side reads this repository's documents, core/SPEC.md and core/PROVENANCE.md, scripts/group_text_keys.py,
+scripts/merge_transports.py, scripts/group_store.py and the write_g192 function of scripts/group_key_audit.py, and
+runs the clean-room scripts only as black boxes. It never reads the clean-room sources, contrib/kcbsdrm, anything from
+KoryoFront, PWxDev's decoder sources or embedded data headers, or any code in core/ (only core/SPEC.md and
+core/PROVENANCE.md). Have an independent verifier (a separate agent that did not write the batch) check each batch;
+label a batch "WIP (unreviewed)" until a verifier accepts it. Write by the rules in
+docs/next-session-readability-2026-12-11.md, section "Writing".
 
 WHEN I ASK, NOT BEFORE: the two D1b (i) amendments for the music path, and the D4 block-3 cells. See the road map in
 the brief file.
@@ -59,15 +63,19 @@ no raw audio in the repo; no pull request unless I ask."
 
 OTHER STANDING RULES
 - Never open /home/user/quarantine. Never run a plain `git fetch origin` (it would pull the data branches): fetch a
-  branch by name only (a data branch in a scratch repository; partial fetch worked: --depth=1 --filter=blob:none).
-  Never run `git ls-tree -r` or `git archive` on a data branch (the branch data-dec05-reflabel holds sealed file
-  names: never list or restore it). Do not run `git show --stat` or other whole-commit file listings on commits that
-  touch contrib/; use path-limited commands.
-- At least 185 tracked files outside the sealed folders quote paths under them (the nine clean-room files were not
-  searched), mostly results under examples/dec01/b0-carousel/ and examples/nov30/handoff-review/, and also README.md
-  and two scripts. Treat their lines like the sealed folders: never print a line that matches
-  `kcbsdrm/(reference|keys)/`. Filter such lines out before any output (for example with
-  `grep -vE 'kcbsdrm/(reference|keys)/'`), and report these files by name and count only.
+  data branch by name only, in a scratch repository (partial fetch worked: --depth=1 --filter=blob:none). Never run
+  `git ls-tree -r` or `git archive` on a data branch (the branch data-dec05-reflabel holds sealed file names: never
+  list or restore it). Do not run `git show --stat` or other whole-commit file listings on commits that touch
+  contrib/; use path-limited commands.
+- 205 tracked files outside the sealed folders quote paths under them (git grep on 2026-12-11, with the sealed folders
+  and the nine clean-room files excluded): 144 under examples/dec01/b0-carousel/, 15 under
+  examples/nov30/handoff-review/, 34 elsewhere under examples/, README.md, contrib/README.md,
+  scripts/test_recover_carousel_keys.py, scripts/validate_evs_candidates.py and eight documents that the spec side may
+  read: docs/handoff-2026-12-01.md, docs/handoff-2026-12-03-hidden.md, docs/handoff-2026-12-04.md,
+  docs/handoff-2026-12-05.md, docs/handoff-2026-12-05-overnight.md, docs/prior-art-2026-12-05.md,
+  docs/consult/mythos-music-strategy.md and docs/consult/mythos-next-direction.md. Treat their lines like the sealed
+  folders: never print a line that matches `kcbsdrm/(reference|keys)/`. Filter such lines out before any output (for
+  example with `grep -vE 'kcbsdrm/(reference|keys)/'`), and report these files by name and count only.
 - Pushing a data branch needs my go-ahead, asked once per night, naming the branch and the size. Never force-push.
 - Connect to a receiver (the UberSDR sites JL1EDU and Edogawa, or any KiwiSDR) only for a block or scout I have
   approved; never circumvent a receiver's per-IP time limit, never route around the egress policy.
@@ -116,9 +124,9 @@ Mythos's advice is input; I decide.
   sentences, line 15 of `role1_report_3205.txt` and of `role1_report_6140.txt` in
   `examples/dec05/m1-capture/results/role1/`:
 
-> The audit does not support default-on role-1 fill from M8HI groups at 3205 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
+  > The audit does not support default-on role-1 fill from M8HI groups at 3205 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
 
-> The audit does not support default-on role-1 fill from M8HI groups at 6140 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
+  > The audit does not support default-on role-1 fill from M8HI groups at 6140 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
 
 - The listening session is VALID. The break of at most 63 s between sittings is recorded as a deviation, and no
   replication is claimed (D3).
@@ -133,9 +141,9 @@ Mythos's advice is input; I decide.
   ([`../scripts/README.md`](../scripts/README.md#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11)). The full
   test suite runs 601 tests with 15 skipped and no error under NumPy 2.5.5. With the owner's agreement, the front
   page's policy section moved to the glossary.
-- The owner decided to keep, not delete, the agent transcripts of the readability session that printed paths under
-  the sealed folders. Every such path found in them is also quoted in tracked files (see the standing rule on those
-  files in the prompt).
+- The owner decided to keep, not delete, the agent transcripts of the readability session that printed paths under the
+  sealed folders ([`readability-review-2026-12-11.md`](readability-review-2026-12-11.md), status line and "Open items
+  for the owner").
 - Open for the owner: [`CREDITS.md`](CREDITS.md) does not yet name the receivers and other sources of the M1 capture
   (its content is the owner's to decide).
 
@@ -168,9 +176,12 @@ Mythos's advice is input; I decide.
    - D4: the two block-3 cells that are not on the data branch (`jl1edu-6140-20261208T204635Z` and
      `jl1edu-3205-20261208T205523Z`) were on the machine that recorded block 3. If the owner still has
      `work/m1-blocks/20261208T204500Z/`, they are staged with their raw receipt bytes unchanged and pushed as one
-     fast-forward commit to `data-dec08-m1-block3` (about 13 MB of WAV before FLAC). Each push needs the owner's
-     go-ahead naming the branch and the size.
-3. M2 (good I/Q-only music) stays a research goal on hold ([`roadmap.md`](roadmap.md)).
+     fast-forward commit to `data-dec08-m1-block3` (about 13 MB of WAV before FLAC). `pack_block.py` classes them as
+     open, so this needs a manual stage or a packer option; stripping their stderr lines would break the sha256 the
+     manifest pins. The same go-ahead could cover `work/m1-out/` (the per-slot decision files and the ROLE1 status
+     CSVs). Each push needs the owner's go-ahead naming the branch and the size.
+3. M2 (good I/Q-only music) stays an ongoing research goal; dedicated M2 solver work is on hold
+   ([`roadmap.md`](roadmap.md)).
 
 ## The spec session
 
@@ -185,11 +196,13 @@ from `core/`, which stays frozen under GPL-3.0-only.
 
 - May read: this repository's documents, `core/SPEC.md` and `core/PROVENANCE.md`, `scripts/group_text_keys.py`,
   `scripts/merge_transports.py`, `scripts/group_store.py`, and the `write_g192` function of
-  `scripts/group_key_audit.py` (the KoryoFront desk study,
-  [`upstream-koryofront-licence-2026-12-05.md`](upstream-koryofront-licence-2026-12-05.md), calls these clean).
+  `scripts/group_key_audit.py`. The KoryoFront desk study,
+  [`upstream-koryofront-licence-2026-12-05.md`](upstream-koryofront-licence-2026-12-05.md), says the three scripts
+  look clean and calls `write_g192` clean and trivial.
 - May run as black boxes: `scripts/salvage_msc_packets.py` and the other clean-room scripts.
 - Never reads: the nine clean-room sources, `contrib/kcbsdrm` (any part of it), anything from KoryoFront, PWxDev's
-  decoder sources or embedded data headers, and the C code in `core/`.
+  decoder sources or embedded data headers, and any code in `core/` (its C sources and header, its Makefile and its
+  Python files; only `core/SPEC.md` and `core/PROVENANCE.md` are read).
 - The provenance file lists every file read and every black-box run, with its command and the sha256 of its inputs.
 
 ### Do not change
@@ -201,13 +214,25 @@ from `core/`, which stays frozen under GPL-3.0-only.
   any committed `MANIFEST.sha256`. Treat the whole of `examples/dec05/m1-capture/` as not to be changed: it is the
   registered pipeline. A script whose sha256 is recorded in a results file is changed only with the owner's go-ahead
   and a dated note, as for the NumPy 2 edit.
+- Scripts that the registered M1 pipeline imports or runs but that are not pinned (status "M1 pipeline" in
+  [`../scripts/README.md`](../scripts/README.md#what-may-be-changed), for example `merge_transports.py`) are not
+  edited. Do not touch a script whose output is part of a registered result; if you are unsure, leave it.
 - Clean-room files: not read, and not documented beyond their file names.
 - Dated records: handoffs, consult briefings and replies, owner-decision files, the M1 protocol, capture plan,
   amendments and specs, block records, review notes, the M1 report and earlier next-session briefs. A short status
   line at the top, marked with the date it was added, is allowed where a reader would otherwise be misled; the docs
   index is the preferred place for status.
 - File names and locations. Records cite paths, so nothing is renamed or moved.
-- The registered fixed wording, as listed in the prompt.
+- The registered fixed wording:
+  - the listener statement "single listener, aware of the policy, the arms and the hypotheses; not a blind test"
+    (LISTEN-SESSION-SPEC 11.6 and 12);
+  - the short form "single listener, aware of the hypotheses", which every sentence about the listening result
+    carries (LISTEN-SESSION-SPEC 0.1, D15; amendment A-7); the result is never called blind;
+  - the label text of report section 8.1;
+  - the frozen music caveat (report section 5.3), which goes with every music figure;
+  - the RR1 sentences (D2: printed wherever the role-1 fill policy is documented; role-1 fill is never called
+    "supported");
+  - the [derived] marks of the report.
 - Anything under `contrib/kcbsdrm/keys` and `contrib/kcbsdrm/reference` (sealed; never open, list, hash or grep).
 
 ### Checks

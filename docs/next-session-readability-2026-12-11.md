@@ -1,9 +1,9 @@
 # Next-session brief: readability pass, then upstream preparation (written 2026-12-11 UTC)
 
 > **Superseded (added later on 2026-12-11).** The readability pass is done; its record is
-> [`readability-review-2026-12-11.md`](readability-review-2026-12-11.md). The current brief is
-> [`next-session-upstream-prep-2026-12-11.md`](next-session-upstream-prep-2026-12-11.md). The writing rules below
-> still apply.
+> [`readability-review-2026-12-11.md`](readability-review-2026-12-11.md). The next brief is
+> [`next-session-upstream-prep-2026-12-11.md`](next-session-upstream-prep-2026-12-11.md); the
+> [docs index](README.md) names the current one. The writing rules below still apply.
 
 This file replaces [`next-session-2026-12-11.md`](next-session-2026-12-11.md), which was the brief for the session that
 wrote the M1 Registered Report. Paste the prompt below into a new session. The rest of the file gives the detail the

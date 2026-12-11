@@ -77,14 +77,7 @@ The owner's decisions are in [owner-decisions-2026-12-11.md](docs/owner-decision
 [road map of the next-session brief](docs/next-session-upstream-prep-2026-12-11.md#road-map). A readability pass on
 2026-12-11 wrote this page, the [docs index](docs/README.md), the glossary and the folder notes.
 
-1. When the owner asks: two numbered amendments for the music path (D1b (i)). The first turns
-   [role-1 fill](docs/glossary.md#role-1-fill) and solved role-2/3 slots off inside music, with a definition of
-   "inside music" that a live receiver can compute, so that the shipped audio equals conceal-only there. The second
-   changes the listening rules so that this identity can stand for the conceal-only half. Both are frozen before a
-   fresh registered capture.
-2. If the two block-3 cells (short recordings of about 34 s) that are not on the data branch still exist on the
-   recording machine, they are added to it, with the owner's go-ahead (D4).
-3. Upstream preparation, which the next session starts now that the readability pass is done; it does not wait for M1
+1. Upstream preparation, which the next session starts now that the readability pass is done; it does not wait for M1
    (D1b (iii)). The steps are the onair desk study, an interface specification, a shared C99 core (`libkcbs-core`)
    written in a two-person clean room, a port of the per-group key solver (`libkcbs-keys`), a daemon (`kcbsd`) and
    thin adapters for the receiver projects. The first upstream contributions are codec-free and key-free: key recovery
@@ -93,7 +86,14 @@ The owner's decisions are in [owner-decisions-2026-12-11.md](docs/owner-decision
    [upstream-prep-plan-draft-2026-12-11.md](docs/upstream-prep-plan-draft-2026-12-11.md). No upstream maintainer is
    contacted until `libkcbs-core` and `kcbsd` exist and are tested in this repository and a short proposal per host is
    drafted; then each contact needs the owner's approval, one by one (D8).
-4. M2, good music from the I/Q alone, stays a research goal on hold ([roadmap](docs/roadmap.md)).
+2. When the owner asks: two numbered amendments for the music path (D1b (i)). The first turns
+   [role-1 fill](docs/glossary.md#role-1-fill) and solved role-2/3 slots off inside music, with a definition of
+   "inside music" that a live receiver can compute, so that the shipped audio equals conceal-only there. The second
+   changes the listening rules so that this identity can stand for the conceal-only half. Both are frozen before a
+   fresh registered capture.
+3. If the two block-3 cells (short recordings of about 34 s) that are not on the data branch still exist on the
+   recording machine, they are added to it, with the owner's go-ahead (D4).
+4. M2, good music from the I/Q alone, stays a research goal; its solver work is on hold ([roadmap](docs/roadmap.md)).
 
 ## How to find things
 

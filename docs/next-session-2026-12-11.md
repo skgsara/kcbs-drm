@@ -1,7 +1,7 @@
 # Next-session brief (written 2026-12-11 UTC)
 
 > **Superseded (added later on 2026-12-11).** This brief was used for the session that wrote the M1 Registered Report.
-> The current brief is [`next-session-readability-2026-12-11.md`](next-session-readability-2026-12-11.md). Two
+> The next brief is [`next-session-readability-2026-12-11.md`](next-session-readability-2026-12-11.md). Two
 > corrections to the text below. Two `X1a` counts add the two frequencies together, which the M1 protocol does not
 > allow (section 6: counts per frequency, not pooled). Read the slot count `3,741,240` as `1,693,740` decided slots on
 > 3205 kHz and `2,047,500` on 6140 kHz, with `0` unnamed and `0` inconsistent in every frequency-block; and read the
