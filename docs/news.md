@@ -1,13 +1,15 @@
-# News, newest first at the top (moved from the README on 2026-12-11)
+# News (moved from the front page on 2026-12-11)
 
 These dated entries stood on the front page ([`README.md`](../README.md)) until 2026-12-11. They were moved here
 unchanged, so that the front page could be short. Only the link targets changed: they were written relative to the
-repository root and now point from this folder. Two links in the December 5 entry point to audio files that are not in
+repository root and are now relative to this folder (`docs/`). Two links in the December 5 entry point to audio files that are not in
 the repository (`keyed-220825.flac` and `v3-220825.flac` under `examples/dec05/reflabel/listen/`); they were broken
-before the move as well. Each entry is a summary written on its date; later work may have changed what it says. The
+before the move as well. Each entry is a summary written on or just after its date; later work may have changed what it says. The
 current state is on the [front page](../README.md) and in the [docs index](README.md).
 
 ## Entries from the top of the front page
+
+These entries stood at the top of the front page, newest first.
 
 **December 11: M1 is recorded as not met on the registered capture; a readability pass comes next, then the codec-free, key-free upstream work.** The [M1 Registered Report](M1-registered-report-2026-12-11.md) and the [owner's decisions](owner-decisions-2026-12-11.md) give the details. Five of the six conditions hold (condition 4 vacuously, since the committer ships off). Condition 2's conceal-only half was not tested: no listened programme had three excerpts with at least 12 role-1 fill slots, so it reads `NOT_MEASURED`. The owner signed off the honest label (one word in four, role 0, is exact when the group key is right, with coverage and the observed key failures beside it), and then confirmed its revised wording. The music path waits for a fresh registration under a prospective amendment. Earlier that day: All three registered capture blocks (`20261206T085500Z`, `20261206T204500Z`, and replacement block 3 `20261208T204500Z` across two UTC nights) have been replayed under freeze commit `dba4e55`: Condition 5 holds on both frequencies (`3205 kHz`: 8 programmes, HQ share `43.92 %`, `N1 = 25.36 %`, `N2 = 88.71 %`; `6140 kHz`: 9 programmes, HQ share `45.40 %`, `N1 = 36.00 %`, `N2 = 89.47 %`), Step 7 `X1a` recorded `0` unnamed and `0` inconsistent slots (`1,693,740` decided slots on 3205 kHz and `2,047,500` on 6140 kHz), and `ROLE1` (`--rf-gate gated`) triggered `RR1 (F_ge_1)` on both bands (leaving the role-1 fill policy row unchanged). In the registered listening session (`status: VALID`, `0` voids, `G1`/`G2`/`G3` all passed, one informed listener, 63 s inter-sitting gap preserved verbatim in `answers-m1.csv`), shipped audio was preferred `20/20` (single listener, aware of the hypotheses; `0` alt preferences) against estimator-alone across all 6 listened programmes (`music-TCX-heavy`, `music-HQ-heavy`, `music-mixed`), while `CONDITION2_LISTEN` reads `NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20)` (`C_TESTED = 0`: no programme had the three excerpts with at least 12 role-1 fill slots that a conceal-only trial needs). [Roadmap and M1 status](roadmap.md) · [Next-session brief](next-session-readability-2026-12-11.md) · [Stage 3 results](../examples/dec05/m1-capture/results/)
 

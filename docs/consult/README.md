@@ -2,19 +2,20 @@
 
 This folder holds the project's consults with Mythos, a separate model session that the project asks about hard
 questions (protocol, statistics, design choices with trade-offs). A consult is advice: it decides and registers
-nothing, and the owner decides. Every file here is a dated record and is not edited. Their status and a one-line
-summary of each are in the [docs index](../README.md#consults-with-mythos-docsconsult).
+nothing, and the owner decides. Every file here except this README is a dated record and is not edited. Their status
+and a one-line summary of each are in the [docs index](../README.md#consults-with-mythos-docsconsult).
 
 ## How a consult is recorded
 
 - The briefing is saved as sent: `mythos-briefing-<date>-<topic>.md`.
-- The reply is saved verbatim: `mythos-<topic>-reply-<date>.md`. Its header names the Mythos session and the
-  briefing it answers.
+- The reply is saved verbatim: `mythos-<topic>-reply-<date>.md`. Its header names the briefing it answers
+  and, except in the evening reply, the Mythos session id.
 - Two earlier memos have no separate briefing file: `mythos-music-strategy.md` and `mythos-next-direction.md`. Each
   lists at its top the files Mythos read.
 
 The replies name two consult sessions: `session_01Afh4hYqss1t5fEUnJtg1CL` (the keying and specs consults of
-2026-12-05) and `session_01Afh4hZYYrQWLfNb49XQxSu` (the M1 report consult of 2026-12-11). The brief
+2026-12-05) and `session_01Afh4hZYYrQWLfNb49XQxSu` (the M1 report consult of 2026-12-11). The December 5 handoff names
+`session_01Afh4hVmJhaKtZDyxndKuT1` for the next-direction memo. The brief
 [`../next-session-readability-2026-12-11.md`](../next-session-readability-2026-12-11.md) says how to start a new one.
 
 ## Files, in the order of the consults

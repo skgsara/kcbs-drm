@@ -16,36 +16,35 @@ receiver projects Dream, DecDRM, OpenWebRX and OpenWebRX+, KiwiSDR and onair. Pr
 
 **Keys and exact words.** The audio arrives in groups. A group is 1.2 s of audio: 60 EVS words (frames) in a row,
 and a word's role is its position modulo 4, so each group has 15 words of each role, 0 to 3. Each group is masked with
-its own 43-byte key, `ks[0..42]`, 11 bytes per role. The receiver recovers the first 16 key bytes, `ks[0..15]`, from
-the group's own scrolling-text tails, with no carousel repeats or outside text. These bytes unmask every role-0 word
-and the first five masked positions (j0 to j4) of each role-1 word. The other 27 key bytes are not recovered.
+its own 43-byte key, `ks[0..42]`: 11 bytes for each of roles 0 to 2 and 10 for role 3, whose last masked position is
+sent in the clear. For each group it can key, the receiver recovers the first 16 key bytes, `ks[0..15]`, from the
+group's own three scrolling-text tails with a Korean character model; no carousel repeat or bulletin template is used.
+These bytes unmask every role-0 word and the first five masked positions (j0 to j4) of each role-1 word. The other 27
+key bytes are not recovered from the text.
 
 For music, the honest label of the registered capture
 ([M1 report, section 8.1](docs/M1-registered-report-2026-12-11.md#81-the-honest-label-text-for-the-documentation-the-owner-accepted-the-revision-2-text-under-d5-and-then-confirmed-this-revised-text-both-on-2026-12-11))
-says "one word in four (role 0) is exact when the group key is right", inside keyed groups; the other three are
-concealed, because no hidden transform byte is recovered on the broadcast and the committer is off. In that capture
-(two receivers in Japan, merged; the nights of 2026-12-06 and 2026-12-08), complete groups covered 25.36 % of airtime
-at 3205 kHz and 36.00 % at 6140 kHz (one receiver alone: at most 20.45 % and 25.98 %), and 88.71 % and 89.47 % of the
-received groups were keyed. The key is not always right: the ROLE1 audit found record CRC failures among accepted
-groups (report section 8.3), and no error bound is claimed for the live key gate.
+says "one word in four (role 0) is exact when the group key is right", inside keyed groups; "the other three are
+concealed for music (TCX20 and HQ), because no hidden transform byte is recovered on broadcast and the committer is
+off". In that capture
+(two receivers in Japan, merged; the nights of 2026-12-06 and 2026-12-08), complete groups covered 25.36 % of all airtime
+(all content, not music alone) at 3205 kHz and 36.00 % at 6140 kHz (one receiver alone: at most 20.45 % and 25.98 %), and 88.71 % and 89.47 % of the
+received groups were keyed. The key is not always right: the ROLE1 audit (of role-1 key bytes 12 to 15) found record
+CRC failures among accepted groups (report section 8.3), and no error bound is claimed for the live key gate.
 
 **ACELP words and the role-1 fill.** Under the M1 policy table (protocol section 1), ACELP and inactive words of role
 1 in a keyed group are filled: j0 to j4 exact, the rest copied from the role-0 word before them, plus solved gain bits
 where solved. Those of roles 2 and 3 are solved by the frozen hidden-role listener v3 where its gate passes. Both are
 used only in M8-usable groups: keyed groups whose eight-column key margin M8 is at least 5.0, or whose key comes from
-the fixed idle message (rule RF; protocol section 7 asks for M8 >= 5.0 wherever role-1 key bytes are used). All other
-words are concealed, and missing groups get EVS packet-loss concealment. The ROLE1 audit of role-1 key bytes 12 to 15
-fired rule RR1 on both frequencies. The role-1 fill row of the policy is unchanged for this registration, and any
+the fixed idle message (rule RF; protocol section 7 asks for M8 >= 5.0 wherever role-1 key bytes are used). Role-0
+words of keyed groups are exact; all other words are concealed, and missing groups get EVS packet-loss concealment.
+The ROLE1 audit fired rule RR1 on both frequencies. The role-1 fill row of the policy is unchanged for this registration, and any
 change needs a new numbered amendment and a fresh registered audit (D2). The two RR1 sentences, verbatim from line 15
 of `examples/dec05/m1-capture/results/role1/role1_report_<kHz>.txt`:
 
-> The audit does not support default-on role-1 fill from M8HI groups at 3205 kHz (rule RR1, reason: F_ge_1): at least
-> one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The
-> protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
+> The audit does not support default-on role-1 fill from M8HI groups at 3205 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
 
-> The audit does not support default-on role-1 fill from M8HI groups at 6140 kHz (rule RR1, reason: F_ge_1): at least
-> one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The
-> protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
+> The audit does not support default-on role-1 fill from M8HI groups at 6140 kHz (rule RR1, reason: F_ge_1): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).
 
 **Milestone M1 is not met.** M1 is the bar for shipping the music path; its six conditions are in the
 [M1 protocol](docs/M1-protocol-2026-12-05.md). The [M1 Registered Report](docs/M1-registered-report-2026-12-11.md)
@@ -57,19 +56,27 @@ records M1 as not met on the registered capture (owner decision D1a, 2026-12-11)
 - Condition 2, "never worse than conceal-only and estimator-alone" in a listening check, reads `NOT_MEASURED`: its
   estimator-alone half passed in 6 of 6 listened programmes, 20 of 20 excerpts (single listener, aware of the
   hypotheses; not a blind test), and its conceal-only half was not tested, because no listened programme had the three
-  excerpts with at least 12 role-1 fill slots that a conceal-only trial needs (report section 4.3).
+  excerpts with at least 12 role-1 fill slots that a conceal-only trial needs (report section 4.3). The listened
+  programmes are music programmes, so the frozen music caveat of report section 5.3 goes with this result (verbatim
+  for 3205 kHz; on 6140 kHz the last sentence ends "20 of 58 music windows qualified"):
+
+  > Music figures cover well-received music only: windows with at least 2,000 received words, in programmes with at
+  > least two such windows. Music heard through weaker reception is not in this row; 17 of 50 music windows qualified.
 
 **What comes next.** The owner's decisions are in [owner-decisions-2026-12-11.md](docs/owner-decisions-2026-12-11.md)
-and report section 10; the order of work is in the [road map](docs/next-session-readability-2026-12-11.md#road-map).
+and report section 10; the order of work is in the
+[road map of the next-session brief](docs/next-session-readability-2026-12-11.md#road-map).
 A readability pass on 2026-12-11 wrote this page, the [docs index](docs/README.md), the glossary and the folder notes.
 
 1. When the owner asks: two numbered amendments for the music path (D1b (i)). The first turns role-1 fill and solved
-   role-2/3 slots off inside music, so that the shipped audio equals conceal-only there. The second changes the
+   role-2/3 slots off inside music, with a definition of "inside music" that a live receiver can compute, so that the
+   shipped audio equals conceal-only there. The second changes the
    listening rules so that this identity can stand for the conceal-only half. Both are frozen before a fresh
    registered capture.
-2. If the two block-3 recordings that are not on the data branch still exist on the recording machine, they are added
-   to it, with the owner's go-ahead (D4).
-3. Upstream preparation, codec-free and key-free work first (D1b (iii), D7): the onair desk study, an interface
+2. If the two block-3 cells (short recordings of about 34 s) that are not on the data branch still exist on the
+   recording machine, they are added to it, with the owner's go-ahead (D4).
+3. Upstream preparation, which starts after this readability pass and does not wait for M1; codec-free and key-free
+   work first (D1b (iii), D7): the onair desk study, an interface
    specification, a shared C99 core (`libkcbs-core`) written in a two-person clean room, a port of the text-key solver
    (`libkcbs-keys`), a daemon (`kcbsd`) and thin adapters for the receiver projects. A draft plan, not reviewed and
    not decided, is in [upstream-prep-plan-draft-2026-12-11.md](docs/upstream-prep-plan-draft-2026-12-11.md). No
