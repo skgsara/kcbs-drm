@@ -43,10 +43,10 @@ differ: this page writes `--help` to standard error, takes the short options of 
 `kcbsd` reads records. [design]
 
 A build without the demodulator (section 5) cannot keep this contract. Called as `kcbs-receiver` or `dream`, it answers
-`--version` as section 7 says, with `demod: no`, and exits 0; any other command line, `--help` included, writes one line
-to standard error, which says that the build has no DRM demodulator and does not contain `--status-socket`, and exits
-with status 2. [design] OpenWebRX+'s feature test (section 1) then fails, so OpenWebRX+ asks such a build for no status
-socket. [documented beyond permission: the test] Whether OpenWebRX+ still starts it for DRM is not known from the
+`--version` as section 7 says, with `demod: no`, and exits 0; any other command line, `--help` included, writes to
+standard error one line that says the build has no DRM demodulator; that line does not contain `--status-socket`. It
+exits with status 2. [design] OpenWebRX+'s feature test (section 1) then fails, so OpenWebRX+ asks such a build for no
+status socket. [documented beyond permission: the test] Whether OpenWebRX+ still starts it for DRM is not known from the
 sources of this spec; if it does, the program exits with status 2 at once. A host's own check can require `demod: yes`
 in the `--version` line. [design]
 

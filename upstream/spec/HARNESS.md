@@ -183,6 +183,7 @@ Agent B writes a provenance file next to its code, `upstream/libkcbs-core/PROVEN
 3. Questions: each question to the spec side, as asked, and the answer or the spec revision that answered it.
 4. Accidental exposures: anything read or shown that is outside `upstream/spec/` and `upstream/vectors/`, or
    "none".
-5. Results: the vectors run, passed and failed, with the commit of the code.
+5. Results: the vectors run, passed, failed and skipped (section 4.3), the set runs reported as a changed input
+   (section 4.2), and the commit of the code.
 
 [design]

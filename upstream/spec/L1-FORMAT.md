@@ -462,7 +462,9 @@ rule for packet rows]
 An output stream has one frame per 20 ms slot, in time order: the 60 words of each group in word order, and the groups
 in the order they are handed out. When the next group's counter is ahead of the last one's by d (as unsigned 32-bit
 numbers, 1 < d < 2^31), the d - 1 missing groups give 60 bad frames each, so that time is kept, but only when d - 1 is
-at most 64 (about 77 s). A larger jump forward, or a step backward, inserts nothing. [design]
+at most 64 (about 77 s). A larger jump forward, or a step backward, inserts nothing. A group with the same counter as
+the last one (d = 0, a group handed out a second time, `KCBS-ABI.md` section 4) inserts nothing, and its frames are
+written like any other group's. [design]
 
 A word is written as a good frame only when its state is exact. Every other word is written as a bad frame. With L1
 alone no word is exact, so every frame is bad. Later specs may define other policies; this spec defines none. [design]

@@ -81,9 +81,9 @@ input:
 | `unix:PATH` | byte stream | listen on a Unix-domain stream socket at PATH; each accepted connection is one byte stream |
 | `udp:ADDR:PORT` | datagrams | bind ADDR and PORT over UDP (the User Datagram Protocol) and read one KCBX record per datagram |
 
-PORT is the text after the last colon and ADDR the text before it, so an IPv6 address needs no brackets
-(`tcp:::1:7373`); brackets are also accepted (`tcp:[::1]:7373`). ADDR may be left out (`tcp::7373`); it is then
-`127.0.0.1`. `kcbsd` listens on another address only when the command line names it.
+PORT is the text after the last colon and ADDR the text before it, so an IPv6 (Internet Protocol version 6) address
+needs no brackets (`tcp:::1:7373`); brackets are also accepted (`tcp:[::1]:7373`). ADDR may be left out (`tcp::7373`);
+it is then `127.0.0.1`. `kcbsd` listens on another address only when the command line names it.
 
 KCBX senders are trusted for finality. Any sender can build an intact record for any counter, which confirms that
 counter, moves the horizon and can start an epoch (`KCBS-ABI.md` sections 4.2 to 4.4); `kcbsd` does not check that a
@@ -160,14 +160,15 @@ group in real-time mode.
 ### 4.2 KCBX output
 
 `--kcbx-out SPEC` takes `FILE`, `-`, `tcp:ADDR:PORT` (connect to a listener), `unix:PATH` (connect to a listener) or
-`udp:ADDR:PORT` (send one datagram per record). Every record `kcbsd` sends carries the `source_id` of
-`kcbs_source_id(NAME)`, where NAME is the value of `--kcbx-name` (default `kcbsd`), because `kcbsd` forms the groups
-from all its sources (`KCBX.md` section 3.7). Two instances that send to one reader need different names: a reader
-takes records with the same name as one source (`KCBX.md` section 4). It sends:
+`udp:ADDR:PORT` (send one datagram per record); SPEC is read as in section 3.2, so ADDR left out is `127.0.0.1`. Every
+record `kcbsd` sends carries the `source_id` of `kcbs_source_id(NAME)`, where NAME is the value of `--kcbx-name`
+(default `kcbsd`), because `kcbsd` forms the groups from all its sources (`KCBX.md` section 3.7). Two instances that
+send to one reader need different names: a reader takes records with the same name as one source (`KCBX.md` section 4).
+It sends:
 
 1. a `HELLO` record at the start of the output and at the start of every new connection, and on a `udp:` output also
-   every 10 s in real-time mode, with `name` NAME, `host` set to the program and version (for example
-   `"kcbsd 1.0.0"`), `freq_hz` 0 and `clock` `"none"`;
+   every 10 s in real-time mode (a replay sends it only at the start), with `name` NAME, `host` set to the program and
+   version (for example `"kcbsd 1.0.0"`), `freq_hz` 0 and `clock` `"none"`;
 2. one `GROUP` record per `KCBS_EV_GROUP` event, in event order: `counter`, `group_flags`, and the 60 words with their
    states and known masks; `seq` is the number of `GROUP` records produced before it, sent or dropped, from 0, so that a
    reader sees a gap where records were dropped; `rx_time_us` is 0;
@@ -260,9 +261,9 @@ space and the vector id.
 - At the end of a run, `kcbsd` prints one summary line to standard error: the number of records read, units, complete
   groups, records dropped from input queues, records the library refused, KCBX records dropped on output, and the five
   KCBX reader counters (`KCBX.md` section 2) summed over the KCBX inputs.
-- SIGINT and SIGTERM end the run as at the end of input (section 6): `kcbsd` flushes the context, writes the last
-  frames, groups and status, sends `END`, removes its status socket and exits 0. A second signal exits at once with
-  status 130 for SIGINT and 143 for SIGTERM.
+- SIGINT and SIGTERM end the run as at the end of input (section 6): `kcbsd` stops reading its inputs and pushes nothing
+  more, flushes the context, writes the last frames, groups and status, sends `END`, removes its status socket and exits
+  with status 0. A second signal exits at once with status 130 for SIGINT and 143 for SIGTERM.
 - SIGPIPE on an output is an output error (section 9) for that output in replay mode. In real-time mode the output is
   closed, a message goes to standard error, and the run goes on.
 

@@ -7,9 +7,10 @@ pool) are built from record kinds and seeds and have no intent; the oracle's out
 
 Synthetic modes (they run no tool outside this folder):
   python3 gen_vectors.py check                build the cases and their intents, and compare each stored l1/ case file
-                                              with the case and its intent; rebuild the set inputs and compare their
-                                              digests and the set files' other keys with the stored set files; a
-                                              missing or extra case or set file counts as a difference
+                                              with the case and its intent; rebuild the set inputs and compare every
+                                              key of the stored set files except each run's "expected"; check every
+                                              digest of l1/INDEX.json; a missing or extra case or set file counts as a
+                                              difference
   python3 gen_vectors.py inputs SET OUTDIR    write the input files of set x3, x4, fuzz or pool, one folder per
                                               run, and OUTDIR/runs.json (OUTDIR must not exist)
 
@@ -520,12 +521,10 @@ def set_runs(name):
 SET_SPEC = {
     'x3': (['L1-FORMAT 5', 'L1-FORMAT 6'], 'Every sequence of three records over 14 record kinds (13 kinds and a '
            'missing record; ../../README.md section 3.5) at each of the three group offsets (8,232 files, one '
-           'source '
-           'each, disjoint counters), in runs of 250 files.'),
+           'source each, disjoint counters), in runs of 250 files.'),
     'x4': (['L1-FORMAT 5', 'L1-FORMAT 6'], 'Every sequence of four records over 9 record kinds (F A P Q T D H N and a '
            'missing record; ../../README.md section 3.5) at each of the three group offsets (19,683 files), in runs '
-           'of '
-           '250 files.'),
+           'of 250 files.'),
     'fuzz': (['L1-FORMAT 3', 'L1-FORMAT 5', 'L1-FORMAT 6'], 'Random cases of one to three sources, mostly with '
              'disjoint records, a few conflicting copies and some truncated tails; seeds 1000 to 1299, one run per '
              'seed.'),
@@ -534,6 +533,11 @@ SET_SPEC = {
              'they give conflicts, reassembly failures, extra groups and missing baseline groups. Seeds 2000 to '
              '2299, one run per seed.'),
 }
+
+
+def file_sha256(path):
+    with open(path, 'rb') as f:
+        return hashlib.sha256(f.read()).hexdigest()
 
 
 def inputs_digest(files):
@@ -669,12 +673,41 @@ def main(argv):
             head = {'license': LICENSE, 'set': name, 'spec': spec, 'description': desc,
                     'inputs': 'python3 gen_vectors.py inputs %s OUTDIR' % name}
             keys = sum(obj.get(k) != v for k, v in head.items()) + len(set(obj) - set(head) - {'runs'})
-            stored_runs = {r['run']: r.get('inputs_sha256') for r in obj['runs']}
-            built = {run: inputs_digest(files) for run, files, _, _ in set_runs(name)}
-            differ = sum(stored_runs.get(r) != d for r, d in built.items()) + len(set(stored_runs) - set(built))
+            stored_runs = [{k: v for k, v in r.items() if k != 'expected'} for r in obj.get('runs', [])]
+            built = [dict({'run': run, 'allow_truncated_tail': allow}, **extra, inputs_sha256=inputs_digest(files))
+                     for run, files, allow, extra in set_runs(name)]
+            differ = sum(a != b or list(a) != list(b) for a, b in zip(stored_runs, built))
+            differ += abs(len(stored_runs) - len(built)) + sum('expected' not in r for r in obj.get('runs', []))
             bad += differ + keys
-            print('set %s: %d runs built, %d input digests and %d other keys differ from the set file'
+            print('set %s: %d runs built, %d runs and %d other keys differ from the set file'
                   % (name, len(built), differ, keys))
+        ipath = os.path.join(HERE, 'l1', 'INDEX.json')
+        idiff = 0
+        if not os.path.exists(ipath):
+            idiff = 1
+            print('l1/INDEX.json: no stored file')
+        else:
+            with open(ipath) as f:
+                index = json.load(f)
+            idiff += (index.get('license') != LICENSE) + (index.get('oracle') != ORACLE)
+            idiff += len(set(index) - {'license', 'oracle', 'vectors', 'sets'})
+            want = [(c['id'], os.path.join(HERE, 'l1', c['id'] + '.json')) for c in allc]
+            got = index.get('vectors', [])
+            idiff += abs(len(got) - len(want))
+            for e, (cid, path) in zip(got, want):
+                idiff += e.get('id') != cid or not os.path.exists(path) or e.get('sha256') != file_sha256(path)
+            got = index.get('sets', [])
+            idiff += abs(len(got) - len(SETS))
+            for e, name in zip(got, SETS):
+                path = os.path.join(sdir, name + '.json')
+                if e.get('set') != name or not os.path.exists(path) or e.get('sha256') != file_sha256(path):
+                    idiff += 1
+                    continue
+                with open(path) as f:
+                    idiff += e.get('runs') != len(json.load(f).get('runs', []))
+            print('l1/INDEX.json: %d entries for %d cases and %d sets, %d differ'
+                  % (len(index.get('vectors', [])) + len(got), len(allc), len(SETS), idiff))
+        bad += idiff
         return 1 if bad else 0
     if mode == 'inputs':
         write_inputs(argv[2], argv[3])
