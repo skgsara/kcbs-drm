@@ -1,7 +1,10 @@
 # M1 Registered Report (draft for owner sign-off, 2026-12-11)
 
-**Status: WIP (unreviewed) DRAFT.** Not signed off. This report changes no registered result, no frozen text and no
-policy; the decisions it needs are listed in section 10 and are the owner's.
+**Status: WIP (unreviewed) DRAFT, revision 2.** Not signed off. This report changes no registered result, no frozen
+text and no policy; the decisions it needs are listed in section 10 and are the owner's. Revision 2 applies the
+findings of four independent verifiers and four fact extractors and weighs an adviser consult
+([`consult/mythos-m1-report-reply-2026-12-11.md`](consult/mythos-m1-report-reply-2026-12-11.md); advice, not a
+decision).
 
 **What this is.** The report of the M1 registered capture against the frozen protocol
 ([`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md)), the signed-off capture plan
@@ -14,25 +17,35 @@ commit `dba4e55` (F2).
 `b6b1e32`. No raw I/Q was restored and no block was re-run for this report. A figure that this report computed from
 committed numbers (a sum, a difference, a count over a table) is marked **[derived]**; everything else is quoted from
 an artifact named beside it. File hashes are in section 11. Counts are per frequency and never pooled across
-frequencies (protocol section 6).
+frequencies (protocol section 6). Every statement about the listening result is made about a single listener,
+aware of the hypotheses (amendment A-7), and every music figure carries the frozen music caveat of 5.3 (LISTEN-SESSION-SPEC
+6.1, A4): 17 of 50 music windows qualified on 3205 kHz and 20 of 58 on 6140 kHz.
 
 ## 1. Bottom line
 
 | M1 condition (protocol, as amended) | standing on the registered capture | where |
 |---|---|---|
-| 1. Complete policy table, 0 unnamed slots | **MET.** 0 unnamed, 0 inconsistent, 0 slot gaps in 3,741,240 decided slots over the 6 frequency-blocks | `step7/condition1_counter.json` |
-| 2. Never worse than conceal-only and estimator-alone (listening check) | **NOT FULLY MEASURED.** Estimator-alone half: **PASS** in 6 of 6 listened programmes (20 of 20 excerpts: shipped preferred 20, alternative 0, tie 0). Conceal-only half: **`CONDITION2_LISTEN = NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20)`**, `C_TESTED = 0` programmes. Session `status = VALID`. Single listener, aware of the policy, the arms and the hypotheses; not a blind test. One recorded deviation (63 s between sittings instead of at least 1 h) | `listen/listen-result.json`, `listen/answers-m1.csv` |
-| 3. Gaps defined and measured: three numbers per class | **MET (reported).** received / keyed given received / committed given keyed, per frequency, per block, per label class and per word class; music rows carry the frozen label caveat (section 5.3) | `analysis/aggregate/aggregate.json` |
-| 4. Wrong commits bounded; committer off | **MET.** The committer shipped **off**: `N3_committer = 0/8,325` (3205 kHz) and `0/11,917` (6140 kHz) keyed groups | `aggregate.json` |
-| 5. Truth, controls, programme rule (>= 3 music programmes, >= 2 nights, TCX-heavy and HQ-heavy, HQ share) | **MET** on both frequencies: `meets_condition_5 = True` (3205 kHz: 8 programmes, 2 nights, 4 TCX-heavy, 1 HQ-heavy, HQ share 43.92 %; 6140 kHz: 9 programmes, 2 nights, 3 TCX-heavy, 1 HQ-heavy, HQ share 45.40 %); role-0-as-hidden truth `measured = True` on all 6 frequency-blocks | `aggregate.json`, `step7/role0_*.json` |
-| 6. Honest label; section 7 audits (gate drift, role-1 bytes 12-15, codec gate) | **MET as a report**, with the ROLE1 read-out **RR1 (F_ge_1) on both frequencies**: the audit does not support default-on role-1 fill; the protocol section 1 policy row is unchanged until the owner amends it. The honest label is written in section 8.1 | `role1/role1_report_{3205,6140}.txt`, per-block `report.json` |
+| 1. Complete policy table, 0 unnamed slots | **MET.** 0 unnamed, 0 inconsistent, 0 slot gaps in every one of the 6 frequency-blocks (1,693,740 decided slots on 3205 kHz and 2,047,500 on 6140 kHz **[derived]**); the decision files hold fewer slots than airtime (section 3) | `step7/condition1_counter.json` |
+| 2. Never worse than conceal-only and estimator-alone (listening check) | **NOT MET: NOT_MEASURED** (`CONDITION2_LISTEN = NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20)`, 20 = `N_C_MIN`). Printed beside it, as LISTEN-SESSION-SPEC 11.6 requires (single listener, aware of the hypotheses; not a blind test): estimator-alone half **PASS** in 6 of 6 listened programmes (20 of 20 excerpts: shipped preferred 20, alternative 0, tie 0 **[derived: sum over programmes]**); conceal-only half `C_NOT_TESTED` in 6 of 6 (`C_TESTED = 0`), so "never worse than conceal-only" was neither shown nor refuted. Session `status = VALID`. Listened: 6 of 17 programmes, all from block 1 (night 2026-12-06). Music caveat: 17 of 50 (3205 kHz) and 20 of 58 (6140 kHz) music windows qualified. One recorded deviation: at most 63 s between sittings instead of at least 1 h **[derived]** | `listen/listen-result.json`, `listen/selection.json`, `listen/answers-m1.csv` |
+| 3. Gaps defined and measured: three numbers per class | **MET (reported).** received / keyed given received / committed given keyed per frequency and per label class; N1 and N2 per block; per word class keyed given received only (a per-word-class received figure exists only as the imputed N1_hat, ANALYSIS-SPEC 4.6). Under amendment A-8 the reception gaps (S3, S4, S6, S7) are covered by these numbers only, and the received-unkeyed part is heard only inside the condition-2 excerpts. Music rows carry the frozen caveat (section 5.3) | `analysis/aggregate/aggregate.json` |
+| 4. Wrong commits bounded; committer off | **MET, vacuously.** The committer shipped **off**, so nothing was committed and there is nothing to bound: `N3_committer = 0/8,325` (3205 kHz) and `0/11,917` (6140 kHz) keyed groups | `aggregate.json` |
+| 5. Truth, controls, programme rule (>= 3 music programmes, >= 2 nights, TCX-heavy and HQ-heavy, HQ share) | **MET** on both frequencies: `meets_condition_5 = True` (3205 kHz: 8 programmes, 2 nights, 4 TCX-heavy, 1 HQ-heavy, HQ share 43.92 %; 6140 kHz: 9 programmes, 2 nights, 3 TCX-heavy, 1 HQ-heavy, HQ share 45.40 %); role-0-as-hidden truth `measured = True` on all 6 frequency-blocks (exact and conceal arms only, section 7). This breadth belongs to the truth set, not to what was listened | `aggregate.json`, `step7/role0_*.json` |
+| 6. Honest label (pass rule: text review) | **PENDING the owner's text review (D5).** The proposed label (section 8.1) states the figure inside keyed groups with key coverage beside it, says "one word in four (role 0) is exact when the group key is right", and prints the key failures the ROLE1 audit observed; the unconditional "one word in four is exact" is contradicted by that audit and is not used | section 8.1 |
+| Section 7 gate audits (drift, role-1 bytes 12-15, codec gate) | **REPORTED.** Drift: F3 flags only. Role-0 transform codec gate (T11): 0 flagged. ROLE1 read-out **RR1 (F_ge_1) on both frequencies**: the audit does not support default-on role-1 fill; the protocol section 1 policy row is unchanged until the owner amends it (contract C-8). The isolated role-0 audit passed some groups that the record CRC shows were wrong (section 8.3) | `role1/role1_report_{3205,6140}.txt`, per-block `report.json` |
 
-**Reading.** Conditions 1, 3, 4 and 5 hold as written. Condition 6 holds as a report: the label is stated and every
-section 7 audit ran, and one of them (ROLE1) fired its "does not support default-on" sentence. Condition 2 holds on
-its estimator-alone half only; its conceal-only half is NOT_MEASURED, and section 4.3 explains why that is structural
-for music under the shipped policy, not a shortfall of supply that more nights would fix. **This report therefore does
-not declare M1 met.** Whether M1 is recorded as met, met with a stated exception, or not met is the owner's decision
-(section 10, D1), together with the disposition of RR1 (D2) and of the sitting-gap deviation (D3).
+**Reading.** Conditions 1, 3 and 5 hold as written and condition 4 holds vacuously (nothing was committed).
+Condition 6 is a text review: it holds when the owner accepts the label of section 8.1 (D5). Condition 2 is
+NOT_MEASURED: its estimator-alone half passed in every listened programme (single listener, aware of the
+hypotheses; not a blind test), and its conceal-only half was not tested
+at all, because no programme had the 3 excerpts with at least 12 role-1 fill slots that a conceal-only trial needs
+(section 4.3). NOT_MEASURED is a reporting outcome, not a pass: the session line "declines to call the condition
+measured" (LISTEN-SESSION-SPEC 11.6, amendment A-3). **This report therefore records M1 as not met on this capture:
+5 of 6 conditions met (condition 6 on the owner's sign-off of the label); condition 2 estimator-alone half met,
+conceal-only half NOT_MEASURED.** The half is unmeasurable under the frozen excerpt rule on music of this kind
+(section 4.3), not shown unmeasurable by every design. How to go on (a prospective policy amendment tested on a fresh
+registration, or a pre-registered listening design that picks excerpts where the arms differ) is the owner's
+decision (section 10, D1), with the disposition of RR1 (D2), of the sitting-gap deviation (D3) and the label (D5). By
+the roadmap, the music path waits for M1; the codec-free and key-free upstream work does not.
 
 ## 2. The registered capture
 
@@ -68,7 +81,13 @@ denominator is airtime, not recorded time):
 
 The live receiver of protocol section 0 is replayed causally with the playout deadline **D = 4 s** after the arrival
 of a group's last data unit at the first-arriving receiver (capture plan section 5). On every frequency-block the late
-counts are zero: `N1_late = 0/37,000` on both frequencies (taxonomy rows S3 = S4 = 0).
+counts are zero: `N1_late = 0/37,000` on both frequencies (taxonomy rows S3 = S4 = 0; check C2 also finds no late
+group at D = 3, 4 and 5 s). This was measured in the **offline causal replay** of the recorded cells, not by a
+receiver running live; ANALYSIS-SPEC notes that the late layer was not exercised by the Dec-4 development data either.
+Check C1 printed its INFO line on every applicable cell: the offset between the receivers' recording clock and the
+station's counter clock (Kd) was 5.22 to 6.18 s against the Dec-4 prior of 3.72 s (132 cells **[derived]**). By the
+frozen rule this is information, never a gate (ANALYSIS-SPEC check C1): Kd is measured per cell and D is counted from
+arrival, so `N1_late` is unaffected, but a listener's delay from air is that much longer than on Dec-4.
 
 ## 3. Condition 1: complete policy table
 
@@ -83,14 +102,32 @@ Step 7 X1a counted every decided slot of the replay decision files against the p
 | block 2, 6140 kHz | 568,560 | 0 | 0 | 0 | 521 |
 | block 3, 3205 kHz | 293,760 | 0 | 0 | 0 | 75 |
 | block 3, 6140 kHz | 567,240 | 0 | 0 | 0 | 358 |
-| **all six [derived]** | **3,741,240** | **0** | **0** | **0** | **4,312** |
+| **3205 kHz, 3 blocks [derived]** | **1,693,740** | **0** | **0** | **0** | **1,861** |
+| **6140 kHz, 3 blocks [derived]** | **2,047,500** | **0** | **0** | **0** | **2,451** |
 
-By treatment over all six [derived]: exact 303,630 (role 0 keyed), fill 142,470 (role-1 fill in M8-usable groups),
-conceal 3,295,140 (everything else, including 2,330,340 slots of missing groups, which go to EVS PLC). Every slot has a
-named rule; no decoder default was reached. X1b: all six `step7/role0_<block>_<kHz>.json` files are `measured = true`.
-X1c (the protocol section 3 "3-point clause") is `NOT MEASURED` (`step7/three_point_clause.json`: no estimator-alone,
-end-to-end or inside-keyed number exists because the estimator is retired as an M1 gap fill, protocol section 4); the
-clause is a reported metric, not a gate.
+By treatment per frequency **[derived]**: 3205 kHz exact 124,875 (role 0 keyed), fill 63,790 (role-1 fill in
+M8-usable groups), conceal 1,505,075 (everything else, of which 1,105,100 are slots of missing groups, which go to EVS
+PLC); 6140 kHz exact 178,755, fill 78,680, conceal 1,790,065 (of which 1,225,240 missing). The M8LO sums 1,861 and
+2,451 equal the role-1 fill words of the M8LO groups that the ROLE1 sentences say are concealed (section 8.3). Every
+slot has a named rule; no decoder default was reached.
+
+What the count covers. The decision files hold 1,693,740 and 2,047,500 slots against 2,220,000 airtime words per
+frequency (37,000 groups of 60 words) **[derived]**: airtime outside the decision files (for example block 3 at
+3205 kHz, with no received group from 22:25Z to 23:55Z) carries no decided slot, and its missing groups fall to EVS
+PLC by the same table. The replay does **not run the hidden-role solver**: every role-2/3 ACELP slot of a keyed group
+is named `hidden_gate_none` and concealed (131,342 slots on 3205 kHz, 162,293 on 6140 kHz **[derived]**), and the
+names `m8lo_role2_solved` and `m8lo_role3_solved` never occur. X1a therefore shows a complete table for the replayed
+policy, in which no slot is solved; solved slots occur only in the listening renders (section 4).
+
+X1b (role-0-as-hidden truth): all six `step7/role0_<block>_<kHz>.json` files are `measured = true`. Each declares
+12 arms, 3 draws and an erasure sweep of 0 to 75 %, but five of the six hold only the exact and conceal arms at
+draw 0, `role0_20261208T204500Z_3205.json` adds three random-fill arms, no file has erasure-sweep rows, every
+`eq_*` field is null and `calibration` is null. ANALYSIS-SPEC 8.6 item 6 describes a fuller run (exact, conceal and
+ten random-fill arms with a 3-draw sweep). The protocol's minimum truth (role 0 as hidden, exact against conceal) is
+present on all six; nothing beyond it is claimed. X1c (the protocol section 3 "3-point clause") is `NOT MEASURED`
+(`step7/three_point_clause.json`: reasons `no_estimator_alone_number`, `no_end_to_end_number`,
+`no_inside_keyed_number`, scale null). No estimator-alone number can exist, because the estimator is retired as an
+M1 gap fill (protocol section 4); the clause is a reported metric, not a gate (protocol section 3).
 
 ## 4. Condition 2: never worse than the simple alternatives (listening)
 
@@ -105,10 +142,13 @@ The next line of the same field, verbatim:
 > p4:PASS(3/0/0), p5:PASS(3/0/0)] C_halves=[p0:C_NOT_TESTED(0/0/0), p1:C_NOT_TESTED(0/0/0), p2:C_NOT_TESTED(0/0/0),
 > p3:C_NOT_TESTED(0/0/0), p4:C_NOT_TESTED(0/0/0), p5:C_NOT_TESTED(0/0/0)]
 
-Status `VALID`, attempt 1, 0 voids, 40 trials (20 per sitting): 20 test trials (all `T-E`, shipped versus
-estimator-alone) and 20 validity trials (4 `VF-S`, 4 `VF-R`, 6 `VR`, 6 `VI`); no `T-C` trial existed.
+Status `VALID`, attempt 1, 0 voids, 40 trials **[derived: sum of `counts_by_kind`]**, 20 per sitting **[derived
+from `key.json`]**: 20 test trials (all `T-E`, shipped versus estimator-alone) and 20 validity trials **[derived]** (4
+`VF-S`, 4 `VF-R`, 6 `VR`, 6 `VI`); no `T-C` trial existed. The arm and the position of each clip were hidden per
+trial (seeded trial order, clip names without the arm, S first in 10 and second in 10 of the `T-E` trials); the
+hypothesis was not (amendment A-7).
 
-### 4.2 Estimator-alone half: PASS in 6 of 6 programmes
+### 4.2 Estimator-alone half: PASS in 6 of 6 programmes (single listener, aware of the hypotheses)
 
 Every excerpt's primary trial was shipped (S) versus estimator-alone (E), because no programme was C_TESTED
 (amendment A-3). Programmes listened: 6 of K = 17; the other 11 were not used because they lay beyond `P_MAX`.
@@ -126,29 +166,59 @@ Every excerpt's primary trial was shipped (S) versus estimator-alone (E), becaus
 programmes come from block 1 (night 2026-12-06).** The 11 unused programmes (`beyond_P_MAX`) include every programme
 of block 2 and of night 2026-12-08, among them the only HQ-heavy programme of 6140 kHz (block 3, 23:15Z), so no
 HQ-heavy music of 6140 kHz and nothing from the second night was heard. The protocol asks for at least 20 music
-excerpts and does not ask the listen to span nights or frequencies, so this is a scope statement, not a failure.
+excerpts and does not ask the listen to span nights or frequencies, so this is a scope statement, not a failure; the
+estimator-alone result is not generalised beyond the programmes heard. Music caveat (LISTEN-SESSION-SPEC 6.1, A4):
+music figures cover well-received music only; 17 of 50 music windows qualified on 3205 kHz and 20 of 58 on 6140 kHz.
 
 ### 4.3 Conceal-only half: NOT_MEASURED, and why
 
-Under the shipped policy (protocol section 1) a transform word (TCX20 or HQ) in roles 1 to 3 is concealed, exactly as
-in the conceal-only arm C, because the committer is off. Shipped S and conceal-only C therefore differ only in ACELP
-(and inactive) words inside music programmes: role-1 fill and role-2/3 solved slots in M8-usable keyed groups. The
-frozen rule (LISTEN-SESSION-SPEC 6.8 and 11.6, amendment A-3) calls an excerpt informative only when it carries at
-least 12 fill slots, and tests a programme's conceal-only half only when it has at least 3 informative excerpts. In
-the six listened programmes the fill slots per programme were 0, 0, 1, 26, 30 and 35 (`listen-result.json`,
-`fill_slots`), so no excerpt reached 12: `n_info = 0`, `C_TESTED = 0`, and the conceal-only verdict of every
-programme is `C_NOT_TESTED`.
+Under the shipped policy (protocol section 1) a transform word (TCX20, HQ or other) in roles 1 to 3 is concealed,
+exactly as in the conceal-only arm C: in role 1 because role 1 knows only `j0-j4` (the TCX20 role-1 committer that
+could commit there ships off), and in roles 2 and 3 in any key state. Shipped S and conceal-only C therefore differ
+only in ACELP (and inactive) words inside music programmes: role-1 fill and role-2/3 solved slots in M8-usable keyed
+groups. The frozen rule (LISTEN-SESSION-SPEC 6.8, 11.6 and D12; amendment A-3) makes a programme C_TESTED only when
+at least `MIN_C_INFO = 3` of its excerpts carry at least `FILL_MIN = 12` role-1 fill slots, and only C_TESTED
+programmes get shipped-versus-conceal-only (`T-C`) trials. An excerpt is informative for the conceal-only half when
+its `T-C` trial in a C_TESTED programme is neither null nor void, and `CONDITION2_LISTEN` reads NOT_MEASURED
+(conceal-only half under-sampled) whenever the informative excerpts number fewer than `N_C_MIN = 20`, whatever the
+estimator-alone half says. The "20" in "0 informative of 20" is `N_C_MIN`.
 
-This is structural. On music, under this policy, the two arms are nearly the same audio, and the only place where
-shipped could be worse than conceal-only is the role-1 ACELP fill and the solved role-2/3 ACELP slots. The first of
-these is exactly what the ROLE1 audit (section 8.3) examines, and it fired RR1. More nights of the same music would
-not make the conceal-only half measurable.
+Fill slots per excerpt (`selection.json`, `excerpts[].fill_slots`): 0 in every excerpt of p0, p1 and p2 except one
+excerpt of p2 with 1; p3 12, 14, 0; p4 12, 14, 4; p5 17, 0, 18 (per programme 0, 0, 1, 26, 30, 35, the sums in
+`listen-result.json`, `programmes[].fill_slots`). So **6 of the 20 excerpts reached 12 fill slots, two in each of
+p3, p4 and p5, one short of the 3 per programme that the rule asks** **[derived]**; no programme was C_TESTED, no
+`T-C` trial was built, and `n_info = 0`. The conceal-only question was not tested at all.
+
+Why the half stayed unmeasured. `N_C_MIN = N_EX = 20` is also the number of excerpts the session builds, so, in the
+spec's words, "with N_C_MIN = N_EX the line can read PASS or FAIL only if every one of the 20 excerpts is a
+non-null, non-void T-C trial of a C_TESTED programme; a null excerpt, an excerpt of a C_NOT_TESTED programme or one
+void is enough to prevent it, which on TCX- and HQ-heavy music is likely" (LISTEN-SESSION-SPEC 6.8). In this capture
+12 of the 20 excerpts had no fill and no solved slot at all (S and C identical) and would have been null pairs even
+in a C_TESTED programme **[derived from `selection.json`]**. The spec foresaw the outcome (section 12: "on
+transform-heavy music this session will often measure the estimator half only, and says so"). The conceal-only half
+is therefore **unmeasurable under the frozen excerpt rule** on music of this kind, and more nights of the same music
+are unlikely to change that. It is not shown that no design could measure it: the selection takes the worst-gap
+windows (6.4), not the windows where the arms differ, and on development structures the best case reached 20 of 20
+(FC19, structures A and E). A pre-registered design that picks excerpts where the arms differ is an open option
+(section 10, D1).
+
+Two further facts limit the six qualifying excerpts. p3 (3205 kHz) and p4 (6140 kHz) are the same broadcast moment
+on two frequencies (both start at 10:10Z with `c_origin = 44514491`; e12/e15 and e13/e16 share `c0`), so they are
+four distinct moments **[derived]**. And over the 20 excerpts the arms differ by 92 fill and 86 solved slots in all,
+1 to 18 fill and 0 to 23 solved slots per excerpt in the 8 excerpts where they differ **[derived]**.
+
+Where shipped could be worse than conceal-only on music: only in the role-1 ACELP fill and the solved role-2/3 ACELP
+slots, both built on the role-1 key bytes. The first is what the ROLE1 audit examines, and it fired RR1 (section
+8.3); the wrong rate of the second inside music is not measured on this capture (section 8.3).
 
 ### 4.4 Validity and listener checks
 
 - Gates (amendment A-6): **G1** floor rejected in 7 of 8 floor trials (`VF-S` 3 of 4, `VF-R` 4 of 4): pass.
   **G2** (sanity line) reference preferred in 6 of 6, `S_dev = 0`: pass. **G3** identical pairs: 1 of 6 preferred
-  (at most 1 allowed): pass. `all_pass = true`, `failed_gates = []`.
+  (at most 1 allowed): pass. `all_pass = true`, `failed_gates = []`. G1 and G3 passed exactly at their thresholds:
+  one more floor tie or one more identical-pair preference would have discarded the session. No Amendment 1 was
+  made, so the frozen gate values, which were set from assumed listener models, apply ("The gate values are
+  statements about assumed listeners, not evidence", LISTEN-SESSION-SPEC 11.2).
 - Reference and floor (amendment A-5): they are validity trials on a development-truth panel (the broadcast has no true
   audio); they show that this listener could tell reference from floor on development material through the same
   chain, not a reference for the broadcast.
@@ -161,32 +231,55 @@ not make the conceal-only half measurable.
   Amendment 1; LISTEN-SESSION-SPEC section 17 remains "None.".
 - Custody: `listen-manifest.json` (`44420fb`), pre-kit `custody.json` (`b0b7f62`), post-kit `custody.json` and
   `trial-order.json` (`bae03ce`), the verbatim `answers-m1.csv` (`e937902`, sha256 `05d1c3d1...`) committed before the
-  sealed key was opened, then `key.json`, `selection.json` and `listen-result.json` after the VALID scoring
-  (`dfc628b`).
+  sealed key was opened, then `key.json`, `selection.json`, `listen-result.json` and the updated `custody.json`
+  (attempt record, `result_sha256`) after the VALID scoring (`dfc628b`). The Stage 3 analysis outputs were committed
+  after the scoring (`323c8ef`), but the sha256 of each block's `report.json` had been pinned in
+  `session-manifest.json` (`a10bbb3`) before the listen.
 - Listener (amendment A-7): one listener, the owner, who knows the policy, the arms and the hypotheses; the arm of each
-  clip and the trial order were hidden, the hypothesis was not. This check is never called blind.
+  clip and the trial order were hidden, the hypothesis was not. This check is never called blind. ("Aware of the
+  arms" in the fixed statement means knowing what the arms are, not which clip was which.) 20 of 20 shows that the
+  difference between shipped and estimator-alone was audible, in the expected direction, to an informed listener.
+- Pace and gear: the sittings took 295 s and 313 s from first to last saved answer, against about 8 to 11 minutes
+  planned (9.1); 27 of the 38 intervals between saves are shorter than 19.2 s, the length of the two 9.6 s clips of a
+  trial (shortest 5 s) **[derived from `answers-m1.csv`]**. Playback was a laptop's built-in speaker at fixed volume
+  in both sittings (notes on `s1_01` and `s2_01`). The spec sets no minimum listening time; this is a caveat, not a
+  rule breach.
+- Excerpt e20 (p5, 3205 kHz) is at -49.20 dBFS, just above the near-silence limit of -50 dBFS (`selection.json`).
+  The notes on its two trials say it was barely audible, and the note on its `T-E` trial (`s2_02`) contains the word
+  "correction"; the recorded answer stands as the first answer (9.6 step 6).
+- Excerpt independence: p3 and p4, and p0 (6140 kHz) and p5 (3205 kHz), cover the same clock times on the two
+  frequencies. The spec counts frequencies as separate programmes, but the 20 excerpts are not 20 independent
+  broadcast moments.
 
 ### 4.5 Recorded deviation: the break between sittings
 
 `answers-m1.csv` shows sitting 1 saved from 01:23:21Z to 01:28:16Z and sitting 2 from 01:29:19Z to 01:34:32Z on
-2026-12-11: **63 s** between the last answer of sitting 1 and the first of sitting 2, where LISTEN-SESSION-SPEC 9.6
-step 6 asks for a break of at least one hour. Both sittings were played on the same gear at fixed volume (note on
-trial `s1_01`: "gear=Macbook Air M2 speaker; volume=fixed"). Timestamps and answers are preserved verbatim.
-The spec's rule is "Two, separated by at least 1 hour (a day is better); each in one go, volume fixed." (9.6
-step 6). The scorer has no check on the break and scored the session VALID; the deviation is recorded here and is
-the owner's to dispose of (section 10, D3).
+2026-12-11: **63 s** **[derived]** between the last saved answer of sitting 1 and the first saved answer of
+sitting 2. The first answer of sitting 2 was saved after its trial was heard, so the real break was shorter still.
+LISTEN-SESSION-SPEC 9.6 step 6 asks for a break of at least one hour: "Two, separated by at least 1 hour (a day is
+better); each in one go, volume fixed." Both sittings were played on the same gear at fixed volume (notes on trial
+`s1_01`, "gear=Macbook Air M2 speaker; volume=fixed", and on `s2_01`, "gear=Macbook Air M2 Speaker; volume=fixed").
+Timestamps and answers are preserved verbatim; the deviation is recorded in the message of commit `e937902` and
+here, and nowhere in `custody.json` or `listen-result.json`.
+
+The one-hour break is a procedure step, not a validity gate: the scorer's status rules (11.1 structure and voids,
+11.2 gates) do not test it, and the spec defines no consequence for it, so the status `VALID` is the frozen rule's
+outcome. The deviation is the owner's to dispose of (section 10, D3).
 
 A diagnostic computed for this report from the published `key.json` and `answers-m1.csv` **[derived; not a registered
 statistic]**: each sitting held 10 S-versus-E trials, with S first in 5 and second in 5, and S was preferred in 10 of 10
 in each sitting. The one floor trial not rejected (a tie, `VF-S`) was in sitting 2; the one identical pair answered
-with a preference was in sitting 1. The two sittings give the same reading.
+with a preference was in sitting 1. With a break of at most 63 s the two sittings are one listening occasion in
+practice: this report counts the session as 20 excerpts, 20 of 20, from one sitting-equivalent, and does not cite the
+agreement of the two sittings as an independent replication.
 
 ## 5. Condition 3: three numbers per class
 
 Definitions (ANALYSIS-SPEC 4.4): **N1** received given airtime = complete-in-time groups / airtime groups (250 per
 300 s window); **N2** keyed given received = accepted groups / received groups; **N3_committer** committed given keyed =
 groups with a hidden-role commit / keyed groups (0 by construction, committer off). N2_m8 is the share of received
-groups that are keyed **and** have usable role-1 bytes (eight-column margin M8 >= 5.0, protocol section 7).
+groups that are keyed **and** have usable role-1 bytes (`S1_m8`: eight-column margin M8 >= 5.0 or idle provenance;
+protocol section 7, ANALYSIS-SPEC 4.2; `S1_idle = 0` here).
 
 ### 5.1 Totals per frequency (all windows, 3 of 3 blocks)
 
@@ -198,13 +291,18 @@ groups that are keyed **and** have usable role-1 bytes (eight-column margin M8 >
 | N1_unit (data units held) | 32,362 / 111,000 = 29.15 % | 43,922 / 111,000 = 39.57 % |
 | N1_late (late at D = 4 s) | 0 / 37,000 | 0 / 37,000 |
 | N1 Edogawa alone / JL1EDU alone | 7,568 (20.45 %) / 3,317 (8.96 %) | 9,614 (25.98 %) / 7,460 (20.16 %) |
-| merge gain over the better site [derived] | +1,816 groups (+24.0 %) | +3,706 groups (+38.5 %) |
+| merge gain over the better site (Edogawa) [derived] | +1,816 groups (+24.0 % of Edogawa alone; +4.91 points of airtime); `mixed_receiver` 33 | +3,706 groups (+38.5 %; +10.02 points); `mixed_receiver` 30 |
 | N2 keyed / received | 8,325 / 9,384 = **88.71 %** (ci95 88.06-89.35 %) | 11,917 / 13,320 = **89.47 %** (ci95 88.93-89.98 %) |
 | N2_m8 (keyed with usable role-1 bytes) | 8,083 / 9,384 = 86.14 % | 11,559 / 13,320 = 86.78 % |
 | N3_committer committed / keyed | 0 / 8,325 (committer off) | 0 / 11,917 (committer off) |
-| N3_solved (hidden roles solved by v3) | not measured by the replay; listening sample only: 86 solved of 192 eligible slots | same |
+| N3_solved (hidden roles solved by v3) | not measured by the replay (section 3); listening sample only (`n3_solved_sample`, one sample over both frequencies: 86 solved of 192 eligible slots); on 3205 kHz 49 of 129 **[derived]** | same sample; on 6140 kHz 37 of 63 **[derived]** |
 
 The intervals are informational (Clopper-Pearson; they assume independent groups, which fades violate).
+
+Merged receivers. N1 merges JL1EDU and Edogawa at packet level. A receiver that listens to one site gets at most the
+single-site figures (Edogawa alone 20.45 % and 25.98 % of airtime), so the merged N1 is an **upper bound** for a
+single-site live receiver; `kcbsd` is designed to merge any number of receivers (roadmap), which is where the merged
+figure applies.
 
 ### 5.2 Per class: label classes (programme classes) and word classes
 
@@ -228,14 +326,18 @@ Word classes (keyed words / received words, all windows):
 | ACELP | 262,626 / 295,949 = 88.74 % | 324,549 / 364,442 = 89.05 % |
 | HQ | 102,556 / 115,943 = 88.45 % | 175,119 / 194,209 = 90.17 % |
 | TCX20 | 129,950 / 146,180 = 88.90 % | 208,870 / 233,634 = 89.40 % |
+| other | 4,368 / 4,968 = 87.92 % | 6,482 / 6,915 = 93.74 % |
 
 Inside the music row: ACELP 31,225 / 35,520 = 87.91 %, HQ 77,602 / 88,074 = 88.11 %, TCX20 104,233 / 117,126 =
-88.99 % (3205 kHz); ACELP 46,601 / 53,764 = 86.68 %, HQ 135,300 / 149,805 = 90.32 %, TCX20 174,379 / 194,758 = 89.54 %
-(6140 kHz).
+88.99 %, no word of class other (3205 kHz); ACELP 46,601 / 53,764 = 86.68 %, HQ 135,300 / 149,805 = 90.32 %, TCX20
+174,379 / 194,758 = 89.54 %, other 1,080 / 1,093 = 98.81 % (6140 kHz). Music caveat: 17 of 50 (3205 kHz) and 20 of 58
+(6140 kHz) music windows qualified. Of class other, 902 (3205 kHz) and 2,170 (6140 kHz) words carry a mode byte
+0xE8-0xF7 that the frame policy treats as transform (`other_e8_f7`, ANALYSIS-SPEC 4.3).
 
-Per-class received estimates N1_hat (imputed): on 3205 kHz all three classes are marked reliable; on 6140 kHz ACELP,
-HQ and TCX20 are marked **unreliable (reason: bias)** by check C11 (section 8.2), so no per-class received figure is
-quoted for 6140 kHz.
+Per-class received estimates N1_hat (imputed, all windows): on 3205 kHz ACELP 0.357, HQ 0.377, TCX20 0.333 and
+other 0.169, all marked reliable (in the label-class rows, music-HQ-heavy ACELP and HQ and too-few-words ACELP are
+marked unreliable, reason bias); on 6140 kHz ACELP, HQ and TCX20 are marked **unreliable (reason: bias)** by the rule
+shared with check C11 (section 8.2), so no per-class received figure is quoted for them (other 0.356, reliable).
 
 ### 5.3 The music label caveat (verbatim) and what it covers
 
@@ -244,11 +346,15 @@ quoted for 6140 kHz.
 
 (3205 kHz; on 6140 kHz the same sentence ends "20 of 58 music windows qualified".)
 
-What the numbers in the caveat count: M (50 or 58) is every window whose held words are at least half transform words,
-whatever its word count; n (17 or 20) is those of them inside a music programme. The **music row** of 5.2 is wider than
-n: it covers every window that carries a music label (at least 2,000 received words and a transform share of at least
-0.50), 37 windows on 3205 kHz and 50 on 6140 kHz, of which 17 and 20 are inside programmes. The 13 (3205) and 8 (6140)
-transform-majority windows with fewer than 2,000 received words are in too-few-words. The programme rows themselves
+What the numbers in the caveat count (aggregate.json `music_qualified` {n, m}): m (50 or 58) is every non-edge window
+with at least one held word whose held words are at least half transform words, whatever its word count; n (17 or 20)
+is those of them inside a music programme. The **music row** of 5.2 is wider than n: it covers every window that
+carries a music label (at least 2,000 held words, that is words of every held unit whatever its group status,
+ANALYSIS-SPEC 4.5(a), and a transform share of at least 0.50), 37 windows on 3205 kHz and 50 on 6140 kHz, of which 17
+and 20 are inside programmes. The caveat says "received words", but 3 of the 37 music windows on 3205 kHz and 4 of the
+50 on 6140 kHz have fewer than 2,000 words in received (S1 + S2) groups **[derived]**, among them the two HQ-heavy
+programme windows at 12:45Z (3205 kHz) and 23:15Z (6140 kHz). The 13 (3205) and 8 (6140) **[derived: 50 - 37 and
+58 - 50]** transform-majority windows with fewer than 2,000 held words are labelled too-few-words. The programme rows themselves
 are registered one by one in `aggregate.json`; summed **[derived]**: 3205 kHz, 17 windows, N1 2,067 / 4,250 =
 48.64 %, N2 1,819 / 2,067 = 88.00 %; 6140 kHz, 20 windows, N1 2,267 / 5,000 = 45.34 %, N2 2,013 / 2,267 = 88.80 %.
 
@@ -267,14 +373,17 @@ The accept-rate interval is reported by check C7 (INFO); an F1 flag needs both p
 0.05 from 0.90, which no frequency-block reached.
 
 Reception, not keying, limits coverage: N2 stays at 88-93 % in every frequency-block while N1 ranges from 5 % to
-45 %. Block 3 (night 2026-12-08) was a poor night for reception on both bands.
+45 %. Block 3 (night 2026-12-08) was a poor night for reception on both bands: on 3205 kHz 31 of its 38 windows are
+too-few-words, and on 6140 kHz JL1EDU alone (1,042 groups) received more than Edogawa alone (342), unlike the totals
+of 5.1 (`coverage_<kHz>.json`, `N1_site`; `labels_<kHz>.json`).
 
 ## 6. Condition 4: wrong commits; the committer
 
 The TCX20 role-1 `j5..j8` committer shipped **off** (protocol section 5): `N3_committer` is 0 at group level (0/8,325
 and 0/11,917 keyed groups; 0/8,083 and 0/11,559 keyed groups with usable role-1 bytes) and at word level (0/32,502 and
 0/52,287 committer-eligible role-1 TCX20 words; 0/31,552 and 0/50,728 in M8-usable groups), on 3205 and 6140 kHz. A
-solver that ships off needs no wrong-commit bound (protocol section 5; capture plan section 4), so condition 4 holds.
+solver that ships off needs no wrong-commit bound (protocol section 5; capture plan section 4), so condition 4 holds
+**vacuously**: it bounds nothing, because nothing was committed.
 The committer bound was not pursued (owner, capture plan section 7 item 5).
 
 ## 7. Condition 5: truth, controls, programme rule
@@ -287,29 +396,52 @@ frequency over measured frequency-blocks only:
 | nights | 2 (2026-12-06, 2026-12-08) | 2 (2026-12-06, 2026-12-08) |
 | music programmes | 8 (>= 3 required) | 9 |
 | TCX-heavy / HQ-heavy | 4 / 1 | 3 / 1 |
-| HQ share of transform words | 131,948 / 300,405 = 43.92 % | 209,179 / 460,751 = 45.40 % |
+| HQ share of transform words (held words of all windows, all group statuses) | 131,948 / 300,405 = 43.92 % | 209,179 / 460,751 = 45.40 % |
 | HQ-heavy programme | block 1, 12:40Z, 15 min, HQ share 0.769 | block 3, 23:15Z, 10 min, HQ share 0.679 |
 | programmes on night 2026-12-08 | 1 (TCX-heavy, 21:30Z) | 1 (HQ-heavy, 23:15Z) |
 
-Per-programme HQ shares are in `condition_5.hq_share_per_programme`. Truth: role-0-as-hidden runs measured on all six
-frequency-blocks (`step7/role0_<block>_<kHz>.json`, X1b), which is the protocol's minimum truth and needs no reference.
-No reference label was used.
+Per-programme HQ shares are in `condition_5.hq_share_per_programme`. The HQ-heavy class rests on one programme per
+frequency: on 3205 kHz block 1, 12:40Z (N1 208 / 750), on 6140 kHz block 3, 23:15Z (N1 72 / 500), a single 10-minute
+programme on a poor night. Truth: role-0-as-hidden runs measured on all six frequency-blocks
+(`step7/role0_<block>_<kHz>.json`, X1b), which is the protocol's minimum truth and needs no reference; they hold the
+exact and conceal arms only (section 3). No reference label was used.
 
 ## 8. Condition 6: honest label and the section 7 audits
 
-### 8.1 The honest label (proposed text for the documentation)
+### 8.1 The honest label (proposed text for the documentation; pass rule: the owner's text review, D5)
 
-> KCBS-2 music on the M1 live receiver (3 to 5 s playout; D = 4 s): **one word in four is exact** (role 0) inside
-> keyed groups; the other three are concealed for music (TCX20 and HQ), because no hidden transform byte is recovered
-> on broadcast and the committer is off. On the registered capture (two Japanese receivers merged, two nights,
-> 2026-12-06 and 2026-12-08), complete groups covered 25.36 % of airtime at 3205 kHz and 36.00 % at 6140 kHz; of the
-> received groups 88.71 % and 89.47 % were keyed. Over well-received music only (see the caveat), 43.37 % and 53.26 %
-> of the airtime of music-labelled windows was received, and 88.51 % and 89.47 % of that was keyed. Everything else is
-> concealed (received but unkeyed groups) or filled by EVS packet-loss concealment (missing groups).
+> KCBS-2 music on the M1 live receiver (3 to 5 s playout; D = 4 s): **one word in four (role 0) is exact when the
+> group key is right**, inside keyed groups; the other three are concealed for music (TCX20 and HQ), because no hidden
+> transform byte is recovered on broadcast and the committer is off. In the registered capture (two Japanese
+> receivers merged, two nights, 2026-12-06 and 2026-12-08), complete groups covered 25.36 % of airtime at 3205 kHz and
+> 36.00 % at 6140 kHz (one receiver alone: at most 20.45 % and 25.98 %), and 88.71 % and 89.47 % of the received
+> groups were keyed, so about 5.6 % and 8.1 % of all broadcast words were exact role-0 words. Over well-received music
+> only, 43.37 % and 53.26 % of the airtime of music-labelled windows was received and 88.51 % and 89.47 % of that was
+> keyed (music figures cover well-received music only: windows with at least 2,000 received words, in programmes with
+> at least two such windows; music heard through weaker reception is not in this row; 17 of 50 and 20 of 58 music
+> windows qualified). The key is not always right: of the accepted groups that the record CRC could check (63 % and
+> 70 % of them), 48 of 5,095 (3205 kHz) and 72 of 8,108 (6140 kHz) failed the full-key check in the conservative
+> count (20 and 26 after attribution), all within 4 carousel texts; in a subset of the failures the error is very
+> probably in a role-0 key byte (about 0.12 to 0.16 % of the checked groups), so a few accepted groups had wrong
+> role-0 words. No error bound is claimed for the live key gate. Everything else is concealed (received but unkeyed
+> groups) or filled by EVS packet-loss concealment (missing groups).
 
-The phrase "wherever the accepted key is right" is deliberate: the registered ROLE1 audit CRC-checked 63.04 % and
-70.15 % of the accepted M8HI groups and found 48 and 72 failing groups (20 and 26 adjudicated), and some of them very
-probably carried a wrong role-0 key byte (section 8.3). The label therefore does not say "exact wherever keyed".
+Notes on the label:
+
+- The protocol's wording, "one word in four is exact" (protocol section 6), is kept and qualified. Without the
+  condition it is contradicted by the ROLE1 audit (section 8.3). "Exact when the group key is right" alone would be
+  true by definition and say nothing about how often the key is right, so the observed failure counts stand beside it.
+  Amendment A-1 forbids claiming a bound for the live gate; it does not forbid reporting what this capture observed.
+- The figure inside keyed groups (one word in four) stands with key coverage beside it (88.71 % and 89.47 % keyed
+  given received), as the protocol asks.
+- Exact-word share of airtime **[derived]**: N1 x N2 / 4 = 0.2536 x 0.8871 / 4 = 5.62 % (3205 kHz) and 0.3600 x
+  0.8947 / 4 = 8.05 % (6140 kHz); the same as the exact slots of X1a over 2,220,000 airtime words (124,875 and
+  178,755). It is counted before the key failures above. It is what a listener of the merged receivers gets;
+  "one in four" alone overstates it.
+- Merged receivers: a live receiver on one site gets at most the single-site figures (5.1).
+- The failure counts are what this capture observed on CRC-checked groups only. CRC-checked groups are probably not
+  a random sample of accepted groups (a check needs a complete record), the two frequencies carry the same texts (one
+  cluster seen twice), and the role-0 localisation is exploratory and a floor (section 8.3).
 
 ### 8.2 Gate, drift and replay checks
 
@@ -324,12 +456,19 @@ probably carried a wrong role-0 key byte (section 8.3). The label therefore does
   shape) flagged** 8 windows on each frequency (3205 kHz: 5 in block 1, 3 in block 2; 6140 kHz: 6 in block 1, 2 in
   block 2; whole-block rows included), none in block 3. The frozen reading: F3 means the margin distribution moved
   against the Dec-4 reference without the accept rate moving; "None of them says a wrong key was accepted." The
-  pooled accept rate of each frequency-block, with its 99.9 % interval, is in the table of section 5.4.
+  pooled accept rate of each frequency-block, with its 99.9 % interval, is in the table of section 5.4. One drift
+  window (block 1, 3205 kHz, the 10:00Z hour) reaches p < 0.001 on F1 (p = 0.0003, accept rate 0.877) without the
+  effect floor of 0.05, so it is not a flag. F3 also means that the margin
+  threshold and M8 >= 5.0 were tuned on a differently shaped margin distribution; every bound in this report is for
+  this capture only.
 - C1 (counter clock, structural): PASS on all six frequency-blocks.
 - C9 (causal replay against the unmodified frozen batch path, run on block 1, the first block of each frequency):
   accept-set differences 32 of 6,898 complete groups (0.46 %) on 3205 kHz and 31 of 8,034 (0.39 %) on 6140 kHz
   (tolerance 1.0 %); `ks[0..10]` differences 0 of 6,073 and 0 of 7,074 both-accepted groups (tolerance 0.5 %);
-  float32/float64 margin differences 0 and 0. Within every tolerance. Blocks 2 and 3: not applicable by design.
+  float32/float64 margin differences 0 and 0. Within every tolerance. The differences do not come from time
+  admission (no late group, C2); they are groups accepted by one path only (batch only 24 and 28, replay only 8 and 3),
+  as expected from the different context and the live accept rule LA (amendment A-2). Blocks 2 and 3: not applicable
+  by design (`c9_not_requested`).
 - C5 (timing-pass integrity): status FAIL on all six frequency-blocks. Every failing cell fails the same sub-check,
   `E0_not_below_10_percent` (the first timing record of the cell lies later than 10 % of the cell, as when the
   cell starts in a fade or an outage); such a cell's timing pass is voided (`void_E`) and its units are timed by the
@@ -423,63 +562,139 @@ All of them share one repair signature (gain 3.610), and the bytes-12-13 W group
 both frequencies: a few carousel texts recurring at the same alignment, consistent with "in 4 text(s)". This is
 the reason for the wording of the label in 8.1. No role-0 error bound is claimed here (amendment A-1).
 
+Reading the audit.
+
+- RR1 fired on its first clause, F >= 1 (20 and 26 adjudicated failures), not on the group-level bound (1.20 % and
+  1.08 %, both below 2.00 %); the "n_crc <= 148" clause of the sentence is fixed template text. Percentages in the
+  ROLE1 sentences are rounded up (ROLE1-TRUTH-SPEC D11).
+- Lead with the conservative counts and the text-level figures. The failures sit in 4 texts, so the group-level
+  bounds, which count repeats of a text as separate trials, are optimistic; the cluster-level figures (3.97 % over
+  228 texts and 3.63 % over 250) are the less optimistic reading, and both exceed the 2 % RR threshold. Adjudicated
+  counts (F, A_g) rest on post hoc attribution and are secondary.
+- One cluster seen twice: the two frequencies carry the same carousel texts and the same repair signatures; 12 of
+  the 18 W groups on 3205 kHz (8 of its 12 in M8HI) share a group counter with a W group on 6140 kHz **[derived from
+  the T2 tables]**. They are not two independent findings.
+- A known false negative of the role-0 audit: the isolated per-candidate role-0 audit passed groups that the record
+  CRC shows were wrong, and where the repair lies in byte 0 it passed a wrong role-0 key. The localisation is
+  exploratory (W status uses the language model, and it was looked at after the data were seen) and a floor (U, Uc
+  and unlocalised failures could hold role-0 byte errors too).
+- Bounds cover CRC-checked groups only (63.04 % and 70.15 % of accepted M8HI groups), which are probably not a random
+  sample of accepted groups, since a check needs a complete record.
+- Solved role-2/3 slots inside music, the other place where shipped can differ from conceal-only: their wrong rate
+  is **not measured** on this capture. The replay does not run the hidden-role solver (section 3) and the
+  role-0-as-hidden truth holds the exact and conceal arms only; the solved slots occur only in the listening renders
+  (86 solved of 192 eligible slots in the sample).
+
 ## 9. Deviations and limitations
 
-1. Condition 2, conceal-only half NOT_MEASURED (section 4.3).
-2. Inter-sitting break 63 s instead of at least 1 h (section 4.5).
-3. One informed listener; never blind (amendment A-7).
-4. The listen covers 6 of 17 programmes, all from block 1 on night 2026-12-06.
-5. ROLE1 RR1 on both frequencies; tier partial; failures concentrated in 4 texts per frequency.
-6. Music rows are well-received music only (label caveat); the music row and the caveat count different window sets
-   (section 5.3).
+1. Condition 2, conceal-only half NOT_MEASURED (section 4.3); M1 not met on this capture.
+2. Inter-sitting break of at most 63 s instead of at least 1 h (section 4.5): a procedure step (LISTEN-SESSION-SPEC
+   9.6 step 6), not a validity gate (the scorer's status rules, 11.1 and 11.2, do not test it); recorded only in a
+   commit message and here; no replication is claimed. The sittings took about 5 minutes each, on a laptop speaker.
+3. One informed listener; never blind (amendment A-7). The arm and position of each clip were hidden per trial.
+   Older documents (the protocol section 6, the capture plan and the 2026-12-11 brief) still say "blind"; A-7
+   overrides them for every report sentence.
+4. The listen covers 6 of 17 programmes, all from block 1 on night 2026-12-06: no second-night and no 6140 kHz
+   HQ-heavy music was heard, and the estimator-alone result is not generalised beyond the programmes heard. Condition
+   5's breadth (two nights, TCX-heavy and HQ-heavy) is a property of the truth set, not of the listen. Two pairs of
+   programmes cover the same clock times on the two frequencies, so the 20 excerpts are not 20 independent moments.
+   Validity gates G1 and G3 passed exactly at their thresholds.
+5. ROLE1 RR1 on both frequencies; tier partial; the failures sit in 4 texts, the same on both frequencies (one cluster
+   seen twice, section 8.3).
+6. Music rows are well-received music only (label caveat); the music row and the caveat count different window sets,
+   and the caveat's "received words" are held words (section 5.3). The HQ-heavy class rests on one programme per
+   frequency (3205 kHz: block 1, 12:40Z; 6140 kHz: block 3, 23:15Z, N1 72 / 500).
 7. C11 bias: per-class N1_hat unreliable on 6140 kHz.
-8. F3 drift flags on blocks 1 and 2.
+8. F3 drift flags on blocks 1 and 2: the margin distribution differs from the Dec-4 reference on which the margin
+   threshold and M8 >= 5.0 were tuned; every bound in this report is for this capture only.
 9. Block 3: two open cells read by the registered replay are not on the data branch (section 2; D4).
 10. The batch 0.17 % key-error bound is not claimed for the live gate (amendment A-1).
-11. Some accepted keys were wrong, including a few that very probably carried a wrong role-0 byte (section 8.3);
-    "one word in four is exact" holds wherever the accepted key is right.
+11. Some accepted keys were wrong, a few very probably in a role-0 byte (section 8.3): the isolated role-0 audit has
+    known false negatives on this capture, and the label is qualified accordingly (8.1).
+12. Merged two-receiver coverage is an upper bound for a single-site receiver (5.1).
+13. "Late groups 0" (`N1_late`) was measured in the offline causal replay of the recorded cells, not live; the
+    receivers lagged the counter clock by 5.2 to 6.2 s against 3.7 s on Dec-4 (C1 INFO, section 2).
+14. The replay does not run the hidden-role solver (section 3): no solved slot occurs in X1a, and the wrong rate of
+    solved role-2/3 slots inside music is not measured. X1b holds the exact and conceal arms only; X1c is not measured.
+15. Reproducibility: the per-slot decision files of the replay (`work/m1-out/step7`) and the ROLE1 status CSVs are
+    not committed (their sha256 are pinned in the manifests), so the counts cannot be re-derived from the repository
+    without restoring the data and re-running; the `ci95_label` field of ANALYSIS-SPEC 8.6 item 4 is absent from the
+    outputs (this report adds the independence caveat in words); the ROLE1 reports still carry the drafting-era
+    phrase "pending decision R9" and "pending decision R11" although both were decided.
+16. Order of work: all three blocks were recorded before the Stage 2 freeze commit `dba4e55` and analysed after it, as
+    capture plan section 9 allows once the programme rule and D are committed (they were). The Stage 3 outputs were
+    committed after the listening scoring, with each block's `report.json` hash pinned before it (section 4.4).
 
 ## 10. Decisions for the owner
 
 Each item gives the options and a recommendation. Nothing below is applied before the owner answers. A recommendation
 is advice; "recommended" changes no registered result.
 
-**D1. How M1 is recorded, given condition 2.** Conditions 1, 3, 4, 5 and 6 hold; condition 2 holds on its
-estimator-alone half (PASS 6 of 6) and is NOT_MEASURED on its conceal-only half (section 4.3).
+**D1. How M1 is recorded, and how to go on.** Conditions 1, 3 and 5 hold, 4 holds vacuously, 6 waits for the label
+sign-off (D5); condition 2 is NOT_MEASURED: estimator-alone half PASS in 6 of 6 programmes (single listener, aware
+of the hypotheses; not a blind test), conceal-only half not tested (section 4.3).
 
-- (a) *M1 met with one stated exception* (recommended): the record reads "M1 met on conditions 1, 3, 4, 5 and 6;
-  condition 2 estimator-alone half PASS (6 of 6 programmes, 20 of 20 excerpts); conceal-only half NOT_MEASURED,
-  structurally near-null on music under the shipped policy (shipped and conceal-only differ only in ACELP fill and
-  solved slots inside music, fewer than 12 per excerpt)". The exception is printed wherever M1 is cited. Cost: M1 is
-  not met as literally written; the residual risk (shipped worse than conceal-only) sits in the role-1 ACELP fill,
-  which D2 addresses.
-- (b) *M1 not met*: the music path does not go upstream until condition 2 is measured. Cost: under the shipped policy
-  the conceal-only half cannot become measurable on music (more nights do not help), so this needs a policy or
-  protocol change first; the codec-free and key-free layers are unaffected (roadmap).
-- (c) *Make the half null by construction*: amend the policy so that role-1 fill and solved slots are off inside
-  music (shipped = conceal-only on music), then re-register. Cost: a policy change after the data were seen, a new
-  registered capture and listen; speech inside music loses fill.
+D1a, the record. Options:
+
+- (a) *M1 not met on this capture* (recommended). Record text: "M1 not met. Conditions 1, 3, 5 met; 4 met vacuously
+  (committer off); 6 met (label signed off, section 8.1); condition 2: estimator-alone half PASS (single listener,
+  aware of the hypotheses; not a blind test; 6 of 6 programmes, 20 of 20 excerpts, all from night 2026-12-06), and
+  conceal-only half NOT_MEASURED (0 informative of N_C_MIN = 20; no programme had the 3 excerpts with at least 12
+  fill slots that a conceal-only trial needs: fill slots per programme 0, 0, 1, 26, 30, 35). Music figures cover
+  well-received music only; 17 of 50 (3205 kHz) and 20 of 58 (6140 kHz) music windows qualified." This is what
+  amendment A-3 and LISTEN-SESSION-SPEC 11.6 say: NOT_MEASURED is a reporting outcome, not a pass.
+- (b) *M1 met with one stated exception* (not recommended). It reads an unmeasured half as satisfied after the data
+  were seen; "tie = pass" covers listened ties, not comparisons that were never made. The adviser consult reached the
+  same view.
+
+D1b, the route to a measured condition 2 (any choice is a new registration; none re-reads this capture):
+
+- (i) *Make shipped identical to conceal-only inside music by construction* (recommended): a numbered amendment that
+  turns role-1 fill **and** solved role-2/3 slots off inside music, with a live-computable definition of "inside
+  music" (for example from the codec modes of the role-0 words of neighbouring groups) frozen before use. Then
+  "never worse than conceal-only" holds by identity on music, which is stronger than any listening result, and the
+  conceal-only half is null by construction (A-3 already names this case). It needs a fresh registered capture and
+  either a re-listen of the estimator-alone half or a pre-stated argument that the listened arm changed by at most N
+  slots per programme. Cost: speech inside music loses role-1 fill and solved slots; the amendment and the new
+  registration take a capture night and a listening session. It also removes, inside music, the very slots that the
+  ROLE1 audit did not support (D2).
+- (ii) *Keep the policy and pre-register a listening design that can measure the half*: excerpts chosen where the
+  arms differ, pooled across programmes rather than per programme. First count, without listening, whether enough
+  windows reach 12 differing slots; that needs the per-slot decision files, which are not in the repository (D4,
+  section 9). If too few do, (ii) is dead and (i) is the route. Cost: a new listening spec and amendment, a new
+  capture or restored data, and a session.
+- (iii) *Leave the music path at "M1 not met"* and go on with the codec-free and key-free upstream preparation,
+  which by the roadmap does not wait for M1 (only the music path does). This can run alongside (i) or (ii).
+
+Recommended: D1a (a); D1b (i) for the music path, with (iii) now.
 
 **D2. ROLE1 RR1 (F_ge_1) on both frequencies.** The audit does not support default-on role-1 fill; by contract C-8 the
 policy row stays unchanged until the owner amends it.
 
-- (a) *Keep the row unchanged for M1* (recommended), with both RR1 sentences printed in the documentation; investigate
-  the failures as post-M1 development work (they fall in 4 texts per frequency, and the W localisation in 8.3 points
-  at one repeated text alignment), and change the fill rule only through a new numbered amendment and a fresh
-  registered audit. Cost: the shipped receiver keeps playing role-1 fill in M8-usable groups with a measured failing
-  fraction bound of 1.20 % / 1.08 % of CRC-checked groups (0.58 % / 0.45 % adjudicated).
-- (b) *Restrict role-1 fill to CRC-verified groups (status V)*. Cost: fill drops to the 63-70 % of M8HI groups the
-  record CRC reaches, and the record CRC is not always available by the playout deadline.
-- (c) *Role-1 fill off by default.* Cost: speech intelligibility (role-1 fill is part of the listener path); on music,
-  shipped becomes identical to conceal-only.
+- (a) *Keep the row unchanged for this registration* (recommended). The listened shipped arm played fill; changing
+  the policy now would make the registered result describe a policy that no longer exists. Print both RR1 sentences
+  wherever the policy is documented and do not describe role-1 fill as "supported" anywhere. Change the fill rule
+  only through a new numbered amendment and a fresh registered audit. Cost: the shipped receiver keeps playing role-1
+  fill in M8-usable groups, with 48 and 72 failing groups of 5,095 and 8,108 CRC-checked ones in the conservative
+  count (bound 1.20 % / 1.08 % at group level, 3.97 % / 3.63 % at text level).
+- Going forward, in order of preference: (1) fill and solved slots off inside music, as D1b (i); (2) outside music,
+  restrict role-1 fill to CRC-verified groups (status V), but only if the record CRC is known before the 4 s playout
+  deadline; this needs checking, and 30 to 37 % of accepted M8HI groups were never CRC-checked in this capture;
+  (3) role-1 fill off by default, at a cost in speech intelligibility. Not recommended: a blocklist of the 4 failing
+  texts, which would fit the gate to the failures seen.
 
-**D3. The 63 s break between sittings.**
+**D3. The break of at most 63 s between sittings.**
 
-- (a) *The VALID session stands with the deviation recorded* (recommended): the spec scores it VALID, and both sittings
-  read the same (section 4.5).
-- (b) *Run the one follow-up session that L11 allows* (new SALT, new excerpts, the reason written first, a break of at
-  least 1 h). Cost: about 20 minutes of the owner's time; it can only re-test the estimator-alone half, because the
-  conceal-only half has no informative excerpts in this capture.
+- (a) *The VALID session stands with the deviation recorded, and no replication is claimed* (recommended): the
+  scorer, which has no check on the break, scored it VALID under 11.1 and 11.2; the one-hour break is a procedure
+  step, not a validity gate; the report counts 20 excerpts, 20 of 20, from one sitting-equivalent (section 4.5).
+- (b) *Run a second session (attempt 2)*: new SALT, new excerpts (every window of attempt 1 and within MIN_SEP of one
+  excluded), the validity panel of 5.3 labelled memory-assisted, `follow_up_reason` committed to `custody.json` first,
+  and a break of at least 1 h. The frozen text (9.7 item 3, 11.8) provides the one follow-up after a FAIL, DISCARD or
+  INCOMPLETE session, so using it after a VALID session with no FAIL needs the owner's explicit decision, recorded
+  first. It is reported beside session 1, never replacing it, and cannot change session 1's `CONDITION2_LISTEN`
+  (11.8 item 2, 9.7 item 5), so it does not remove the deviation. It would very probably re-test only the
+  estimator-alone half (section 4.3), and it spends the single follow-up that the amended policy of D1b may need.
 
 **D4. Block 3's two open cells.** The registered block-3 replay read all 124 cells of the committed manifest
 (`13137c8`), the two stderr-polluted JL1EDU cells (`jl1edu-6140-20261208T204635Z`, 34.2 s, and
@@ -489,10 +704,14 @@ files were on the machine that recorded block 3; this container does not have th
 has `work/m1-blocks/20261208T204500Z/` with those two cells, pack them unchanged (raw receipt bytes kept; the manifest
 already pins their sha256) and push them as one fast-forward commit to `data-dec08-m1-block3` (about 13 MB of WAV
 before FLAC; needs the owner's go-ahead for the push) (recommended); (b) record the gap in the block record and leave
-the branch as it is.
+the branch as it is. Related: the per-slot decision files of the replay (`work/m1-out/step7`) and the ROLE1 status
+CSVs were not committed either (their sha256 are pinned in the manifests); if the owner still has `work/m1-out/`,
+the same go-ahead could cover adding them to a data branch, which would let D1b (ii) be counted without a re-run.
 
-**D5. The honest label.** Sign off the text of section 8.1, including the sentence on the key failures that the
-ROLE1 audit found (role 0 is exact wherever the accepted key is right).
+**D5. The honest label.** Sign off the text of section 8.1: "one word in four (role 0) is exact when the group key is
+right", with the figure inside keyed groups, the key coverage, the exact-word share of airtime (about 5.6 % and
+8.1 %) and the key failures the ROLE1 audit observed beside it. The protocol's unconditional "one word in four is
+exact" is contradicted by that audit and is not used. Condition 6 is met when this text is accepted.
 
 **D6. Shared-core licence and clean room.** The desk study recommends GPL-2.0-or-later for `libkcbs-core` and
 `libkcbs-keys` (fits Dream, KiwiSDR's Dream copy, DecDRM, SDRangel; this repository is GPL-3.0-only). Recommended:
