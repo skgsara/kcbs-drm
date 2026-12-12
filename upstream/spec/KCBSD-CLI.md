@@ -136,18 +136,22 @@ which does not depend on their order, except for the container error reported an
   reassembly failure where the batch result has a conflict (`KCBS-ABI.md` section 5.2). Its report counts other than
   `files`, `records_read` and the two `rejected` counts can then differ from the batch report (`L1-FORMAT.md`
   sections 5.6 and 6.5).
-- A source sends records after its `END` record, or in a later input, a KCBX input or a dump, after an earlier input
-  that carried a source with the same `source_id` has ended. `kcbsd` has then already ended the source (`KCBX.md`
-  sections 3.6 and 6). The end clears the source's window and forgets its sequence state (`KCBS-ABI.md` section 4.7).
-  Records that a window would have assigned across the end stay unassigned. The records after the end pass the checks of
-  `KCBS-ABI.md` section 3.2 afresh. `kcbsd` can then accept records that a batch run drops as duplicate or backward
-  records, and drop records that a batch run accepts, such as the record that completes a resync of the batch run. The
-  result can then differ from the batch result in the ways of `KCBS-ABI.md` section 5.2.
+- A source sends records after its `END` record. Or a later input, KCBX or dump, carries the `source_id` of a source of
+  an earlier input, and that earlier input has ended. `kcbsd` has then already ended the source (section 3.1 when the
+  earlier input is a dump, `KCBX.md` sections 3.6 and 6 when it is a KCBX input). The end clears the source's window and
+  forgets its sequence state (`KCBS-ABI.md` section 4.7). Records that a window would have assigned across the end stay
+  unassigned. The records after the end pass the checks of `KCBS-ABI.md` section 3.2 afresh. `kcbsd` can then accept
+  records that a batch run drops as duplicate or backward records, and drop records that a batch run accepts, such as
+  the record that completes a resync of the batch run. The result can then differ from the batch result in the ways of
+  `KCBS-ABI.md` section 5.2.
 - More of the input's sources are open at once than `--max-sources`. The library refuses the records of each further
   source with `KCBS_E_LIMIT`, and `kcbsd` drops them (section 3.2). The result can then differ from the batch result in
-  the ways of `KCBS-ABI.md` section 5.2: it can lack what those records give, hold a unit or a packet row where
+  the ways of `KCBS-ABI.md` section 5.2. It can lack what the refused records give, hold a unit or a packet row where
   the batch result has a conflict, hold a packet row where the batch result has a reassembly failure, or hold a
-  reassembly failure where the batch result has a conflict.
+  reassembly failure where the batch result has a conflict. When a refused source later takes the slot of a source that
+  has ended, the library accepts its first record whatever its `seq` (`KCBS-ABI.md` sections 3.1 and 3.2), as after an
+  end: `kcbsd` can then accept records that a batch run drops as duplicate or backward records, and drop records that a
+  batch run accepts, and the result can also hold what the batch result lacks.
 
 With `--finality horizon` in replay, the horizon passes the counters of the first input before the second is read. Let
 the first counter that the second input confirms be x counters before the first input's first counter (x is 0 when they
@@ -164,14 +168,15 @@ more than `--max-held-groups` groups held, the held group furthest behind the ho
 one at the horizon, else the one nearest ahead of it, becomes final (`KCBS-ABI.md` section 4.6). Without a limit
 (`--max-held-groups` 0), the first input leaves held its groups at the horizon and at the W - 1 counters behind it, and
 any of its groups ahead of the horizon, such as one at an unconfirmed last counter (`KCBS-ABI.md` sections 4.2 and 4.3).
-A limit at least as large as the number of these groups changes nothing, unless the horizon is unset while the first
-input crosses the counter wrap: the limit then makes the group with the smallest counter final, not the one furthest
-behind (`KCBS-ABI.md` section 4.6). With a smaller `--max-held-groups`, the limit has made some of these groups final.
-If the first input started its groups in counter order, and did not cross the wrap while the horizon was unset, the last
-`--max-held-groups` of them stay held. When n + x is more than 513 (513 groups are about 10 min), that counter is more
-than 512 counters behind the horizon, and the push that confirms it starts an epoch (`KCBS-ABI.md` section 4.4). The
-second input's groups are then pooled and handed out after the `KCBS_EV_EPOCH` event, a second time where the first
-input had them. Horizon replay is for testing the live rules on one input.
+If the first input started its groups in counter order, a limit at least as large as the number of these groups changes
+nothing, unless the horizon was unset while the first input crossed the counter wrap: the limit then makes the group
+with the smallest counter final, which comes after the wrap, not the oldest one (`KCBS-ABI.md` section 4.6). With a
+smaller `--max-held-groups`, the limit has made some of these groups final. If the first input started its groups in
+counter order, and did not cross the wrap while the horizon was unset, the last `--max-held-groups` of them stay held.
+When n + x is more than 513 (513 groups are about 10 min), that counter is more than 512 counters behind the horizon,
+and the push that confirms it starts an epoch (`KCBS-ABI.md` section 4.4). The second input's groups are then pooled and
+handed out after the `KCBS_EV_EPOCH` event, a second time where the first input had them. Horizon replay is for testing
+the live rules on one input.
 
 In real-time mode the records are pushed in the order they arrive.
 

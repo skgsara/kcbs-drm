@@ -12,8 +12,8 @@ JSON (JavaScript Object Notation) files; digests are SHA-256 (Secure Hash Algori
 - The programs (`kcbsvec.py`, `gen_vectors.py`, `gen_formats.py`, `oracle_convert.py`, `blackbox.sh`) and this file:
   GPL-2.0-or-later (the GNU General Public License, version 2 or later). Whether the part that makes MIT vectors should
   itself be MIT is an open question ([`../spec/README.md`](../spec/README.md) section 5.2, item 26).
-- Each vector file carries the licence of the spec it tests in its `license` key: MIT for `kcbx/` (it tests
-  [`KCBX.md`](../spec/KCBX.md)), GPL-2.0-or-later for the rest.
+- Each vector file carries the licence of the spec it tests in its `license` key: MIT for `kcbx/`
+  (it tests [`KCBX.md`](../spec/KCBX.md)), GPL-2.0-or-later for the rest.
 
 ## 2. Programs
 
