@@ -130,12 +130,14 @@ which does not depend on their order, except for the container error reported an
 (`L1-FORMAT.md` section 3). With `--finality horizon` in replay, the horizon passes the counters of the first input
 before the second is read. When the first counter that the second input confirms is 512 counters or fewer behind the
 horizon (`kcbsd` keeps `epoch_backward` at 512), the second input's packets for the counters that the first input passed
-are late (`KCBS-ABI.md` section 5). They are pooled only at the counters whose groups are still held: the last W
-counters (`--horizon-groups`), or the last `--max-held-groups` of them when that is not 0 and is smaller. That is so
-when both inputs start at the same counter and the first spans 513 groups or fewer (about 10 min). When that counter is
-more than 512 counters behind, as after a longer first input or when the second input starts earlier than the first, the
-push that confirms it starts an epoch (`KCBS-ABI.md` section 4.4), and the second input's groups are pooled and handed
-out a second time after the `KCBS_EV_EPOCH` event. Horizon replay is for testing the live rules on one input.
+are late (`KCBS-ABI.md` section 5), except at the counters whose groups are still held, where they are pooled: the last
+W counters (`--horizon-groups`), or the last `--max-held-groups` of them when that is not 0 and is smaller. That is so
+when both inputs start at the same counter and the first spans 513 groups or fewer (about 10 min). When the first
+counter that the second input confirms is more than 512 counters behind the horizon, the push that confirms it starts an
+epoch (`KCBS-ABI.md` section 4.4). That is so when both inputs start at the same counter and the first spans more than
+513 groups, or when the second starts earlier and the two together span more than 513 groups. The second input's groups
+are then pooled and handed out after the `KCBS_EV_EPOCH` event, a second time where the first input had them. Horizon
+replay is for testing the live rules on one input.
 
 In real-time mode the records are pushed in the order they arrive.
 

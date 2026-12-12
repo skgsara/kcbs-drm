@@ -142,16 +142,18 @@ other in the order phase 0, 1, 2, and the phase-0 record of the next counter com
 section 2.4; examples/nov28/standard-service-audit/README.md] [observed behaviour: R1]
 
 A source can repeat groups it has already delivered. Each of the six bundled dumps has one backward step of the counter,
-of 66 to 243 counters, after which 54 to 81 earlier groups come again. Of the 1,224 repeated records, 1,214 are
-byte-identical to their first copy, and 10 differ only in packets that are bad in one copy or both (7 in the dump of
-recorded vector R03 and 3 in that of R05); no good packet differs from its first copy. An equal body is kept once
-(section 6.1), but a repeat still adds what the first copy did not give: a good packet that was bad in the first copy,
-or a record that a window now assigns because a record next to it is better. In the dump of R05 the repeat adds 3 units
-and 2 complete groups (674 units with it, 671 without); in the other five dumps it adds nothing. In each dump the repeat
-starts 3 to 5 counters after the dump's first counter. Each repeated record comes the same number of records after its
-first copy throughout the dump: 212 to 745 records, 70.7 to 248.3 groups, in the six dumps. Each dump ends inside its
-repeat, 13 to 164 counters short of the counter it stepped back from. So the source delivers the start of its recording
-again. [observed behaviour: R1]
+of 66 to 243 counters, after which 54 to 81 earlier groups come again. Counted from the phase-0 record at which the
+counter steps back, 1,224 records come again: 1,214 are byte-identical to their first copy, and 10 differ only in
+packets that are bad in one copy or both (7 in the dump of recorded vector R03 and 3 in that of R05). No packet that is
+good in both copies differs. In five dumps the two records just before that phase-0 record already repeat the phase-1
+and phase-2 records of the group before it, with every packet that is good in both copies equal. An equal body is kept
+once (section 6.1), but a repeat still adds what the first copy did not give: a good packet that was bad in the first
+copy, or a record that a window now assigns because a record next to it is better. In the dump of R05 the repeat adds 3
+units and 2 complete groups (674 units with it, 671 without); in the other five dumps it adds nothing. In each dump the
+counter steps back to a counter 3 to 5 after the dump's first counter. Each repeated record comes the same number of
+records after its first copy throughout the dump: 212 to 745 records, 70.7 to 248.3 groups, in the six dumps. Each dump
+ends inside its repeat, 13 to 164 counters short of the counter it stepped back from. So the source delivers the start
+of its recording again. [observed behaviour: R1]
 
 ## 3. Dump container
 
