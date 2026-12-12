@@ -19,8 +19,8 @@ KCBS-2 is the DRM (Digital Radio Mondiale) shortwave service of North Korea's Ko
 
 Specified here: the cyclic redundancy check (CRC); packets, records and data units; the dump container; detecting the
 KCBS-2 service; salvage of the records of one source; pooling packets from several sources, with quarantine of
-conflicting copies and the check of assembled units; groups; the report of a run; the unit-level merge option; the 60
-words of a group and their states; output of frames in the G.192 format and in MIME (Multipurpose Internet Mail
+conflicting copies and the check of assembled units; groups; the report of a run; the unit-level merge option; the
+60 words of a group and their states; output of frames in the G.192 format and in MIME (Multipurpose Internet Mail
 Extensions) storage; the L1 counters.
 
 Not specified here: the text records in the unit tail, keys and unmasking (layer L2, a later spec); EVS decoding

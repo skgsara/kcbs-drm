@@ -134,8 +134,8 @@ packets whose CRC is right, in position order 0 to 3.
 | `N` | packets 0 and 3 good, phase nibble 3 |
 | `-` | no record (the slot is missing from the file); written `_` in the input file names of `x3` and `x4` |
 
-- `x3`: every sequence of three letters over all 14 at each of the three slot offsets, one file per sequence; 8,232
-  files in 33 runs of up to 250 files, each file with its own counters.
+- `x3`: every sequence of three letters over all 14 at each of the three slot offsets, one file per sequence;
+  8,232 files in 33 runs of up to 250 files, each file with its own counters.
 - `x4`: every sequence of four letters over `F A P Q T D H N -` at each offset; 19,683 files in 79 runs.
 - `fuzz`: 300 runs, seeds 1000 to 1299. Each has one to three sources with random letters, some sources with a
   conflicting version of one or two units, some with an older version of packets 1 and 2, and some with a truncated

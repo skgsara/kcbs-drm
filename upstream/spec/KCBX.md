@@ -49,8 +49,8 @@ both are 0 or the values of the source's latest `MSC` or `UNIT` record; a reader
 
 A reader of version 1 takes each record through these steps, in order:
 
-1. Header. A datagram shorter than 32 bytes is dropped and counted in `dropped_datagrams`. Otherwise, once the first 32
-   bytes of a record are there, the reader checks `magic`, `version` (1), `header_bytes` (at least 32) and
+1. Header. A datagram shorter than 32 bytes is dropped and counted in `dropped_datagrams`. Otherwise, once the first
+   32 bytes of a record are there, the reader checks `magic`, `version` (1), `header_bytes` (at least 32) and
    `payload_bytes` (at most 1,048,592, the largest `MSC` payload: 16 + 1,048,576, sections 3 and 3.2). On a byte stream
    a failed check stops the reader with the error `bad_magic`, `bad_version`, `bad_header_bytes` or `bad_payload_bytes`,
    because the record boundaries are lost. On a datagram transport the datagram is dropped and counted in
