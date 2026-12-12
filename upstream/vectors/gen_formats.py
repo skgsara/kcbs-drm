@@ -161,8 +161,9 @@ def output_cases():
         ('O10-step-back-then-forward', 'groups 5, 7, 6 and 8: nothing before 5, one bad group before 7, nothing before '
          'the step backward to 6, and one bad group before 8, which is compared with 6',
          [grp(5, exact=(0,)), grp(7, exact=(0,)), grp(6, exact=(0,)), grp(8, exact=(0,))]),
-        ('O11-new-count', 'groups 7000 and 7002, the writer told before 7002 that a new count starts: nothing is '
-         'inserted', [grp(7000, exact=(0,)), grp(7002, exact=(0,), new_count=True)]),
+        ('O11-new-count', 'groups 7000, 7002 and 7004, the writer told before 7002 that a new count starts: nothing '
+         'before 7002, and one bad group before 7004, which is compared with 7002',
+         [grp(7000, exact=(0,)), grp(7002, exact=(0,), new_count=True), grp(7004, exact=(0,))]),
     ]
     g192, mime = [], []
     for name, desc, groups in cases:
@@ -401,7 +402,7 @@ def check(sets):
     assert o['G08-same-counter']['expected']['frames'] == 120
     assert o['G09-gap-across-wrap']['expected']['frames'] == 240
     assert o['G10-step-back-then-forward']['expected']['frames'] == 360
-    assert o['G11-new-count']['expected']['frames'] == 120
+    assert o['G11-new-count']['expected']['frames'] == 240
     for name, vs in sets.items():
         print('%-7s %d vectors' % (name, len(vs)))
 

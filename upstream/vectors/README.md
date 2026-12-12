@@ -83,7 +83,7 @@ file; `hex` is `null` when the file is longer than 8,192 bytes. The same eleven 
 storage format of MIME type `audio/evs` (`G01` to `G11`, `M01` to `M11`). `G08` and `M08` hold two groups with one
 counter and different words, a group handed out a second time; `G09` and `M09` fill a gap across the counter wrap; `G10`
 and `M10` start at counter 5 and step back from 7 to 6, so that 8 is compared with 6; `G11` and `M11` start a new count
-(`L1-FORMAT.md` section 10.1).
+at 7002, and 7004 is compared with 7002 (`L1-FORMAT.md` section 10.1).
 
 ### 3.3 Detection
 

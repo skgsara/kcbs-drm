@@ -154,9 +154,10 @@ writes to an input file.
 
 `--g192` and `--mime` write the 60 words of each `KCBS_EV_GROUP` event, in the order the events come out, by the rules
 of `L1-FORMAT.md` section 10, including the filling of missing groups. No bad frames are inserted before the first group
-of a run. After a `KCBS_EV_EPOCH` event none are inserted before the next group either, and the header of a `--mime`
-file is not written again: the counters of a new count do not continue those of the old one (`L1-FORMAT.md`
-sections 10.1 and 10.3). The files are flushed after every group in real-time mode.
+of a run. After a `KCBS_EV_EPOCH` event none are inserted before the next group either, since the counters of a new
+count do not continue those of the old one (`L1-FORMAT.md` section 10.1). A `--mime` file has its header once, at its
+start (`L1-FORMAT.md` section 10.3), and not again after an epoch. The files are flushed after every group in real-time
+mode.
 
 ### 4.2 KCBX output
 
@@ -233,10 +234,10 @@ In real-time mode, when MS milliseconds of host monotonic time pass without a pu
 stopped. The deadline also runs out while records still come in but all fall in an old band, since a push confirms no
 counter there (`KCBS-ABI.md` sections 4.2 and 4.4). After a false counter (a counter confirmed by chance, `KCBS-ABI.md`
 section 4.4) that moves the horizon far enough ahead to set such a band, that flush closes the false counter and the
-counters behind it. When the broadcast's true counters then start no epoch, their records up to the false counter are
-late. While the input moves, the horizon makes groups final: with W = 4, about 4.0 s after the last unit of a group
-reaches the first receiver (`KCBS-ABI.md` section 4.3), which matches the playout deadline D = 4 s of the registered
-live receiver. The default of the stall deadline is an open question for the owner ([`README.md`](README.md)
+counters behind it. When the true count, the broadcast's own counters, then starts no epoch, its records up to the false
+counter are late. While the input moves, the horizon makes groups final: with W = 4, about 4.0 s after the last unit of
+a group reaches the first receiver (`KCBS-ABI.md` section 4.3), which matches the playout deadline D = 4 s of the
+registered live receiver. The default of the stall deadline is an open question for the owner ([`README.md`](README.md)
 section 5.1, item 4).
 
 In replay mode there is no stall deadline. At the end of input (section 5) `kcbsd` calls `kcbs_flush()`, polls the
