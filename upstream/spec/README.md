@@ -319,7 +319,7 @@ may still change any of them.
 | Limit of held groups | at each offer that would hold one group too many, the held group first in the order of `KCBS-ABI.md` section 7.2 becomes final, with B from H as it stands then (0 while H is unset): the one furthest behind H, else the one at H, else the one nearest ahead of H; the group being added is not a candidate | `KCBS-ABI.md` 4.6 |
 | End of a source, flush | the window's unassigned records stay unassigned; ending an unknown or ended id does nothing, and id 0 is an error; flush makes every held group final and, in horizon mode with H set, closes the counters at or behind H; in at-flush mode a push after the flush returns `KCBS_E_STATE` | `KCBS-ABI.md` 4.7 |
 | Order of work in a push | sequence checks, epoch check, window rules and offers (records oldest first, packets 0 to 3 within a record), confirmation | `KCBS-ABI.md` 4.8 |
-| Late data | tombstones with 64-bit FNV-1a (Fowler-Noll-Vo, variant 1a) digests of the bodies, kept for the last T groups by order of finality, which within one call can differ from the order of their events; four late classes | `KCBS-ABI.md` 5 |
+| Late data | tombstones with 64-bit FNV-1a (Fowler-Noll-Vo, variant 1a) digests of the bodies, kept for the last T groups by order of finality, which within one call can differ from the order of their events; four late classes; a packet that two windows offer is classified, counted and reported at each offer | `KCBS-ABI.md` 5 |
 | Parity | the three invariants, and which counters invariant 1 compares | `KCBS-ABI.md` 6 |
 | Events | six types, their contents, the rule bits, `n_sources`, and their order | `KCBS-ABI.md` 7 |
 | Counters | the live and per-source counters | `KCBS-ABI.md` 8 |

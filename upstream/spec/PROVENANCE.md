@@ -355,17 +355,17 @@ three more contradictions in `KCBS-ABI.md` section 4 (must): with `tombstone_gro
 still be handed out a second time with an EPOCH event between the two GROUP events (SIM5-4, fixed in part); a lagging
 receiver can detect a restart that the page called undetected (SIM6-1); and at L = 1 the false-counter thresholds were
 off by one (SIM6-2). Commit `f43e6a8` applied every finding of round 6: the page states the one case with an EPOCH event
-between two GROUP events, an epoch keeps only the tombstones of counters that were ahead of the old H (SIM6-3), the
-order of section 7.2 takes B from H as it was before the call made any group final (SIM6-4), and the false-counter
-bounds are stated from the first counter that the true count confirms after the band; it added the vectors G09 and M09
-and changed G08 and M08. Round 7 accepted the interfaces, L1 and writing lenses with nits only. The simulation verifier
-found five more statements of `KCBS-ABI.md` sections 4 and 4.4 and of item 23 of `README.md` that its model contradicts
-(must), none of them a loss bound: a lagging receiver can start the epoch back to the true count with a counter other
-than t (SIM7-1), which item 23 of `README.md` said it could not (SIM7-3); t is f - W + 1 when that comes before
-H_old + L (SIM7-4); when packet 3 of the phase-0 record of group f is changed in every receiver, group f is handed out
-with the carrier's units and no CONFLICT or LATE event (SIM7-5); and the lag claims fail with two events that set a band
-closer together than a receiver lags, or with a lag of exactly L groups (SIM7-6). Commit `d85c106` applied every finding
-of round 7, all as text except the rule of `KCBS-ABI.md` section 4.6 (IN7-4): the lag claims need a lag of fewer than L
+between two GROUP events, an epoch keeps only the tombstones of counters that were ahead of H_old (SIM6-3), the order of
+section 7.2 takes B from H as it was before the call made any group final (SIM6-4), and the false-counter bounds are
+stated from the first counter that the true count confirms after the band; it added the vectors G09 and M09 and changed
+G08 and M08. Round 7 accepted the interfaces, L1 and writing lenses with nits only. The simulation verifier found five
+more statements of `KCBS-ABI.md` sections 4 and 4.4 and of item 23 of `README.md` that its model contradicts (must),
+none of them a loss bound: a lagging receiver can start the epoch back to the true count with a counter other than t
+(SIM7-1), which item 23 of `README.md` said it could not (SIM7-3); t is f - W + 1 when that comes before H_old + L
+(SIM7-4); when packet 3 of the phase-0 record of group f is changed in every receiver, group f is handed out with the
+carrier's units and no CONFLICT or LATE event (SIM7-5); and the lag claims fail with two events that set a band closer
+together than a receiver lags, or with a lag of exactly L groups (SIM7-6). Commit `d85c106` applied every finding of
+round 7, all as text except the rule of `KCBS-ABI.md` section 4.6 (IN7-4): the lag claims need a lag of fewer than L
 groups and no two events that set a band within the largest lag, the false-counter list is stated for one receiver with
 a paragraph on other receivers and flushes, and the limit of held groups follows the order of section 7.2; it added the
 vectors G10, M10, G11 and M11. Round 8 accepted the interfaces lens, with two should findings, and the L1 lens, with one
@@ -520,12 +520,13 @@ wording, which says the same as the simulation verifier's.
 In round 10 the simulation verifier tested its fixes for SIM10-1 and SIM10-2 in its model, where they left no violation
 in any battery; the page takes them as conditions 5 and 2 of `KCBS-ABI.md` section 4.4. The writer adds, untested,
 condition 6, on false counters, from its own reading of why the conditions suffice. After the push in which the new
-count first moves H, a receiver that lags g groups sends the old count's group o - k, where o is the last counter of the
-old count, when the first receiver is g - k - 1 groups into the new count. While only the new count moves H, H is then
-at most n + g - k - 1, where n is the first counter of the new count, so the group is at most n - o + g - 1 counters
-behind H. Without a band, n is at most H_old + L and o is at least H_old (condition 4), so that is below 2L; with a
-band, the group stays at or after the band's first counter, H_old - L + p, since p is at most g - k - 1 and g is below
-L, and condition 3 bounds it from above. A false counter that moves H ahead within the lag breaks the first step, so
+count first moves H, a receiver that lags g groups sends the old count's group o - k (k of 0 or more), where o is the
+last counter of the old count, when the first receiver is g - k - 1 groups into the new count. While only the new count
+moves H, H is then at most n + g - k - 1, where n is the first counter of the new count, so the group is at most
+n - o + g - 1 counters behind H. Without a band, n is at most H_old + L and o is at least H_old (condition 4), so that
+is below 2L; with a band, the group stays at or after the band's first counter, H_old - L + p, where p is the number of
+counters H has moved since the band was set (`KCBS-ABI.md` section 4.4), since p is at most g - k - 1 and g is below L,
+and condition 3 bounds it from above. A false counter that moves H ahead within the lag breaks the first step, so
 condition 6 excludes it. The sketch is the writer's and is not tested as such. Taken from the interfaces verifier: t and
 the limit-of-1 bullet count from the carrier (IN10-1). Taken from the writing verifier: item 23 of `README.md` points to
 the numbered conditions instead of restating them (WR10-3).
@@ -1058,18 +1059,19 @@ the spec.
   other findings, the evidence of five and the incidents of all four lenses in full (filtered, e-mail addresses masked);
   these name earlier verifiers' scratch files, harness paths, a file under `examples/dec05/live-map/prototypes/`, the
   role-1 report paths, the oracle's script path, workflow ids and transcript line numbers, and hold the two invented
-  frame-header lines, none opened. It printed the path-limited diff (filtered), parts of the batch pages, `README.md`
-  lines 210 and 212 cut at 200 characters (the start of the RR1 sentences), and lines of `PROVENANCE.md` that name agent
-  A's scratch scripts and hashes and the oracle's command, dump names and hashes. It used plain `grep` on named batch
-  files and globs (one call carried a stray `-r` flag but was given only named files), and a Python walk over
-  `upstream/` that printed counts and file names only; its licence and index scripts read every batch file by program.
-  It read `core/SPEC.md` by program only (the shared runs it printed are file paths and a generic phrase), line 15 of
-  the two role-1 reports by path (lengths, booleans and the first 8 and last 3 characters of the two `README.md` lines),
-  and agent A's transcript by program: the two invented frame-header lines (16 copies and 2 escaped copies of each) with
-  9 line numbers, counts, the line count, the number of workflow ids and the one id not yet in the table. It hashed
-  `gen_formats.py`, agent A's scratch scripts and the search wrapper without opening them, ran `gen_formats.py check`
-  once and ran no oracle. Some outputs went without the sealed-path filter (`git status`, hashes, counts, its scratch
-  listing, the transcript program outputs); none held a sealed path.
+  frame-header lines and quote again the fragment of `examples/dec05/live-map/README.md` named above, none opened. It
+  printed the path-limited diff (filtered), parts of the batch pages, `README.md` lines 210 and 212 cut at 200
+  characters (the start of the RR1 sentences), and lines of `PROVENANCE.md` that name agent A's scratch scripts and
+  hashes and the oracle's command, dump names and hashes. It used plain `grep` on named batch files and globs (one call
+  carried a stray `-r` flag but was given only named files), and a Python walk over `upstream/` that printed counts and
+  file names only; its licence and index scripts read every batch file by program. It read `core/SPEC.md` by program
+  only (the shared runs it printed are file paths and a generic phrase), line 15 of the two role-1 reports by path
+  (lengths, booleans and the first 8 and last 3 characters of the two `README.md` lines), and agent A's transcript by
+  program: the two invented frame-header lines (16 copies and 2 escaped copies of each) with 9 line numbers, counts, the
+  line count, the number of workflow ids and the one id not yet in the table. It hashed `gen_formats.py`, agent A's
+  scratch scripts and the search wrapper without opening them, ran `gen_formats.py check` once and ran no oracle. Some
+  outputs went without the sealed-path filter (`git status`, hashes, counts, its scratch listing, the transcript program
+  outputs); none held a sealed path.
 - Verifier of the simulation of section 4, round 10: every multi-line output went through the sealed-path filter. It
   hashed the search wrapper without opening it and printed the hash, searched single batch files with plain `grep` by
   path, and opened only `spec-verify-r9.json` of the writer's scratch files. A listing of its own round folder showed

@@ -301,9 +301,11 @@ after `0xFFFFFFFF` passes the test; any other difference fails it. Rule A gives 
 ### 5.6 Offering packets
 
 When a rule gives record r the coordinate (c, p), every good packet k of r is offered, with its 179-byte body, to the
-pool at (c, p, k). Several windows can give one record a coordinate, and they always give the same one: rules B and C
-both take the counter of the phase-0 record that stands one place before a phase-1 record, or two places before a
-phase-2 record. Offering a body that the pool already holds at that place changes nothing. [observed behaviour: B4, B5]
+pool at (c, p, k). By the tests of sections 5.3 to 5.5, at most two windows can give one record a coordinate: rules A
+and B for a phase-0 record, and rules B and C for a phase-1 or phase-2 record. They always give the same one: rules A
+and B both take the counter of the phase-0 record itself, and rules B and C the counter of the phase-0 record that
+stands one place before a phase-1 record, or two places before a phase-2 record. Offering a body that the pool already
+holds at that place changes nothing. [observed behaviour: B4, B5]
 
 `records_assigned` is the number of records of a source that received a coordinate from at least one window, summed
 over the sources. [observed behaviour: B2, B3]

@@ -316,19 +316,23 @@ section 5.4). That group of the true count, the carrier, then confirms nothing, 
 to it; with one receiver the carrier is lost. Let t be the first counter of the true count that a push confirms after f
 outside any band that f sets. With one receiver and no gap, t is the first counter after the carrier's that no band
 holds, when the phase-0 record of the group there confirms its counter. When f sets no band, that is the counter after
-the carrier's. Otherwise it is H_old + L, or f - W + 1 when f is ahead of H_old and that comes first, since the band
-leaves the counters less than W behind H open, but never before the counter after the carrier's. The carrier is
-H_old + 1 when the group before it confirmed its counter, and further on when one or more groups before it confirmed
-nothing; with the carrier at H_old + 1, t is H_old + 2 without a band, and with one it is H_old + L (H_old + 2 when
-L is 1), or f - W + 1 when that comes first. Each group from there on whose phase-0 record confirms nothing moves t one
-counter on. The list gives the outcomes with one receiver, `max_held_groups` 0 or at least 2, and no call of
-`kcbs_flush()` or `kcbs_finalize_through()`; the list after it says what damage at f, those calls, a limit of 1 and
-other receivers change. [design]
+the carrier's. Otherwise it is H_old + L, or f - W + 1 when f is ahead of H_old and that comes first (the band leaves
+the counters less than W behind H open), but never before the counter after the carrier's. The carrier is H_old + 1 when
+the group before it confirmed its counter, and further on when one or more groups before it confirmed nothing; with the
+carrier at H_old + 1, t is H_old + 2 without a band, and with one it is H_old + L (H_old + 2 when L is 1), or f - W + 1
+when that comes first. Each group from there on whose phase-0 record confirms nothing moves t one counter on. The list
+gives the outcomes with one receiver, `max_held_groups` 0 or at least 2, and no call of `kcbs_flush()` or
+`kcbs_finalize_through()`; the list after it says what damage at f, those calls, a limit of 1 and other receivers
+change. [design]
 
 By where f lies:
 
 - Ahead of H_old by L counters or fewer: f moves H. The true count is late until it is less than W behind f, and at f
-  its records quarantine the coordinates that hold the records that went to f: at most L groups are lost.
+  its records quarantine the coordinates that hold the records that went to f: at most L groups are lost. In this case
+  and the next, f can lie between H_old and the carrier when the groups before the carrier confirmed nothing; the true
+  group f then came before the records that went to f. When the limit of held groups made it final before they came,
+  which needs more than `max_held_groups` held groups ahead of H_old, those records are late, or start a new held group
+  f once its tombstone is dropped, as in the last bullet of this list.
 - Ahead by more than L: f moves H and sets a band, and the true count is late in the band. When t is more than E behind
   f, which with t at H_old + L means f is more than E + L ahead of H_old, t starts an epoch. The true count then loses
   the groups from the carrier to t - 1, fewer than L when t is H_old + L, though rule C can give t - 1 its phases 1 and
@@ -345,9 +349,9 @@ By where f lies:
   group f, like any packet whose body was changed in transmission, and quarantine its coordinates where they differ from
   what it holds. When counter f is closed (section 4; for example by a flush, by a call of `kcbs_finalize_through()`
   that reached f, by rule 1 once H is W or more ahead of f, or by the tombstone of a group f that the limit made final
-  or that an epoch kept), they are late as in the case above. When a limit of held groups made the true group f final
-  and its tombstone is dropped while counter f is open, as with a small T, the records that went to f start a new group
-  f, which is handed out a second time, with the carrier's units and no EPOCH event between (section 4).
+  or that an epoch kept), they are late as in the case above. When the limit of held groups made the true group f final
+  and its tombstone is dropped while counter f is open, as with a small T, the records that went to f start a new held
+  group f, which is handed out a second time, with the carrier's units and no EPOCH event between (section 4).
 
 What damage at f, a call of `kcbs_flush()` or `kcbs_finalize_through()`, a limit of 1 and other receivers change:
 
@@ -357,23 +361,23 @@ What damage at f, a call of `kcbs_flush()` or `kcbs_finalize_through()`, a limit
   units, with no CONFLICT event (`KCBS_EV_CONFLICT`, section 7.1) and no LATE event. A copy with an intact packet 3 that
   comes while counter f is closed (section 4) is late, with LATE events where the tombstone of f holds a different
   digest at its position (section 5.2). A copy that confirms f while f is more than E behind H starts an epoch instead
-  and is pooled (section 4.4); that needs a lag of more than E groups.
+  and is pooled (the first paragraph of this section); that needs a lag of more than E groups.
 - When f is ahead of H_old, a call of `kcbs_flush()`, or of `kcbs_finalize_through()` with a counter at or after f, that
   comes while H is still f (before the true count passes f or starts an epoch) sets F at or after f, so rule 2 closes f
   and the counters behind it (section 4.5). When t starts no epoch, the true records that come after the call are then
   late up to F, with LATE events at f where the tombstone of f holds a different digest at their position: the true
-  count loses at most the groups from the carrier to F. The stall flush of `kcbsd` is such a call, and it comes while
-  the true count is in the band, since pushes there confirm nothing (`KCBSD-CLI.md` section 6); with it, when t starts
-  no epoch, the true count loses the groups from the carrier to f. When t starts an epoch after the call, the epoch
-  drops F and the tombstone of f, and the true count loses the same groups as without the call. A call of
-  `kcbs_finalize_through()` after that epoch, with a counter at or after f, closes the true count up to that counter
-  like any count, and the true group f is then not handed out.
+  count loses at most the groups from the carrier to F (only the carrier when F is behind it). The stall flush of
+  `kcbsd` is such a call, and it comes while the true count is in the band, since pushes there confirm nothing
+  (`KCBSD-CLI.md` section 6); with it, when t starts no epoch, the true count loses the groups from the carrier to f.
+  When t starts an epoch after the call, the epoch drops F and the tombstone of f, and the true count loses the same
+  groups as without the call. A call of `kcbs_finalize_through()` after that epoch, with a counter at or after f, closes
+  the true count up to that counter like any count, and the true group f is then not handed out.
 - When f is 2 or more counters ahead of the carrier and t starts no epoch, with `max_held_groups` 1 and W of 2 or more,
   group f is held alone, and the limit makes it final when the true count offers its first group less than W behind f
   (section 4.6). The true records at f are then late, with LATE events where the tombstone of f holds a different digest
   at their position, while that tombstone is kept; a T of W - 1 or more keeps it. With a smaller T, such as 0, they can
-  come after that tombstone is dropped: they are then pooled into a new group f, which is handed out a second time with
-  no EPOCH event between (section 4). When f is the counter after the carrier's, the true records at f come while f is
+  come after that tombstone is dropped: they then start a new held group f, which is handed out a second time with no
+  EPOCH event between (section 4). When f is the counter after the carrier's, the true records at f come while f is
   held, and they quarantine as in the first bullet of the list by where f lies.
 - With several receivers, one that lags can confirm, after t, a counter u of the true count that the first receiver did
   not confirm. When u is more than E behind f, it starts the epoch in place of t. The true count then loses the groups
@@ -519,7 +523,7 @@ These invariants tie the live interface to `L1-FORMAT.md` and its vectors. [desi
    same pushes. Two GROUP events with one counter mean that a group was handed out a second time, which the library does
    not count (section 4; a false counter is one cause, section 4.4), or that the new count of a restart used the counter
    again after an epoch (section 4.4).
-3. Conservation. At any time, every packet offered to the pool is counted exactly once:
+3. Conservation. At any time, every offer of a packet to the pool is counted exactly once:
    `packets_offered = packets_pooled + packets_late`, where `packets_late` is the sum of the four late counters, and
    `packets_pooled` counts each offer to a group that was not final (identical re-offers included).
 

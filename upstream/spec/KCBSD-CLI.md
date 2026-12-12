@@ -126,10 +126,14 @@ All inputs feed one context, so their records are pooled (`L1-FORMAT.md` section
 In replay mode (section 5) the inputs are read one after another, in the order of the command line: all records of the
 first input, then all of the second, and so on. With at-flush finality, the default in replay (section 6), no group is
 final before the end, so the result equals the batch result over the same inputs (`L1-FORMAT.md` sections 6 and 7),
-which does not depend on their order, except for the container error reported and the source index of a truncated
-tail (`L1-FORMAT.md` section 3). With `--finality horizon` in replay, the horizon passes the counters of the first
-input before the second is read, so the second input's packets for those counters are late (`KCBS-ABI.md` section 5)
-and are not pooled. Horizon replay is for testing the live rules on one input.
+which does not depend on their order, except for the container error reported and the source index of a truncated tail
+(`L1-FORMAT.md` section 3). With `--finality horizon` in replay, the horizon passes the counters of the first input
+before the second is read. When the first input spans 513 groups or fewer (about 10 min; `kcbsd` keeps `epoch_backward`
+at 512), the second input's packets for those counters are late (`KCBS-ABI.md` section 5) and are not pooled, except at
+the last W counters (`--horizon-groups`), whose groups are still held. After a longer first input, a second input that
+starts where the first started confirms a counter more than 512 behind the horizon, which starts an epoch (`KCBS-ABI.md`
+section 4.4), so its groups are pooled and handed out again after the `KCBS_EV_EPOCH` event. Horizon replay is for
+testing the live rules on one input.
 
 In real-time mode the records are pushed in the order they arrive.
 
