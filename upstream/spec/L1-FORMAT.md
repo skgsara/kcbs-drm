@@ -141,10 +141,13 @@ A group is the three units with phases 0, 1 and 2 of one counter. In the broadca
 other in the order phase 0, 1, 2, and the phase-0 record of the next counter comes next. [documented: core/SPEC.md
 section 2.4; examples/nov28/standard-service-audit/README.md] [observed behaviour: R1]
 
-A source can repeat groups it has already delivered. Each of the six bundled dumps has one backward step of the
-counter, of 66 to 243 counters, after which 54 to 81 earlier groups come again; every repeated phase-0 unit is
-byte-identical to its first copy. Byte-identical copies are one copy (section 6.1), so repeats change nothing.
-[observed behaviour: R1]
+A source can repeat groups it has already delivered. Each of the six bundled dumps has one backward step of the counter,
+of 66 to 243 counters, after which 54 to 81 earlier groups come again; every repeated phase-0 unit is byte-identical to
+its first copy. Byte-identical copies are one copy (section 6.1), so repeats change nothing. In each dump the repeat
+starts 3 to 5 counters after the dump's first counter, each repeated record comes the same number of records after its
+first copy throughout the dump (212 to 745 records, about 71 to 249 groups, in the six dumps), and the dump ends inside
+the repeat, 13 to 164 counters short of the counter it stepped back from: the source delivers the start of its recording
+again. [observed behaviour: R1]
 
 ## 3. Dump container
 
