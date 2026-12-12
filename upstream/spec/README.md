@@ -144,10 +144,10 @@ the choice given here.
    id should be required, and whether L1 should take other packet ids.
 3. Defaults of W, E, T and N (`KCBS-ABI.md` section 2): horizon 4 groups, epoch 512, tombstones 512, resync after 4
    backward records. A consult on 2026-12-11 suggested 16 groups for the epoch threshold; this spec takes 512 because
-   every bundled dump steps back 66 to 243 counters and then repeats 54 to 81 earlier groups byte for byte, which 16
-   would treat as restarts (`KCBS-ABI.md` section 4.4). E must be at least 2W, so that L, E / 2 rounded down, is at
-   least W (`KCBS-ABI.md` sections 2 and 4.4); `kcbsd` keeps E at 512, so its `--horizon-groups` is at most 256
-   (`KCBSD-CLI.md` section 6).
+   every bundled dump steps back 66 to 243 counters and then repeats 54 to 81 earlier groups, with every good packet
+   equal to its first copy, which 16 would treat as restarts (`KCBS-ABI.md` section 4.4). E must be at least 2W, so that
+   L, E / 2 rounded down, is at least W (`KCBS-ABI.md` sections 2 and 4.4); `kcbsd` keeps E at 512, so its
+   `--horizon-groups` is at most 256 (`KCBSD-CLI.md` section 6).
 4. The stall deadline of `kcbsd`. Default 4000 ms, applied on the host's monotonic clock in real-time mode, and not at
    all in replay (`KCBSD-CLI.md` section 6). The consult suggested running a deadline from the receive times in the
    metadata instead; this spec keeps replay free of any deadline so that it equals the batch result.
@@ -239,30 +239,33 @@ the choice given here.
     final (about 10 min at T = 512) starts a new group, which is handed out a second time; the library cannot count
     that, and a host sees two `KCBS_EV_GROUP` events with one counter. In at-flush mode a push after `kcbs_flush()`
     returns `KCBS_E_STATE`. An epoch, or a move of H ahead by more than L counters, sets an old band of 2L counters
-    around H_old, the H before that push, where L is E / 2 rounded down, and the band loses its first counter for each
-    counter that H moves. An epoch drops every tombstone except those of the counters less than W behind the new H that
-    were ahead of H_old, which exist only after a step back by nearly 2^31 counters; and E is at least 2W, so L is at
-    least W. Without these two rules a rare group would be handed out a second time with a `KCBS_EV_EPOCH` event between
-    its two `KCBS_EV_GROUP` events, which a host cannot tell from a counter that the new count uses again; with them,
-    and while the lag conditions of `KCBS-ABI.md` section 4.4 hold, that needs such a step back and a small T, such as
-    0; a false counter followed by an epoch is the other such case (`KCBS-ABI.md` sections 4 and 4.4). Dropping the
-    other tombstones near the new H lets a lagging receiver's copies of the new count's first groups be pooled. The
-    groups made final by one call come out oldest first, measured from H as it was before the call made any of them
-    final (or from the H that the call sets, when H was unset). While the three lag conditions of `KCBS-ABI.md`
-    section 4.4 hold, a lagging receiver cannot move H back to the count before the last restart. The conditions are:
+    around H_old, the H before the push that starts the epoch or makes the move, where L is E / 2 rounded down, and the
+    band loses its first counter for each counter that H moves. An epoch drops every tombstone except those of the
+    counters less than W behind the new H that were ahead of H_old, which exist only after a step back by nearly 2^31
+    counters; and E is at least 2W, so L is at least W. Without these two rules a rare group would be handed out a
+    second time with a `KCBS_EV_EPOCH` event between its two `KCBS_EV_GROUP` events, which a host cannot tell from a
+    counter that the new count uses again; with them, and while the lag conditions of `KCBS-ABI.md` section 4.4 hold,
+    that needs such a step back and a small T, such as 0; a false counter followed by an epoch is the other such case
+    (`KCBS-ABI.md` sections 4 and 4.4). Dropping the other tombstones near the new H lets a lagging receiver's copies of
+    the new count's first groups be pooled. The groups made final by one call come out oldest first, measured from H as
+    it was before the call made any of them final (or from the H that the call sets, when H was unset). While the three
+    lag conditions of `KCBS-ABI.md` section 4.4 hold, a lagging receiver cannot move H back to the count before the last
+    restart. The conditions are:
 
     - the largest lag of any push, rounded up to whole groups, is below L (256 groups, about 5 min, at the defaults);
     - restarts after the context's first push, and false counters that a push confirms, come more than the largest lag
       apart, and the context's first push comes more than the largest lag after the last restart at or before it;
-    - H is set at each such restart and false counter. At the time of a restart whose push starts an epoch, the last
-      group of the old count is at H or ahead of it by at most E - W + 1 counters less the largest lag. At the push of
-      a restart, that group is at H_old or ahead of it by fewer than L counters, and, when the push sets no band, it is
-      not ahead of the H that the push sets. At the push of a false counter, the group that the broadcast sends then is
-      at H_old or ahead of it by fewer than L - 1 counters less the largest lag.
+    - H was set before each such restart and false counter. At a restart whose push starts an epoch, the last group of
+      the old count is at H just before the time of the restart (H after the pushes whose time is before it), or ahead
+      of it by at most E - W + 1 counters less the largest lag. At the push of a restart, that group is at H_old or
+      ahead of it by fewer than L counters, and, when the push sets no band, it is not ahead of the H that the push
+      sets. At the push of a false counter, the group that the broadcast sends then is at H_old or ahead of it by fewer
+      than L - 1 counters less the largest lag.
 
-    Neither the library nor a host checks them as it runs: restarts show afterwards in a recording's counters, the
-    largest lag follows from the receivers' buffering, and false counters cannot be seen, so their part can only be
-    judged as a likelihood. A host that drops records without a gap in `seq` is outside them. A source that delivers the
+    Neither the library nor a host checks them as it runs. Restarts show afterwards in a recording's counters, though a
+    source that delivers its recording again looks the same; the largest lag follows from the receivers' buffering; and
+    false counters cannot be seen, so their part can only be judged as a likelihood. A rule-C window over records that a
+    host dropped without a gap in `seq` is outside them (`KCBS-ABI.md` sections 3.3 and 4.4). A source that delivers the
     start of its recording again, as each bundled dump does, adds that delay to the largest lag: up to 249 groups in the
     dumps. A lagging receiver can still start the epoch of a restart, or the epoch back to the true count after a false
     counter. The new count meets the band only after a loss of reception of at least L groups in the first 2L groups

@@ -124,12 +124,13 @@ Dropped records (duplicate or backward, except the one that completes a resync) 
 | 2 | `KCBS_META_SEQ_NOT_FRAME_ACCURATE` | `seq` does not count lost frames reliably |
 
 The first two bits are passed through. With bit 2 set on a push, rule B (`L1-FORMAT.md` section 5.4) does not assign
-that record or any window that ends with it; rules A and C still apply. Within one count, rule C is safe, because its
-two counters then fix the span of the window. Rule B is not: if a host drops records without a gap in `seq`, phases 0
-and 1 of one group and phase 2 of a later group look like one intact group, and the phase-2 unit gets the wrong counter.
-Across a backward step or a restart (section 4.4), a rule-C window that spans records dropped without a gap in `seq` can
-also give a phase-1 or phase-2 record the counter of another group, or offer it late; bit 2 does not prevent that. Bits
-3 to 31 must be 0; a set bit gives `KCBS_E_UNSUPPORTED`. [design]
+that record or any window that ends with it; rules A and C still apply. Rule C is safe while the source delivers the
+records of one count in broadcast order, because its two counters then fix the span of the window. Rule B is not: if a
+host drops records without a gap in `seq`, phases 0 and 1 of one group and phase 2 of a later group look like one intact
+group, and the phase-2 unit gets the wrong counter. Across a backward step of the source, as in each bundled dump
+(`L1-FORMAT.md` section 2.5), or across a restart (section 4.4), a rule-C window that spans records dropped without a
+gap in `seq` can also give a phase-1 or phase-2 record the counter of another group, or offer it late; bit 2 does not
+prevent that. Bits 3 to 31 must be 0; a set bit gives `KCBS_E_UNSUPPORTED`. [design]
 
 ### 3.4 Comparing counters and sequence numbers
 
@@ -231,9 +232,10 @@ alone (section 4). These groups become final in the order of section 7.2 with th
 exactly 2^31 from H is behind it (section 3.4), as in the order of sections 4.5 and 7.2. [design]
 
 A group's last record arrives about 0.4 s before the first record of the next counter, so H reaches c + W about
-`(W - 1) x 1.2 + 0.4` s after the last unit of c reached the first receiver. W = 4 gives 4.0 s, the same as the playout
-deadline D = 4 s of the registered live receiver. A host that applies D itself through `kcbs_finalize_through()` can
-set W larger (for example 8), so that the horizon only bounds memory. [design]
+`(W - 1) x 1.2 + 0.4` s after the last unit of c reached the first receiver, the receiver whose records come with the
+shortest delay. W = 4 gives 4.0 s, the same as the playout deadline D = 4 s of the registered live receiver. A host that
+applies D itself through `kcbs_finalize_through()` can set W larger (for example 8), so that the horizon only bounds
+memory. [design]
 
 A confirmed counter far ahead of H moves H at once. When it moves H ahead by more than L counters, where L is E / 2
 rounded down, the context also sets an old band around the H it left (section 4.4). An unconfirmed counter far ahead
@@ -277,42 +279,42 @@ the band, after an epoch such a group would be ahead of the new H by more than E
 a restart that lands more than L counters ahead (section 3.4), for example from 2^32 - 1000 to 0, it could be more than
 E behind the new H and start an epoch. Either way the next record of the new count would start another epoch, and so on
 while the receiver lags. A lagging receiver sends a group of the old count at most the largest lag (defined below) plus
-1 group after the broadcast sent it, and H moves through the new count no faster than the broadcast. So from the push in
-which the new count first moves H or starts an epoch, when that push sets a band (an epoch, or a move of H ahead by more
-than L counters), the old count's groups that a lagging receiver sends stay in the band or less than W behind H. When it
-moves H ahead by L or fewer counters, which sets no band, they are at H or behind it by fewer than 2L counters, which is
-E or fewer. Either way they neither move H nor start an epoch. This, and the host rule of section 4, hold while the
-three lag conditions below hold. They use these terms:
+1 group after the broadcast sent it, and H moves through the new count no faster than the broadcast. Take the push in
+which the new count first moves H or starts an epoch. When that push sets a band (an epoch, or a move of H ahead by more
+than L counters), the old count's groups that a lagging receiver sends from then on stay in the band or less than W
+behind H. When it moves H ahead by L or fewer counters, which sets no band, they are at H or behind it by fewer than 2L
+counters, which is E or fewer. Either way they neither move H nor start an epoch. This, and the host rule of section 4,
+hold while the three lag conditions below hold. They use these terms:
 
 - A count is a run of groups whose counters the broadcast steps by one per group. A restart is any other step of the
   broadcast's counter, back or forward, and starts a new count; its old count is the count before it.
 - A push comes some delay after the broadcast sent its record. The lag of a push is that delay less the shortest delay
   of any push, and the time of a push is the time at which the broadcast sent its record plus its lag. Times are in
-  groups of 1.2 s. H at a time is H after every push whose time is at or before it.
+  groups of 1.2 s. H before a time is H after every push whose time is before it.
 - The largest lag is the largest lag of any push, from any receiver at any time, rounded up to whole groups; a loss of
   reception does not change it.
 - A restart comes at the time at which the broadcast sends the first group of the new count, whether or not a receiver
   gets it. Its push is the first push in which a counter of the new count moves H or starts an epoch; a restart whose
   new count never does either has no push.
-- A false counter that a push confirms (section 4.2) comes at the time of that push, which is also its push. A false
-  counter that no push confirms is not a break.
-- A break is a restart that comes after the first push of the context, or a false counter that a push confirms. H_old
-  is H before the push of the break.
+- A false counter that a push confirms (section 4.2) comes at the time of that push, which is also its push.
+- A break is a restart that comes after the first push of the context, or a false counter that a push confirms; a false
+  counter that no push confirms is not a break. H_old is H before the push of the break.
 
 1. The largest lag is below L: 256 groups, about 5 min, at the default E = 512.
 2. Any two breaks are more than the largest lag apart, and the first push of the context comes more than the largest
    lag after the last restart at or before it.
-3. H was set before each break. At the time of a restart whose push starts an epoch, the last group of the old count is
-   at H or ahead of it by at most E - W + 1 counters less the largest lag: 499 counters with the defaults and a largest
-   lag of 10 groups. At the push of a restart, that group is at H_old or ahead of it by fewer than L counters, and, when
-   that push sets no band, it is not ahead of the H that the push sets. At the push of a false counter, the group that
-   the broadcast sends at that time is at H_old or ahead of it by fewer than L - 1 counters less the largest lag: fewer
-   than 245 counters with the defaults and a largest lag of 10 groups. A restart with no push needs only that H was set
-   before it.
+3. H was set before each break. At a restart whose push starts an epoch, the last group of the old count is at H before
+   the time of the restart, or ahead of it by at most E - W + 1 counters less the largest lag: 499 counters with the
+   defaults and a largest lag of 10 groups. At the push of a restart, that group is at H_old or ahead of it by fewer
+   than L counters, and, when that push sets no band, it is not ahead of the H that the push sets. At the push of a
+   false counter, the group that the broadcast sends at that time is at H_old or ahead of it by fewer than L - 1
+   counters less the largest lag: fewer than 245 counters with the defaults and a largest lag of 10 groups. A restart
+   with no push needs only that H was set before it.
 
 The library does not check these conditions, and a host cannot check them as it runs. It can estimate the largest lag
-from the receive times of the same group from different sources (`KCBS_META_CLOCK_SYNCED`, section 3.3), and it sees
-some restarts afterwards from EPOCH events and moves of H, but it cannot see false counters.
+from the receive times of the copies of one group, from different sources or from one source that delivers it again
+(`KCBS_META_CLOCK_SYNCED`, section 3.3), and it sees some restarts afterwards from EPOCH events and moves of H, but it
+cannot see false counters.
 
 Rule C can offer phases 1 and 2 of a group at the push of the next group's phase-0 record (`L1-FORMAT.md` section 5.5).
 So the last copy of a group comes at most the largest lag plus 1 group after the broadcast sent it, and the last copy of
@@ -320,8 +322,9 @@ an old count at most the largest lag after its restart. With condition 2 that is
 offers groups of at most two counts, and no push offers a group of a count that ended before the first push of the
 context. A rule-C window that spans records which a host dropped without a gap in `seq` can offer phases 1 and 2 of a
 group later than that, or give them the counter of another group (section 3.3). It can when the counter of the phase-0
-record after the drop follows that of the phase-0 record before it, as across a restart whose counter continues the old
-count. This page makes no claim under the lag conditions for that case.
+record after the drop follows that of the phase-0 record before it: across a backward step of the source, or when a
+restart lies inside the drop and the new count happens to reach the counter after the one before the drop. This page
+makes no claim under the lag conditions for these cases.
 
 Without condition 2:
 
@@ -344,16 +347,17 @@ Condition 3 also fails while H is ahead of the broadcast after a false counter, 
 bound at a false counter makes every copy of a group held then come before the first push in which the true count leaves
 the band.
 
-At a restart whose push starts an epoch, condition 3 also bounds H at the time of the restart, not only at its push.
+At a restart whose push starts an epoch, condition 3 also bounds H before the time of the restart, not only at its push.
 When the first receiver lost the end of the old count, H stays behind it, and the first receiver's copies of the new
-count can come less than W behind that H. Such a group is then held, a lagging receiver's copies of the old count make
-it final as they move H up, and the epoch at the push drops its tombstone; a later copy of the group then starts it
+count can come less than W behind that H. Such a group is then held, and a lagging receiver's copies of the old count
+make it final as they move H up. The epoch at the push drops its tombstone, so a later copy of the group starts it
 again, and it is handed out a second time with the EPOCH event between. With the bound, a copy of the new count that
 comes before the push is at most the largest lag ahead of the counter that the push confirms, which is more than E
-behind H_old, so it is W or more behind H, and rule 1 of section 4 closes it. So no group of the new count is held or
-final before that push, except, after a step back of nearly 2^31 counters, groups ahead of H. The epoch keeps the
-tombstones of those less than W behind its counter (the first case of the host rule in section 4), and rule 1 closes the
-others. [design]
+behind H_old. H at the push of that copy is at least H before the time of the restart, since H does not move back
+without an epoch, so the copy is W or more behind H, and rule 1 of section 4 closes it. So no group of the new count is
+held or final before that push, except, after a step back of nearly 2^31 counters, groups ahead of H. The epoch keeps
+the tombstones of those less than W behind its counter (the first case of the host rule in section 4), and rule 1 closes
+the others. [design]
 
 After an epoch, let J be `(H_old - c) mod 2^32`, which is above E. The band's start stays J - L counters ahead of H, and
 J - L is more than L. The new count reaches the band only when H misses J - L - 1 or more counters in a row while the
@@ -421,12 +425,13 @@ What damage at f, a call of `kcbs_flush()` or `kcbs_finalize_through()`, a limit
   comes while H is still f (before the true count passes f or starts an epoch) sets F at or after f, so rule 2 closes f
   and the counters behind it (section 4.5). When t starts no epoch, the true records that come after the call are then
   late up to F, with LATE events at f where the tombstone of f holds a different digest at their position: the true
-  count loses at most the groups from the carrier to F (the carrier and f when F is behind the carrier). The stall flush
-  of `kcbsd` is such a call, and it comes while the true count is in the band, since pushes there confirm nothing
-  (`KCBSD-CLI.md` section 6); with it, when t starts no epoch, the true count loses the groups from the carrier to f.
-  When t starts an epoch after the call, the epoch drops F and the tombstone of f, and the true count loses the same
-  groups as without the call. A call of `kcbs_finalize_through()` after that epoch, with a counter at or after f, closes
-  the true count up to that counter like any count, and the true group f is then not handed out.
+  count loses at most the groups from the carrier to F, and also f when f is behind the carrier (only the carrier and f
+  when F is behind the carrier). The stall flush of `kcbsd` is such a call, and it comes while the true count is in the
+  band, since pushes there confirm nothing (`KCBSD-CLI.md` section 6); with it, when t starts no epoch, the true count
+  loses the groups from the carrier to f. When t starts an epoch after the call, the epoch drops F and the tombstone of
+  f, and the true count loses the same groups as without the call. A call of `kcbs_finalize_through()` after that epoch,
+  with a counter at or after f, closes the true count up to that counter like any count, and the true group f is then
+  not handed out.
 - When f is 2 or more counters ahead of the carrier and t starts no epoch, with `max_held_groups` 1 and W of 2 or more,
   group f is held alone, and the limit makes it final when the true count offers its first group less than W behind f
   (section 4.6). The true records at f are then late, with LATE events where the tombstone of f holds a different digest
@@ -448,26 +453,28 @@ What damage at f, a call of `kcbs_flush()` or `kcbs_finalize_through()`, a limit
 The loss bounds of the list by where f lies are for one receiver; this page states none for several. [design]
 
 E is larger than the backward steps seen in the bundled dumps. Each of them steps back 66 to 243 counters and then
-repeats 54 to 81 earlier groups, byte for byte (`L1-FORMAT.md` section 2.5). With E = 512 such repeats are late
-(section 5.2): duplicates, or new where the first copy lacked a packet that the repeat holds. In each dump the source
-delivers the start of its recording again, and the broadcast does not step back (`L1-FORMAT.md` section 2.5). In the
-terms of the lag conditions the repeated records are pushes whose lag is the time since their first copy, 71 to 249
-groups in the bundled dumps, below L; with such a largest lag the bound at a false counter in condition 3 is fewer than
-6 counters. A step back of the broadcast itself is a restart behind H that no push detects. When the broadcast steps
-forward again before the repeat reaches H, the repeat is the old count of that second restart and ends at or behind
-H_old; when it ends behind H_old, lag condition 3 fails there and this page makes no claim under the lag conditions for
-it. E should be at least twice the largest lag between receivers plus 2 groups, so that L, which is E / 2 rounded down,
-is above it (condition 1): the old band holds back only receivers that lag by fewer than L groups, and a record from a
-receiver that lags by more than E groups starts an epoch. E is at least 2W (section 2), so L is at least W: when a count
-leaves a band and starts an epoch, its new H is then W or more ahead of the groups at and just behind the band's H_old,
-and rule 1 keeps them closed although the epoch drops their tombstones. A restart that lands behind H is detected only
-when a push confirms a counter of the new count more than E behind H. When the first counter of the new count that a
-push confirms is E or fewer behind H, that push does not detect it. The packets of the new count are then late while
-they are W or more behind H; at the last W counters (H - W + 1 to H) they join the old count's groups that are still
-held there, and the conflicting copies quarantine those coordinates. So the new count can lose its groups before that
-first confirmed counter and up to E + 1 groups from it on, and the old count its last W groups. A receiver that lags can
-still confirm an earlier counter of the new count more than E behind H and so start the epoch later; the groups lost
-stay within these bounds. [design]
+repeats 54 to 81 earlier groups, with every good packet equal to its first copy (`L1-FORMAT.md` section 2.5). With
+E = 512 and T = 512 such repeats are late (section 5.2): duplicates, or new where the first pass pooled nothing at that
+place, because the first copy, or a record next to it, lacked a packet that the repeat holds (in the dump of recorded
+vector R05). In each dump the source delivers the start of its recording again, and the broadcast does not step back
+(`L1-FORMAT.md` section 2.5). In the terms of the lag conditions the repeated records are pushes whose lag is the time
+since their first copy: 70.7 to 248.3 groups in the bundled dumps, so a largest lag of 249 groups, below L. With that
+largest lag the bound at a false counter in condition 3 is fewer than 6 counters. A step back of the broadcast itself by
+E or fewer counters, like the steps in the dumps, is a restart behind H that no push detects. When the broadcast steps
+forward again before the groups it sends again reach H, those groups are the old count of that second restart and end at
+or behind H_old. When they end behind H_old, lag condition 3 fails there, and this page makes no claim under the lag
+conditions for it. E should be at least twice the largest lag, a source's repeats included, plus 2 groups, so that L,
+which is E / 2 rounded down, is above it (condition 1): the old band holds back only receivers that lag by fewer than L
+groups, and a record from a receiver that lags by more than E groups starts an epoch. E is at least 2W (section 2), so L
+is at least W: when a count leaves a band and starts an epoch, its new H is then W or more ahead of the groups at and
+just behind the band's H_old, and rule 1 keeps them closed although the epoch drops their tombstones. A restart that
+lands behind H is detected only when a push confirms a counter of the new count more than E behind H. When the first
+counter of the new count that a push confirms is E or fewer behind H, that push does not detect it. The packets of the
+new count are then late while they are W or more behind H; at the last W counters (H - W + 1 to H) they join the old
+count's groups that are still held there, and the conflicting copies quarantine those coordinates. So the new count can
+lose its groups before that first confirmed counter and up to E + 1 groups from it on, and the old count its last W
+groups. A receiver that lags can still confirm an earlier counter of the new count more than E behind H and so start the
+epoch later; the groups lost stay within these bounds. [design]
 
 ### 4.5 Host-driven finality
 
