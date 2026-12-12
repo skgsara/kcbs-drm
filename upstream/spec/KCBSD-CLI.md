@@ -105,14 +105,15 @@ A source that sends again after its end starts again (`KCBS-ABI.md` section 3.1)
 
 Records from a remote sender must not stop the run:
 
-- Before a push, `kcbsd` clears bits 3 to 31 of the metadata's `flags`, which a KCBX reader ignores (`KCBX.md`
-  section 3.1) and the library refuses (`KCBS-ABI.md` section 3.3). It also clears bits 4 to 7 of the `ok_mask` of a
-  `UNIT` record, which must be 0 (`KCBX.md` section 3.3) and which the library refuses (`KCBS-ABI.md` section 9).
-- A record that the library refuses with `KCBS_E_ARG`, `KCBS_E_UNSUPPORTED` or `KCBS_E_LIMIT` (`KCBS-ABI.md`
-  section 11), for example one with `source_id` 0 or one from a source beyond `max_sources`, is dropped. It is counted
-  in the total `kcbs.rejected_input` of the status, and also in the `rejected_input` of its source when the status lists
-  that source (`STATUS-JSON.md` sections 4 and 4.4). A line on standard error names the last source and error and the
-  number of records refused since the previous such line, at most once per second.
+- Before a push, `kcbsd` clears bits 3 to 31 of the metadata's `flags`, which a KCBX reader ignores
+  (`KCBX.md` section 3.1) and the library refuses (`KCBS-ABI.md` section 3.3). It also clears bits 4 to 7 of the
+  `ok_mask` of a `UNIT` record, which must be 0 (`KCBX.md` section 3.3) and which the library refuses
+  (`KCBS-ABI.md` section 9).
+- A record that the library refuses with `KCBS_E_ARG`, `KCBS_E_UNSUPPORTED` or `KCBS_E_LIMIT`
+  (`KCBS-ABI.md` section 11), for example one with `source_id` 0 or one from a source beyond `max_sources`, is dropped.
+  It is counted in the total `kcbs.rejected_input` of the status, and also in the `rejected_input` of its source when
+  the status lists that source (`STATUS-JSON.md` sections 4 and 4.4). A line on standard error names the last source and
+  error and the number of records refused since the previous such line, at most once per second.
 - When the reader stops a byte stream from a connection (`KCBX.md` section 2), `kcbsd` closes that connection, ends
   the sources seen on it as for a lost connection, and writes a line to standard error; the run goes on. A file or
   standard input that the reader stops is an input error (section 9).
@@ -128,23 +129,25 @@ In replay mode (section 5) the inputs are read one after another, in the order o
 first input, then all of the second, and so on. With at-flush finality, the default in replay (section 6), no group is
 final before the end, so the result equals the batch result over the same inputs (`L1-FORMAT.md` sections 6 and 7),
 which does not depend on their order, except for the container error reported and the source index of a truncated tail
-(`L1-FORMAT.md` section 3). A KCBX input is an exception in three cases:
+(`L1-FORMAT.md` section 3). An input is an exception in three cases:
 
 - Its records set flag bit 2. Rule B then does not assign them (`KCBS-ABI.md` section 3.3). The result can lack the
   units, packet rows and conflicts that only records assigned by rule B give. It can hold a unit, a packet row or a
   reassembly failure where the batch result has a conflict (`KCBS-ABI.md` section 5.2). Its report counts other than
-  `records_read` can then differ from the batch report (`L1-FORMAT.md` sections 5.6 and 6.5).
-- A source sends records after its `END` record, or in a later input after an earlier input that carried the source has
-  ended. `kcbsd` has then already ended the source (`KCBX.md` sections 3.6 and 6). The end clears the source's window
-  and its sequence state (`KCBS-ABI.md` section 4.7). Records that a window would have assigned across the end stay
-  unassigned. The records after the end pass the checks of `KCBS-ABI.md` section 3.2 afresh. The result can then accept
-  records that a batch run drops as duplicate or backward records, and drop records that a batch run accepts, such as a
-  record at which a batch run resyncs. It can then differ from the batch result in the ways of `KCBS-ABI.md`
-  section 5.2.
+  `files`, `records_read` and the two `rejected` counts can then differ from the batch report (`L1-FORMAT.md`
+  sections 5.6 and 6.5).
+- A source sends records after its `END` record, or in a later input, a KCBX input or a dump, after an earlier input
+  that carried a source with the same `source_id` has ended. `kcbsd` has then already ended the source (`KCBX.md`
+  sections 3.6 and 6). The end clears the source's window and forgets its sequence state (`KCBS-ABI.md` section 4.7).
+  Records that a window would have assigned across the end stay unassigned. The records after the end pass the checks of
+  `KCBS-ABI.md` section 3.2 afresh. `kcbsd` can then accept records that a batch run drops as duplicate or backward
+  records, and drop records that a batch run accepts, such as the record that completes a resync of the batch run. The
+  result can then differ from the batch result in the ways of `KCBS-ABI.md` section 5.2.
 - More of the input's sources are open at once than `--max-sources`. The library refuses the records of each further
   source with `KCBS_E_LIMIT`, and `kcbsd` drops them (section 3.2). The result can then differ from the batch result in
-  the three ways of `KCBS-ABI.md` section 5.2: it can lack what those records give, hold a unit or a packet row where
-  the batch result has a conflict, or hold a packet row where the batch result has a reassembly failure.
+  the ways of `KCBS-ABI.md` section 5.2: it can lack what those records give, hold a unit or a packet row where
+  the batch result has a conflict, hold a packet row where the batch result has a reassembly failure, or hold a
+  reassembly failure where the batch result has a conflict.
 
 With `--finality horizon` in replay, the horizon passes the counters of the first input before the second is read. Let
 the first counter that the second input confirms be x counters before the first input's first counter (x is 0 when they
@@ -159,14 +162,16 @@ limit of held groups makes that group final before the second input reaches it. 
 group that the second input starts where the first input had none counts towards that limit. When that group would make
 more than `--max-held-groups` groups held, the held group furthest behind the horizon other than that group, else the
 one at the horizon, else the one nearest ahead of it, becomes final (`KCBS-ABI.md` section 4.6). Without a limit
-(`--max-held-groups` 0), the first input leaves these of its groups held: those at the horizon and at the W - 1 counters
-behind it, and any ahead of the horizon, such as one at an unconfirmed last counter (`KCBS-ABI.md`
-sections 4.2 and 4.3). A limit at least as large as their number changes nothing. With a smaller `--max-held-groups`,
-the limit has made some of them final (`KCBS-ABI.md` section 4.6). If the first input started its groups in counter
-order, the last `--max-held-groups` of them stay held. When n + x is more than 513 (513 groups are about 10 min), that
-counter is more than 512 counters behind the horizon, and the push that confirms it starts an epoch (`KCBS-ABI.md`
-section 4.4). The second input's groups are then pooled and handed out after the `KCBS_EV_EPOCH` event, a second time
-where the first input had them. Horizon replay is for testing the live rules on one input.
+(`--max-held-groups` 0), the first input leaves held its groups at the horizon and at the W - 1 counters behind it, and
+any of its groups ahead of the horizon, such as one at an unconfirmed last counter (`KCBS-ABI.md` sections 4.2 and 4.3).
+A limit at least as large as the number of these groups changes nothing, unless the horizon is unset while the first
+input crosses the counter wrap: the limit then makes the group with the smallest counter final, not the one furthest
+behind (`KCBS-ABI.md` section 4.6). With a smaller `--max-held-groups`, the limit has made some of these groups final.
+If the first input started its groups in counter order, and did not cross the wrap while the horizon was unset, the last
+`--max-held-groups` of them stay held. When n + x is more than 513 (513 groups are about 10 min), that counter is more
+than 512 counters behind the horizon, and the push that confirms it starts an epoch (`KCBS-ABI.md` section 4.4). The
+second input's groups are then pooled and handed out after the `KCBS_EV_EPOCH` event, a second time where the first
+input had them. Horizon replay is for testing the live rules on one input.
 
 In real-time mode the records are pushed in the order they arrive.
 
@@ -201,9 +206,9 @@ mode.
 `--kcbx-out SPEC` takes `FILE`, `-`, `tcp:ADDR:PORT` (connect to a listener), `unix:PATH` (connect to a listener) or
 `udp:ADDR:PORT` (send one datagram per record); SPEC is read as in section 3.2 (so ADDR left out is `127.0.0.1`), except
 that `-` is standard output. Every record `kcbsd` sends carries the `source_id` of `kcbs_source_id(NAME)`, where NAME is
-the value of `--kcbx-name` (default `kcbsd`), because `kcbsd` forms the groups from all its sources (`KCBX.md`
-section 3.7). Two instances that send to one reader need different names: a reader takes records with the same name as
-one source (`KCBX.md` section 4). It sends:
+the value of `--kcbx-name` (default `kcbsd`), because `kcbsd` forms the groups from all its sources
+(`KCBX.md` section 3.7). Two instances that send to one reader need different names: a reader takes records with the
+same name as one source (`KCBX.md` section 4). It sends:
 
 1. a `HELLO` record at the start of the output and at the start of every new connection, and on a `udp:` output also
    every 10 s in real-time mode (a replay sends it only at the start), with `name` NAME, `host` set to the program and

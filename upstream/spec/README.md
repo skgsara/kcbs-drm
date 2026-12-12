@@ -145,9 +145,10 @@ the choice given here.
 3. Defaults of W, E, T and N (`KCBS-ABI.md` section 2): horizon 4 groups, epoch 512, tombstones 512, resync
    after 4 backward records. A consult on 2026-12-11 suggested 16 groups for the epoch threshold; this spec takes 512
    because every bundled dump steps back 66 to 243 counters, which 16 would treat as restarts, and then
-   repeats 54 to 81 earlier groups, in which every packet that is good in both copies is equal (`KCBS-ABI.md`
-   section 4.4). E must be at least 2W, so that L, E / 2 rounded down, is at least W (`KCBS-ABI.md` sections 2 and 4.4);
-   `kcbsd` keeps E at 512, so its `--horizon-groups` is at most 256 (`KCBSD-CLI.md` section 6).
+   repeats 54 to 81 earlier groups, in which every packet that is good in both copies is equal
+   (`KCBS-ABI.md` section 4.4). E must be at least 2W, so that L, E / 2 rounded down, is at least
+   W (`KCBS-ABI.md` sections 2 and 4.4); `kcbsd` keeps E at 512, so its `--horizon-groups` is at most 256
+   (`KCBSD-CLI.md` section 6).
 4. The stall deadline of `kcbsd`. Default 4000 ms, applied on the host's monotonic clock in real-time mode, and not at
    all in replay (`KCBSD-CLI.md` section 6). The consult suggested running a deadline from the receive times in the
    metadata instead; this spec keeps replay free of any deadline so that it equals the batch result.
@@ -167,9 +168,9 @@ the choice given here.
 8. `status.msc` for KCBS-2 (`STATUS-JSON.md` section 3), by the first rule that holds: -1 when no group is final yet,
    or, in real-time mode, when no record came in the last 2.4 s; 0 when the last final group has a unit; 1 otherwise.
    Dream uses the key for an audio service.
-9. Status cadence. 500 ms of host time in real-time mode, one object per final group in replay mode (`STATUS-JSON.md`
-   section 2). The work plan named cadence in stream time as one option, and the hosts record sketched one object per
-   second.
+9. Status cadence. 500 ms of host time in real-time mode, one object per final group in replay mode
+   (`STATUS-JSON.md` section 2). The work plan named cadence in stream time as one option, and the hosts record sketched
+   one object per second.
 10. Late conflicts are reported as events and counted, and the unit already handed out is never changed
     (`KCBS-ABI.md` section 5).
 11. Unit-merge vectors and live call-script vectors are not written yet (`../vectors/README.md` section 4). A live
@@ -226,9 +227,10 @@ the choice given here.
     is horizon mode (`KCBSD-CLI.md` section 6).
 21. KCBX reader leniency. A byte stream that ends inside a record ends without an error, and a bad datagram is
     dropped and counted instead of stopping the reader (`KCBX.md` section 2).
-22. Records the library refuses. `kcbsd` clears flag bits 3 to 31 before a push, and drops and counts a record that
-    the library refuses with `KCBS_E_ARG`, `KCBS_E_UNSUPPORTED` or `KCBS_E_LIMIT`, so that one bad sender cannot stop
-    it (`KCBSD-CLI.md` section 3.2).
+22. Records the library refuses. `kcbsd` clears flag bits 3 to 31 and bits 4 to 7 of a `UNIT` record's `ok_mask` before
+    a push, and drops and counts a record that the library refuses with `KCBS_E_ARG`, `KCBS_E_UNSUPPORTED` or
+    `KCBS_E_LIMIT`, so that one bad sender cannot stop it (`KCBSD-CLI.md` section 3.2). The alternative for `ok_mask` is
+    to drop and count such a record; the result then lacks what that record gives.
 23. Closed counters and the old band (`KCBS-ABI.md` sections 2, 4, 4.3, 4.4, 4.5, 4.7 and 7.2). The context knows that a
     counter is closed only by four rules: W to 2^31 behind the horizon H; at or before the counter F that the context
     keeps from `kcbs_finalize_through()` (in horizon mode with H set, `kcbs_flush()` calls it with H); a kept tombstone;
@@ -243,15 +245,15 @@ the choice given here.
     around H_old, the H before the push that starts the epoch or makes the move, where L is E / 2 rounded down, and the
     band loses its first counter for each counter that H moves. An epoch drops every tombstone except those of the
     counters less than W behind the new H that were ahead of H_old, which exist only after a step back by
-    nearly 2^31 counters; and E is at least 2W, so L is at least W. Without these two rules a rare group would be handed
-    out a second time with a `KCBS_EV_EPOCH` event between its two `KCBS_EV_GROUP` events, which a host cannot tell from
-    a counter that the new count uses again; with them, and while the lag conditions of `KCBS-ABI.md` section 4.4 hold,
-    that needs such a step back and a small T, such as 0; a false counter followed by an epoch is the other such case
-    (`KCBS-ABI.md` sections 4 and 4.4). Dropping the other tombstones near the new H lets a lagging receiver's copies of
-    the new count's first groups be pooled. The groups made final by one call come out oldest first, measured from H as
-    it was before the call made any of them final (or from the H that the call sets, when H was unset). While the three
-    lag conditions of `KCBS-ABI.md` section 4.4 hold, a lagging receiver cannot move H back to the count before the last
-    restart. The conditions are:
+    nearly 2^31 counters; and E is at least 2W, so L is at least W. Without these two rules a rare group of the
+    broadcast would be handed out a second time with a `KCBS_EV_EPOCH` event between its two `KCBS_EV_GROUP` events,
+    which a host cannot tell from a counter that the new count uses again. With them, and while the lag conditions of
+    `KCBS-ABI.md` section 4.4 hold, that needs such a step back and a small T, such as 0 (the host rule of `KCBS-ABI.md`
+    section 4). Dropping the other tombstones near the new H lets a lagging receiver's copies of the new count's first
+    groups be pooled. The groups made final by one call come out oldest first, measured from H as it was before the call
+    made any of them final (or from the H that the call sets, when H was unset). While the three lag conditions of
+    `KCBS-ABI.md` section 4.4 hold, a lagging receiver cannot move H back to the count before the last restart. The
+    conditions are:
 
     - the largest lag of any push, rounded up to whole groups, is below L (256 groups, about 5 min, at the defaults);
     - restarts after the context's first push, and false counters that a push confirms, come more than the largest lag

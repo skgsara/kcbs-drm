@@ -10,12 +10,12 @@ Broadcasting Station (KCBS). This file fixes that contract: how it is installed 
 streams, the status socket, help and version, signals and the network.
 
 Evidence labels are as in [`README.md`](README.md) section 2. Facts from this repository's record of host projects are
-[documented: docs/upstream-hosts-2026-12-05.md]. Facts from OpenWebRX+ (`github.com/luarvique/openwebrx` at commit
-`9bfc9212`: `csdr/module/drm.py`, `csdr/chain/drm.py`, `owrx/feature.py`, `owrx/monitor.py`) and from the Dream 2.2.4
-fork (`github.com/wwek/dream` at commit `fddf0cc6`: the help text of `src/util/Settings.cpp`,
+[documented: docs/upstream-hosts-2026-12-05.md]. Facts from OpenWebRX+ (`github.com/luarvique/openwebrx` at
+commit `9bfc9212`: `csdr/module/drm.py`, `csdr/chain/drm.py`, `owrx/feature.py`, `owrx/monitor.py`) and from the
+Dream 2.2.4 fork (`github.com/wwek/dream` at commit `fddf0cc6`: the help text of `src/util/Settings.cpp`,
 `src/util/StatusBroadcast.cpp`) come from reading that the owner has not confirmed; they are
-[documented beyond permission], and [`README.md`](README.md) section 5.1, item 14, asks the owner about them. The
-rest is [design].
+[documented beyond permission], and [`README.md`](README.md) section 5.1, item 14, asks the owner about them. The rest
+is [design].
 
 ## 1. How OpenWebRX+ runs Dream
 
@@ -142,5 +142,5 @@ Dream 2.2.4, it has no default path. [documented beyond permission: Dream's defa
 
 ## 9. Exit codes
 
-As in `KCBSD-CLI.md` section 9: 0 normal end, 2 usage error or a build without the demodulator (section 2), 3 input
-error, 4 output error, 5 library error, 130 a second SIGINT, 143 a second SIGTERM. [design]
+As in `KCBSD-CLI.md` section 9: 0 normal end, 2 usage error or a build without the demodulator
+(section 2), 3 input error, 4 output error, 5 library error, 130 a second SIGINT, 143 a second SIGTERM. [design]

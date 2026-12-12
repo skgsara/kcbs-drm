@@ -183,8 +183,8 @@ that id with `HELLO`.
 
 ## 4. Source id
 
-`source_id` is the 32-bit FNV-1a (Fowler-Noll-Vo, variant 1a) hash of the source name, taken as UTF-8 bytes: start from
-`0x811C9DC5`; for each byte, combine the byte into the hash by exclusive or (XOR) and multiply by `0x01000193`
+`source_id` is the 32-bit FNV-1a (Fowler-Noll-Vo, variant 1a) hash of the source name, taken as UTF-8 bytes: start
+from `0x811C9DC5`; for each byte, combine the byte into the hash by exclusive or (XOR) and multiply by `0x01000193`
 modulo 2^32. A result of 0 becomes 1, since 0 means "no source".
 
 A source name should say where the records come from. Suggested forms: `kiwi:<host>:<port>/<kHz>`,
@@ -194,9 +194,9 @@ checks its names for collisions when it starts them.
 
 ## 5. CRC
 
-`crc32` is the CRC-32 of IEEE (Institute of Electrical and Electronics Engineers) 802.3: reflected polynomial
-`0xEDB88320`, initial value `0xFFFFFFFF`, final XOR `0xFFFFFFFF`. It is computed over the header with the `crc32` field
-set to zero, followed by the payload. The CRC of the nine ASCII bytes `123456789` is `0xCBF43926`.
+`crc32` is the CRC-32 of IEEE (Institute of Electrical and Electronics Engineers) 802.3: reflected
+polynomial `0xEDB88320`, initial value `0xFFFFFFFF`, final XOR `0xFFFFFFFF`. It is computed over the header with the
+`crc32` field set to zero, followed by the payload. The CRC of the nine ASCII bytes `123456789` is `0xCBF43926`.
 
 ## 6. Mapping to kcbs.h
 

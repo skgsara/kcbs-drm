@@ -83,8 +83,8 @@ are not compared there. An `expected` of `{"error": CODE}` matches only the resu
 - `words`: over the complete groups in counter order, BE32(counter), then the 60 words of the group (33 bytes each, in
   word order, `L1-FORMAT.md` section 9).
 
-An empty list gives the SHA-256 of no bytes,
-`e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. [design]
+An empty list gives the SHA-256 of no bytes, `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
+[design]
 
 ## 4. Vector files
 
@@ -132,8 +132,8 @@ The example shows the first of the 300 runs of set `fuzz`.
 failed, so that a change in the generated inputs (for example under another Python version) does not show as a failure
 of the code under test; the implementer then asks the spec side (section 5, item 3). When they are equal, the test
 passes the files of the run to the harness in the order of its `files` list, which fixes the `source` index of a
-truncated tail, with the run's `allow_truncated_tail`. The `first` and `count` (sets `x3` and `x4`) or `seed` (`fuzz`
-and `pool`) of a run only say how the generator made it.
+truncated tail, with the run's `allow_truncated_tail`. The `first` and `count` (sets `x3` and `x4`) or `seed`
+(`fuzz` and `pool`) of a run only say how the generator made it.
 
 Each set file is one JSON object:
 

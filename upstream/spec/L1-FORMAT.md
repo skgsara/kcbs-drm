@@ -130,8 +130,8 @@ The other bytes are opaque to L1. Body 3 holds `du[537:716]`, so the counter and
 
 ### 2.5 Phase, counter and group
 
-The phase of a unit is `du[1] >> 4`. It has a meaning for 0, 1 and 2 only; a unit with a phase of 3 to 15 never
-receives a coordinate (section 5). [documented: core/SPEC.md section 2.4] [observed behaviour: B3 (S17), B4]
+The phase of a unit is `du[1] >> 4`. It has a meaning for 0, 1 and 2 only; a unit with a phase of 3 to 15 never receives
+a coordinate (section 5). [documented: core/SPEC.md section 2.4] [observed behaviour: B3 (S17), B4]
 
 The counter is the unsigned 32-bit integer `du[664:668]` (big-endian) of a phase-0 unit. The same bytes in
 a phase-1 or phase-2 unit have no meaning and are ignored. The counter steps by one per group, every 1.2 s, and wraps
@@ -496,15 +496,15 @@ Each frame is a sequence of 16-bit words, little-endian:
 
 A good frame is 532 bytes and a bad frame 4 bytes. There is no file header. [documented: the `write_g192` function of
 scripts/group_key_audit.py (all of this); ITU-T (the standardization sector of the International Telecommunication
-Union) G.192 (03/96) Annex B.2 (the bit words `0x007F` and `0x0081`, `0x6B21` to `0x6B2F` as synchronisation words,
-`0x6B20` as the bad-frame indicator)] G.192 itself does not fix the byte order of a file or the meaning of length 0;
-both come from the project's writer.
+Union) G.192 (03/96) Annex B.2 (the bit words `0x007F` and `0x0081`, `0x6B21` to `0x6B2F` as synchronisation
+words, `0x6B20` as the bad-frame indicator)] G.192 itself does not fix the byte order of a file or the meaning of
+length 0; both come from the project's writer.
 
 ### 10.3 MIME storage
 
-The file starts with the 11 ASCII bytes `#!EVS_MC1.0` and a line feed, 12 bytes in all
-(`23 21 45 56 53 5f 4d 43 31 2e 30 0a`), then the channel count as an unsigned 32-bit big-endian integer, `00 00 00 01`.
-Then each frame, in order:
+The file starts with the 11 ASCII bytes `#!EVS_MC1.0` and a line feed, 12 bytes in
+all (`23 21 45 56 53 5f 4d 43 31 2e 30 0a`), then the channel count as an unsigned 32-bit big-endian
+integer, `00 00 00 01`. Then each frame, in order:
 
 - good frame: the table-of-contents byte `0x04`, then the 33 bytes;
 - bad frame: the table-of-contents byte `0x0E` alone.

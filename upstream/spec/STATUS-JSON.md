@@ -195,6 +195,7 @@ here):
   "drops": 0, "rejected_input": 0, "inputs": []}}
 ```
 
-The counts are those of R01: 388 records, 373 of them assigned, 210 units, 211 packet rows and 69 complete
-groups; 71 groups are handed out (4,260 words), and in at-flush mode they come out in counter order, so the last is the
-highest counter, which holds only a phase-0 unit. `"...": 0` stands for the other counters, which are left out here.
+The counts are those of R01: 388 records, 373 of them assigned, 210 units, 211 packet rows
+and 69 complete groups; 71 groups are handed out (4,260 words), and in at-flush mode they come out in counter order, so
+the last is the highest counter, which holds only a phase-0 unit. `"...": 0` stands for the other counters, which are
+left out here.
