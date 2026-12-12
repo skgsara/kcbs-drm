@@ -68,11 +68,11 @@ digests of the set files are in `l1/INDEX.json`, under `sets`.
 
 ### 3.1 Words
 
-`input` has `counter` and `phases`, a list of three entries for phases 0, 1 and 2. Each entry is `null` (nothing at that
-coordinate), `{"unit": HEX}` (a unit of 716 bytes) or `{"row": {"ok": MASK, "bodies": [B0, B1, B2, B3]}}` (a packet row,
-each body 179 bytes in hex or `null`). `expected` has `words` (60 hex strings of 33 bytes, unknown bytes 0), `states`
-(60 values of `L1-FORMAT.md` section 9.1), `known_masks` (60 integers, bit i set when byte i is known) and
-`words_sha256` (the SHA-256 of the 60 words joined).
+`input` has `counter` and `phases`, a list of three entries for phases 0, 1 and 2. Each entry is `null`
+(nothing at that coordinate), `{"unit": HEX}` (a unit of 716 bytes) or
+`{"row": {"ok": MASK, "bodies": [B0, B1, B2, B3]}}` (a packet row, each body 179 bytes in hex or `null`). `expected` has
+`words` (60 hex strings of 33 bytes, unknown bytes 0), `states` (60 values of `L1-FORMAT.md` section 9.1),
+`known_masks` (60 integers, bit i set when byte i is known) and `words_sha256` (the SHA-256 of the 60 words joined).
 
 ### 3.2 G.192 and MIME
 
@@ -134,8 +134,8 @@ packets whose CRC is right, in position order 0 to 3.
 | `N` | packets 0 and 3 good, phase nibble 3 |
 | `-` | no record (the slot is missing from the file); written `_` in the input file names of `x3` and `x4` |
 
-- `x3`: every sequence of three letters over all 14 at each of the three slot offsets, one file per sequence;
-  8,232 files in 33 runs of up to 250 files, each file with its own counters.
+- `x3`: every sequence of three letters over all 14 at each of the three slot offsets, one file per
+  sequence; 8,232 files in 33 runs of up to 250 files, each file with its own counters.
 - `x4`: every sequence of four letters over `F A P Q T D H N -` at each offset; 19,683 files in 79 runs.
 - `fuzz`: 300 runs, seeds 1000 to 1299. Each has one to three sources with random letters, some sources with a
   conflicting version of one or two units, some with an older version of packets 1 and 2, and some with a truncated

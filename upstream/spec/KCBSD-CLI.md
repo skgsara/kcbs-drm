@@ -3,12 +3,12 @@
 
 Status: WIP (work in progress, unreviewed).
 
-`kcbsd` is the command-line receiver built on `libkcbs-core`. It reads records of KCBS-2, the DRM (Digital Radio
-Mondiale) shortwave service of North Korea's Korean Central Broadcasting Station (KCBS), from dump files or from KCBX
-streams, runs them through the library ([`KCBS-ABI.md`](KCBS-ABI.md)), and writes frames, KCBX groups and the status
-in JSON (JavaScript Object Notation). This file fixes its options, its modes, its outputs and its exit codes, so that a
-host such as OpenWebRX+ or a script can run it without reading its code. `kcbs-receiver` is the same program under
-another name, with the fixed command line that OpenWebRX+ gives the Dream receiver
+`kcbsd` is the command-line receiver built on `libkcbs-core`. It reads records of KCBS-2, the DRM
+(Digital Radio Mondiale) shortwave service of North Korea's Korean Central Broadcasting Station (KCBS), from dump files
+or from KCBX streams, runs them through the library ([`KCBS-ABI.md`](KCBS-ABI.md)), and writes frames, KCBX groups and
+the status in JSON (JavaScript Object Notation). This file fixes its options, its modes, its outputs and its exit codes,
+so that a host such as OpenWebRX+ or a script can run it without reading its code. `kcbs-receiver` is the same program
+under another name, with the fixed command line that OpenWebRX+ gives the Dream receiver
 ([`KCBS-RECEIVER.md`](KCBS-RECEIVER.md)). The program picks its contract from the name it is called by
 (`KCBS-RECEIVER.md` section 2).
 
@@ -17,9 +17,9 @@ Terms are as in [`L1-FORMAT.md`](L1-FORMAT.md) section 1.2.
 
 ## 1. Scope
 
-Specified here: the inputs (dumps and KCBX), the outputs (G.192, storage frames for MIME (Multipurpose Internet Mail
-Extensions) type `audio/evs`, KCBX groups, status JSON, the test-harness result), replay and real-time mode, finality
-and the stall deadline, `--verify`, `--help`, `--version`, signals and exit codes.
+Specified here: the inputs (dumps and KCBX), the outputs (G.192, storage frames for MIME
+(Multipurpose Internet Mail Extensions) type `audio/evs`, KCBX groups, status JSON, the test-harness result), replay and
+real-time mode, finality and the stall deadline, `--verify`, `--help`, `--version`, signals and exit codes.
 
 Not specified here, and kept for later specs: text output (layer L2); audio output as PCM (pulse-code modulation) and
 the options of the EVS (Enhanced Voice Services) plug-in (layer L3); RSCI input (the receiver status and control
@@ -106,7 +106,8 @@ A source that sends again after its end starts again (`KCBS-ABI.md` section 3.1)
 Records from a remote sender must not stop the run:
 
 - Before a push, `kcbsd` clears bits 3 to 31 of the metadata's `flags`, which a KCBX reader ignores (`KCBX.md`
-  section 3.1) and the library refuses (`KCBS-ABI.md` section 3.3).
+  section 3.1) and the library refuses (`KCBS-ABI.md` section 3.3). It also clears bits 4 to 7 of the `ok_mask` of a
+  `UNIT` record, which must be 0 (`KCBX.md` section 3.3) and which the library refuses (`KCBS-ABI.md` section 9).
 - A record that the library refuses with `KCBS_E_ARG`, `KCBS_E_UNSUPPORTED` or `KCBS_E_LIMIT` (`KCBS-ABI.md`
   section 11), for example one with `source_id` 0 or one from a source beyond `max_sources`, is dropped. It is counted
   in the total `kcbs.rejected_input` of the status, and also in the `rejected_input` of its source when the status lists
@@ -127,40 +128,45 @@ In replay mode (section 5) the inputs are read one after another, in the order o
 first input, then all of the second, and so on. With at-flush finality, the default in replay (section 6), no group is
 final before the end, so the result equals the batch result over the same inputs (`L1-FORMAT.md` sections 6 and 7),
 which does not depend on their order, except for the container error reported and the source index of a truncated tail
-(`L1-FORMAT.md` section 3). A KCBX input is an exception in three cases. When its records set flag bit 2, rule B does
-not assign them (`KCBS-ABI.md` section 3.3). The result can then lack the units, packet rows and conflicts that only
-records assigned by rule B give, and hold a unit or a packet row where the batch result has a conflict. Its counts of
-records assigned, baseline groups, extra groups and missing baseline groups can then differ from the batch report
-(`KCBS-ABI.md` section 5.2, `L1-FORMAT.md` sections 5.6 and 6.5). When a source sends records after its `END` record, or
-in a later input after an earlier input that carried the source has ended, `kcbsd` has already ended the source
-(`KCBX.md` sections 3.6 and 6). The end clears the source's window and its sequence state (`KCBS-ABI.md` section 4.7).
-Records that a window would have assigned across the end stay unassigned. A record whose `seq` is at or behind the
-source's last one before the end is read, where the batch result can drop it as a duplicate or backward record
-(`KCBS-ABI.md` sections 3.2 and 5.2). When more of the input's sources are open at once than `--max-sources`, the
-library refuses the records of each further source with `KCBS_E_LIMIT`, and `kcbsd` drops them (section 3.2), so the
-result lacks what they give.
+(`L1-FORMAT.md` section 3). A KCBX input is an exception in three cases:
+
+- Its records set flag bit 2. Rule B then does not assign them (`KCBS-ABI.md` section 3.3). The result can lack the
+  units, packet rows and conflicts that only records assigned by rule B give. It can hold a unit, a packet row or a
+  reassembly failure where the batch result has a conflict (`KCBS-ABI.md` section 5.2). Its report counts other than
+  `records_read` can then differ from the batch report (`L1-FORMAT.md` sections 5.6 and 6.5).
+- A source sends records after its `END` record, or in a later input after an earlier input that carried the source has
+  ended. `kcbsd` has then already ended the source (`KCBX.md` sections 3.6 and 6). The end clears the source's window
+  and its sequence state (`KCBS-ABI.md` section 4.7). Records that a window would have assigned across the end stay
+  unassigned. The records after the end pass the checks of `KCBS-ABI.md` section 3.2 afresh. The result can then accept
+  records that a batch run drops as duplicate or backward records, and drop records that a batch run accepts, such as a
+  record at which a batch run resyncs. It can then differ from the batch result in the ways of `KCBS-ABI.md`
+  section 5.2.
+- More of the input's sources are open at once than `--max-sources`. The library refuses the records of each further
+  source with `KCBS_E_LIMIT`, and `kcbsd` drops them (section 3.2). The result can then differ from the batch result in
+  the three ways of `KCBS-ABI.md` section 5.2: it can lack what those records give, hold a unit or a packet row where
+  the batch result has a conflict, or hold a packet row where the batch result has a reassembly failure.
 
 With `--finality horizon` in replay, the horizon passes the counters of the first input before the second is read. Let
 the first counter that the second input confirms be x counters before the first input's first counter (x is 0 when they
 are the same, and negative when the second input starts later), and let the first input span n counters, from its first
 counter to the horizon. When n + x is 0 or less, that counter is ahead of the horizon, its push moves the horizon to it
-(`KCBS-ABI.md` section 4.3), and no epoch starts. When n + x is from 1 to 513, that counter is at the horizon or
-512 counters or fewer behind it (`kcbsd` keeps `epoch_backward` at 512), and its push starts no epoch. The second
+(`KCBS-ABI.md` section 4.3), and no epoch starts. When n + x is from 1 to 513, that counter is at the horizon
+or 512 counters or fewer behind it (`kcbsd` keeps `epoch_backward` at 512), and its push starts no epoch. The second
 input's packets for the counters behind the horizon are then late (`KCBS-ABI.md` section 5). The exception is the
 counters at the horizon or less than W (`--horizon-groups`) behind it where the first input left no final group, either
 because its group there is still held or because it had none. There the second input's packets are pooled, unless the
 limit of held groups makes that group final before the second input reaches it. When `--max-held-groups` is not 0, a
 group that the second input starts where the first input had none counts towards that limit. When that group would make
 more than `--max-held-groups` groups held, the held group furthest behind the horizon other than that group, else the
-one at the horizon, else the one nearest ahead of it, becomes final (`KCBS-ABI.md` section 4.6). The groups that the
-first input leaves held are its groups at the horizon and at the W - 1 counters behind it, and any group of it ahead of
-the horizon, such as one at an unconfirmed last counter (`KCBS-ABI.md` section 4.2). When `--max-held-groups` is not 0
-and smaller than their number, the limit has made some of them final (`KCBS-ABI.md` section 4.6). If the first input
-started its groups in counter order, the last `--max-held-groups` of those groups stay held. When n + x is more than 513
-(513 groups are about 10 min), that counter is more than 512 counters behind the horizon, and the push that confirms it
-starts an epoch (`KCBS-ABI.md` section 4.4). The second input's groups are then pooled and handed out after the
-`KCBS_EV_EPOCH` event, a second time where the first input had them. Horizon replay is for testing the live rules on one
-input.
+one at the horizon, else the one nearest ahead of it, becomes final (`KCBS-ABI.md` section 4.6). Without a limit
+(`--max-held-groups` 0), the first input leaves these of its groups held: those at the horizon and at the W - 1 counters
+behind it, and any ahead of the horizon, such as one at an unconfirmed last counter (`KCBS-ABI.md`
+sections 4.2 and 4.3). A limit at least as large as their number changes nothing. With a smaller `--max-held-groups`,
+the limit has made some of them final (`KCBS-ABI.md` section 4.6). If the first input started its groups in counter
+order, the last `--max-held-groups` of them stay held. When n + x is more than 513 (513 groups are about 10 min), that
+counter is more than 512 counters behind the horizon, and the push that confirms it starts an epoch (`KCBS-ABI.md`
+section 4.4). The second input's groups are then pooled and handed out after the `KCBS_EV_EPOCH` event, a second time
+where the first input had them. Horizon replay is for testing the live rules on one input.
 
 In real-time mode the records are pushed in the order they arrive.
 
@@ -278,14 +284,14 @@ last events and ends the run. In real-time mode it does the same at the end of i
 
 `kcbsd --verify VECTOR` runs one vector file of [`../vectors/`](../vectors/) and compares the result with the vector's
 `expected` value by the equality rule of `HARNESS.md` section 2: every key present in `expected` must be equal. It runs
-in replay mode with at-flush finality, and with `--allow-truncated-tail` when the vector's `allow_truncated_tail` is
-true. It takes the synthetic case vectors (`../vectors/l1/S*.json`), whose sources are inside the file, and the recorded
-vectors (`../vectors/recorded/R*.json`), whose dumps are looked up under `--dumps DIR` (default: the current directory)
-by their paths and read as the inputs of one run, in the order of the vector's `sources` list (`HARNESS.md`
-section 4.3). Any other file, a set file of `../vectors/l1/sets/` included, is a usage error (status 2). A recorded
-vector any of whose dumps is missing or has another SHA-256 digest (Secure Hash Algorithm, 256 bits) is skipped with
-exit status 0 and the word `skipped` on standard error. The output on standard output is one line: `pass`, `fail` or
-`skipped`, a space and the vector id.
+in replay mode with at-flush finality, and with `--allow-truncated-tail` when the vector's `allow_truncated_tail`
+is true. It takes the synthetic case vectors (`../vectors/l1/S*.json`), whose sources are inside the file, and the
+recorded vectors (`../vectors/recorded/R*.json`), whose dumps are looked up under `--dumps DIR`
+(default: the current directory) by their paths and read as the inputs of one run, in the order of the vector's
+`sources` list (`HARNESS.md` section 4.3). Any other file, a set file of `../vectors/l1/sets/` included, is a usage
+error (status 2). A recorded vector any of whose dumps is missing or has another SHA-256 digest (Secure Hash
+Algorithm, 256 bits) is skipped with exit status 0 and the word `skipped` on standard error. The output on standard
+output is one line: `pass`, `fail` or `skipped`, a space and the vector id.
 
 ## 8. Help, version, signals and standard error
 

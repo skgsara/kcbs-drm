@@ -4,11 +4,11 @@
 Status: WIP (work in progress, unreviewed).
 
 KCBX carries the records of KCBS-2, the Digital Radio Mondiale (DRM) shortwave service of North Korea's Korean Central
-Broadcasting Station, between programs: over pipes, TCP (Transmission Control Protocol) connections, UDP (User Datagram
-Protocol) or files. A receiver adapter writes KCBX, and `kcbsd` reads it; `kcbsd` can also forward what it receives.
-This page and [`kcbx.h`](kcbx.h) are under the MIT licence, so that any host project can read and write KCBX whatever
-its own licence. The page is self-contained: it needs no other file of this folder. Where `kcbs.h` shares a field with
-KCBX, `kcbs.h` follows this page.
+Broadcasting Station, between programs: over pipes, TCP (Transmission Control Protocol) connections, UDP
+(User Datagram Protocol) or files. A receiver adapter writes KCBX, and `kcbsd` reads it; `kcbsd` can also forward what
+it receives. This page and [`kcbx.h`](kcbx.h) are under the MIT licence, so that any host project can read and write
+KCBX whatever its own licence. The page is self-contained: it needs no other file of this folder. Where `kcbs.h` shares
+a field with KCBX, `kcbs.h` follows this page.
 
 Every rule on this page is [design] (see [`README.md`](README.md) section 2); KCBX has no older
 implementation to observe. Its vectors are in [`../vectors/kcbx/`](../vectors/kcbx/).
@@ -49,8 +49,8 @@ both are 0 or the values of the source's latest `MSC` or `UNIT` record; a reader
 
 A reader of version 1 takes each record through these steps, in order:
 
-1. Header. A datagram shorter than 32 bytes is dropped and counted in `dropped_datagrams`. Otherwise, once the first
-   32 bytes of a record are there, the reader checks `magic`, `version` (1), `header_bytes` (at least 32) and
+1. Header. A datagram shorter than 32 bytes is dropped and counted in `dropped_datagrams`. Otherwise, once the
+   first 32 bytes of a record are there, the reader checks `magic`, `version` (1), `header_bytes` (at least 32) and
    `payload_bytes` (at most 1,048,592, the largest `MSC` payload: 16 + 1,048,576, sections 3 and 3.2). On a byte stream
    a failed check stops the reader with the error `bad_magic`, `bad_version`, `bad_header_bytes` or `bad_payload_bytes`,
    because the record boundaries are lost. On a datagram transport the datagram is dropped and counted in
@@ -107,8 +107,8 @@ A reader ignores the reserved fields and flag bits 3 to 31.
 ### 3.2 MSC
 
 The meta block, then the MSC record exactly as received, normally 728 bytes. A record of another length is carried
-unchanged; the receiver of the record decides what to do with it. `payload_bytes` is 16 plus the record length, so
-17 to 1,048,592.
+unchanged; the receiver of the record decides what to do with it. `payload_bytes` is 16 plus the record length,
+so 17 to 1,048,592.
 
 ### 3.3 UNIT
 
@@ -162,10 +162,9 @@ A reader ignores keys it does not know.
 
 ### 3.6 END
 
-Four bytes: the reason, an unsigned 32-bit integer. 0: the stream ended normally (for example the end of a file);
-1: the connection was lost; 2: the source stopped with an error. A reader that gets END for a source ends that source.
-A reader also ends every source of a byte stream when the stream ends; then the reason is 0 for a file and 1 for a
-connection.
+Four bytes: the reason, an unsigned 32-bit integer. 0: the stream ended normally (for example the end of a file); 1: the
+connection was lost; 2: the source stopped with an error. A reader that gets END for a source ends that source. A reader
+also ends every source of a byte stream when the stream ends; then the reason is 0 for a file and 1 for a connection.
 
 ### 3.7 GROUP
 
@@ -185,8 +184,8 @@ that id with `HELLO`.
 ## 4. Source id
 
 `source_id` is the 32-bit FNV-1a (Fowler-Noll-Vo, variant 1a) hash of the source name, taken as UTF-8 bytes: start from
-`0x811C9DC5`; for each byte, combine the byte into the hash by exclusive or (XOR) and multiply by `0x01000193` modulo
-2^32. A result of 0 becomes 1, since 0 means "no source".
+`0x811C9DC5`; for each byte, combine the byte into the hash by exclusive or (XOR) and multiply by `0x01000193`
+modulo 2^32. A result of 0 becomes 1, since 0 means "no source".
 
 A source name should say where the records come from. Suggested forms: `kiwi:<host>:<port>/<kHz>`,
 `ubersdr:<site>/<kHz>`, `dream:<host>/<kHz>`, `file:<file name>`. Two sources with the same name are one source to a

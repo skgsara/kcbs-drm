@@ -132,8 +132,9 @@ Later specs add per-stage figures under the stage's name. [design]
 One object per source, in the order the sources started. A source starts at its first record that the library accepts; a
 `HELLO` alone gives no object. A source that ends and starts again under the same id keeps its object, and its `ended`
 goes back to `null`. `kcbsd` keeps the object of a source whose slot the library has given to another source
-(`KCBS-ABI.md` section 3.1), with the last counters it read. The array holds every open source and at most 64 ended
-ones, those that ended most recently, so that senders that vary `source_id` cannot make the status grow without bound.
+(`KCBS-ABI.md` section 3.1), with the last counters it read. The array holds every open source and
+at most 64 ended ones, those that ended most recently, so that senders that vary `source_id` cannot make the status grow
+without bound.
 
 | Key | Type | Meaning |
 |---|---|---|
@@ -194,6 +195,6 @@ here):
   "drops": 0, "rejected_input": 0, "inputs": []}}
 ```
 
-The counts are those of R01: 388 records, 373 of them assigned, 210 units, 211 packet rows and 69 complete groups;
-71 groups are handed out (4,260 words), and in at-flush mode they come out in counter order, so the last is the highest
-counter, which holds only a phase-0 unit. `"...": 0` stands for the other counters, which are left out here.
+The counts are those of R01: 388 records, 373 of them assigned, 210 units, 211 packet rows and 69 complete
+groups; 71 groups are handed out (4,260 words), and in at-flush mode they come out in counter order, so the last is the
+highest counter, which holds only a phase-0 unit. `"...": 0` stands for the other counters, which are left out here.

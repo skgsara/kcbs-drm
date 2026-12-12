@@ -22,8 +22,8 @@ rest is [design].
 - For each user who picks DRM, OpenWebRX+ starts one process with the command line
   `dream -c 6 --sigsrate 48000 --audsrate 48000 -I - -O -`, and adds `--status-socket PATH` when it has a socket path.
   Standard input carries I/Q (in-phase and quadrature) samples as signed 16-bit pairs at 48,000 pairs per second,
-  centred on 0 Hz. [documented: docs/upstream-hosts-2026-12-05.md] Dream's help text gives `-c 6` as I/Q input with a
-  0 Hz IF (intermediate frequency). [documented beyond permission]
+  centred on 0 Hz. [documented: docs/upstream-hosts-2026-12-05.md] Dream's help text gives `-c 6` as I/Q input with
+  a 0 Hz IF (intermediate frequency). [documented beyond permission]
 - Standard output carries interleaved signed 16-bit samples in pairs (OpenWebRX+'s `COMPLEX_SHORT` format), two audio
   channels at 48,000 pairs per second. [documented beyond permission] The process contract sketched in
   `docs/upstream-hosts-2026-12-05.md` gives mono output instead; this page follows OpenWebRX+'s chain, which reads
@@ -88,8 +88,8 @@ names `--evs-lib` and `--model`) come with their specs. [design]
 - Standard output: signed 16-bit little-endian integers, left then right, 48,000 pairs per second. For every pair read
   from standard input, one pair is written, after a fixed delay of at most 1 s; the delay is the same for the whole
   run. So OpenWebRX+'s audio chain never starves and never builds up a backlog. [design]
-- Until a later spec defines audio (the EVS (Enhanced Voice Services) plug-in, layer L3), every output pair is silence
-  (0, 0). With L1 alone no word is exact (`L1-FORMAT.md` section 10.1), so there is nothing to play. [design]
+- Until a later spec defines audio (the EVS (Enhanced Voice Services) plug-in, layer L3), every output pair is
+  silence (0, 0). With L1 alone no word is exact (`L1-FORMAT.md` section 10.1), so there is nothing to play. [design]
 - When standard input ends, `kcbs-receiver` writes the output still owed, ends the run as `kcbsd` does at the end of
   input in real-time mode (`KCBSD-CLI.md` sections 5 and 6), and exits 0. [design]
 

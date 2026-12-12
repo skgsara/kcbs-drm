@@ -142,12 +142,12 @@ the choice given here.
 2. Service id and packet id in detection. The match rule (`L1-FORMAT.md` section 4.2) does not require the observed
    service id, and it requires packet id 0 because L1 takes only the headers of packet id 0. Open: whether the service
    id should be required, and whether L1 should take other packet ids.
-3. Defaults of W, E, T and N (`KCBS-ABI.md` section 2): horizon 4 groups, epoch 512, tombstones 512, resync after
-   4 backward records. A consult on 2026-12-11 suggested 16 groups for the epoch threshold; this spec takes 512 because
-   every bundled dump steps back 66 to 243 counters, which 16 would treat as restarts, and then repeats 54 to 81 earlier
-   groups, in which every packet that is good in both copies is equal (`KCBS-ABI.md` section 4.4). E must be at least
-   2W, so that L, E / 2 rounded down, is at least W (`KCBS-ABI.md` sections 2 and 4.4); `kcbsd` keeps E at 512, so its
-   `--horizon-groups` is at most 256 (`KCBSD-CLI.md` section 6).
+3. Defaults of W, E, T and N (`KCBS-ABI.md` section 2): horizon 4 groups, epoch 512, tombstones 512, resync
+   after 4 backward records. A consult on 2026-12-11 suggested 16 groups for the epoch threshold; this spec takes 512
+   because every bundled dump steps back 66 to 243 counters, which 16 would treat as restarts, and then
+   repeats 54 to 81 earlier groups, in which every packet that is good in both copies is equal (`KCBS-ABI.md`
+   section 4.4). E must be at least 2W, so that L, E / 2 rounded down, is at least W (`KCBS-ABI.md` sections 2 and 4.4);
+   `kcbsd` keeps E at 512, so its `--horizon-groups` is at most 256 (`KCBSD-CLI.md` section 6).
 4. The stall deadline of `kcbsd`. Default 4000 ms, applied on the host's monotonic clock in real-time mode, and not at
    all in replay (`KCBSD-CLI.md` section 6). The consult suggested running a deadline from the receive times in the
    metadata instead; this spec keeps replay free of any deadline so that it equals the batch result.
@@ -242,10 +242,10 @@ the choice given here.
     returns `KCBS_E_STATE`. An epoch, or a move of H ahead by more than L counters, sets an old band of 2L counters
     around H_old, the H before the push that starts the epoch or makes the move, where L is E / 2 rounded down, and the
     band loses its first counter for each counter that H moves. An epoch drops every tombstone except those of the
-    counters less than W behind the new H that were ahead of H_old, which exist only after a step back by nearly
-    2^31 counters; and E is at least 2W, so L is at least W. Without these two rules a rare group would be handed out a
-    second time with a `KCBS_EV_EPOCH` event between its two `KCBS_EV_GROUP` events, which a host cannot tell from a
-    counter that the new count uses again; with them, and while the lag conditions of `KCBS-ABI.md` section 4.4 hold,
+    counters less than W behind the new H that were ahead of H_old, which exist only after a step back by
+    nearly 2^31 counters; and E is at least 2W, so L is at least W. Without these two rules a rare group would be handed
+    out a second time with a `KCBS_EV_EPOCH` event between its two `KCBS_EV_GROUP` events, which a host cannot tell from
+    a counter that the new count uses again; with them, and while the lag conditions of `KCBS-ABI.md` section 4.4 hold,
     that needs such a step back and a small T, such as 0; a false counter followed by an epoch is the other such case
     (`KCBS-ABI.md` sections 4 and 4.4). Dropping the other tombstones near the new H lets a lagging receiver's copies of
     the new count's first groups be pooled. The groups made final by one call come out oldest first, measured from H as
@@ -289,8 +289,8 @@ the choice given here.
     and more than E behind H: the first such push starts an epoch. The loss is then up to about d + L groups, and up to
     the largest lag more when that copy comes after the restart. Over all d, that is at most about E + 2L groups plus
     the largest lag, so at most about E + 3L groups (1,280 at the defaults, about 26 min). For example, with d = 768 at
-    the defaults and that copy after the restart, the bound is about 1,034 groups (about 21 min) with a largest lag of
-    10 groups. With a largest lag of 255 groups it is about 1,279 groups (about 26 min). Runs by the independent
+    the defaults and that copy after the restart, the bound is about 1,034 groups (about 21 min) with a largest lag
+    of 10 groups. With a largest lag of 255 groups it is about 1,279 groups (about 26 min). Runs by the independent
     verifiers of this specification reached 1,035 and 1,280 groups there, 1 more than these bounds. In these bounds,
     "about" allows a group or two more. When the new count's groups outside the band and more than E behind H are each
     lost by every receiver or have records that confirm no counter, no epoch starts. The loss can then reach

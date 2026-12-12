@@ -78,8 +78,8 @@ are not compared there. An `expected` of `{"error": CODE}` matches only the resu
 "BE32(x)" is x as 4 bytes, big-endian.
 
 - `units`: over the units in output order, the bytes BE32(counter), phase (1 byte), the 716 bytes of the unit.
-- `packet_rows`: over the rows in output order, the bytes BE32(counter), phase (1 byte), `ok` (1 byte), then the
-  179 bytes of each body present, in position order 0 to 3.
+- `packet_rows`: over the rows in output order, the bytes BE32(counter), phase (1 byte), `ok` (1 byte), then
+  the 179 bytes of each body present, in position order 0 to 3.
 - `words`: over the complete groups in counter order, BE32(counter), then the 60 words of the group (33 bytes each, in
   word order, `L1-FORMAT.md` section 9).
 

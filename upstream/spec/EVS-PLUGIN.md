@@ -10,13 +10,14 @@ General Public License (GPL) can load the result.
 
 The plug-in is the only place where a 3GPP (3rd Generation Partnership Project) EVS decoder meets this project's code.
 The user builds it from a wrapper and a 3GPP decoder they obtain themselves. No 3GPP file is in this repository's
-upstream tree, and no plug-in, EVS source or EVS binary is distributed or proposed upstream (owner decision D7). A
-host works without a plug-in: it then writes G.192 frames, or frames in the storage format for MIME (Multipurpose
-Internet Mail Extensions) type `audio/evs`, and no audio.
+upstream tree, and no plug-in, EVS source or EVS binary is distributed or proposed upstream (owner decision D7). A host
+works without a plug-in: it then writes G.192 frames, or frames in the storage format for MIME
+(Multipurpose Internet Mail Extensions) type `audio/evs`, and no audio.
 
-Evidence labels are as in [`README.md`](README.md) section 2. The frame facts are [documented: 3GPP TS (technical
-specification) 26.445 V19.1.0, clauses 4.1 and 7.1.2 and Annex A.2.1 Table A.1 (EVS works on 20 ms frames; a 13.2 kbit/s
-primary frame has 264 bits), read for interface facts only, never the EVS reference code]. Everything else is [design].
+Evidence labels are as in [`README.md`](README.md) section 2. The frame facts are [documented: 3GPP TS
+(technical specification) 26.445 V19.1.0, clauses 4.1 and 7.1.2 and Annex A.2.1 Table A.1 (EVS works on 20 ms frames;
+a 13.2 kbit/s primary frame has 264 bits), read for interface facts only, never the EVS reference code]. Everything else
+is [design].
 
 ## 1. Files and loading
 

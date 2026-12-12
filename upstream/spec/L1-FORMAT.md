@@ -10,8 +10,8 @@ file of this repository. The live behaviour of the library (pushing records one 
 [`../vectors/`](../vectors/).
 
 KCBS-2 is the DRM (Digital Radio Mondiale) shortwave service of North Korea's Korean Central Broadcasting Station
-(KCBS). Its audio is EVS (Enhanced Voice Services, a codec of the 3rd Generation Partnership Project, 3GPP) at
-13.2 kbit/s, carried as a DRM data service in packet mode.
+(KCBS). Its audio is EVS (Enhanced Voice Services, a codec of the 3rd Generation Partnership Project, 3GPP)
+at 13.2 kbit/s, carried as a DRM data service in packet mode.
 
 ## 1. Scope, terms and evidence labels
 
@@ -19,9 +19,9 @@ KCBS-2 is the DRM (Digital Radio Mondiale) shortwave service of North Korea's Ko
 
 Specified here: the cyclic redundancy check (CRC); packets, records and data units; the dump container; detecting the
 KCBS-2 service; salvage of the records of one source; pooling packets from several sources, with quarantine of
-conflicting copies and the check of assembled units; groups; the report of a run; the unit-level merge option; the
-60 words of a group and their states; output of frames in the G.192 format and in MIME (Multipurpose Internet Mail
-Extensions) storage; the L1 counters.
+conflicting copies and the check of assembled units; groups; the report of a run; the unit-level merge option;
+the 60 words of a group and their states; output of frames in the G.192 format and in MIME
+(Multipurpose Internet Mail Extensions) storage; the L1 counters.
 
 Not specified here: the text records in the unit tail, keys and unmasking (layer L2, a later spec); EVS decoding
 (layer L3); anything about demodulating DRM.
@@ -72,8 +72,8 @@ itself is stated in full here.
 The CRC of packets and units is CRC-16 with polynomial `0x1021` (x^16 + x^12 + x^5 + 1), initial value `0xFFFF`, no bit
 reflection (most significant bit first), and a final exclusive or (XOR) with `0xFFFF`. The CRC of the nine ASCII
 (American Standard Code for Information Interchange) bytes `123456789` is `0xD64E`. A stored CRC is two bytes,
-big-endian. [documented: core/SPEC.md section 2.1; ETSI (European Telecommunications Standards Institute) ES (ETSI
-Standard) 201 980 V4.3.1 clause 6.6.1.0 and Annex D] [observed behaviour: R1]
+big-endian. [documented: core/SPEC.md section 2.1; ETSI (European Telecommunications Standards Institute) ES
+(ETSI Standard) 201 980 V4.3.1 clause 6.6.1.0 and Annex D] [observed behaviour: R1]
 
 ### 2.2 Packet
 
@@ -133,9 +133,9 @@ The other bytes are opaque to L1. Body 3 holds `du[537:716]`, so the counter and
 The phase of a unit is `du[1] >> 4`. It has a meaning for 0, 1 and 2 only; a unit with a phase of 3 to 15 never
 receives a coordinate (section 5). [documented: core/SPEC.md section 2.4] [observed behaviour: B3 (S17), B4]
 
-The counter is the unsigned 32-bit integer `du[664:668]` (big-endian) of a phase-0 unit. The same bytes in a phase-1 or
-phase-2 unit have no meaning and are ignored. The counter steps by one per group, every 1.2 s, and wraps from
-`0xFFFFFFFF` to `0`. [documented: core/SPEC.md section 2.4] [observed behaviour: B3 (S09)]
+The counter is the unsigned 32-bit integer `du[664:668]` (big-endian) of a phase-0 unit. The same bytes in
+a phase-1 or phase-2 unit have no meaning and are ignored. The counter steps by one per group, every 1.2 s, and wraps
+from `0xFFFFFFFF` to `0`. [documented: core/SPEC.md section 2.4] [observed behaviour: B3 (S09)]
 
 A group is the three units with phases 0, 1 and 2 of one counter. In the broadcast, the records of a group follow each
 other in the order phase 0, 1, 2, and the phase-0 record of the next counter comes next. [documented: core/SPEC.md
@@ -191,14 +191,14 @@ The error names in the vectors are `bad_record_length`, `truncated_header` and `
 
 ### 4.1 What the DRM signalling declares
 
-All passing FAC (fast access channel) and SDC (service description channel) blocks of five recordings from
-2026-11-27 and 2026-11-28 declared the following.
-[documented: examples/nov28/standard-service-audit/receipt.json and README.md]
+All passing FAC (fast access channel) and SDC (service description channel) blocks of five recordings
+from 2026-11-27 and 2026-11-28 declared the following. [documented: examples/nov28/standard-service-audit/receipt.json
+and README.md]
 
 - FAC: one service, service identifier `0xA00002`, short id 0, a data service (audio/data flag 1) with service
-  descriptor 0, both conditional-access flags 0, reconfiguration index 0; number-of-services code 1 (one data
-  service). Channel parameters: spectrum occupancy 3 (10 kHz), MSC (main service channel) mode 3 (16-QAM, quadrature
-  amplitude modulation with 16 points), SDC mode 0, interleaver depth flag 1.
+  descriptor 0, both conditional-access flags 0, reconfiguration index 0; number-of-services code 1 (one data service).
+  Channel parameters: spectrum occupancy 3 (10 kHz), MSC (main service channel) mode 3 (16-QAM, quadrature amplitude
+  modulation with 16 points), SDC mode 0, interleaver depth flag 1.
 - SDC type 0 (multiplex description), raw entity `06 01 00 02 d8`: protection levels 0 (part A) and 1 (part B); one
   stream, stream 0, with 0 bytes in part A and 728 bytes in part B.
 - SDC type 5 (application information), raw entity `08 50 c1 b3 00 00`: short id 0, stream id 0, packet mode, data
@@ -329,10 +329,10 @@ rule B or C covers; a record whose phase is 3 to 15. [observed behaviour: B3 (S0
 
 ### 6.1 Several sources: packet-level pooling
 
-The pool collects the good packets that the salvage of every source offers (section 5), keyed by (counter, phase,
-packet position). Packets of different records, and of different sources, fill the places of one coordinate together.
-A body that arrives again, equal byte for byte, is kept once. [documented: core/SPEC.md section 6.1]
-[observed behaviour: B3 (S11, S12, S19), B6, B8 (set pool)]
+The pool collects the good packets that the salvage of every source offers (section 5), keyed by
+(counter, phase, packet position). Packets of different records, and of different sources, fill the places of one
+coordinate together. A body that arrives again, equal byte for byte, is kept once. [documented: core/SPEC.md
+section 6.1] [observed behaviour: B3 (S11, S12, S19), B6, B8 (set pool)]
 
 Packet-level pooling is the merge rule of these vectors. Whether it is the normative rule of ABI v1, or the unit-level
 merge of section 8, is an open question for the owner. [design]
@@ -422,9 +422,9 @@ scripts/group_store.py and core/SPEC.md section 6.2]
 The merged set is sorted by counter, then phase, and is the same whatever the order in which the inputs are given.
 [design]
 
-The merge sees whole units only. It cannot combine the partial packets of different sources, so it can give fewer
-units than packet-level pooling of the same sources. [documented: core/SPEC.md section 6.1 (on five recordings of
-2026-12-04, pooling gave 2,545 units and unit merge 2,540)]
+The merge sees whole units only. It cannot combine the partial packets of different sources, so it can give fewer units
+than packet-level pooling of the same sources. [documented: core/SPEC.md section 6.1 (on five recordings
+of 2026-12-04, pooling gave 2,545 units and unit merge 2,540)]
 
 ABI v1 defines no report fields, counters or vectors for unit-level merge; they wait for the owner's decision on the
 merge rule ([`README.md`](README.md) section 5.1, item 1). [design]
@@ -474,14 +474,14 @@ rule for packet rows]
 
 An output stream holds one frame per word: the 60 words of each group in word order, and the groups in the order they
 are handed out. Short gaps are filled so that time is kept. Each group is compared with the group written just before
-it, also when that one was a step backward: when its counter is ahead of that group's by d (as unsigned 32-bit numbers,
-1 < d < 2^31), the d - 1 missing groups give 60 bad frames each, but only when d - 1 is at most 64 (about 77 s). A
-larger jump forward, or a step backward, inserts nothing. A group with the same counter as the one before it (d = 0)
-inserts nothing, and its frames are written like any other group's. A group handed out a second time (`KCBS-ABI.md`
-section 4) is compared in the same way, so when it follows its first copy directly, d is 0. The first group of a stream
-has nothing inserted before it. A writer can also be told that a new count starts (a new epoch, `KCBS-ABI.md`
-section 4.4), as `kcbsd` is at each `KCBS_EV_EPOCH` event (`KCBSD-CLI.md` section 4.1); it then inserts nothing before
-the next group. [design]
+it, also when that one was a step backward: when its counter is ahead of that group's by d (as unsigned 32-bit
+numbers, 1 < d < 2^31), the d - 1 missing groups give 60 bad frames each, but only when d - 1 is at most 64
+(about 77 s). A larger jump forward, or a step backward, inserts nothing. A group with the same counter as the one
+before it (d = 0) inserts nothing, and its frames are written like any other group's. A group handed out a second time
+(`KCBS-ABI.md` section 4) is compared in the same way, so when it follows its first copy directly, d is 0. The first
+group of a stream has nothing inserted before it. A writer can also be told that a new count starts (a new epoch,
+`KCBS-ABI.md` section 4.4), as `kcbsd` is at each `KCBS_EV_EPOCH` event (`KCBSD-CLI.md` section 4.1); it then inserts
+nothing before the next group. [design]
 
 A word is written as a good frame only when its state is exact. Every other word is written as a bad frame. With L1
 alone no word is exact, so every frame is bad. Later specs may define other policies; this spec defines none. [design]
