@@ -129,12 +129,11 @@ Later specs add per-stage figures under the stage's name. [design]
 
 ### 4.4 Sources
 
-One object per source, in the order the sources started. A source starts at its first record that the library
-accepts; a `HELLO` alone gives no object. A source that ends and starts again under the same id keeps its object, and
-its `ended` goes back to `null`. `kcbsd` keeps the object of a source whose slot the library has given to another
-source (`KCBS-ABI.md` section 3.1), with the last counters it read. The array holds every open source and at most 64
-ended ones, those that ended most recently, so that senders that vary `source_id` cannot make the status grow without
-bound.
+One object per source, in the order the sources started. A source starts at its first record that the library accepts; a
+`HELLO` alone gives no object. A source that ends and starts again under the same id keeps its object, and its `ended`
+goes back to `null`. `kcbsd` keeps the object of a source whose slot the library has given to another source
+(`KCBS-ABI.md` section 3.1), with the last counters it read. The array holds every open source and at most 64 ended
+ones, those that ended most recently, so that senders that vary `source_id` cannot make the status grow without bound.
 
 | Key | Type | Meaning |
 |---|---|---|

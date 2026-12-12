@@ -142,8 +142,8 @@ the choice given here.
 2. Service id and packet id in detection. The match rule (`L1-FORMAT.md` section 4.2) does not require the observed
    service id, and it requires packet id 0 because L1 takes only the headers of packet id 0. Open: whether the service
    id should be required, and whether L1 should take other packet ids.
-3. Defaults of W, E, T and N (`KCBS-ABI.md` section 2): horizon 4 groups, epoch 512, tombstones 512, resync after 4
-   backward records. A consult on 2026-12-11 suggested 16 groups for the epoch threshold; this spec takes 512 because
+3. Defaults of W, E, T and N (`KCBS-ABI.md` section 2): horizon 4 groups, epoch 512, tombstones 512, resync after
+   4 backward records. A consult on 2026-12-11 suggested 16 groups for the epoch threshold; this spec takes 512 because
    every bundled dump steps back 66 to 243 counters, which 16 would treat as restarts, and then repeats 54 to 81 earlier
    groups, in which every packet that is good in both copies is equal (`KCBS-ABI.md` section 4.4). E must be at least
    2W, so that L, E / 2 rounded down, is at least W (`KCBS-ABI.md` sections 2 and 4.4); `kcbsd` keeps E at 512, so its
@@ -293,14 +293,14 @@ the choice given here.
     10 groups. With a largest lag of 255 groups it is about 1,279 groups (about 26 min). Runs by the independent
     verifiers of this specification reached 1,035 and 1,280 groups there, 1 more than these bounds. In these bounds,
     "about" allows a group or two more. When the new count's groups outside the band and more than E behind H are each
-    lost by every receiver or have records that confirm no counter, no epoch starts. The loss can then reach about
-    d + E groups, with no limit from the lag conditions. Groups before that first counter can be lost as well. The bound
-    of about d + E groups follows from the rules. The smaller bounds of a band set by a move of H, from about
-    d + L groups up to about E + 3L groups, come from those verifiers' simulations of `KCBS-ABI.md` section 4, not from
-    a proof (`PROVENANCE.md`, section "Design advice weighed"). A confirmed false counter can cost about E + L groups
-    (768 at the defaults; `KCBS-ABI.md` section 4.4 gives the bounds for one receiver), and when packet 3 of the
-    phase-0 record of the true count's group with that counter is changed in every copy, that group is handed out with
-    another group's units and no `KCBS_EV_CONFLICT` or `KCBS_EV_LATE` event.
+    lost by every receiver or have records that confirm no counter, no epoch starts. The loss can then reach
+    about d + E groups, with no limit from the lag conditions. Groups before that first counter can be lost as well. The
+    bound of about d + E groups follows from the rules. The smaller bounds of a band set by a move of H, from
+    about d + L groups up to about E + 3L groups, come from those verifiers' simulations of `KCBS-ABI.md` section 4, not
+    from a proof (`PROVENANCE.md`, section "Design advice weighed"). A confirmed false counter can cost
+    about E + L groups (768 at the defaults; `KCBS-ABI.md` section 4.4 gives the bounds for one receiver), and when
+    packet 3 of the phase-0 record of the true count's group with that counter is changed in every copy, that group is
+    handed out with another group's units and no `KCBS_EV_CONFLICT` or `KCBS_EV_LATE` event.
 
     Options:
 

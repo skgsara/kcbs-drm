@@ -71,8 +71,8 @@ A byte stream that ends inside a record, with fewer than 32 bytes or fewer than 
 it left, ends there without an error. The partial record is dropped, its bytes are counted in `truncated_bytes`, and the
 stream's sources end as section 3.6 says.
 
-The vectors in [`../vectors/kcbx/`](../vectors/kcbx/) give a reader's result as the records delivered, the error (or
-none) and the five counters named above.
+The vectors in [`../vectors/kcbx/`](../vectors/kcbx/) give a reader's result as the records delivered, the error
+(or none) and the five counters named above.
 
 ## 3. Kinds and payloads
 

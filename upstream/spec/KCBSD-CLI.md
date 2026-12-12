@@ -127,12 +127,18 @@ In replay mode (section 5) the inputs are read one after another, in the order o
 first input, then all of the second, and so on. With at-flush finality, the default in replay (section 6), no group is
 final before the end, so the result equals the batch result over the same inputs (`L1-FORMAT.md` sections 6 and 7),
 which does not depend on their order, except for the container error reported and the source index of a truncated tail
-(`L1-FORMAT.md` section 3). A KCBX input is an exception in two cases. When its records set flag bit 2, rule B does not
-assign them (`KCBS-ABI.md` section 3.3). The result can then lack the units and packet rows that only rule B gives, hold
-a unit where the batch result has a conflict, and count fewer records assigned and fewer baseline groups (`L1-FORMAT.md`
-sections 5.6 and 6.5). When a source sends records after its `END` record, or in a later input after the input that
-carried it has ended, `kcbsd` has already ended that source (`KCBX.md` sections 3.6 and 6). The end clears its window,
-so records that a window would have assigned across it stay unassigned (`KCBS-ABI.md` sections 4.7 and 5.2).
+(`L1-FORMAT.md` section 3). A KCBX input is an exception in three cases. When its records set flag bit 2, rule B does
+not assign them (`KCBS-ABI.md` section 3.3). The result can then lack the units, packet rows and conflicts that only
+records assigned by rule B give, and hold a unit or a packet row where the batch result has a conflict. Its counts of
+records assigned, baseline groups, extra groups and missing baseline groups can then differ from the batch report
+(`KCBS-ABI.md` section 5.2, `L1-FORMAT.md` sections 5.6 and 6.5). When a source sends records after its `END` record, or
+in a later input after an earlier input that carried the source has ended, `kcbsd` has already ended the source
+(`KCBX.md` sections 3.6 and 6). The end clears the source's window and its sequence state (`KCBS-ABI.md` section 4.7).
+Records that a window would have assigned across the end stay unassigned. A record whose `seq` is at or behind the
+source's last one before the end is read, where the batch result can drop it as a duplicate or backward record
+(`KCBS-ABI.md` sections 3.2 and 5.2). When more of the input's sources are open at once than `--max-sources`, the
+library refuses the records of each further source with `KCBS_E_LIMIT`, and `kcbsd` drops them (section 3.2), so the
+result lacks what they give.
 
 With `--finality horizon` in replay, the horizon passes the counters of the first input before the second is read. Let
 the first counter that the second input confirms be x counters before the first input's first counter (x is 0 when they
@@ -146,12 +152,15 @@ because its group there is still held or because it had none. There the second i
 limit of held groups makes that group final before the second input reaches it. When `--max-held-groups` is not 0, a
 group that the second input starts where the first input had none counts towards that limit. When that group would make
 more than `--max-held-groups` groups held, the held group furthest behind the horizon other than that group, else the
-one at the horizon, else the one nearest ahead of it, becomes final (`KCBS-ABI.md` section 4.6). When the first input
-has a group at each of its last W counters, the groups it leaves held are its last W counters, or the last
-`--max-held-groups` of them when that is not 0 and is smaller. When n + x is more than 513 (513 groups are
-about 10 min), that counter is more than 512 counters behind the horizon, and the push that confirms it starts an epoch
-(`KCBS-ABI.md` section 4.4). The second input's groups are then pooled and handed out after the `KCBS_EV_EPOCH` event, a
-second time where the first input had them. Horizon replay is for testing the live rules on one input.
+one at the horizon, else the one nearest ahead of it, becomes final (`KCBS-ABI.md` section 4.6). The groups that the
+first input leaves held are its groups at the horizon and at the W - 1 counters behind it, and any group of it ahead of
+the horizon, such as one at an unconfirmed last counter (`KCBS-ABI.md` section 4.2). When `--max-held-groups` is not 0
+and smaller than their number, the limit has made some of them final (`KCBS-ABI.md` section 4.6). If the first input
+started its groups in counter order, the last `--max-held-groups` of those groups stay held. When n + x is more than 513
+(513 groups are about 10 min), that counter is more than 512 counters behind the horizon, and the push that confirms it
+starts an epoch (`KCBS-ABI.md` section 4.4). The second input's groups are then pooled and handed out after the
+`KCBS_EV_EPOCH` event, a second time where the first input had them. Horizon replay is for testing the live rules on one
+input.
 
 In real-time mode the records are pushed in the order they arrive.
 
