@@ -370,23 +370,23 @@ counter (the first case of the host rule in section 4), and rule 1 closes the ot
 
 After an epoch, let J be `(H_old - c) mod 2^32`, which is above E. The band's start stays J - L counters ahead of H, and
 J - L is more than L. The new count reaches the band only when H misses J - L - 1 or more counters in a row while the
-band is kept: a loss of reception, or a run of records that confirm no counter, of at least L groups (about 5 min at the
-defaults) before H has moved 2L counters (about 10 min) since the epoch. Its packets are then late until its counter
-passes the band's last counter, H_old + L - 1, so at most 2L - p groups are lost, 512 at the defaults. A shorter one
-costs nothing beyond the groups not received. [design]
+band is kept. That takes a run of at least L groups (about 5 min at the defaults), each of which every receiver loses or
+whose records confirm no counter, before H has moved 2L counters (about 10 min) since the epoch. Its packets are then
+late until its counter passes the band's last counter, H_old + L - 1, so at most 2L - p groups are lost, 512 at the
+defaults. A shorter run costs nothing beyond the groups not received. [design]
 
 A band set by a move of H ahead lies behind H, so the count that made the move does not reach it, but the new count of a
 later restart can land in it. Such a move can end a loss of reception of at least L groups of the old count in a row by
 every receiver: the first copy after those groups moves H ahead by more than L counters and sets a band around the H
 that it left. The band is kept until H is 2L counters past that copy's counter, or until another band is set. So the new
 count can land in it in two cases. In the first, that copy comes before the restart, and H before the time of the
-restart is fewer than 2L counters past that copy's counter: for example, when the broadcast sent that copy's group less
-than 2L groups before the restart, or when every receiver then loses reception again and H stays. In the second, that
-copy comes after the restart, from a lagging receiver, and H before the time of the restart is the H that the move left.
-Let d be the number of counters from the H that the move left to the furthest counter of the old count that H reaches.
-The lag conditions do not limit d. A band set by another move of H ahead by more than L counters, such as the push of a
-restart forward or of a confirmed false counter, can hold the new count of a later restart in the same way. The bounds
-below hold for it too, with d counted from the H that that move left. [design]
+restart is fewer than 2L counters past that copy's counter. This holds, for example, when the broadcast sent that copy's
+group less than 2L groups before the restart, or when every receiver then loses reception again and H stays. In the
+second, that copy comes after the restart, from a lagging receiver, and H before the time of the restart is the H that
+the move left. Let d be the number of counters from the H that the move left to the furthest counter of the old count
+that H reaches. The lag conditions do not limit d. A band set by another move of H ahead by more than L counters, such
+as the push of a restart forward or of a confirmed false counter, can hold the new count of a later restart in the same
+way. The bounds below hold for it too, with d counted from the H that this other move left. [design]
 
 A push confirms no counter in a band (section 4.2), so a push of the new count there starts no epoch, and its packets
 there are late. In the second case, the new count's copies that come before the move are pushed while H is stale: they
@@ -400,16 +400,25 @@ moves ahead with H, so a lagging receiver's copy of one of the new count's first
 receivers' copies are still in the band; the new count has then lost about as many groups as that receiver lags.
 [design]
 
-So, from the first counter of the new count that a push confirms, the new count loses up to about d + L groups, and up
-to the largest lag more in the second case, since it can then be that far behind the band's first counter when the band
-is set. Over all d, this loss is at most about E + 2L groups plus the largest lag, so less than about E + 3L groups,
-which is 1,280 groups at the defaults (about 26 min). The largest losses come with d near E + L. For example, in the
-second case at the defaults with d = 768, the bound is about 1,034 groups (about 21 min) with a largest lag of 10
-groups, and about 1,279 groups (about 26 min) with a largest lag of 255 groups. In the verifiers' runs of that case, the
-new count lost up to 1,032 and 1,277 groups, depending on its first counter. Before the first counter that a push
-confirms, the new count can also lose the groups whose records confirm no counter, as after a restart that no push
-detects (the last paragraph of this section). These bounds come from the verifiers' simulations of this section, not
-from a proof (`PROVENANCE.md`, section "Design advice weighed"). After a move of more than 2^31 - L, the band's first
+The loss of the new count is counted from its first counter that a push confirms, or would confirm but for the band
+(section 4.2), over every counter until the new count passes H, whether or not a receiver got its group. That first
+counter is at most E behind the H that the move left, so the new count loses at most about d + E groups. The loss is
+smaller when a push of the new count confirms a counter whenever the new count is outside the band and more than E
+behind H, since that push starts an epoch. The new count then loses up to about d + L groups, and up to the largest lag
+more in the second case, since it can then be that far behind the band's first counter when the band is set. Over all d,
+that is at most about E + 2L groups plus the largest lag, so at most about E + 3L groups, which is 1,280 groups at the
+defaults (about 26 min). When every receiver loses the new count's groups while it is outside the band and more than E
+behind H, or their records there confirm no counter, no push of it starts an epoch. It is then late until it passes H,
+and its loss can reach about d + E groups, with no limit from the lag conditions. Before the first counter from which
+the loss is counted, the new count can also lose groups whose records meet none of the conditions of section 4.2, as
+after a restart that no push detects (the last paragraph of this section). [design]
+
+The bound of about d + E groups follows from the rules above. The smaller bounds, which need a push that confirms a
+counter outside the band, come from simulations by the batch's independent verifiers, not from a proof (`PROVENANCE.md`,
+section "Design advice weighed"). The largest such losses come with d near E + L. For example, in the second case at the
+defaults with d = 768, the bound is about 1,034 groups (about 21 min) with a largest lag of 10 groups, and about 1,279
+groups (about 26 min) with a largest lag of 255 groups. Depending on the new count's first counter, the loss in the
+verifiers' runs of that case reached 1,035 and 1,280 groups. After a move of more than 2^31 - L, the band's first
 counters are more than 2^31 behind H and so count as ahead of it (section 3.4), but H would reach them only after about
 2^31 more counters, long after the band is dropped. [design]
 
@@ -526,11 +535,14 @@ receiver's copies of the old count can move H ahead after that push. They come a
 after the broadcast sent them. So when none of them moves H ahead by more than L counters, they move it by at most about
 L counters plus the largest lag, and the new count can lose up to about E + L groups plus the largest lag from that
 counter on. When one of them moves H ahead by more than L counters and sets a band, the new count can lose up to about
-E + 2L groups plus the largest lag (the paragraph that starts "A band set by a move of H ahead" and the two after it).
-These bounds count every counter of the new count from that first confirmed counter until it passes H, whether or not a
-receiver got its group. Like the bounds of a band set by a move of H, they come from the verifiers' simulations, not
-from a proof. The old count can lose its last W groups. A receiver that lags can still confirm an earlier counter of the
-new count more than E behind H and so start the epoch later; the groups lost stay within these bounds. [design]
+E + 2L groups plus the largest lag when a push of it confirms a counter whenever it is outside the band and more than E
+behind H (the paragraph that starts "A band set by a move of H ahead" and the three after it). Otherwise it can lose
+more, with no limit from the lag conditions. The bounds of E + 1 groups and of about E + L groups plus the largest lag
+count every counter of the new count from that first confirmed counter until it passes H, whether or not a receiver got
+its group. The bound of E + 1 groups follows from the epoch rule. The bounds that add the largest lag come from the
+verifiers' simulations, not from a proof. The old count can lose its last W groups. A receiver that lags can still
+confirm an earlier counter of the new count more than E behind H and so start the epoch later; the groups lost stay
+within these bounds. [design]
 
 ### 4.5 Host-driven finality
 
@@ -557,9 +569,9 @@ When an offer in a push would make more than `max_held_groups` groups held, the 
 of section 7.2 becomes final before the offer, with B = H - 2^31 for H as it stands then, or 0 when H is unset; that is
 the group furthest behind H, else the one at H, else the one nearest ahead of H, and with H unset the smallest counter.
 The group of that offer is not a candidate. `groups_final_by_limit` grows by 1 for each group made final this way. With
-0 there is no limit; at-flush mode always has 0 (section 2). Unconfirmed counters far ahead of H are held in the same
-pool as the others and stay held until this limit or a flush, so a run of false counters uses at most `max_held_groups`
-groups of memory. [design]
+`max_held_groups` 0 there is no limit; at-flush mode always has 0 (section 2). Unconfirmed counters far ahead of H are
+held in the same pool as the others and stay held until this limit or a flush, so a run of false counters uses at most
+`max_held_groups` groups of memory. [design]
 
 ### 4.7 End of a source and flush
 
@@ -626,10 +638,21 @@ A late conflict also emits a `KCBS_EV_LATE` event with the coordinate, the posit
 windows offer (`L1-FORMAT.md` section 5.6) is classified, counted and reported at each offer. Nothing emitted is
 retracted: an EVS frame that has been played cannot be taken back. [design]
 
-A late conflict is the one place where live output contradicts the batch result: in a batch run the conflicting copy
-would have quarantined the coordinate (`L1-FORMAT.md` section 6.3). The event tells the host that it happened. Live
-output can also lack packets that a batch run pools: late new and late unclassified packets (section 6, invariant 2).
-[design]
+A late conflict is the one contradiction of the batch result that the library reports: in a batch run the conflicting
+copy would have quarantined the coordinate (`L1-FORMAT.md` section 6.3). The event tells the host that it happened. Live
+output can contradict the batch result in three more ways, with no LATE event:
+
+- a late unclassified packet can differ from a unit already handed out at its coordinate when the tombstone of that
+  group is no longer kept, for example when T is 0, so the library cannot compare them;
+- a group handed out a second time (section 4) can differ from its first copy, where a batch run pools both copies and
+  quarantines the coordinates at which they differ;
+- after an epoch the new count uses counters of the old one again (section 4.4), and a batch run pools the groups of
+  both counts at those counters.
+
+Two GROUP events with one counter show each of the last two. Live output can also lack packets that a batch run pools:
+late new and late unclassified packets, and the packets of records that a window would have assigned across a
+`kcbs_end_source()` (section 4.7). Invariant 2 of section 6 gives the conditions under which live output equals the
+batch result. [design]
 
 ## 6. Parity with the batch rules
 
