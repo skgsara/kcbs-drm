@@ -1,0 +1,43 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "R02-2026-03-16T19_51_14Z_3205-000__c000",
+ "spec": [
+  "L1-FORMAT 3",
+  "L1-FORMAT 5",
+  "L1-FORMAT 6",
+  "L1-FORMAT 7"
+ ],
+ "description": "Bundled dump of 2026-03-16 (3,205 kHz). Skip when a file is absent or its SHA-256 differs. Never proposed upstream.",
+ "allow_truncated_tail": false,
+ "sources": [
+  {
+   "path": "dumps/hl5ntr.ddns.net_2026-03-16T19_51_14Z_3205.000__c000.msc.bin",
+   "sha256": "425c1366475179195a193a28b8b3bde0eb2cdf43544344000274ff42e96712f5"
+  }
+ ],
+ "expected": {
+  "report": {
+   "files": 1,
+   "records_read": 457,
+   "records_assigned": 434,
+   "units": 267,
+   "packet_rows": 268,
+   "complete_groups": 88,
+   "baseline_groups": 88,
+   "extra_groups": 0,
+   "missing_baseline": [],
+   "conflicts": [],
+   "reassembly_failures": 0,
+   "rejected": {
+    "bad_unit_crc": 0,
+    "unexpected_header": 0
+   },
+   "truncated_tails": []
+  },
+  "digests": {
+   "units": "327b49d94f3fc42c051da11483fe1251cdb64b9d86499652428fc45e072581dd",
+   "packet_rows": "3fb9daeb979d4ee200b59ba176068dc43aa93ea0391b3cea9442fca8b00cc361",
+   "words": "80aa4311c9b00e2a8fea9748f96d69ad09bdfbe91a666234a69c31dfa5499508"
+  }
+ }
+}

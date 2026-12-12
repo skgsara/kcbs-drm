@@ -13,10 +13,11 @@ and a one-line summary of each are in the [docs index](../README.md#consults-wit
 - Two earlier memos have no separate briefing file: `mythos-music-strategy.md` and `mythos-next-direction.md`. Each
   lists at its top the files Mythos read.
 
-The replies name two consult sessions: `session_01Afh4hYqss1t5fEUnJtg1CL` (the keying and specs consults of
-2026-12-05) and `session_01Afh4hZYYrQWLfNb49XQxSu` (the consult of 2026-12-11 on the report of
-[milestone M1](../glossary.md#m1), the bar for shipping the music path). The December 5 handoff names
-`session_01Afh4hVmJhaKtZDyxndKuT1` for the next-direction memo. The current brief,
+The replies name three consult sessions: `session_01Afh4hYqss1t5fEUnJtg1CL` (the keying and specs consults of
+2026-12-05), `session_01Afh4hZYYrQWLfNb49XQxSu` (the consult of 2026-12-11 on the report of
+[milestone M1](../glossary.md#m1), the bar for shipping the music path) and `session_01Afh4hZdU2THbfD4cfDmSsy` (the
+consult of 2026-12-11 on the live semantics of [`libkcbs-core`](../glossary.md#libkcbs-core)). The December 5
+handoff names `session_01Afh4hVmJhaKtZDyxndKuT1` for the next-direction memo. The current brief,
 [`../next-session-upstream-prep-2026-12-11.md`](../next-session-upstream-prep-2026-12-11.md), says how to start a new
 one.
 
@@ -30,3 +31,4 @@ one.
 | 2026-12-05 | [`mythos-briefing-2026-12-05-keying.md`](mythos-briefing-2026-12-05-keying.md) | [`mythos-keying-reply-2026-12-05.md`](mythos-keying-reply-2026-12-05.md) | The owner's listen verdict on the estimator, and running the key gate live. |
 | 2026-12-05 | [`mythos-briefing-2026-12-05-specs.md`](mythos-briefing-2026-12-05-specs.md) | [`mythos-specs-reply-2026-12-05.md`](mythos-specs-reply-2026-12-05.md) | Five questions from the reviews of the three M1 analysis specifications. |
 | 2026-12-11 | [`mythos-briefing-2026-12-11-m1-report.md`](mythos-briefing-2026-12-11-m1-report.md) | [`mythos-m1-report-reply-2026-12-11.md`](mythos-m1-report-reply-2026-12-11.md) | How to record M1: the standing, rule [RR1](../glossary.md#rr1) of the role-1 audit, the [honest label](../glossary.md#honest-label), and the 63 s gap between the two sittings of the listening session (single listener, aware of the hypotheses). |
+| 2026-12-11 | [`mythos-briefing-2026-12-11-upstream-abi.md`](mythos-briefing-2026-12-11-upstream-abi.md) | [`mythos-upstream-abi-reply-2026-12-11.md`](mythos-upstream-abi-reply-2026-12-11.md) | The live semantics of the shared decoder library `libkcbs-core`: platform model, finality, late data, the merge rule and pushing units. |

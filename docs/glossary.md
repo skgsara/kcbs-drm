@@ -210,7 +210,10 @@ Formal definition: [docs/NOTICE.md section "FAAD2 AAC decoder"](NOTICE.md#faad2-
 
 UberSDR receivers are public receivers on the internet from which the project records I/Q over the network. The M1
 capture used two Japanese UberSDR sites, JL1EDU and Edogawa, with the site ids `jl1edu` and `edo` in file names. The
-analysis merges the data of both sites. Long connections to them are the owner's call.
+analysis merges the data of both sites. Long connections to them are the owner's call. The onair desk study of
+2026-12-11 recommends a `kcbsd` input adapter for UberSDR first and a host entry at low priority
+([docs/upstream-onair-2026-12-11.md section "UberSDR (madpsy/ka9q_ubersdr, with
+madpsy/ubersdr-drm)"](upstream-onair-2026-12-11.md#ubersdr-madpsyka9q_ubersdr-with-madpsyubersdr-drm)).
 
 Formal definition:
 [examples/dec05/m1-capture/ANALYSIS-SPEC.md section 0.1](../examples/dec05/m1-capture/ANALYSIS-SPEC.md#0-conventions-status-and-frozen-inputs),
@@ -1532,11 +1535,13 @@ Formal definition:
 
 The open receiver projects to which the decoder is to be contributed: Dream, DecDRM, OpenWebRX and OpenWebRX+, KiwiSDR
 and onair. SDRangel, a software-defined radio (SDR) application with its own DRM demodulator, is an optional extra
-host. A desk study of 2026-12-05 compares all of them except onair.
+host. A desk study of 2026-12-05 compares all of them except onair; the onair desk study of 2026-12-11 adds OnAir, and
+UberSDR as a possible host. A host entry is a place in this list.
 
 Also called: hosts.\
 Formal definition:
-[docs/upstream-hosts-2026-12-05.md section "Hosts compared"](upstream-hosts-2026-12-05.md#hosts-compared).
+[docs/upstream-hosts-2026-12-05.md section "Hosts compared"](upstream-hosts-2026-12-05.md#hosts-compared) and
+[docs/upstream-onair-2026-12-11.md whole file](upstream-onair-2026-12-11.md).
 
 ### Upstream preparation
 
@@ -1600,12 +1605,18 @@ Formal definition:
 
 ### onair and the onair desk study
 
-onair is a receiver project in the owner's list of hosts. The first desk study did not cover it. A planned onair desk
-study would give it the same analysis as the other hosts (integration point, licence fit, reach and maintainer) before
-an integration is designed; it comes first in upstream preparation.
+onair is the owner's name for OnAir (`adswill/OnAir`, served as `adswill/OnAir-SDR`), a multi-mode SDR receiver under
+GPL-3.0-or-later with its own DRM receiver; the owner confirmed which project is meant on 2026-12-11. The onair desk
+study of 2026-12-11 gives it the analysis the other hosts had (best integration, DRM path today, licence fit,
+acceptance risk, reach near Korea), together with UberSDR. It finds OnAir a source and recognition host: a source of
+I/Q recordings for `kcbsd` and a place for a KCBS-2 recognition notice, not a host that decodes text or audio. The
+project's November 19 I/Q came from it (one file shown by its name, two likely), and, by code reading, it does not
+count KCBS-2 packets.
 
-No formal definition; first clear use:
-[docs/roadmap.md section "Upstream contribution", item 6](roadmap.md#upstream-contribution).
+Also called: OnAir.\
+Formal definition:
+[docs/upstream-onair-2026-12-11.md section "OnAir (adswill/OnAir, served as
+adswill/OnAir-SDR)"](upstream-onair-2026-12-11.md#onair-adswillonair-served-as-adswillonair-sdr).
 
 ### DecDRM
 

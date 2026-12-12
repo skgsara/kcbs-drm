@@ -1,0 +1,22 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "S30-first-error-in-source-order",
+ "spec": [
+  "L1-FORMAT 3"
+ ],
+ "description": "Source 0 ends in a truncated header and source 1 has a record length of 0: the error of source 0 is the result.",
+ "allow_truncated_tail": false,
+ "sources": [
+  {
+   "name": "s0.msc.bin",
+   "hex": "0102"
+  },
+  {
+   "name": "s1.msc.bin",
+   "hex": "00000000"
+  }
+ ],
+ "expected": {
+  "error": "truncated_header"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "license": "SPDX-License-Identifier: MIT",
+ "id": "R07-bad-crc-stream",
+ "spec": "KCBX.md sections 1 and 2",
+ "description": "a wrong CRC on a byte stream: the reader stops",
+ "transport": "stream",
+ "input_hex": "4b4342580105200004000000b411aa760000000000000000000000006997590b000000004b4342580105200004000000b411aa7602000000000000000000000081862b7901000000",
+ "expected": {
+  "records": [],
+  "error": "bad_crc",
+  "skipped_unknown": 0,
+  "dropped_crc": 1,
+  "dropped_datagrams": 0,
+  "dropped_layout": 0,
+  "truncated_bytes": 0
+ }
+}

@@ -77,12 +77,13 @@ The owner's decisions are in [owner-decisions-2026-12-11.md](docs/owner-decision
 [road map of the next-session brief](docs/next-session-upstream-prep-2026-12-11.md#road-map). A readability pass on
 2026-12-11 wrote this page, the [docs index](docs/README.md), the glossary and the folder notes.
 
-1. Upstream preparation, which the next session starts now that the readability pass is done; it does not wait for M1
-   (D1b (iii)). The steps are the onair desk study, an interface specification, a shared C99 core (`libkcbs-core`)
-   written in a two-person clean room, a port of the per-group key solver (`libkcbs-keys`), a daemon (`kcbsd`) and
-   thin adapters for the receiver projects. The first upstream contributions are codec-free and key-free: key recovery
-   and unmasking (the key layer) are offered as a separate build switch only after a maintainer agrees, and no EVS
-   code goes upstream (D7). A draft plan, not reviewed and not decided, is in
+1. Upstream preparation, which started on 2026-12-11 after the readability pass; it does not wait for M1 (D1b (iii)).
+   The steps are the onair desk study, an interface specification, a shared C99 core (`libkcbs-core`) written in a
+   two-person clean room, a specification of the key layer (L2), a port of the per-group key solver (`libkcbs-keys`), a
+   daemon (`kcbsd`) and thin adapters for the receiver projects. The first upstream contributions are codec-free and
+   key-free: key recovery and unmasking (the key layer) are offered as a separate build switch only after a maintainer
+   agrees, and no EVS code goes upstream (D7). The work plan, reviewed by the upstream-preparation session and decided
+   by the owner on 2026-12-11, is in
    [upstream-prep-plan-draft-2026-12-11.md](docs/upstream-prep-plan-draft-2026-12-11.md). No upstream maintainer is
    contacted until `libkcbs-core` and `kcbsd` exist and are tested in this repository and a short proposal per host is
    drafted; then each contact needs the owner's approval, one by one (D8).
