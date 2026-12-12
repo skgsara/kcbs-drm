@@ -272,11 +272,11 @@ the choice given here.
 
     A lagging receiver can still start the epoch of a restart, or the epoch back to the true count after a false
     counter. The new count meets the band of its restart's epoch only after a run of at least L groups, each of which
-    every receiver loses or whose records confirm no counter. The run must start before H has moved 2L counters (about
-    10 min) since the epoch. The new count then loses at most 2L groups (about 10 min). A band set by a move of H can
-    also hold a new count. When every receiver loses reception of at least L groups of the old count in a row, the first
-    copy after them can move H ahead by more than L counters and set a band around the H that it left. The band is kept
-    until H is 2L counters past that copy's counter. The new count can land in it when that copy comes before the
+    every receiver loses or whose records confirm no counter. The run must start before H has moved 2L counters
+    (about 10 min) since the epoch. The new count then loses at most 2L groups (about 10 min). A band set by a move of H
+    can also hold a new count. When every receiver loses reception of at least L groups of the old count in a row, the
+    first copy after them can move H ahead by more than L counters and set a band around the H that it left. The band is
+    kept until H is 2L counters past that copy's counter. The new count can land in it when that copy comes before the
     restart and H has not moved 2L counters past it by then, or when that copy comes after the restart from a lagging
     receiver. A band set by another move of H ahead by more than L counters, such as the push of a restart forward or of
     a confirmed false counter, can hold a new count in the same way. A push of the new count in that band starts no
@@ -291,16 +291,16 @@ the choice given here.
     the largest lag, so at most about E + 3L groups (1,280 at the defaults, about 26 min). For example, with d = 768 at
     the defaults and that copy after the restart, the bound is about 1,034 groups (about 21 min) with a largest lag of
     10 groups. With a largest lag of 255 groups it is about 1,279 groups (about 26 min). Runs by the independent
-    verifiers of this specification reached 1,035 and 1,280 groups there, 1 more than these bounds, since "about" allows
-    a group or two more. When the new count's groups outside the band and more than E behind H are each lost by every
-    receiver or have records that confirm no counter, no epoch starts. The loss can then reach about d + E groups, with
-    no limit from the lag conditions. Groups before that first counter can be lost as well. The bound of about
-    d + E groups follows from the rules. The smaller bounds of a band set by a move of H, from about d + L groups up to
-    about E + 3L groups, come from those verifiers' simulations of `KCBS-ABI.md` section 4, not from a proof
-    (`PROVENANCE.md`, section "Design advice weighed"). A confirmed false counter can cost about E + L groups (768 at
-    the defaults; `KCBS-ABI.md` section 4.4 gives the bounds for one receiver), and when packet 3 of the phase-0 record
-    of the true count's group with that counter is changed in every copy, that group is handed out with another
-    group's units and no `KCBS_EV_CONFLICT` or `KCBS_EV_LATE` event.
+    verifiers of this specification reached 1,035 and 1,280 groups there, 1 more than these bounds. In these bounds,
+    "about" allows a group or two more. When the new count's groups outside the band and more than E behind H are each
+    lost by every receiver or have records that confirm no counter, no epoch starts. The loss can then reach about
+    d + E groups, with no limit from the lag conditions. Groups before that first counter can be lost as well. The bound
+    of about d + E groups follows from the rules. The smaller bounds of a band set by a move of H, from about
+    d + L groups up to about E + 3L groups, come from those verifiers' simulations of `KCBS-ABI.md` section 4, not from
+    a proof (`PROVENANCE.md`, section "Design advice weighed"). A confirmed false counter can cost about E + L groups
+    (768 at the defaults; `KCBS-ABI.md` section 4.4 gives the bounds for one receiver), and when packet 3 of the
+    phase-0 record of the true count's group with that counter is changed in every copy, that group is handed out with
+    another group's units and no `KCBS_EV_CONFLICT` or `KCBS_EV_LATE` event.
 
     Options:
 

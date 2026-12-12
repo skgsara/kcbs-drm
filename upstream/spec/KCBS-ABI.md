@@ -418,11 +418,11 @@ section). [design]
 The bound of about d + E groups follows from the rules above. The smaller bounds, which hold only under that condition
 on pushes, come from simulations by the independent verifiers of this specification, not from a proof (`PROVENANCE.md`,
 section "Design advice weighed"). The largest such losses come with d near E + L. For example, in the second case at the
-defaults with d = 768, the bound is about 1,034 groups (about 21 min) with a largest lag of 10 groups, and about
-1,279 groups (about 26 min) with a largest lag of 255 groups. The loss in the verifiers' runs of that case reached
-1,035 and 1,280 groups, 1 more than these bounds. In the bounds of this section, "about" allows a group or two more.
-After a move of more than 2^31 - L, the band's first counters are more than 2^31 behind H and so count as ahead of it
-(section 3.4), but H would reach them only after about 2^31 more counters, long after the band is dropped. [design]
+defaults with d = 768, the bound is about 1,034 groups (about 21 min) with a largest lag of 10 groups, and
+about 1,279 groups (about 26 min) with a largest lag of 255 groups. The loss in the verifiers' runs of that case
+reached 1,035 and 1,280 groups, 1 more than these bounds. In the bounds of this section, "about" allows a group or two
+more. After a move of more than 2^31 - L, the band's first counters are more than 2^31 behind H and so count as ahead of
+it (section 3.4), but H would reach them only after about 2^31 more counters, long after the band is dropped. [design]
 
 A false counter f (section 4.2) is confirmed only when a second check also passes by chance: the unit CRC, or a match
 with the counter of an earlier rule-A record. Rule A gives the record that carries f the coordinate (f, 0); when that
@@ -501,12 +501,12 @@ What damage at f, a call of `kcbs_flush()` or `kcbs_finalize_through()`, a limit
   not confirm. When u is more than E behind f, it starts the epoch in place of t. The true count then loses the groups
   from the carrier to u - 1, the carrier also when u is behind it. When the lagging receiver lags by more than
   W - 1 groups, so that its copy of a group's last record comes after the first receiver's first record of the group
-  W counters on, the true count also loses about as many groups after u as the receiver lags; with a lag between W - 1
-  and W groups it loses only later records, of u or of the groups after it. The first receiver's copies of those groups
-  came while H was f, and the lagging receiver's copies, or their later records, come W or more behind H once the first
-  receiver moves H again.
-- A receiver whose copy of the carrier's phase-0 record is intact confirms the carrier's counter, which can move H to W
-  or more counters ahead of f before rule B gives f the carrier's other records; those are then late.
+  W counters on, the true count also loses about as many groups after u as the receiver lags; with a lag between
+  W - 1 and W groups it loses only later records, of u or of the groups after it. The first receiver's copies of those
+  groups came while H was f, and the lagging receiver's copies, or their later records, come W or more behind H once the
+  first receiver moves H again.
+- A receiver whose copy of the carrier's phase-0 record is intact confirms the carrier's counter, which can move H to
+  W or more counters ahead of f before rule B gives f the carrier's other records; those are then late.
 
 The loss bounds of the list by where f lies are for one receiver; this page states none for several. [design]
 
@@ -655,12 +655,14 @@ across a `kcbs_end_source()` (section 4.7), and, with flag bit 2, the packets of
 - it completes the four bodies of a coordinate that live output handed out as a packet row, and the joined unit has a
   wrong unit CRC, so the batch result has neither a unit nor a row there (`L1-FORMAT.md` section 6.4).
 
-Live output can also hand out the group of one counter twice, and a batch run pools both copies and quarantines the
-coordinates at which they differ: a group handed out a second time (section 4), and, after an epoch, the new
-count's group at a counter whose group of the old count was handed out (section 4.4). Two GROUP events with one counter
-show each of these, with an EPOCH event between them for the second. After an epoch, the new count's group at a counter
-where each packet of the old count came late gives one GROUP event, and those packets are among the late packets above.
-Invariant 2 of section 6 gives the conditions under which live output equals the batch result. [design]
+Live output can also give two or more GROUP events with one counter: for a group handed out a second time (section 4),
+and, after an epoch, for the new count's group at a counter whose group of the old count was handed out (section 4.4). A
+batch run pools the packets of every hand-out. It quarantines the coordinates at which they hold different bodies at one
+position. Where one hand-out fills positions that another left empty, the batch result can have a unit, a larger packet
+row or a reassembly failure that no hand-out gave (`L1-FORMAT.md` section 6.4). In the second case an EPOCH event comes
+between the GROUP events. After an epoch, the new count's group at a counter where each packet of the old count came
+late gives one GROUP event, and those packets are among the late packets above. Invariant 2 of section 6 gives the
+conditions under which live output equals the batch result. [design]
 
 ## 6. Parity with the batch rules
 
@@ -675,13 +677,18 @@ These invariants tie the live interface to `L1-FORMAT.md` and its vectors. [desi
    `baseline_groups`, `extra_groups`, `reassembly_failures`, `rejected_bad_unit_crc` and
    `rejected_unexpected_header` (the two `rejected` fields), and `conflicts` and `missing_baseline` (the lengths of the
    two lists). The order of the poll calls does not matter.
-2. Horizon mode. At the end of a run with a final `kcbs_flush()`, if `late_new`, `late_conflict` and
-   `late_unclassified` are 0, `epochs` and `groups_final_by_limit` are 0, no two GROUP events have the same counter, no
-   push set flag bit 2 (section 3.3), and no source pushed a record after a `kcbs_end_source()` for it (section 4.7: the
-   end clears the source's window, while the batch result reads each source's records as one run), then the set of UNIT,
-   ROW and CONFLICT events equals the batch result of the same pushes. Two GROUP events with one counter mean that a
-   group was handed out a second time, which the library does not count (section 4; a false counter is one cause,
-   section 4.4), or that the new count of a restart used the counter again after an epoch (section 4.4).
+2. Horizon mode. At the end of a run with a final `kcbs_flush()`, the set of UNIT, ROW and CONFLICT events equals the
+   batch result of the same pushes when all of these hold:
+   - `late_new`, `late_conflict` and `late_unclassified` are 0;
+   - `epochs` and `groups_final_by_limit` are 0;
+   - no two GROUP events have the same counter;
+   - no push set flag bit 2 (section 3.3);
+   - no source pushed a record after a `kcbs_end_source()` for it (section 4.7: the end clears the source's window,
+     while the batch result reads each source's records as one run).
+
+   Two GROUP events with one counter mean that a group was handed out a second time, which the library does not count
+   (section 4; a false counter is one cause, section 4.4), or that the new count of a restart used the counter again
+   after an epoch (section 4.4).
 3. Conservation. At any time, every offer of a packet to the pool is counted exactly once:
    `packets_offered = packets_pooled + packets_late`, where `packets_late` is the sum of the four late counters, and
    `packets_pooled` counts each offer to a group that was not final (identical re-offers included).
