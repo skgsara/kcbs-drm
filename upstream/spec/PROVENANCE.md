@@ -166,12 +166,16 @@ filtered out. In round 4 it read the text of four of its own earlier commands in
 one-off script of section "Black-box runs", and the results of the design panel of section "Design advice weighed": the
 three proposals, the judge's verdict and the judge's replacement text. In round 5 it read the round-4 verification
 results, in round 6 the round-5 results, in round 7 the round-6 results, in round 8 the round-7 results, in round 9 the
-round-8 results, in round 10 the round-9 results, and in round 11 the round-10 results. In round 7 it also searched its
-own session transcript by program for the "name.py:N" tokens that the round-6 writing verifier found there: those of
-`salvage_msc_packets.py` come from its reading of `examples/dec05/live-map/README.md` and from plan-review results that
-quote that file, and the one of `recover_carousel_keys.py` is part of the name `scripts/test_recover_carousel_keys.py`
-in `docs/upstream-koryofront-licence-2026-12-05.md`; it printed the context of each token, through the sealed-path
-filter, and the commands that produced them.
+round-8 results, in round 10 the round-9 results, in round 11 the round-10 results, and in round 12 the round-11 results
+and the results of the lag-condition design workflow of section "Design advice weighed": the three designs, the three
+attacks and the judge's choice and text. In round 7 it also searched its own session transcript by program for the
+"name.py:N" tokens that the round-6 writing verifier found there: those of `salvage_msc_packets.py` come from its
+reading of `examples/dec05/live-map/README.md` and from plan-review results that quote that file, and the one of
+`recover_carousel_keys.py` is part of the name `scripts/test_recover_carousel_keys.py` in
+`docs/upstream-koryofront-licence-2026-12-05.md`; it printed the context of each token, through the sealed-path filter,
+and the commands that produced them. In round 12 it also listed the files of the round-11 simulation verifier's model
+folder and read lines 207 to 330 of its `sim.py`, a model written from the page text, to brief that workflow, and
+printed the reading rules of the workflow's own script.
 
 ### Outside sources
 
@@ -305,7 +309,7 @@ every repeated phase-0 unit byte-identical to its first copy.
 
 ## Checks
 
-Checks that agent A ran on the batch of round 11, after the changes that answer the round-10 findings, on 2026-12-12.
+Checks that agent A ran on the batch of round 12, after the changes that answer the round-11 findings, on 2026-12-12.
 The scripts named are in the session's scratch folder.
 
 | Check | Command or method | Result |
@@ -333,6 +337,7 @@ The scripts named are in the session's scratch folder.
 | 8 | `wf_5f4b5d1f-90d` | accepted: 2 should, 5 nits | accepted: 1 nit | rejected: 1 must, 8 nits | rejected: 4 must, 1 should, 5 nits |
 | 9 | `wf_eae2194e-847` | rejected: 1 must, 2 should, 5 nits | accepted: 3 nits | accepted: 1 should, 8 nits | rejected: 5 must, 3 should, 3 nits |
 | 10 | `wf_f5aa4d86-10a` | rejected: 1 must, 4 nits | accepted: 2 nits | accepted: 5 nits | rejected: 2 must, 3 nits |
+| 11 | `wf_57aa35de-fa2` | accepted: 2 should, 1 nit | accepted: 2 nits | accepted: 7 nits | rejected: 2 must, 1 nit |
 
 Commit `7e8435c` applied every finding of round 1, and commit `f1f3e92` every finding of round 2, four of them only in
 part (IN2-1, WR2-4, WR2-9 and L12-11), as round 3 found. The design-level findings of round 2 became items 23 and 24 of
@@ -400,7 +405,17 @@ within the largest lag, the later of which sets no band (SIM10-2). In both, a re
 starts an epoch back to an earlier count, and the newest count loses up to L groups, which the page said needs a loss of
 reception. The next commit applied every finding of round 10, all as text: the lag conditions are six, t and the
 limit-of-1 bullet count from the carrier, and item 23 of `README.md` points to the numbered conditions instead of
-restating them. Round 11 checks every change made after round 10.
+restating them. Round 11 accepted the interfaces lens, with two should findings and one nit, the L1 lens, with two nits,
+and the writing lens, with seven nits. The interfaces verifier found that f can lie between H_old and the carrier, so
+that the true group f comes before the records that went to f (IN11-1), and that `kcbsd` hands a second input's groups
+out again, after an epoch, when the first input spans more than 513 groups (IN11-3). The simulation verifier found two
+more cases that the six lag conditions let through (must): a count of one group between two restarts, which never moves
+H, hides the count before it from conditions 3 and 4 (SIM11-1); and two false counters come within the largest lag
+(SIM11-2). In both, a receiver that lags by fewer than L groups moves H back to an earlier count or starts an epoch back
+to it, and the newest count loses groups. Commit `770b1d3` applied the findings outside the lag conditions. Since
+rounds 7 to 11 each found cases outside the lag conditions, a design workflow wrote a new set of three conditions with a
+proof (section "Design advice weighed"), and the next commit replaced the six conditions by them; item 23 of `README.md`
+restates them in short. Round 12 checks every change made after round 11.
 
 ## Design advice weighed
 
@@ -531,6 +546,117 @@ condition 6 excludes it. The sketch is the writer's and is not tested as such. T
 the limit-of-1 bullet count from the carrier (IN10-1). Taken from the writing verifier: item 23 of `README.md` points to
 the numbered conditions instead of restating them (WR10-3).
 
+In round 11 the simulation verifier found two more cases that the six lag conditions let through (SIM11-1 and SIM11-2)
+and checked that each of the six is needed. Since rounds 7 to 11 had each found such cases, a design workflow
+(`wf_55ce7a7c-54d`) sought a set of conditions with a proof. Three designers each wrote conditions, the claims they
+support and a proof, from one angle: breaks (restarts and false counters) more than the largest lag apart, seeded with
+agent A's reading that the receivers then send at most two counts at once; a fresh derivation with no seed; and the
+stream of groups that each receiver sends. An attacker of each design wrote the design's conditions as a scope predicate
+in a copy of the round-11 simulation verifier's model, ran 20,000 runs or more, tested whether each condition is needed
+and attacked the proof. All three designs were broken. The fresh design measured a receiver's lag against the first copy
+of the same record, so that a receiver whose delay drops, or a switch from receivers with long delays to one with a
+short delay, sends records far behind H (up to 189 moves of H back to the old count). The receiver-streams design
+ordered each count only against the count two after it, so that four counts, the middle two each received by one
+receiver only, let the first count move H back 12 times. The break-window design missed a restart that comes within the
+largest lag before the context's first push (2 moves back with a lag of 4 groups). The attacker of the fresh design also
+found that the round-11 model did not count false counters confirmed by condition 4 of `KCBS-ABI.md` section 4.2; with
+that fixed, the six conditions let 47 violations through in 65,081 runs in their scope.
+
+A judge took the break-window design, whose one violation its attacker's fix closes with a proof step, and applied that
+fix and four more: the context's first push comes more than the largest lag after the last restart before it (the second
+part of condition 2); a restart whose new count never moves H or starts an epoch needs only that H was set; at a false
+counter the bound is measured from the group that the broadcast sends at the time of the push, which settles ties; the
+bound at a restart is fewer than L counters, which is what the proof uses, while the bound at a false counter stays
+L - 1 less the largest lag; and five sentences of the proof were corrected. From the other designs it took the wording
+that a push which moves H by L or fewer counters sets no band, the summary of condition 3 as H set, not ahead of the
+broadcast and less than about L counters behind it, the one-group delay of rule C stated in the text, and a restart
+counted whether or not a receiver gets it. Its rerun with the final conditions, in a copy of the attacker's model, found
+0 violations in about 71,900 runs in scope out of about 137,000, among them 17,910 runs placed near the context's first
+push; each condition, and each part of condition 3, dropped alone, let violations through, and the bound at a false
+counter is tight to one counter. The page takes the judge's text, reworded in places: `KCBS-ABI.md` section 4.4 names
+three lag conditions in place of six, the host rule of section 4 is unchanged, and item 23 of `README.md` restates the
+conditions in short. The condition numbers in the paragraphs on rounds 9 and 10 above are those of the page then, and
+the proof below replaces the round-10 sketch. No design changes a rule of the page.
+
+The proof, from the judge's text. Times are in groups of 1.2 s on the broadcast's clock, moved by the shortest delay of
+any push; the broadcast sends group i at time i, and k(i) is its counter, so that within one count k(j) - k(i) = j - i.
+G is the largest lag in whole groups, and t0 the time of the context's first push. A restart has b, the index and time
+of the first group of the new count; o = k(b - 1), the last counter of the old count; tau, its push, at a time of b or
+later; c*, the counter that tau confirms; H_old, H before tau; and p, the number of counters H has moved since tau. A
+false counter f has t_f, the time of its push; g_n, the group that the broadcast sends at t_f; and s = k(g_n) - H_old.
+Its escape is the first later push in which a counter of the true count moves H or starts an epoch. Counter differences
+are taken mod 2^32 (`KCBS-ABI.md` section 3.4), and L, which is E / 2 rounded down, is at least W. The proof uses these
+rules of the page: H moves only when a push confirms a counter ahead of it (section 4.3); a push starts an epoch only
+when it confirms a counter more than E and at most 2^31 behind H, and it confirms no counter in the band (sections 4.2
+and 4.4); counters W to 2^31 behind H are closed (rule 1 of section 4), and a packet for a closed counter is late, not
+pooled (section 5.1); an epoch makes every held group final before its EPOCH event and drops every tombstone except
+those less than W behind its counter and ahead of H_old; and the band is the 2L - p counters from H_old - L + p, less
+those less than W behind H, kept until p reaches 2L or a new band is set.
+
+- P (timing): a receiver whose lag is at most G pushes phase j of group i at time i + j/3 plus its lag, and rule C
+  offers phases 1 and 2 of group i at that receiver's push of the phase-0 record of group i + 1, at i + 1 plus its lag.
+  So every offer of group i comes between times i and i + 1 + G, and a push at time u offers only groups u - 1 - G to u.
+- S0 (opening, condition 2): for the last restart b' at or before t0, t0 is more than b' + G, so no push offers a count
+  that ended before b'.
+- S1 (two counts, condition 2): the last copy of a break's old count comes by b + G, before the next break, so after b
+  only the old count (until b + G) and the new count are offered.
+- S2 (between breaks): when H is a counter of the count being sent and not ahead of the broadcast, a true copy at time u
+  has a counter of at least k(u - 1 - G), which is at least H - G - 1 and so at least H - L (condition 1). It starts no
+  epoch and moves H only forward in that count. Only a restart (until its push) and a false counter (until the true
+  count passes f or escapes) leave this state, and condition 3 asks that each break find H set and in it: o at least
+  H_old at a restart, s at least 0 at a false counter.
+- S3 (the lag paragraph of section 4.4): take a restart b with push tau. Until b + G, H moves only through counters of
+  the new count: earlier counts are not offered (S0, S1), no false counter comes within G of b (condition 2), and the
+  old count moves nothing (cases (b) and (c) below). So at a push at time u, p is at most u - b, which is at most G and
+  below L: no new band is set, the band of tau is kept, and a copy of the new count is at most G + 1 behind H, which
+  starts no epoch. A copy of old group g at a time u of tau or later has counter x = o - (b - 1 - g), and
+  (b - 1 - g) + p is at most u - 1 - g, which is at most G. (b) When tau sets a band, x - (H_old - L + p) is at least
+  (o - H_old) + L - G, which is above 0, and x - H_old is at most o - H_old, which is below L (condition 3), so x is in
+  the band, which is closed and confirms nothing, or less than W behind H. (c) When tau sets no band, c* - H_old is at
+  most L, and condition 3 gives H_old <= o <= c* <= H, so H - x is from 0 to (c* - H_old) + (b - 1 - g) + p, which is at
+  most L + G, below 2L and so at most E. Either way x neither moves H nor starts an epoch.
+- S4 (item 23 of `README.md`): after tau the old count moves nothing (S3) and earlier counts are not offered (S0, S1),
+  so no receiver moves H back to the count before the last restart. tau itself, and the escape after a false counter,
+  can be a lagging receiver's push, which the claim allows. A restart with no push never moves H to its new count.
+- S5 (false counter): groups pooled at or before t_f have an index of g_n or less. A later copy of one of them has an
+  index of g_n - 1 - G or more and lies in the count of g_n (condition 2); its counter is from H_old + s - G - 1 to
+  H_old + s, inside H_old - L to H_old + L - 1, since s is from 0 to L - 2 - G. Every true copy after t_f is
+  H_old - G - 1 or more. When f is at most L ahead, it sets no band, and every true copy is at most L + G + 1 behind f,
+  which is at most 2L and so at most E: no epoch. When f is more than L ahead, or more than E behind (an epoch), f sets
+  the band around H_old, and H stays at f until the escape. The escape's counter is outside the band and not below it,
+  so it is H_old + L or more, and its group index is at least g_n + L - s, which is more than g_n + 1 + G. So every
+  later copy of a group pooled by t_f comes before the escape, while the band is kept, and is in the band or less than W
+  behind f; the second happens only when f is at most L + W - 2 ahead, and then no epoch follows. When f is W to E
+  behind, or less than W behind, it moves nothing.
+- S6 (the host rule of section 4): let a group with index g and counter x be handed out a second time with the EPOCH
+  event of a push at t_e between its two GROUP events. It was pooled by t_e and again after it, by g + 1 + G (P). By S2
+  to S5 the epoch is one of three kinds. (A) The push tau of a restart: a copy of the old count after tau is in the band
+  and more than L ahead of H, since H_old - c* is more than E, so it is closed. A group of the new count pooled before
+  tau needs an open counter, but with H set before b its counter was W to 2^31 behind H and closed, unless the step back
+  is nearly 2^31 and the counter is ahead of H; after the epoch rule 1 closes all of those but the ones less than W
+  behind c*, whose tombstones the epoch keeps: the first case of the host rule. (B) The push of a false counter more
+  than E behind H_old: a group pooled by t_f with later copies has an index of g_n or less, and each later copy is in
+  the band and, with f more than E behind, not less than W behind H (S5), so it is late. (C) An escape that starts an
+  epoch: a group with an index of g_n or less has no copy after the escape (S5). A group with a larger index was not
+  pooled before the escape, since its counter was in the band, or H_old + L or more and W to 2^31 behind f, so closed. A
+  counter less than W behind f is more than E - W counters after the escape's counter, and E - W is at least L, which is
+  at least G + 1, so its group is first sent after the escape. What remains is the carrier and the true group at f: the
+  second case of the host rule.
+
+The judge named these limits, which stay open. Step P fails when a rule-C window spans records that a host dropped
+without a gap in `seq`, across a restart whose counter continues the old count; `KCBS-ABI.md` section 4.4 now says that
+the lag conditions make no claim there. The conditions are about the broadcast, which a host cannot check as it runs:
+restart times come from the broadcaster's log, the largest lag must be bounded in advance, and the parts on false
+counters can only be judged as a likelihood. A backward step of the bundled dumps followed by a step forward before the
+repeat passes H fails condition 3 (also stated in section 4.4); the attacker of the fresh design ran 700 runs of such
+repeats and found no group handed out a second time with an EPOCH event between and one move back to byte-identical
+data. The bound at a false counter is one counter stricter than needed when the fastest receiver carries the false
+counter. The models cover 1 to 4 receivers, mostly E of 2 to 64, with E = 512 and lags near L in 1,500 runs and the
+constructed sweeps, and they checked no loss bound. Old-count data that a lagging receiver sends at H or less than W
+behind it after a restart is pooled with the new count's groups at those counters, which the claims do not address. A
+band set by a move of more than L after a loss of reception by every receiver is limited by no condition. The proof is
+by hand. The models and results are files of agent A's scratch folder, not part of the spec.
+
 ## Workflows of this session
 
 | Workflow | Purpose | Agents |
@@ -554,6 +680,8 @@ the numbered conditions instead of restating them (WR10-3).
 | `wf_5f4b5d1f-90d` | verification of the spec batch, round 8, with the same four lenses | 4 |
 | `wf_eae2194e-847` | verification of the spec batch, round 9, with the same four lenses | 4 |
 | `wf_f5aa4d86-10a` | verification of the spec batch, round 10, with the same four lenses | 4 |
+| `wf_57aa35de-fa2` | verification of the spec batch, round 11, with the same four lenses | 4 |
+| `wf_55ce7a7c-54d` | design of the lag conditions of `KCBS-ABI.md` section 4.4, with a proof (round-11 findings SIM11-1 and SIM11-2): three designers, an attacker of each design and a judge | 7 |
 
 ## Accidental exposures
 
@@ -1084,3 +1212,70 @@ the spec.
   `examples/dec05/live-map/prototypes/`, earlier verifiers' scratch files, harness paths, transcript line numbers,
   workflow ids and the hash of the search wrapper, and hold the two invented frame-header lines, none opened. It ran
   `gen_formats.py check` and `gen_vectors.py check`; it ran no oracle.
+- Verifier of the interfaces, round 11: it printed the plan's lines 121-200, 216-232 and 264-330 (filtered), which name
+  the nine clean-room scripts, `scripts/test_recover_carousel_keys.py`, `contrib/kcbsdrm`, `/home/user/quarantine`,
+  `examples/dec05/live-map/README.md` and `prototypes/`, KoryoFront, another excluded code base, the PWxDev files never
+  read and a data file under `examples/`, none opened. From the round-10 results (filtered, e-mail addresses masked) it
+  printed its lens's summary and findings, nine other findings in full and the ids and locations of all findings, which
+  name earlier verifiers' scratch files, not opened; it searched the results of rounds 1 to 10 by program for one phrase
+  and printed parts of two earlier findings. It printed the path-limited diff of `PROVENANCE.md` (filtered), which names
+  agent A's scratch scripts with their hashes, workflow ids, the vector programs and, in words, the oracle's script,
+  none opened, and lines of `README.md` that include the two RR1 sentences. It searched batch pages with plain `grep` on
+  named files and globs, not the search wrapper, hashed the wrapper and seven scratch scripts without opening them, and
+  ran its own model under a memory limit; it stopped one long sweep of its own by its process name and ran a smaller
+  one, and twice used a foreground `sleep 1` where the brief asks for a wait loop. Some outputs went without the
+  sealed-path filter (`git status`, `git log`, hashes, diff counts, compiler results, its model outputs); none held a
+  sealed path. It ran no oracle and no program of the repository, and fetched nothing.
+- Verifier of L1 and the vectors, round 11: it printed the plan's headings and lines 121-320 and the "Writing" section
+  of the readability document (filtered), which name the nine clean-room scripts, `contrib/kcbsdrm`,
+  `/home/user/quarantine`, a data file under `examples/`, `examples/dec05/live-map/README.md` and `prototypes/`,
+  KoryoFront, another excluded code base and the PWxDev files never read, none opened. From the round-10 results
+  (filtered, e-mail addresses masked) it printed the id and location of every finding, three findings in full and its
+  lens's summary, checks and incidents, which name earlier verifiers' scratch files, a harness task-output path and the
+  oracle's script, none opened. Its batch reading printed, from `PROVENANCE.md`, the oracle's script name with its
+  SHA-256, its command-line options and the six dump paths, and the docstring lines of a diff of agent A's
+  `oracle_convert.py`, which name the oracle's output files; it read no other line of the vector programs and not the
+  `write_g192` function. It searched with the wrapper once (filtered, limited to `upstream/` lines) and with plain
+  `grep` on named files. Its own Python read every vector file, set file and `INDEX.json`, and the six bundled dumps at
+  the paths that the recorded vectors list after checking their SHA-256, and printed ids, counts, booleans, lengths and
+  digest prefixes; one traceback of its own code was printed, filtered. It ran `gen_vectors.py check` once in the
+  background, which left a harness task-output file that it did not open, `gen_formats.py check` twice and
+  `gen_vectors.py inputs` into its scratch folder, deleted after use, all under a memory limit; it ran no oracle. Some
+  outputs went without the sealed-path filter (`git status`, `git log`, hashes, counts, `ls` of its scratch folder);
+  none held a sealed path.
+- Verifier of writing and the clean room, round 11: it printed the plan's headings and lines 121-330 and the readability
+  document's lines 188-208 (filtered), which name the nine clean-room scripts, `scripts/test_recover_carousel_keys.py`,
+  `contrib/kcbsdrm`, `core/`, `/home/user/quarantine`, `examples/dec05/live-map/README.md` and `prototypes/`,
+  KoryoFront, another excluded code base, the PWxDev files never read, `scripts/group_key_audit.py` and a data file
+  under `examples/`, none opened. From the round-10 results (filtered, e-mail addresses masked) it printed finding ids
+  and severities, eleven findings in full and the incidents of all four lenses, which name earlier verifiers' scratch
+  files, a harness path, the oracle's script, the role-1 report paths, a file under
+  `examples/dec05/live-map/prototypes/`, workflow ids, transcript line numbers and the wrapper's hash, and hold the two
+  invented frame-header lines, none opened; the round-9 results it read by program, printing counts only. It printed the
+  path-limited diff of `upstream/` (filtered), parts of the batch pages, and lines 210 and 212 of `README.md` cut at 200
+  characters (the start of the RR1 sentences). It searched with plain `grep` on named files and with programs over the
+  batch files that printed licence strings, counts and file names; it read `core/SPEC.md` by program only and printed
+  batch lines, line 15 of the two role-1 reports by path (lengths and booleans), and agent A's transcript by program:
+  the two invented frame-header lines with their counts, other counts and the one workflow id not yet in the table. It
+  hashed agent A's scratch scripts and the wrapper without opening them, ran `gen_formats.py check` once and ran no
+  oracle. Some outputs went without the sealed-path filter (`git status`, hashes, counts, its scratch listing, the
+  transcript counts); none held a sealed path.
+- Verifier of the simulation of section 4, round 11: one command that would have listed the top level of the scratch
+  folder was denied by the permission system and printed nothing; it ran again without the listing. It opened nothing
+  under `contrib/` or `/home/user/quarantine`, no clean-room script, no code in `core/`, no example and no earlier
+  verifier's folder, and hashed the search wrapper without opening it. It wrote its model and batteries from the page
+  text in its own folder, ran no oracle and fetched nothing.
+- Agents of the lag-condition design workflow, round 11: they kept agent A's reading limits and had a list of files to
+  read: the page, item 23 of `README.md` and three paragraphs of this file at commit `1957812`, the results of rounds 7
+  to 11, and the round-11 simulation verifier's model, which they copied into their own folders. Their brief asked for
+  no list of incidents; their results name no sealed path, no e-mail address and no file outside that list and their own
+  folders, and one attacker says that it did not open the designer's folder, which was not on its list.
+- Agent A, round 12: it read the round-11 verification results and the results of the design workflow, which held no
+  sealed path and no e-mail address. From the round-11 results it printed the findings of all four lenses and their
+  incidents in full; these name the plan's mentions of the nine clean-room scripts, `contrib/kcbsdrm`,
+  `/home/user/quarantine`, KoryoFront, another excluded code base, the PWxDev files never read, the oracle's script by
+  path, a data file under `examples/`, the role-1 report paths, earlier verifiers' scratch files, harness paths,
+  transcript line numbers, workflow ids and the hash of the search wrapper, none opened. It listed the files of the
+  round-11 simulation verifier's folder and read lines 207 to 330 of its `sim.py`, and from the design results it
+  printed the three attacks' summaries and violations and the judge's text, which name the design agents' scratch files,
+  not opened. It ran `gen_formats.py check` and `gen_vectors.py check`; it ran no oracle.
