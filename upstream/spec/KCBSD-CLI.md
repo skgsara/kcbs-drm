@@ -128,16 +128,16 @@ first input, then all of the second, and so on. With at-flush finality, the defa
 final before the end, so the result equals the batch result over the same inputs (`L1-FORMAT.md` sections 6 and 7),
 which does not depend on their order, except for the container error reported and the source index of a truncated tail
 (`L1-FORMAT.md` section 3). With `--finality horizon` in replay, the horizon passes the counters of the first input
-before the second is read. When the first counter that the second input confirms is 512 counters or fewer behind the
-horizon (`kcbsd` keeps `epoch_backward` at 512), the second input's packets for the counters that the first input passed
-are late (`KCBS-ABI.md` section 5), except at the counters whose groups are still held, where they are pooled: the last
-W counters (`--horizon-groups`), or the last `--max-held-groups` of them when that is not 0 and is smaller. That is so
-when both inputs start at the same counter and the first spans 513 groups or fewer (about 10 min). When the first
-counter that the second input confirms is more than 512 counters behind the horizon, the push that confirms it starts an
-epoch (`KCBS-ABI.md` section 4.4). That is so when both inputs start at the same counter and the first spans more than
-513 groups, or when the second starts earlier and the two together span more than 513 groups. The second input's groups
-are then pooled and handed out after the `KCBS_EV_EPOCH` event, a second time where the first input had them. Horizon
-replay is for testing the live rules on one input.
+before the second is read. Let the first counter that the second input confirms be x counters before the first input's
+first counter (x is 0 when they are the same), and let the first input span n counters, from its first counter to the
+horizon. When n + x is 513 or less, that counter is 512 counters or fewer behind the horizon (`kcbsd` keeps
+`epoch_backward` at 512), and no epoch starts. The second input's packets for the counters behind the horizon are then
+late (`KCBS-ABI.md` section 5). The exception is the counters whose groups are still held, where they are pooled: the
+last W counters (`--horizon-groups`), or the last `--max-held-groups` of them when that is not 0 and is smaller. When
+n + x is more than 513 (513 groups are about 10 min), that counter is more than 512 counters behind the horizon, and the
+push that confirms it starts an epoch (`KCBS-ABI.md` section 4.4). The second input's groups are then pooled and handed
+out after the `KCBS_EV_EPOCH` event, a second time where the first input had them. Horizon replay is for testing the
+live rules on one input.
 
 In real-time mode the records are pushed in the order they arrive.
 

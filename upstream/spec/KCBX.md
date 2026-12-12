@@ -107,8 +107,8 @@ A reader ignores the reserved fields and flag bits 3 to 31.
 ### 3.2 MSC
 
 The meta block, then the MSC record exactly as received, normally 728 bytes. A record of another length is carried
-unchanged; the receiver of the record decides what to do with it. `payload_bytes` is 16 plus the record length, so 17
-to 1,048,592.
+unchanged; the receiver of the record decides what to do with it. `payload_bytes` is 16 plus the record length, so
+17 to 1,048,592.
 
 ### 3.3 UNIT
 

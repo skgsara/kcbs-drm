@@ -93,8 +93,8 @@ The header bits, most significant first, are: first flag (bit 7), last flag (bit
 flag (bit 3), continuity index (bits 2-0).
 [documented: ETSI ES 201 980 V4.3.1 clause 6.6.1.1; bit positions from its clause 3.4]
 
-The four packets of a KCBS-2 record have the expected headers `0x80`, `0x01`, `0x02` and `0x43`, in positions 0
-to 3: packet id 0, no padding, continuity index 0 to 3, the first flag on packet 0 and the last flag on packet 3.
+The four packets of a KCBS-2 record have the expected headers `0x80`, `0x01`, `0x02` and `0x43`, in positions
+0 to 3: packet id 0, no padding, continuity index 0 to 3, the first flag on packet 0 and the last flag on packet 3.
 [documented: core/SPEC.md section 2.2; examples/nov28/standard-service-audit/README.md, section "Packet boundaries"]
 [observed behaviour: R1 (every one of the 16,660 good packets of the six bundled dumps has the expected header)]
 
@@ -145,15 +145,16 @@ A source can repeat groups it has already delivered. Each of the six bundled dum
 of 66 to 243 counters, after which 54 to 81 earlier groups come again. Counted from the phase-0 record at which the
 counter steps back, 1,224 records come again: 1,214 are byte-identical to their first copy, and 10 differ only in
 packets that are bad in one copy or both (7 in the dump of recorded vector R03 and 3 in that of R05). No packet that is
-good in both copies differs. In five dumps the two records just before that phase-0 record already repeat the phase-1
-and phase-2 records of the group before it, with every packet that is good in both copies equal. An equal body is kept
-once (section 6.1), but a repeat still adds what the first copy did not give: a good packet that was bad in the first
-copy, or a record that a window now assigns because a record next to it is better. In the dump of R05 the repeat adds 3
-units and 2 complete groups (674 units with it, 671 without); in the other five dumps it adds nothing. In each dump the
-counter steps back to a counter 3 to 5 after the dump's first counter. Each repeated record comes the same number of
-records after its first copy throughout the dump: 212 to 745 records, 70.7 to 248.3 groups, in the six dumps. Each dump
-ends inside its repeat, 13 to 164 counters short of the counter it stepped back from. So the source delivers the start
-of its recording again. [observed behaviour: R1]
+good in both copies differs. In five dumps the two records just before that phase-0 record already repeat earlier
+records: the phase-1 and phase-2 records of the counter before the one that the counter steps back to, with every packet
+that is good in both copies equal. An equal body is kept once (section 6.1), but a repeat still adds what the first copy
+did not give: a good packet that was bad in the first copy, or a record that a window now assigns because a record next
+to it is better. In the dump of R05 the repeat adds 3 units and 2 complete groups (674 units with it, 671 without); in
+the other five dumps it adds nothing. In each dump the counter steps back to a counter 3 to 5 after the first counter
+read from a phase-0 record of the dump. Each repeated record comes the same number of records after its first copy
+throughout the dump: 212 to 745 records, 70.7 to 248.3 groups, in the six dumps. Each dump ends inside its repeat: its
+last counter read from a phase-0 record is 13 to 164 counters short of the counter it stepped back from. So the source
+delivers the start of its recording again. [observed behaviour: R1]
 
 ## 3. Dump container
 
@@ -190,8 +191,9 @@ The error names in the vectors are `bad_record_length`, `truncated_header` and `
 
 ### 4.1 What the DRM signalling declares
 
-All passing FAC (fast access channel) and SDC (service description channel) blocks of five recordings from 2026-11-27
-and 2026-11-28 declared the following. [documented: examples/nov28/standard-service-audit/receipt.json and README.md]
+All passing FAC (fast access channel) and SDC (service description channel) blocks of five recordings from
+2026-11-27 and 2026-11-28 declared the following.
+[documented: examples/nov28/standard-service-audit/receipt.json and README.md]
 
 - FAC: one service, service identifier `0xA00002`, short id 0, a data service (audio/data flag 1) with service
   descriptor 0, both conditional-access flags 0, reconfiguration index 0; number-of-services code 1 (one data

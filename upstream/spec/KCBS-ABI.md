@@ -334,14 +334,19 @@ Without condition 2:
 - a context whose first push comes soon after a restart can set H in the new count while a lagging receiver still
   sends the old one.
 
-Condition 3 asks that at each break H is set, not ahead of the broadcast, and less than about L counters behind it. It
-fails when H is unset there, as when the context opens shortly before a restart and the first counter that a push
-confirms is of the new count. It fails when H is stale:
+Condition 3 asks that H is set before each break, and that at the push of the break H is not ahead of the broadcast and
+less than about L counters behind it. At a restart whose push starts an epoch, it asks the same of H before the time of
+the restart, with about E in place of L. It fails when H is unset at a break, as when the context opens shortly before a
+restart and the first counter that a push confirms is of the new count. It fails when H is stale at such a push or time:
 
-- no counter was confirmed in the last groups before the break while their records were still pooled;
-- the first receiver lost those groups in a loss of reception;
+- no counter was confirmed in the last groups before it while their records were still pooled;
+- every receiver whose copies come before it lost those groups in a loss of reception;
 - the old count began as a restart behind H that no push detected (the last paragraph of this section) and ended
   before it passed H.
+
+A loss of reception by every receiver before a restart whose push starts no epoch does not fail condition 3 when a
+lagging receiver's copies of the old count bring H up to that count's last group before the push (the paragraph that
+starts "A band set by a move of H ahead").
 
 Condition 3 also fails while H is ahead of the broadcast after a false counter, until the true count passes it. Its
 bound at a false counter makes every copy of a group held then come before the first push in which the true count leaves
@@ -355,26 +360,33 @@ again, and it is handed out a second time with the EPOCH event between. With the
 comes before the push is at most the largest lag ahead of the counter that the push confirms, which is more than E
 behind H_old. H at the push of that copy is at least H before the time of the restart, since H does not move back
 without an epoch, and no push between the time of the restart and its push starts one: a false counter that would start
-one there fails condition 3 at the restart's push. So the copy is W or more behind H, and rule 1 of section 4 closes it.
-No group of the new count is therefore held or final before that push, except, after a step back of nearly 2^31
-counters, groups ahead of H. The epoch keeps the tombstones of those less than W behind its counter (the first case of
-the host rule in section 4), and rule 1 closes the others. [design]
+one there fails condition 3, at the restart's push or at a false counter's own push. So the copy is W or more behind H,
+and rule 1 of section 4 closes it. No group of the new count is therefore held or final before that push, except, after
+a step back of nearly 2^31 counters, groups ahead of H. The epoch keeps the tombstones of those less than W behind its
+counter (the first case of the host rule in section 4), and rule 1 closes the others. [design]
 
 After an epoch, let J be `(H_old - c) mod 2^32`, which is above E. The band's start stays J - L counters ahead of H, and
 J - L is more than L. The new count reaches the band only when H misses J - L - 1 or more counters in a row while the
 band is kept: a loss of reception of at least L groups (about 5 min at the defaults) before H has moved 2L counters
 (about 10 min) since the epoch. Its packets are then late until its counter passes the band's last counter,
 H_old + L - 1, so at most 2L - p groups are lost, 512 at the defaults. A shorter loss of reception costs nothing beyond
-the groups not received. A band set by a move of H ahead lies behind H, so the count that made the move does not reach
-it. The new count of a later restart can land in it. When every receiver loses reception shortly before a restart, H is
-stale there: d counters behind the old count's last group. A lagging receiver's copies of the old count can then move H
-ahead by more than L, which sets a band around the stale H. A new count that lands in that band starts no epoch there,
-and no push detects the restart (the last paragraph of this section). The new count loses its groups until it passes H:
-up to about d + L groups, for example 942 groups (about 19 min) with d = 700 at the defaults. The lag conditions do not
-limit d. When d is more than E + L, the new count leaves the band more than E behind H and starts an epoch there, so
-this loss is at most about E + 2L groups, 1,024 at the defaults (about 20 min). After a move of more than 2^31 - L, the
-band's first counters are more than 2^31 behind H and so count as ahead of it (section 3.4), but H would reach them only
-after about 2^31 more counters, long after the band is dropped. [design]
+the groups not received. [design]
+
+A band set by a move of H ahead lies behind H, so the count that made the move does not reach it. The new count of a
+later restart can land in it. One such move ends a loss of reception of at least L groups by every receiver: the copy
+that ends the loss moves H ahead by more than L and sets a band around the H that it left. The new count can land in
+that band when that copy comes less than 2L groups before the restart, or after the restart from a lagging receiver. Let
+d be the number of counters from the H that the move left to the old count's last group. When every receiver loses
+reception of the old count's last groups, H is stale at the time of the restart, d counters behind that group. A new
+count that lands in a band starts no epoch while it is in it, since a push confirms no counter in a band, and its
+packets there are late. When it leaves the band more than E behind H, it starts an epoch there and has lost at most 2L
+groups; that needs d to be more than E + L. When it leaves the band E or fewer behind H, it loses its groups until it
+passes H, or until a push of it starts an epoch: up to about d + L groups, for example 942 groups (about 19 min) with
+d = 700 at the defaults. The lag conditions do not limit d. With d more than E + L, the new count leaves the band E or
+fewer behind H only while copies of the old count still move H, and it then loses at most about E groups plus the
+largest lag. So this loss is at most about E + 2L groups, 1,024 at the defaults (about 20 min), with d near E + L. After
+a move of more than 2^31 - L, the band's first counters are more than 2^31 behind H and so count as ahead of it
+(section 3.4), but H would reach them only after about 2^31 more counters, long after the band is dropped. [design]
 
 A false counter f (section 4.2) is confirmed only when a second check also passes by chance: the unit CRC, or a match
 with the counter of an earlier rule-A record. Rule A gives the record that carries f the coordinate (f, 0); when that
@@ -434,13 +446,13 @@ What damage at f, a call of `kcbs_flush()` or `kcbs_finalize_through()`, a limit
   and the counters behind it (section 4.5). When t starts no epoch, the true records that come after the call are then
   late up to F, with LATE events at f where the tombstone of f holds a different digest at their position. The true
   count loses at most the groups from the carrier to F, and also f when f is behind the carrier; when F is behind the
-  carrier, it loses only the carrier and f. Besides, as at any flush, data that comes after a call of `kcbs_flush()` for
-  a held group ahead of H, which that call also makes final, is late (section 4.7). The stall flush of `kcbsd` is such a
-  call, and it comes while the true count is in the band, since pushes there confirm nothing (`KCBSD-CLI.md` section 6);
-  with it, when t starts no epoch, the true count loses the groups from the carrier to f. When t starts an epoch after
-  the call, the epoch drops F and the tombstone of f, and the true count loses the same groups as without the call. A
-  call of `kcbs_finalize_through()` after that epoch, with a counter at or after f, closes the true count up to that
-  counter like any count, and the true group f is then not handed out.
+  carrier, it loses only the carrier and f. Besides, as at any flush, the call makes final every held group ahead of H,
+  and data for such a group that comes after the call is late while its tombstone is kept (sections 4 and 4.7). The
+  stall flush of `kcbsd` is such a call, and it comes while the true count is in the band, since pushes there confirm
+  nothing (`KCBSD-CLI.md` section 6); with it, when t starts no epoch, the true count loses the groups from the carrier
+  to f. When t starts an epoch after the call, the epoch drops F and the tombstone of f, and the true count loses the
+  same groups as without the call. A call of `kcbs_finalize_through()` after that epoch, with a counter at or after f,
+  closes the true count up to that counter like any count, and the true group f is then not handed out.
 - When f is 2 or more counters ahead of the carrier and t starts no epoch, with `max_held_groups` 1 and W of 2 or more,
   group f is held alone, and the limit makes it final when the true count offers its first group less than W behind f
   (section 4.6). The true records at f are then late, with LATE events where the tombstone of f holds a different digest
@@ -482,9 +494,12 @@ counter of the new count more than E behind H. When the first counter of the new
 fewer behind H, or ahead of it, that push does not detect it. The packets of the new count are then late while they are
 in a band or W or more behind H; at the last W counters (H - W + 1 to H) they join the old count's groups that are still
 held there, and the conflicting copies quarantine those coordinates. So the new count can lose its groups before that
-first confirmed counter and up to E + 1 groups from it on, and the old count its last W groups. A receiver that lags can
-still confirm an earlier counter of the new count more than E behind H and so start the epoch later; the groups lost
-stay within these bounds. [design]
+first confirmed counter, and from it on until it passes H: up to E + 1 groups when no copy of the old count moves H
+after that push. When every receiver lost reception of the old count's last groups before the restart, a lagging
+receiver's copies of the old count can move H on after that push, and the new count can then lose up to about E + 2L
+groups from that counter on (the paragraph that starts "A band set by a move of H ahead"). The old count can lose its
+last W groups. A receiver that lags can still confirm an earlier counter of the new count more than E behind H and so
+start the epoch later; the groups lost stay within these bounds. [design]
 
 ### 4.5 Host-driven finality
 

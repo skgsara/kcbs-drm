@@ -268,28 +268,37 @@ the choice given here.
     false counters cannot be seen, so their part can only be judged as a likelihood. A rule-C window over records that a
     host dropped without a gap in `seq` is outside them (`KCBS-ABI.md` sections 3.3 and 4.4). A source that delivers the
     start of its recording again, as each bundled dump does, adds that delay to the largest lag: up to 249 groups in the
-    dumps. A lagging receiver can still start the epoch of a restart, or the epoch back to the true count after a false
+    dumps.
+
+    A lagging receiver can still start the epoch of a restart, or the epoch back to the true count after a false
     counter. The new count meets the band of its restart's epoch only after a loss of reception of at least L groups in
     the first 2L groups after the restart, and then loses at most 2L groups (about 10 min). A band set by a move of H
-    can also hold a new count. When every receiver loses reception shortly before a restart, H is stale there: d
-    counters behind the old count's last group. A lagging receiver's copies of the old count can then move H ahead by
-    more than L, which sets a band around the stale H. A new count that lands in it starts no epoch, so no push detects
-    the restart, and it loses its groups until it passes H: up to about d + L groups (942 groups, about 19 min, in one
-    case with d = 700 at the defaults). The lag conditions do not limit d. For d above E + L the new count leaves the
-    band more than E behind H and starts an epoch there, so the loss is at most about E + 2L groups (1,024 at the
-    defaults). A confirmed false counter can cost about E + L groups (768 at the defaults; `KCBS-ABI.md` section 4.4
-    gives the bounds for one receiver), and when packet 3 of the phase-0 record of the true count's group with that
-    counter is changed in every copy, that group is handed out with another group's units and no `KCBS_EV_CONFLICT` or
-    `KCBS_EV_LATE` event. Options: keep this; (a) a band of G groups on each side (G at least W), from a new
-    configuration field in `reserved[0]` of `kcbs_config` (0 means E / 2), for example G = 64 (about 77 s), which lowers
-    the loss in the band of a restart's epoch to at most 2G groups and the lags it holds back to fewer than G groups;
-    (b) track per source whether it has confirmed a counter of the new count since the epoch, and treat the old count of
-    a source that has not as late, instead of a band of counters: any lag is covered, for one bit per source slot and a
-    rule for a source that never confirms one; (c) in at-flush mode, take pushes after `kcbs_flush()` and keep the
-    tombstone of every final group until `kcbs_close()`, so that data for a group already final is always late; that
-    memory grows with the input, as the pool's does; (d) a `kcbs_stats` counter of tombstones dropped while their
-    counter is still open (a header change), so that the library reports the risk that a group is handed out a second
-    time, though not each such group.
+    can also hold a new count. After every receiver loses reception of at least L groups of the old count, the copy that
+    ends that loss moves H ahead by more than L and sets a band around the H that it left. The new count can land in
+    that band when that copy comes less than 2L groups before the restart, or after the restart from a lagging receiver.
+    The new count starts no epoch while it is in that band. When it leaves the band more than E behind H, it starts an
+    epoch there and has lost at most 2L groups. Otherwise it loses its groups until it passes H, or until a push of it
+    starts an epoch: up to about L groups more than the distance from the H that the move left to the old count's last
+    group (942 groups, about 19 min, in one case with that distance 700 at the defaults). The lag conditions do not
+    limit that distance, but this loss is at most about E + 2L groups (1,024 at the defaults, about 20 min). A confirmed
+    false counter can cost about E + L groups (768 at the defaults; `KCBS-ABI.md` section 4.4 gives the bounds for one
+    receiver), and when packet 3 of the phase-0 record of the true count's group with that counter is changed in every
+    copy, that group is handed out with another group's units and no `KCBS_EV_CONFLICT` or `KCBS_EV_LATE` event.
+
+    Options:
+
+    - keep this;
+    - (a) a band of G groups on each side (G at least W), from a new configuration field in `reserved[0]` of
+      `kcbs_config` (0 means E / 2), for example G = 64 (about 77 s), which lowers the loss in the band of a restart's
+      epoch to at most 2G groups and the lags it holds back to fewer than G groups;
+    - (b) track per source whether it has confirmed a counter of the new count since the epoch, and treat the old count
+      of a source that has not as late, instead of a band of counters: any lag is covered, for one bit per source slot
+      and a rule for a source that never confirms one;
+    - (c) in at-flush mode, take pushes after `kcbs_flush()` and keep the tombstone of every final group until
+      `kcbs_close()`, so that data for a group already final is always late; that memory grows with the input, as the
+      pool's does;
+    - (d) a `kcbs_stats` counter of tombstones dropped while their counter is still open (a header change), so that the
+      library reports the risk that a group is handed out a second time, though not each such group.
 24. KCBX senders and limits (`KCBSD-CLI.md` sections 3.2, 4.2 and 6). Senders are trusted for finality, since any sender
     can build an intact record that confirms any counter. `kcbsd` listens on loopback unless the command line names
     another address, ends a KCBX source after 10 s without an `MSC` or `UNIT` record (`--idle-ms`), takes
