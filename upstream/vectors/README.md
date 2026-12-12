@@ -68,10 +68,10 @@ digests of the set files are in `l1/INDEX.json`, under `sets`.
 
 ### 3.1 Words
 
-`input` has `counter` and `phases`, a list of three entries for phases 0, 1 and 2. Each entry is `null` (nothing at
-that coordinate), `{"unit": HEX}` (a unit of 716 bytes) or `{"row": {"ok": MASK, "bodies": [B0, B1, B2, B3]}}` (a
-packet row, each body 179 bytes in hex or `null`). `expected` has `words` (60 hex strings of 33 bytes, unknown bytes
-0), `states` (60 values of `L1-FORMAT.md` section 9.1), `known_masks` (60 integers, bit i set when byte i is known) and
+`input` has `counter` and `phases`, a list of three entries for phases 0, 1 and 2. Each entry is `null` (nothing at that
+coordinate), `{"unit": HEX}` (a unit of 716 bytes) or `{"row": {"ok": MASK, "bodies": [B0, B1, B2, B3]}}` (a packet row,
+each body 179 bytes in hex or `null`). `expected` has `words` (60 hex strings of 33 bytes, unknown bytes 0), `states`
+(60 values of `L1-FORMAT.md` section 9.1), `known_masks` (60 integers, bit i set when byte i is known) and
 `words_sha256` (the SHA-256 of the 60 words joined).
 
 ### 3.2 G.192 and MIME

@@ -93,8 +93,8 @@ The header bits, most significant first, are: first flag (bit 7), last flag (bit
 flag (bit 3), continuity index (bits 2-0).
 [documented: ETSI ES 201 980 V4.3.1 clause 6.6.1.1; bit positions from its clause 3.4]
 
-The four packets of a KCBS-2 record have the expected headers `0x80`, `0x01`, `0x02` and `0x43`, in positions
-0 to 3: packet id 0, no padding, continuity index 0 to 3, the first flag on packet 0 and the last flag on packet 3.
+The four packets of a KCBS-2 record have the expected headers `0x80`, `0x01`, `0x02` and `0x43`, in positions 0 to 3:
+packet id 0, no padding, continuity index 0 to 3, the first flag on packet 0 and the last flag on packet 3.
 [documented: core/SPEC.md section 2.2; examples/nov28/standard-service-audit/README.md, section "Packet boundaries"]
 [observed behaviour: R1 (every one of the 16,660 good packets of the six bundled dumps has the expected header)]
 
@@ -287,8 +287,8 @@ window of rule B or C reaches across it. [observed behaviour: B3 (S10, S21)]
 |---|---|---|
 | one usable record r | `phase_known` with phase 0, and `counter_known` | r to (counter(r), 0) |
 
-Packets 1 and 2 of r are not looked at. [documented: core/SPEC.md section 4.3] [observed behaviour: B3 (S03, S04), B4,
-B5]
+Packets 1 and 2 of r are not looked at. [documented: core/SPEC.md section 4.3]
+[observed behaviour: B3 (S03, S04), B4, B5]
 
 ### 5.4 Rule B
 
