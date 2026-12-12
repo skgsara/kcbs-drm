@@ -116,8 +116,8 @@ names `--evs-lib` and `--model`) come with their specs. [design]
 
 With `--status-socket PATH`, `kcbs-receiver` serves the status JSON (JavaScript Object Notation) of
 [`STATUS-JSON.md`](STATUS-JSON.md) on PATH, by the rules of its section 1, every 500 ms. The Dream keys carry the
-demodulator's values, as `STATUS-JSON.md` section 3 says. Without the option, it opens no status socket: unlike Dream
-2.2.4, it has no default path. [documented beyond permission: Dream's default path] [design: no default]
+demodulator's values, as `STATUS-JSON.md` section 3 says. Without the option, it opens no status socket: unlike
+Dream 2.2.4, it has no default path. [documented beyond permission: Dream's default path] [design: no default]
 
 ## 7. Help, version and signals
 

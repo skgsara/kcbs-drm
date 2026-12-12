@@ -198,9 +198,9 @@ python3 upstream/vectors/gen_vectors.py check
 rebuilds the inputs of the four sets and compares every key of each run except `expected` (its id,
 `allow_truncated_tail`, `first` and `count` or `seed`, and `inputs_sha256`; `HARNESS.md` section 4.2) and the set file's
 other keys with the set file, and checks every digest of `l1/INDEX.json`. A missing or extra case or set file counts as
-a difference. It exits 0 when nothing differs. `gen_formats.py check` builds every format vector, checks the CRC-16,
-CRC-32 and FNV-1a check values and the frame counts, and compares every stored file of its five folders, `INDEX.json`
-included, with the built one byte for byte; it exits 0 when none differs. `gen_formats.py write` rewrites the five
-folders. The files of `l1/sets/` and `recorded/` come only from the differential mode; their `INDEX.json` digests let a
-reader check that a file is unchanged. The recorded runs of the differential mode are listed in
+a difference. It exits 0 when nothing differs. `gen_formats.py check` builds every format vector, checks the
+CRC-16, CRC-32 and FNV-1a check values and the frame counts, and compares every stored file of its five folders,
+`INDEX.json` included, with the built one byte for byte; it exits 0 when none differs. `gen_formats.py write` rewrites
+the five folders. The files of `l1/sets/` and `recorded/` come only from the differential mode; their `INDEX.json`
+digests let a reader check that a file is unchanged. The recorded runs of the differential mode are listed in
 [`../spec/PROVENANCE.md`](../spec/PROVENANCE.md), section "Black-box runs".

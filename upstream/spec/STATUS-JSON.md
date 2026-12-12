@@ -10,8 +10,8 @@ shortwave service of North Korea's Korean Central Broadcasting Station (KCBS), u
 `kcbs`, for everything specific to KCBS-2. The library `libkcbs-core` writes no JSON; it gives the counters through
 `kcbs_get_stats()` ([`KCBS-ABI.md`](KCBS-ABI.md) section 8).
 
-Evidence labels are as in [`README.md`](README.md) section 2. The key names of section 3 are [documented: the Dream
-2.2.4 fork `github.com/wwek/dream` at commit `fddf0cc6`, `src/util/StatusBroadcast.cpp`], the one host source that
+Evidence labels are as in [`README.md`](README.md) section 2. The key names of section 3 are [documented: the
+Dream 2.2.4 fork `github.com/wwek/dream` at commit `fddf0cc6`, `src/util/StatusBroadcast.cpp`], the one host source that
 the owner allowed, for its JSON key names. Facts about types, timing, sockets and OpenWebRX+ come from a wider reading
 that the owner has not confirmed; they carry the label [documented beyond permission], and [`README.md`](README.md)
 section 5.1, item 14, asks the owner about them. Everything under `kcbs` is [design].

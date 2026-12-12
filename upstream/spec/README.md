@@ -158,12 +158,12 @@ the choice given here.
 7. Gap fill limit. Up to 64 missing groups (about 77 s) are filled with bad frames; a larger jump inserts nothing
    (`L1-FORMAT.md` section 10.1). Each group is compared with the group written just before it. A group with the same
    counter as that one is written like any other group and inserts nothing; the alternative is to skip it. A group
-   handed out a second time is that case when it follows its first copy directly. It can when T (`tombstone_groups`) is
-   0, and when T is 1 or more only when the limit of held groups made the first copy final, and T or more groups that
-   became final after it were handed out before it (`KCBS-ABI.md` sections 4, 5.2 and 7.2). The group after the second
-   copy is compared with it, so it can fill groups already written; the alternative is to compare each group with the
-   counter furthest ahead written so far. After a `KCBS_EV_EPOCH` event `kcbsd` inserts nothing before the next group,
-   since the new count does not continue the old one (`KCBSD-CLI.md` section 4.1).
+   handed out a second time is that case when it follows its first copy directly. It can when T
+   (`tombstone_groups`) is 0, and when T is 1 or more only when the limit of held groups made the first copy final, and
+   T or more groups that became final after it were handed out before it (`KCBS-ABI.md` sections 4, 5.2 and 7.2). The
+   group after the second copy is compared with it, so it can fill groups already written; the alternative is to compare
+   each group with the counter furthest ahead written so far. After a `KCBS_EV_EPOCH` event `kcbsd` inserts nothing
+   before the next group, since the new count does not continue the old one (`KCBSD-CLI.md` section 4.1).
 8. `status.msc` for KCBS-2 (`STATUS-JSON.md` section 3), by the first rule that holds: -1 when no group is final yet,
    or, in real-time mode, when no record came in the last 2.4 s; 0 when the last final group has a unit; 1 otherwise.
    Dream uses the key for an audio service.
@@ -271,30 +271,38 @@ the choice given here.
     dumps.
 
     A lagging receiver can still start the epoch of a restart, or the epoch back to the true count after a false
-    counter. The new count meets the band of its restart's epoch only after a loss of reception of at least L groups in
-    the first 2L groups after the restart, and then loses at most 2L groups (about 10 min). A band set by a move of H
-    can also hold a new count. When every receiver loses reception of at least L groups of the old count in a row, the
-    first copy after them can move H ahead by more than L and set a band around the H that it left. The band is kept
-    until H is 2L counters past that copy's counter. The new count can land in it when that copy comes before the
-    restart and H has not moved 2L counters past it by then, or when that copy comes after the restart from a lagging
-    receiver. A push of the new count in that band starts no epoch, though a lagging receiver's copy behind the band can
-    start one. The new count loses its groups until it passes H, or until a push of it starts an epoch: up to about L
-    groups more than the distance from the H that the move left to the furthest counter of the old count that H reaches,
-    and up to the largest lag more when that copy comes after the restart. The lag conditions do not limit that
-    distance, but this loss is at most about E + 2L groups plus the largest lag, so less than about E + 3L groups (1,280
-    at the defaults, about 26 min). For example, with a distance of 768 counters at the defaults and that copy after the
-    restart, the loss is 1,025 groups (about 20 min) with a largest lag of 10 groups, and 1,274 groups (about 25 min)
-    with a largest lag of 255 groups. A confirmed false counter can cost about E + L groups (768 at the defaults;
-    `KCBS-ABI.md` section 4.4 gives the bounds for one receiver), and when packet 3 of the phase-0 record of the true
-    count's group with that counter is changed in every copy, that group is handed out with another group's units and no
-    `KCBS_EV_CONFLICT` or `KCBS_EV_LATE` event.
+    counter. The new count meets the band of its restart's epoch only after a loss of reception, or a run of records
+    that confirm no counter, of at least L groups in the first 2L groups after the restart, and then loses at most 2L
+    groups (about 10 min). A band set by a move of H can also hold a new count. When every receiver loses reception of
+    at least L groups of the old count in a row, the first copy after them can move H ahead by more than L counters and
+    set a band around the H that it left. The band is kept until H is 2L counters past that copy's counter. The new
+    count can land in it when that copy comes before the restart and H has not moved 2L counters past it by then, or
+    when that copy comes after the restart from a lagging receiver. A band set by another move of H ahead by more than L
+    counters, such as the push of a restart forward, can hold a new count in the same way. A push of the new count in
+    that band starts no epoch, though a lagging receiver's copy behind the band can start one. The new count loses its
+    groups until it passes H, or until a push of it starts an epoch. From the first counter of the new count that a push
+    confirms, that is up to about L groups more than the distance from the H that the move left to the furthest counter
+    of the old count that H reaches, and up to the largest lag more when that copy comes after the restart. The lag
+    conditions do not limit that distance, but this loss is at most about E + 2L groups plus the largest lag, so less
+    than about E + 3L groups (1,280 at the defaults, about 26 min). For example, with a distance of 768 counters at the
+    defaults and that copy after the restart, the bound is about 1,034 groups (about 21 min) with a largest lag of 10
+    groups, and about 1,279 groups (about 26 min) with a largest lag of 255 groups; the verifiers' runs lost up to
+    1,032 and 1,277 groups there. Groups before that first confirmed counter whose records confirm no counter can be
+    lost as well. These bounds and figures come from the verifiers' simulations of `KCBS-ABI.md` section 4, not from a
+    proof (`PROVENANCE.md`, section "Design advice weighed"). A confirmed false counter can cost about E + L groups (768
+    at the defaults; `KCBS-ABI.md` section 4.4 gives the bounds for one receiver), and when packet 3 of the phase-0
+    record of the true count's group with that counter is changed in every copy, that group is handed out with another
+    group's units and no `KCBS_EV_CONFLICT` or `KCBS_EV_LATE` event.
 
     Options:
 
     - keep this;
     - (a) a band of G groups on each side (G at least W), from a new configuration field in `reserved[0]` of
       `kcbs_config` (0 means E / 2), for example G = 64 (about 77 s), which lowers the loss in the band of a restart's
-      epoch to at most 2G groups and the lags it holds back to fewer than G groups;
+      epoch to at most 2G groups and the lags it holds back to fewer than G groups; it leaves the band set by a move of
+      H at L counters on each side, and with G also as the size of that band and of a move that sets one, the loss in
+      such a band would fall to about E + 2G groups plus the largest lag by the same reasoning, which no simulation has
+      tested;
     - (b) track per source whether it has confirmed a counter of the new count since the epoch, and treat the old count
       of a source that has not as late, instead of a band of counters: any lag is covered, for one bit per source slot
       and a rule for a source that never confirms one;

@@ -158,7 +158,7 @@ listed, hashed or searched.
 
 Agent A also read files of the session's scratch folder: the outside-facts report of the workflow `wf_d3f8ab0a-586` (its
 facts, and in round 2 its source and incident entries, with e-mail addresses filtered out), the text extract of G.192,
-the results of the plan reviews and verifications, and the results of the spec verification rounds 1 to 16. In round 3
+the results of the plan reviews and verifications, and the results of the spec verification rounds 1 to 17. In round 3
 it also read the contents entries and the text of clause 6.6.1.0 of the text extract of ETSI (European
 Telecommunications Standards Institute) ES (ETSI Standard) 201 980 V4.3.1 (for the label of `L1-FORMAT.md` section 2.2),
 which the permission covers, and listed its own `outside` folder with the names of the Dream and OpenWebRX+ folders
@@ -177,8 +177,8 @@ from the page text, to brief that workflow, and printed the reading rules of the
 also read the lines of the design results on the break-window attacker's sweep k6. In round 16 it searched its own
 session transcript by program for one of its earlier commands, the one that masks the other excluded code base's author
 handle, and printed parts of two lines that hold it. In round 17 it searched the transcript by program for that command
-again and for its own earlier check commands, saved the first to a file of its scratch folder, and printed them with the
-handle masked and through the sealed-path filter.
+again and for its own earlier check commands, saved that command to a file of its scratch folder, and printed them with
+the handle masked and through the sealed-path filter.
 
 ### Outside sources
 
@@ -324,7 +324,7 @@ in both copies equal, and in the dump of R04 those two records have no good pack
 
 ## Checks
 
-Checks that agent A ran on the batch of round 17, after the changes that answer the round-16 findings, on 2026-12-12.
+Checks that agent A ran on the batch of round 18, after the changes that answer the round-17 findings, on 2026-12-12.
 The scripts named are in the session's scratch folder.
 
 | Check | Command or method | Result |
@@ -336,7 +336,7 @@ The scripts named are in the session's scratch folder.
 | Groups handed out | `model/l1model.py` on dump R01, counted by the definition of `L1-FORMAT.md` section 11 | 210 units, 211 rows, 69 complete groups, 0 reassembly failures, 0 conflicts; 71 counters handed out, as in the example of `STATUS-JSON.md` section 5 (71 groups, 4,260 words) |
 | Headers | each of `kcbs.h`, `kcbx.h` and `kcbs_evs.h` alone and the three together, with GCC (the GNU Compiler Collection) 13.3.0 and Clang 18.1.3, `-std=c99` and `-std=c++11`, each with `-Wall -Wextra -pedantic -Werror` | no warning, no error |
 | Shared wording with `core/SPEC.md` | `r2/ngram.py 8` (SHA-256 `cdd9cb070ca1243e329278121d7bf52b2abfbf125dcc5188f94f3df25cc3ec0e`) over every page and header of `upstream/spec/`, `upstream/README.md` and `upstream/vectors/README.md` | no run of 8 words shared with `core/SPEC.md` |
-| Writing | scripts for line width, links, bold, quote marks, dashes, the first use of abbreviations, references split before a number (a word such as "section" or "Bits" at the end of a line and a number at the start of the next), and ranges, pairs and tuples split after their first number or id ("sections 3.4" at the end of a line and "and 4.3" at the start of the next, "S2" and "to S5", "1-28 and" and "31-45", or "(10," and "40, 3)"), id lists split after a comma ("G10," and "G11"), values split from their noun ("(status" and "0)"), standard numbers split from their version, and lines that start with a number and ")" or "." outside a numbered list, then reading | prose lines at most 120 characters, except the two RR1 sentences, which stay on one line each as in the plan; no code span, no reference such as "section 4.4", no range or pair such as "sections 3.4 and 4.3" or "S2 to S5", no tuple, no id list such as "G10, G11", no value such as "status 0" and no standard number with its version split across two lines; no line that starts with a number and ")" outside a numbered list; every relative link resolves; no bold; straight quotes; no em dash |
+| Writing | scripts for line width, links, bold, quote marks, dashes, the first use of abbreviations, references split before a number (a word such as "section" or "Bits" at the end of a line and a number at the start of the next), and ranges, pairs and tuples split after their first number or id ("sections 3.4" at the end of a line and "and 4.3" at the start of the next, "S2" and "to S5", "1-28 and" and "31-45", or "(10," and "40, 3)"), id lists split after a comma ("G10," and "G11"), values split from their noun ("(status" and "0)"), from a code span ("`max_held_groups`" and "0 or 1") or from a verb ("p is" and "0"), product names split from their version ("Dream" and "2.2.4"), name lists split after a comma ("CRC-16," and "CRC-32"), standard numbers split from their version, and lines that start with a number and ")" or "." outside a numbered list, then a list of every prose line that starts with a number, then reading | prose lines at most 120 characters, except the two RR1 sentences, which stay on one line each as in the plan; no code span, no reference such as "section 4.4", no range or pair such as "sections 3.4 and 4.3" or "S2 to S5", no tuple, no id list such as "G10, G11" or "CRC-16, CRC-32", no value such as "status 0", "`max_held_groups` 0" or "p is 0", no product name with its version such as "Dream 2.2.4" and no standard number with its version split across two lines; no line that starts with a number and ")" outside a numbered list; every relative link resolves; no bold; straight quotes; no em dash |
 
 ## Verification of the spec batch
 
@@ -358,6 +358,7 @@ The scripts named are in the session's scratch folder.
 | 14 | `wf_ee644fd5-f98` | accepted: 5 nits | accepted: 1 should, 4 nits | accepted: 1 should, 13 nits | rejected: 1 must, 2 should, 3 nits |
 | 15 | `wf_23766108-359` | accepted: 1 should, 4 nits | accepted: 3 nits | accepted: 1 should, 8 nits | rejected: 2 must, 2 nits |
 | 16 | `wf_9792ed92-068` | rejected: 2 must, 2 nits | accepted: 2 nits | accepted: 1 should, 7 nits | rejected: 4 must, 1 should, 2 nits |
+| 17 | `wf_891c0187-764` | accepted: 3 nits | accepted: 3 nits | accepted: 1 should, 4 nits | rejected: 2 must, 1 should, 2 nits |
 
 Commit `7e8435c` applied every finding of round 1, and commit `f1f3e92` every finding of round 2, four of them only in
 part (IN2-1, WR2-4, WR2-9 and L12-11), as round 3 found. The design-level findings of round 2 became items 23 and 24 of
@@ -487,6 +488,15 @@ behind a band's first counter whatever d is (SIM15-1, carried), and that such a 
 H stays (SIM16-3). Both found that the last paragraph of section 4.4 gave no bound when only the receivers whose copies
 come before the push lost the old count's last groups (SIM15-2, carried; the writing verifier found the same, WR16-1).
 The next commit applied the findings of round 16, all as text. Round 17 checks every change made after round 16.
+Round 17 accepted the interfaces lens, with three nits, the L1 lens, with three nits, and the writing lens, with one
+should finding and four nits. The simulation lens rejected the batch with two must findings, one should finding and two
+nits. The example of the first case measured from when the copy that sets the band comes. A copy from a lagging receiver
+comes up to the largest lag after the broadcast sent it, so the band can be dropped less than 2L groups after it comes
+(SIM17-1). The bounds of a band set by a move of H assumed that the records of the new count confirm counters. A run of
+its records that confirm no counter is lost on top, without bound, as the last paragraph of section 4.4 already said for
+a restart that no push detects (SIM17-2). The writing verifier found that no page said which bounds come from
+simulations (WR17-1). The next commit applied the findings of round 17, all as text. Round 18 checks every change made
+after round 17.
 
 ## Design advice weighed
 
@@ -760,9 +770,10 @@ generators; they checked no loss bound, and the checker's sorting of the two cas
 as a violation. Old-count data that a lagging receiver sends at H or less than W behind it after a restart is pooled
 with the new count's groups at those counters, which the claims do not address. A band set by a move of more than L
 after a loss of reception by every receiver is limited by no lag condition; `KCBS-ABI.md` section 4.4 states what it
-costs (SIM14-1), with bounds that the verifiers' batteries support and no proof covers (SIM16-2, IN16-1). The proof is
-by hand and relies on the page's list of false-counter outcomes for the counters t and u of `KCBS-ABI.md` section 4.4,
-which earlier rounds found wrong more than once.
+costs (SIM14-1), with bounds that the verifiers' batteries support and no proof covers (SIM16-2, IN16-1); they count
+from the first counter of the new count that a push confirms (SIM17-2). The proof is by hand and relies on the page's
+list of false-counter outcomes for the counters t and u of `KCBS-ABI.md` section 4.4, which earlier rounds found wrong
+more than once.
 
 In round 12 the simulation verifier found a case inside the three conditions (SIM12-1): with H stale at the time of a
 restart whose push starts an epoch, a group of the new count was held and made final before that push and handed out a
@@ -845,30 +856,61 @@ records come again just before the step back (WR15-6).
 
 In round 16 the simulation verifier ran 24,300 random runs, 16,831 of them in scope, 9,300 runs of a band battery and
 3,133 runs of a battery with the copy that sets the band after the restart. The interfaces verifier ran batteries of
-8,000, 8,000 and 6,000 runs, 6,232, 6,202 and 3,954 of them in scope. Neither found a violation of the host rule or of
-conservation in scope, and invariant 2 held in all 2,134 runs where it applies. Both tested agent A's reading of a band
-set before the restart, the simulation verifier in 7,680 runs at E = 64 and 240 at the defaults, the interfaces verifier
-in 546 runs at the defaults and 1,200 at E = 64, and it held: with d more than E + L the new count started an epoch at
-the band's end and lost at most 2L groups, and otherwise it lost at most about d + L groups. The bound of about E + 2L
-groups failed when the copy that sets the band comes after the restart. The copies of the new count that come before
-that copy are late against the stale H, so the new count can be up to the largest lag behind the band's first counter
-when the band is set (SIM16-2, IN16-1). No run of either verifier lost more than about E + 2L groups plus the largest
-lag, or more than about d + L groups plus the largest lag with d measured to the furthest counter of the old count that
-H reaches (SIM16-1); the worst was 1,277 groups at the defaults with a largest lag of 255 groups. The page now states
-those bounds, in the verifiers' words in part; they are tested, not proven. A lagging receiver's copy behind a band's
-first counter can start the epoch whatever d is, and the new count then loses about as many groups as that receiver lags
-(SIM15-1, carried). A band lasts until H is 2L counters past the copy that set it, which can take more than 2L groups
-while H stays (SIM16-3). The page also makes two statements that agent A derived and no model has tested. With the copy
-that sets the band after the restart, an epoch at the band's end fails condition 3. Without a band, the lagging
+8,000, 8,000 and 6,000 runs, 6,232, 6,202 and 3,954 of them in scope. Neither found a violation of the host rule in
+scope. In the simulation verifier's runs, conservation held in every run, and invariant 2 in all 2,134 runs where it
+applies. Both tested agent A's reading of a band set before the restart: the simulation verifier in 7,680 runs at
+E = 64 and 240 at the defaults, the interfaces verifier in 546 runs at the defaults and 1,200 at E = 64. That reading
+held: with d more than E + L the new count started an epoch at the band's end and lost at most 2L groups, and otherwise
+it lost at most about d + L groups. The bound of about E + 2L groups failed when the copy that sets the band comes after
+the restart. The copies of the new count that come before that copy are late against the stale H, so the new count can
+be up to the largest lag behind the band's first counter when the band is set (SIM16-2, IN16-1). No run of either
+verifier lost more than about E + 2L groups plus the largest lag, or more than about d + L groups plus the largest lag
+with d measured to the furthest counter of the old count that H reaches (SIM16-1); the worst was 1,277 groups at the
+defaults with a largest lag of 255 groups. The page now states those bounds, in the verifiers' words in part; they are
+tested, not proven. A lagging receiver's copy behind a band's first counter can start the epoch whatever d is, and the
+new count then loses about as many groups as that receiver lags (SIM15-1, carried). A band lasts until H is 2L counters
+past the copy that set it, which can take more than 2L groups while H stays (SIM16-3). The page also makes two
+statements that agent A derived and that no model had tested in that form; the round-15 simulation verifier's band sweep
+at E = 64 had found all 2,239 epochs at a band's end out of scope by condition 3, which agrees with the first. With the
+copy that sets the band after the restart, an epoch at the band's end fails condition 3. Without a band, the lagging
 receiver's copies of the old count that move H after the push of the first confirmed counter move it by at most about L
 counters plus the largest lag, so the new count loses up to about E + L groups plus the largest lag from that counter on
-(SIM15-2, WR16-1). The bound of E + 1 groups plus the largest lag that the interfaces and simulation verifiers proposed
-needs the lagging receiver to have every group of the old count that the first receiver lost. Taken from the simulation
-verifier: the summary of condition 3 subtracts the largest lag (SIM16-4) and asks that H was set before the restart
-(SIM16-5). Taken from the interfaces, L1 and writing verifiers: `KCBSD-CLI.md` section 3.3 covers a second input that
-starts later (IN16-3, L116-1, WR16-7). Taken from the interfaces verifier: the flush bullet names `kcbs_flush()`
-(IN16-2). Taken from the writing verifier: the band text is split by case (WR16-3), the page names a forward step of H
-in one way (WR16-6), and the rewraps keep values, standard numbers and id lists on one line (WR16-2).
+(SIM15-2, WR16-1). Counted over every counter of the new count (IN17-3), the bound of E + 1 groups plus the largest lag
+that the interfaces and simulation verifiers proposed needs the lagging receiver to have every group of the old count
+that the first receiver lost. Taken from the simulation verifier: the summary of condition 3 subtracts the largest lag
+(SIM16-4), and the paragraph after it asks that H was set before the restart (SIM16-5). Taken from the interfaces, L1
+and writing verifiers: `KCBSD-CLI.md` section 3.3 covers a second input that starts later (IN16-3, L116-1, WR16-7).
+Taken from the interfaces verifier: the flush bullet names `kcbs_flush()` (IN16-2). Taken from the writing verifier: the
+band text is split by case (WR16-3), the page names a forward step of H in one way (WR16-6), and the rewraps keep
+values, standard numbers and id lists on one line (WR16-2).
+
+In round 17 the simulation verifier ran a band battery of 10,000 runs at E = 64, 5,089 of them in scope, a battery of
+6,000 runs with the copy that sets the band after the restart, 894 in scope, two batteries of 400 runs at the defaults
+and a general battery of 6,400 runs. The interfaces verifier ran 12,000 random runs, 8,437 of them in scope, two band
+batteries of 8,000 runs at E = 32 and 64, and band runs at the defaults. Neither found a violation of the host rule in
+scope. Conservation held in every run of both, and invariant 2 in all 817 and 720 runs where it applies. Both tested
+agent A's two derived statements, and both held. No epoch at the band's end with the copy that sets the band after the
+restart was in scope; the interfaces verifier found 1,164 such epochs at E = 32 and 64 and 43 at the defaults, all out
+of scope by condition 3. Without a band, no run lost more than about E + L groups plus the largest lag from the first
+confirmed counter, and runs of both verifiers came within 1 group of it. The bounds remain tested, not proven. Taken
+from the simulation verifier: the first case is stated by when the broadcast sent the group of the copy that sets the
+band (SIM17-1). The bounds of a band set by a move of H count from the first counter of the new count that a push
+confirms, and the groups before it whose records confirm no counter can be lost as well (SIM17-2). A run of records that
+confirm no counter can also bring the new count into the band of its epoch (SIM17-3). A band set by the push of a
+forward restart or of a confirmed false counter holds a new count in the same way, and the losses in its runs stayed
+within the same bounds (SIM17-4). Taken from the simulation and interfaces verifiers: the examples with d = 768 give the
+bound and the largest loss in the verifiers' runs, 1,032 and 1,277 groups, since the loss also depends on the new
+count's first counter (SIM17-5, IN17-1). Taken from the interfaces verifier: option (a) of item 23 says what it leaves
+of the band set by a move of H (IN17-2), and the last paragraph of section 4.4 says that its bounds count every counter
+of the new count, whether or not a receiver got its group (IN17-3). Counted only over the groups that a receiver got,
+the interfaces verifier's runs stayed within about E + 1 groups plus the largest lag. The simulation verifier's runs in
+which records of the old count confirm no counter came within 1 group of about E + L groups plus the largest lag. Taken
+from the L1 verifier: `KCBSD-CLI.md` section 3.3 puts n + x = 1 at the horizon (L117-1) and states the counters where
+the second input is pooled by where the first input left no final group (L117-2). Section 5.2 of `KCBS-ABI.md` names
+late new and late unclassified packets as a second cause of a difference from the batch result (L117-3). Taken from the
+writing verifier: the pages say that the bounds come from simulations (WR17-1), wording in section 4.4 and item 23
+(WR17-2, WR17-3), and the rewraps keep values after a code span or a verb, product names with their version and name
+lists on one line (WR17-5).
 
 ## Workflows of this session
 
@@ -900,6 +942,7 @@ in one way (WR16-6), and the rewraps keep values, standard numbers and id lists 
 | `wf_ee644fd5-f98` | verification of the spec batch, round 14, with the same four lenses | 4 |
 | `wf_23766108-359` | verification of the spec batch, round 15, with the same four lenses | 4 |
 | `wf_9792ed92-068` | verification of the spec batch, round 16, with the same four lenses | 4 |
+| `wf_891c0187-764` | verification of the spec batch, round 17, with the same four lenses | 4 |
 
 ## Accidental exposures
 
@@ -994,15 +1037,15 @@ the spec.
 - Verifier of L1 and the vectors, round 2: it ran the oracle six times through `blackbox.sh` with `python3 -B`: on
   S30, S31 and S32 (status 1; the exception lines named a truncated record header and a bad record length 0) and on
   S33, S16 and S19 (status 0); it read no standard-error file. Several multi-line outputs went without the sealed-path
-  filter: lines of the ES 201 980 V4.3.1 text extract, listings of its own scratch folders and of five folders of agent
-  A's `outside` folder (`es201980-text`, `es201980-v4.3.1`, `itu_pdf`, `ts26445_j10` and `ts101756-v020501`), small JSON
-  summaries, and a two-line traceback of agent A's generator, which refuses an existing output folder; none held a
-  sealed path. It listed the top of the `outside` folder with Dream and OpenWebRX+ names filtered out and opened no
-  clone folder; it hashed, without reading, the PDFs of ES 201 980 V4.3.1 and TS 101 756 V2.5.1. It printed the first 30
-  lines of agent A's search wrapper, which its task named only as a tool, and the wrapper printed lines of two permitted
-  records, one naming an OnAir source file, which was not opened. One `grep -rn` over `upstream/` and one `grep -l` over
-  the vector files came near the rule against recursive searches; both stayed in agent A's batch. It read `core/SPEC.md`
-  lines 26-248, whose sections 5.4 and 6.2 name the oracle's output members and report keys;
+  filter: lines of the ES 201 980 V4.3.1 text extract, listings of its own scratch folders and of five folders of
+  agent A's `outside` folder (`es201980-text`, `es201980-v4.3.1`, `itu_pdf`, `ts26445_j10` and `ts101756-v020501`),
+  small JSON summaries, and a two-line traceback of agent A's generator, which refuses an existing output folder; none
+  held a sealed path. It listed the top of the `outside` folder with Dream and OpenWebRX+ names filtered out and opened
+  no clone folder; it hashed, without reading, the PDFs of ES 201 980 V4.3.1 and TS 101 756 V2.5.1. It printed the first
+  30 lines of agent A's search wrapper, which its task named only as a tool, and the wrapper printed lines of two
+  permitted records, one naming an OnAir source file, which was not opened. One `grep -rn` over `upstream/` and one
+  `grep -l` over the vector files came near the rule against recursive searches; both stayed in agent A's batch. It read
+  `core/SPEC.md` lines 26-248, whose sections 5.4 and 6.2 name the oracle's output members and report keys;
   `scripts/merge_transports.py` lines 1-28 and 31-45 (four comment lines on the merge rule were printed); `write_g192`
   by its line range; the line count of `scripts/group_store.py`; keys of
   `examples/nov28/standard-service-audit/receipt.json` (one text string printed), the headings of that folder's README
@@ -1862,9 +1905,87 @@ the spec.
   name, harness tool-results and task-output files, earlier verifiers' scratch folders and files, the design folders and
   results, the `outside/` folder, the two invented frame-header lines, transcript line numbers, workflow ids, a stray
   file path in the repository root and the search wrapper, none opened. It searched its own session transcript by
-  program for the command that masks that handle and for its own earlier check commands, saved the first to a file of
+  program for the command that masks that handle and for its own earlier check commands, saved that command to a file of
   its scratch folder, and printed them with the handle masked and through the sealed-path filter; three searches first
   matched their own search command. It printed parts of `KCBS-ABI.md`, `README.md`, `KCBSD-CLI.md` and `PROVENANCE.md`
   through the sealed-path filter. It ran `gen_formats.py check` and `gen_vectors.py check`, its own KCBX reader and L1
   model and the header compilations; it ran no oracle.
+- Verifier of the interfaces, round 17: it printed the plan's headings and lines 121-200, 216-232 and 264-320
+  (filtered), which name the clean-room scripts, `contrib/kcbsdrm`, `/home/user/quarantine`, KoryoFront, PWxDev's files,
+  `core/` and the other excluded material as in earlier rounds, none opened, and the readability document's headings and
+  its Writing section. It printed every lens's round-16 summary and findings in full (filtered, e-mail addresses
+  masked), which name earlier verifiers' folders and scripts and agent A's results, none opened; some scripts of its own
+  share names with those and were written afresh, and one parse printed a traceback of its own one-line script. It
+  printed the path-limited diffs 3fb558e..322c834 of three pages in full and the lines of the `PROVENANCE.md` diff that
+  name its findings (filtered), and read batch pages in parts through the sealed-path filter. It hashed the eight
+  scratch files that this file names without opening them, did not use the search wrapper and searched named batch files
+  with plain `grep`. Some outputs went without the sealed-path filter (`git status`, `git log --oneline -3`,
+  `git rev-parse`, exit codes, hash prefixes, compiler outputs, `nproc` and `free`, counts of its own folder and of
+  `upstream/`, and model results); none held a sealed path. One process listing showed the command lines of the
+  simulation verifier's jobs, which it did not touch. It ran two foreground `sleep` commands outside a wait loop and
+  stopped only its own jobs. It wrote its model and batteries in its own folder and ran them with `python3 -I -B` under
+  memory limits and timeouts, each run under 20 min, and read the harness task-output file of its own background job. It
+  ran no oracle and no program of the repository, and created nothing in the repository.
+- Verifier of L1 and the vectors, round 17: it printed the plan's lines 121-330 and the heading lists of both documents
+  (filtered), which name the clean-room scripts and the other excluded material as in earlier rounds, none opened, and
+  of the readability document only its Writing section. From the round-16 results (filtered, e-mail addresses masked) it
+  printed the id, severity, file and location of every finding and six findings in full, which name earlier verifiers'
+  scratch scripts, none opened; two scripts of its own share names with those and were written afresh, and one parse
+  printed a traceback of its own one-line script. It printed path-limited diffs 3fb558e..322c834 of five pages, the hunk
+  list of `KCBS-ABI.md` and the `PROVENANCE.md` diff (filtered, e-mail addresses masked), which name agent A's
+  transcript and scratch files, the masking of the other excluded code base's author handle (not the handle),
+  `core/test_core.py`, a DecDRM source file name, files under `examples/` and `docs/`, workflow ids and earlier
+  verifiers' activity, none opened. A `grep` of `PROVENANCE.md` printed lines that hold the path of a role-1 report, and
+  its width check printed the start of the two RR1 lines; it read batch pages in parts through the filter. Several
+  plain-`grep` calls went over more than one named batch page at once, and it did not use the search wrapper. It ran
+  path-limited `git ls-files` on `upstream/`, listed the six dumps and searched `upstream/` for `__pycache__`. Its own
+  code read the vector files, and the six dumps after checking their SHA-256. It ran `gen_vectors.py check` once in the
+  background, with a timeout of 25 min around a run of about 2 min, and `gen_formats.py check` once, under memory limits
+  and without opening their source. Some outputs went without the sealed-path filter (`free`, `nproc`, hashes, dump
+  names, counts and status files); none held a sealed path. It ran no oracle and created nothing in the repository.
+- Verifier of the simulation of section 4, round 17: it ran plain `grep -n` on named batch pages instead of the search
+  wrapper, with filtered output. It ran one foreground `sleep 1` and some `sleep 0` calls, which were not refused, and
+  then waited only with until-loops. Some output of its own scratch scripts and result files went without the
+  sealed-path filter; it holds no repository path. It stopped two of its own background sweeps by script name and reran
+  them with smaller grids. Its battery jobs ran with timeouts of 900 to 1,150 s and memory limits of 2 to 3 GB. It read
+  the round-13 to round-16 results (e-mail addresses filtered), the plan's lines 121-200, 216-232 and 264-320, and parts
+  of `PROVENANCE.md`. It opened nothing under `contrib/`, no code in `core/`, nothing under `examples/`, no quarantine
+  file and no clean-room script, ran no oracle, fetched nothing and changed nothing in the repository.
+- Verifier of writing and the clean room, round 17: one compound command, whose second half was a diff stat of the paths
+  outside `upstream/`, was denied by the tool's permission classifier and printed nothing. It printed the plan's
+  headings and lines 121-320 (filtered), which name the excluded material as in earlier rounds, among them the other
+  excluded code base's author handle (not masked), none opened; its own later commands hold that handle as a mask
+  pattern and in a count. It printed the readability document's headings and lines 188-218, which hold its Checks
+  section as well as its Writing section. It printed the path-limited diff 3fb558e..322c834 of `upstream/` in full
+  (filtered), whose `PROVENANCE.md` part names the excluded material as in earlier rounds, none opened. From the
+  round-16 results (filtered, e-mail addresses masked) it printed the per-lens counts, every finding in full and the
+  incidents of all four lenses with the handle masked, and from the round-15 results up to about 900 characters around
+  four figures. These name earlier verifiers' folders and scripts, the design folders and results, the `outside/`
+  folder, the search wrapper, harness task-output paths, the writer's tool-results path, `core/test_core.py`, a DecDRM
+  source file name, the role-1 report paths, a stray file path, transcript line numbers and the oracle field, none
+  opened; one parse printed a traceback of its own one-line script. It read batch pages in parts and six pages at
+  3fb558e by program, printing word-diff snippets; a `grep` of `PROVENANCE.md` printed exposure lines that name the
+  role-1 report paths, and its width check printed the first 60 characters of the two RR1 lines. It read line 15 of the
+  two role-1 reports by path and printed lengths and booleans, read `core/SPEC.md` by program only, and read agent A's
+  transcript by program, printing the two invented frame-header lines with their counts (30 each), totals, the file size
+  and the workflow-id comparison. It hashed the eight scratch files that this file names without opening them, read the
+  first 4,000 bytes of every file under `upstream/` by program for licence ids, checked the `INDEX.json` digests by
+  program (one attempt printed a traceback of its own script) and ran `gen_formats.py check` once under a memory limit.
+  It searched batch files with plain `grep`, some calls over several files or over the tracked files of `upstream/`, and
+  did not use the search wrapper. Its git commands were path-limited, except `git status`, `git rev-parse`, `git branch`
+  and `git log --oneline -3`, which printed three commit subjects (filtered). Some outputs went without the sealed-path
+  filter (hashes, counts, the workflow-id comparison and the status of `gen_formats.py`); none held a sealed path. It
+  created nothing in the repository.
+- Agent A, round 18: it read the round-17 verification results, which held no sealed path, no e-mail address and no
+  occurrence of the other excluded code base's author handle, and printed the findings and incidents of all four lenses
+  in full (filtered, e-mail addresses masked, that handle masked); these name the excluded material that the plan names,
+  the clean-room scripts, the role-1 report paths, `core/SPEC.md`, earlier verifiers' scratch folders and files,
+  agent A's scratch scripts and transcript, harness task-output files, the search wrapper and workflow ids, none opened.
+  To count that handle in the results without printing it, it read its own masking script by program and printed only
+  the shape of its masking line, with every letter and digit hidden. From the round-15 results it printed about 800
+  characters around two terms (filtered, e-mail addresses and that handle masked), which name an earlier verifier's
+  scripts, none opened. It printed parts of `KCBS-ABI.md`, `README.md`, `KCBSD-CLI.md`, `KCBS-RECEIVER.md`,
+  `STATUS-JSON.md`, `vectors/README.md` and `PROVENANCE.md` through the sealed-path filter. It ran
+  `gen_formats.py check` and `gen_vectors.py check`, its own KCBX reader and L1 model and the header compilations; it
+  ran no oracle.
 
