@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: MIT */
+{
+    global:
+        kcbs_evs_abi;
+        kcbs_evs_open;
+        kcbs_evs_frame;
+        kcbs_evs_close;
+#if KCBS_WITH_AUDIT
+        kcbs_evs_audit;
+#endif
+    local:
+        *;
+};
