@@ -138,7 +138,8 @@ Immediately following the 64-byte header, the payload holds seven packed little-
 | 6 | `uint16_t` | `nnz` | `col_idx`: target vocabulary column (`< V`), strictly ascending within each row |
 | 7 | `float32` | `nnz` | `vals`: CSR value `pmi(r, col_idx[k])` matching `row_ptr[r] <= k < row_ptr[r + 1]` |
 
-Total file size in bytes is exact: `655428 + 8 * V + 6 * nnz` (1,830,384 bytes for `models/kcbs-text-keys-v1.npz`, where
+Total file size in bytes is exact: `655428 + 8 * V + 6 * nnz` (computed in 64-bit unsigned integer arithmetic, since
+`V <= 65535` and `nnz <= V * V` can exceed 32-bit `uint32_t`; 1,830,384 bytes for `models/kcbs-text-keys-v1.npz`, where
 `V = 6000`, `fill_idx = 1`, `pad_idx = 2`, `nnz = 187826`, and `pmi_sha256` is
 `45d877719cbabf7c1e76c7f7b8f4cf50f261c31ee2f14eb28a2a2a5f956c01c3`). On load, the decoder validates every field: exact
 byte length (`655428 + 8 * V + 6 * nnz`), header constants, reserved fields all 0, `CRC-32`, all floats finite (no NaN,
@@ -168,9 +169,9 @@ default `KCBS_KEYS_DEFAULT_CYCLE_BEAM = 32`) ([documented: `scripts/group_text_k
    - Select `lp = (u == 0) ? lp_unit0 : lp_unit`.
    - For every 16-bit candidate key `k` (`0..65535`), accumulate `s[k] = 0.0f`, then for each phase `p = 0, 1, 2` with
      `(present_mask >> p) & 1`, add `s[k] += lp[k ^ tails_unit[p][u]]`.
-   - If `u == 0`, `has_prev != 0`, and phase 0 is present (`present_mask & 0x1u`), add
+   - If `u == 0`, `has_prev_unit != 0`, and phase 0 is present (`present_mask & 0x1u`), add
      `s[k] += cross_pmi_at(vocab_index[prev_unit], vocab_index[k ^ tails_unit[0][0]])`.
-   - If `u == 7`, `has_next != 0`, and phase 2 is present (`present_mask & 0x4u`), add
+   - If `u == 7`, `has_next_unit != 0`, and phase 2 is present (`present_mask & 0x4u`), add
      `s[k] += cross_pmi_at(vocab_index[k ^ tails_unit[2][7]], vocab_index[next_unit])`.
    - Keep the top `beam` keys sorted by descending `float32` score `s[k]`, breaking exact ties by ascending key `k`.
      Store candidate keys in `cand[u][0..beam-1]` (`uint16_t`) and cast emissions to `double`:
@@ -217,7 +218,7 @@ On the live causal path (`libkcbs-keys` context and `kcbsd`), each complete grou
 one neighbour hint under rule `R_complete` ([documented: `examples/dec05/m1-capture/ANALYSIS-SPEC.md`
 sections 3.4-3.5]):
 
-- Pass 1 solves group `g` with no neighbour hint (`has_prev = 0`, `has_next = 0`), yielding key `ks_pass1`.
+- Pass 1 solves group `g` with no neighbour hint (`has_prev_unit = 0`, `has_next_unit = 0`), yielding key `ks_pass1`.
 - When group `g` is complete (`present_mask == 0x7u`), record
   `prev_unit(g) = (tails[2][14] ^ ks_pass1[14]) | ((tails[2][15] ^ ks_pass1[15]) << 8)` (code unit 7 of phase 2 under
   pass 1), regardless of whether `g` is later accepted.
@@ -433,19 +434,23 @@ block = 10 blocks):
    `KCBS_GROUP_KEY_IDLE` instead). [design]
 2. When an accepted non-idle group `c` continues the current consecutive run (or starts a new run): append its 3
    decrypted 16-byte blocks (`(c, 0)`, `(c, 1)`, `(c, 2)`), each tagged with `(c, p)`, into the sliding FIFO.
-3. While buffered blocks are ready (at end-of-segment when flushing, OR while enough blocks exist in the window to check
-   `final == 0` and lookahead when `final == 1`): evaluate block 0 with sections 7.2 to 7.4:
-   - If a valid record matches and (either `final == 0`, OR lookahead block `base_blocks` is already present and `!= F`,
-     OR segment is ending/flushing): queue one `kcbs_text_event` with `start_counter` and `start_phase` from block 0,
-     `block_count = record_size / 16`, and consume `block_count` blocks from the FIFO.
-   - If a `final == 1` candidate passes sections 7.2 to 7.4 up to lookahead and lookahead block `base_blocks` has not
-     yet arrived AND segment is NOT ending: stop trying and wait for the next block until `base_blocks + 1` blocks are
-     buffered or the segment ends.
-   - Otherwise consume 1 block (16 bytes) and repeat.
+3. While buffered blocks exist, evaluate block 0 (`(b0, b1)`):
+   - If `L` is odd, consume 1 block (16 bytes) and continue.
+   - Let `base_blocks = ((L + 4 + 15) / 16)` (`1..9`) and `req_blocks = final ? base_blocks : base_blocks + 1`
+     (`1..10`). If fewer than `req_blocks` blocks are buffered: when NOT ending/flushing, stop and wait for more blocks
+     (leaving at most `9` blocks waiting); when ending/flushing, consume 1 block (16 bytes) and continue.
+   - Check zero padding, CRC, and (when `final == 0`) trailing fill `F` across `req_blocks` blocks (sections 7.2
+     and 7.3). If any check fails, consume 1 block and continue.
+   - When `final == 1`: if lookahead block `base_blocks` is buffered (`>= base_blocks + 1` blocks) and equals `F`,
+     consume 1 block and continue; if lookahead block `base_blocks` has not arrived and segment is NOT ending, stop and
+     wait for the next block (at most `9` blocks wait).
+   - Check UTF-16LE decoding and charset gate (section 7.4). If valid, queue one `kcbs_text_event` with `start_counter`
+     and `start_phase` from block 0 and `block_count = req_blocks`, and consume `req_blocks` blocks; otherwise consume
+     1 block and continue.
 
-Because at most 9 blocks wait uncommitted for a `final == 1` lookahead block, appending the next 3-block group reaches a
-peak occupancy of at most 12 blocks inside the 16-block FIFO, keeping memory fixed at `kcbs_keys_open()` and bounded per
-call. [design]
+Because at most 9 blocks wait uncommitted for trailing fill or `final == 1` lookahead, appending the next 3-block
+group reaches a peak occupancy of at most 12 blocks inside the 16-block FIFO, keeping memory fixed at `kcbs_keys_open()`
+and bounded per call. [design]
 
 ## 8. Layer-L2 counters
 

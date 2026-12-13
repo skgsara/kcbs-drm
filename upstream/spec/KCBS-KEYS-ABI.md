@@ -160,7 +160,10 @@ All stateless helpers obey the platform model, accept NULL safely by returning `
 
   When `opts == NULL`, uses `beam = 192`, `cycle_beam = 32`, and no neighbour units. When `opts != NULL`,
   `opts->beam == 0` selects `192` and `opts->cycle_beam == 0` selects `32`; resolved widths must satisfy
-  `2 <= beam <= 1024` and `2 <= cycle_beam <= beam` (`KCBS_E_ARG` otherwise). Sets
+  `2 <= beam <= 1024` and `2 <= cycle_beam <= beam` (`KCBS_E_ARG` otherwise), and `opts->reserved0` plus all
+  `opts->reserved[3]` must be `0`. Non-zero `opts->has_prev_unit` / `opts->has_next_unit` pass `opts->prev_unit` /
+  `opts->next_unit` to `L2-FORMAT.md` section 4.2 step 2. On return, sets `out->counter = 0`, `out->prev_unit_used = 1`
+  iff non-idle with `opts != NULL && opts->has_prev_unit != 0 && (present_mask & 0x1u) != 0`,
   `out->decision = KCBS_KEY_DEC_INCOMPLETE` if `present_mask != 0x7u` else `KCBS_KEY_DEC_NO_AUDIT`, `accepted = 0`,
   `m8_usable = 0`, `audit_flags = -1`. Returns `KCBS_OK`, `KCBS_E_ARG` (NULL, `present_mask == 0 || present_mask > 7`,
   bad `opts->struct_size` / reserved fields / beam range), or `KCBS_E_NOMEM` (if temporary solver scratch exceeds stack
@@ -187,10 +190,24 @@ All stateless helpers obey the platform model, accept NULL safely by returning `
                                     uint8_t bfi_out[60]);
   ```
 
-- `int kcbs_keys_unmask_role0(...)` and `int kcbs_keys_unmask_role1_partial(...)`:
-  Perform role-0 unmasking (returns `0..15`, count of role-0 words promoted to `KCBS_WORD_EXACT`) and opt-in partial
-  role-1 unmasking (returns `0..15`, count of role-1 words in which at least one `j = 0..4` masked byte was unmasked,
-  matching the `role1_words_partial` counter).
+- Role-0 unmasking and opt-in partial role-1 unmasking (`L2-FORMAT.md` section 6):
+
+  ```c
+  int kcbs_keys_unmask_role0(
+      uint8_t words[KCBS_WORDS_PER_GROUP][KCBS_WORD_BYTES],
+      uint8_t word_states[KCBS_WORDS_PER_GROUP],
+      const uint64_t known_masks[KCBS_WORDS_PER_GROUP],
+      const uint8_t ks[KCBS_KEY_BYTES]);
+
+  int kcbs_keys_unmask_role1_partial(
+      uint8_t words[KCBS_WORDS_PER_GROUP][KCBS_WORD_BYTES],
+      const uint64_t known_masks[KCBS_WORDS_PER_GROUP],
+      const uint8_t ks[KCBS_KEY_BYTES]);
+  ```
+
+  `kcbs_keys_unmask_role0()` returns `0..15`, count of role-0 words promoted to `KCBS_WORD_EXACT`;
+  `kcbs_keys_unmask_role1_partial()` returns `0..15`, count of role-1 words in which at least one `j = 0..4` masked byte
+  was unmasked, matching the `role1_words_partial` counter.
 - Stateless scan of a plaintext buffer (`L2-FORMAT.md` section 7.5):
 
   ```c

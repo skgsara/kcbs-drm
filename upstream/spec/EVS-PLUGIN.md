@@ -91,8 +91,8 @@ on calling with the next frame. `h` NULL or `pcm` NULL is `KCBS_EVS_E_ARG`.
   and v1 does not ask the plug-in to say whether `kcbs_evs_open()` does. A plug-in that exports `kcbs_evs_audit()`
   must keep `kcbs_evs_audit()` state-isolated from any open playback handle and from earlier `kcbs_evs_audit()` calls
   (section 6); if its 3GPP decoder uses process-global mutable state that cannot be isolated from an open playback
-  plug-in must not export `kcbs_evs_audit()`. Whether a later version may allow multiple playback handles is an open
-  question ([`README.md`](README.md) section 5.1, item 13).
+  handle, the plug-in must not export `kcbs_evs_audit()`. Whether a later version may allow multiple playback handles is
+  an open question ([`README.md`](README.md) section 5.1, item 13).
 - Calls are synchronous: each returns when its decoding is finished.
 
 ## 5. Return values
