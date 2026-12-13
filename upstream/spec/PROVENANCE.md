@@ -190,6 +190,15 @@ first 16 hex digits of the SHA-256 (Secure Hash Algorithm, 256 bits) of these fi
 `km23.py` `0e487535f363c97d`, `hostA.log` `7a6fd273a0f9f550`, `bA.log` `47af7bb59388dcc3` and
 `bB.log` `c886017f7b8f83b5`.
 
+In the continuation session of 2026-12-13, agent A read `docs/next-session-upstream-prep-2026-12-13.md`,
+`docs/upstream-spec-verification-round28-2026-12-13.md`, `docs/next-session-upstream-prep-2026-12-11.md`,
+`docs/next-session-readability-2026-12-11.md`, `docs/README.md`, `upstream/spec/README.md`, `KCBSD-CLI.md`,
+`KCBS-ABI.md`, `L1-FORMAT.md`, `STATUS-JSON.md`, `EVS-PLUGIN.md`, `PROVENANCE.md`, and the three headers
+(`kcbs.h`, `kcbs_evs.h`, `kcbx.h`). In its checks it read `core/SPEC.md`, line 15 of
+`examples/dec05/m1-capture/results/role1/role1_report_3205.txt` and `role1_report_6140.txt`, and
+`docs/upstream-prep-plan-draft-2026-12-11.md` by program, extracting the excluded author handle from line 135 in memory
+only, without printing it.
+
 ### Outside sources
 
 The owner allowed outside reading for the spec in one answer, "Standards + Dream keys (Recommended)": the ETSI DRM
@@ -335,19 +344,21 @@ good in both copies equal, and in the dump of R04 those two records have no good
 
 ## Checks
 
-Checks that agent A ran on the batch of round 28, after the changes that answer the round-27 findings, on 2026-12-13.
-The scripts named are in the session's scratch folder.
+Checks that agent A ran on the batch of round 29, after simplifying section 3.3 of `KCBSD-CLI.md` and applying
+the round-28 findings, on 2026-12-13. The earlier container's scratch folder is gone, so the continuation session
+wrote and ran new check scripts in its own scratch folder; `KCBX.md`, `L1-FORMAT.md`, `STATUS-JSON.md`, the three
+headers and `upstream/vectors/` have not changed since round 28.
 
 | Check | Command or method | Result |
 |---|---|---|
 | L1 cases and set inputs | `python3 -I -B upstream/vectors/gen_vectors.py check` | 33 cases built, 33 stored files compared, 0 differ or are missing, 0 extra; the inputs of x3 (33 runs), x4 (79), fuzz (300) and pool (300) rebuilt, 0 runs (every key but `expected`) and 0 other keys differ from the set files; the 37 entries of `l1/INDEX.json` match; status 0. In a scratch copy with one case file removed and one extra case file and one extra set file added, it reported all three and ended with status 1 (round 4); in a copy with three run keys and one index digest changed, it reported all four and ended with status 1 (round 5) |
 | Format vectors | `python3 -I -B upstream/vectors/gen_formats.py check`, which builds every vector and compares it and each `INDEX.json` with the stored file byte for byte | words 5, G.192 11, MIME 11, detection 14 and KCBX 29 vectors, check values right; 75 files compared (the vectors and five `INDEX.json`), 0 differ, 0 missing, 0 extra; status 0 |
-| Index digests | a script that hashes every file listed in an `INDEX.json` | all 110 listed files and the 4 set files match their digests; no file in a vector folder is unlisted |
-| KCBX reader | `r2/kcbxcheck/reader.py` (SHA-256 `73013724d629ddbd14e2645b1e63ab8f2129aba5499b36b137fcd28833ea8240`), a reader agent A wrote from the steps of `KCBX.md` section 2 alone | all 20 reader vectors reproduced, R20 included |
-| Groups handed out | `model/l1model.py` on dump R01, counted by the definition of `L1-FORMAT.md` section 11 | 210 units, 211 rows, 69 complete groups, 0 reassembly failures, 0 conflicts; 71 counters handed out, as in the example of `STATUS-JSON.md` section 5 (71 groups, 4,260 words) |
-| Headers | each of `kcbs.h`, `kcbx.h` and `kcbs_evs.h` alone and the three together, with GCC (the GNU Compiler Collection) 13.3.0 and Clang 18.1.3, `-std=c99` and `-std=c++11`, each with `-Wall -Wextra -pedantic -Werror` | no warning, no error |
-| Shared wording with `core/SPEC.md` | `r2/ngram.py 8` (SHA-256 `cdd9cb070ca1243e329278121d7bf52b2abfbf125dcc5188f94f3df25cc3ec0e`) over every page and header of `upstream/spec/`, `upstream/README.md` and `upstream/vectors/README.md` | no run of 8 words shared with `core/SPEC.md` |
-| Writing | scripts for line width, links, bold, quote marks, dashes, the first use of abbreviations, references split before a number (a word such as "section" or "Bits" at the end of a line and a number at the start of the next), and ranges, pairs and tuples split after their first number or id ("sections 3.4" at the end of a line and "and 4.3" at the start of the next, "S2" and "to S5", "1-28 and" and "31-45", or "(10," and "40, 3)"), id lists split after a comma ("G10," and "G11"), values split from their noun ("(status" and "0)"), from a code span ("`max_held_groups`" and "0 or 1") or from a verb ("p is" and "0"), product names split from their version ("Dream" and "2.2.4"), name lists split after a comma ("CRC-16," and "CRC-32"), symbols split from their code-span gloss ("T" and "(`tombstone_groups`)"), values split from "with" ("With" and "0"), values split from their unit noun ("about 1,279" and "groups", "more than L" and "counters", "8,000,000" and "kB", "5" and "notes"), values split from "or more" ("W" and "or more counters"), values split from a verb or from "about" ("reached" and "1,035 groups", "(about" and "10 min)"), symbol ranges split after "between", "from" or "rules" ("between W - 1" and "and W groups", "rules A" and "and B"), "about" split from a symbolic value ("about" and "d + E groups"), values split from "is", "are", "was", "be" or "let" ("let" and "47 violations"), a number split from the word after it when that word is not a function word such as "and" or "of" ("64" and "ended ones"), count lists split before their last item, with items of any length ("40 should" and "and 5 notes", "ran 160,000 horizon and at-flush runs" and "and 6,000 replays"), pairs of ids with digits ("round-18" and "and round-19"), ranges of short names after "between" or "from" ("between b" and "and tau"), short parentheses ("(g below" and "L)"), lines that start with a number or an id that holds a digit, other than a name such as "KCBS-2" or "L1" ("bit" and "2", "on cases" and "S15"), lines that start with a formula ("L is" and "E / 2"), parentheses of four words or fewer split across lines, at any length and with a code span counted as one word ("(cyclic" and "redundancy check)", "(`KCBS-ABI.md`" and "section 4.4)"), a number and a word split from the noun after them ("and 69 complete" and "groups"), a dotted number split from a word that is not a function word ("section 5.2" and "says"), a range after "from" or "between" split after its first value ("from 0" and "to (c* - H_old)"), a range of symbols split after its first value ("counters W" and "to 2^31 behind H"), a word such as "Commit" split from a code span that holds a digit ("Commit" and "`bcfbbf9`"), pairs of code-span ids ("`G10`" and "and `M10`"), lines that start with a numeric code span or a commit id ("`0x811C9DC5`"), a one-letter symbol split from "is" ("where L" and "is E / 2"), a lower-case one-letter symbol or a formula split from "is" ("A counter c" and "is closed", "so H - x" and "is from 0"), a line that is not the start of a sentence and starts with a symbol and "is" or with a formula whose first symbol carries a star ("L is E / 2", "c* - H_old"), a comparison word or a preposition split from the symbol after it ("less than" and "W behind c", "far ahead of" and "H becomes final"), a comparison split before "than" ("more" and "than 513"), a symbol split from "to", "between", "from", "within", "with", "past", "until", "into", "at least" or "at most" before it ("can move H to" and "W or more", "is at least" and "W"), a parenthesis of four words or fewer that holds a link ("(it tests" and a link to `KCBX.md`), "is" split from "true" or "false", standard numbers split from their version, and lines that start with a number and ")" or "." outside a numbered list, then a list of every prose line that starts with a number, then reading | prose lines at most 120 characters, except the two RR1 sentences, which stay on one line each as in the plan; the checkers find no code span, no reference such as "section 4.4", no range or pair such as "sections 3.4 and 4.3", "S2 to S5", "W - 1 and W", "rules A and B", "round-18 and round-19" or "between b and tau", no tuple, no id list such as "G10, G11" or "CRC-16, CRC-32", no count list such as "13 must, 40 should and 5 notes" or "160,000 horizon and at-flush runs and 6,000 replays", no value such as "status 0", "`max_held_groups` 0" or "p is 0", none after "with", "about" or a verb such as "reached", "lost" or "let", none before its unit noun such as "1,279 groups", "L counters" or "8,000,000 kB" or before "or more", no number before a word other than a function word, such as "64 ended ones", no short parenthesis such as "(g below L)", no prose line that starts with a number or an id that holds a digit, other than a name such as "KCBS-2" or "L1", none that starts with a formula such as "E / 2", no parenthesis of four words or fewer split across lines, a code span counted as one word, no number and word split from their noun such as "69 complete groups", no dotted number split from the word after it such as "section 5.2 says", no range such as "from 0 to" or "W to 2^31" split after its first value, no word such as "Commit" split from its code-span id, no pair of code-span ids such as "`G10` and `M10`", no prose line that starts with a numeric code span or a commit id such as "`0x811C9DC5`", no one-letter symbol split from "is" such as "L is", no lower-case symbol or formula split from "is" such as "c is" or "H - x is", no line outside the start of a sentence that starts with a symbol and "is" or with a starred formula such as "c* - H_old", no comparison word or preposition split from its symbol such as "less than W" or "ahead of H", no comparison split before "than" such as "more than 513", no symbol split from "to", "at least", "between" or a like word before it such as "to W" or "at least W", no short parenthesis with a link split across lines, no symbol and its gloss such as "T (`tombstone_groups`)", no product name with its version such as "Dream 2.2.4" and no standard number with its version split across two lines; no line that starts with a number and ")" outside a numbered list; every relative link resolves; no bold; straight quotes; no em dash. The checks of line starts, id lists and pairs of code-span ids leave out a code span that does not start with a digit, such as a file name or a command ("`L1-FORMAT.md`", "`git show 825d59b:<path>`"), and a list of such names split after a comma |
+| Index digests | `check_index.py` (SHA-256 `00997879a784a11497738de338ef0f7a60054982f2193dad79308c622e396089`), hashing every file listed in an `INDEX.json` | all 110 listed files and the 4 set files match their digests; no file in a vector folder is unlisted |
+| KCBX reader | `r2/kcbxcheck/reader.py` (round 28, SHA-256 `73013724d629ddbd14e2645b1e63ab8f2129aba5499b36b137fcd28833ea8240`), a reader agent A wrote from the steps of `KCBX.md` section 2 alone | all 20 reader vectors reproduced, R20 included (`KCBX.md` and vectors unchanged since round 28) |
+| Groups handed out | `model/l1model.py` (round 28) on dump R01, counted by the definition of `L1-FORMAT.md` section 11 | 210 units, 211 rows, 69 complete groups, 0 reassembly failures, 0 conflicts; 71 counters handed out, as in the example of `STATUS-JSON.md` section 5 (71 groups, 4,260 words; `L1-FORMAT.md` and `STATUS-JSON.md` unchanged since round 28) |
+| Headers | `check_headers.py` (SHA-256 `f872530b523a8dcb8f490889a7be36b2bb403da0f8dac45d78c48e1a90eeaf68`): each of `kcbs.h`, `kcbx.h` and `kcbs_evs.h` alone (included twice) and the three together, with GCC (the GNU Compiler Collection) 13.3.0 and Clang 18.1.3, `-std=c99` and `-std=c++11`, each with `-Wall -Wextra -pedantic -Werror` | 16/16 compiles passed; no warning, no error |
+| Shared wording with `core/SPEC.md` | `check_cleanroom.py` (SHA-256 `865ee1e54be2997f2f3980c89f27b77e16896ddc854d75320f4eeca2f9ff8f20`) for 8-grams over every page and header of `upstream/spec/`, `upstream/README.md` and `upstream/vectors/README.md`, and `check_words.py` (SHA-256 `6564e18784b9a249e5e21092319f39b899607580c521058fc57c44465816f49f`) for 6-grams on added lines | no run of 8 words shared with `core/SPEC.md`, and 0 shared 6-grams on added lines; 0 sealed paths, 0 e-mail addresses, 0 frame headers, 0 occurrences of the excluded author handle, 141 of 141 files carry an SPDX header or licence field, both RR1 sentences byte-identical, no `__pycache__` under `upstream/` |
+| Writing | `check_writing.py` (SHA-256 `b793d857ba0e42f8eb9c92662f22ce0d8f8125a90b8706cd6e439d5380e48ec2`) and earlier session scripts for line width, links, bold, quote marks, dashes, the first use of abbreviations, references split before a number (a word such as "section" or "Bits" at the end of a line and a number at the start of the next), and ranges, pairs and tuples split after their first number or id ("sections 3.4" at the end of a line and "and 4.3" at the start of the next, "S2" and "to S5", "1-28 and" and "31-45", or "(10," and "40, 3)"), id lists split after a comma ("G10," and "G11"), values split from their noun ("(status" and "0)"), from a code span ("`max_held_groups`" and "0 or 1") or from a verb ("p is" and "0"), product names split from their version ("Dream" and "2.2.4"), name lists split after a comma ("CRC-16," and "CRC-32"), symbols split from their code-span gloss ("T" and "(`tombstone_groups`)"), values split from "with" ("With" and "0"), values split from their unit noun ("about 1,279" and "groups", "more than L" and "counters", "8,000,000" and "kB", "5" and "notes"), values split from "or more" ("W" and "or more counters"), values split from a verb or from "about" ("reached" and "1,035 groups", "(about" and "10 min)"), symbol ranges split after "between", "from" or "rules" ("between W - 1" and "and W groups", "rules A" and "and B"), "about" split from a symbolic value ("about" and "d + E groups"), values split from "is", "are", "was", "be" or "let" ("let" and "47 violations"), a number split from the word after it when that word is not a function word such as "and" or "of" ("64" and "ended ones"), count lists split before their last item, with items of any length ("40 should" and "and 5 notes", "ran 160,000 horizon and at-flush runs" and "and 6,000 replays"), pairs of ids with digits ("round-18" and "and round-19"), ranges of short names after "between" or "from" ("between b" and "and tau"), short parentheses ("(g below" and "L)"), lines that start with a number or an id that holds a digit, other than a name such as "KCBS-2" or "L1" ("bit" and "2", "on cases" and "S15"), lines that start with a formula ("L is" and "E / 2"), parentheses of four words or fewer split across lines, at any length and with a code span counted as one word ("(cyclic" and "redundancy check)", "(`KCBS-ABI.md`" and "section 4.4)"), a number and a word split from the noun after them ("and 69 complete" and "groups"), a dotted number split from a word that is not a function word ("section 5.2" and "says"), a range after "from" or "between" split after its first value ("from 0" and "to (c* - H_old)"), a range of symbols split after its first value ("counters W" and "to 2^31 behind H"), a word such as "Commit" or "workflow" split from a bare or parenthesised code span that holds a digit ("Commit" and "`bcfbbf9`", "workflow" and "(`wf_55ce7a7c-54d`)"), pairs of code-span ids ("`G10`" and "and `M10`"), lines that start with a numeric code span or a commit id ("`0x811C9DC5`"), a one-letter or symbolic value split from "is" ("where L" and "is E / 2", "counter is" and "W or more"), a lower-case one-letter symbol or a formula split from "is" ("A counter c" and "is closed", "so H - x" and "is from 0"), a one-letter symbol at line end before "at least", "at most" or "or more" ("in it: o" and "at least H_old"), a line that is not the start of a sentence and starts with a symbol and "is" or with a formula whose first symbol carries a star ("L is E / 2", "c* - H_old"), a comparison word or a preposition split from the symbol after it ("less than" and "W behind c", "far ahead of" and "H becomes final"), a comparison split before "than" ("more" and "than 513"), a symbol split from "to", "between", "from", "within", "with", "past", "until", "into", "at least" or "at most" before it ("can move H to" and "W or more", "is at least" and "W"), a parenthesis of four words or fewer that holds a link ("(it tests" and a link to `KCBX.md`), "is" split from "true" or "false", standard numbers split from their version, and lines that start with a number and ")" or "." outside a numbered list, then a list of every prose line that starts with a number, then reading | prose lines at most 120 characters, except the two RR1 sentences, which stay on one line each as in the plan; the checkers find no code span, no reference such as "section 4.4", no range or pair such as "sections 3.4 and 4.3", "S2 to S5", "W - 1 and W", "rules A and B", "round-18 and round-19" or "between b and tau", no tuple, no id list such as "G10, G11" or "CRC-16, CRC-32", no count list such as "13 must, 40 should and 5 notes" or "160,000 horizon and at-flush runs and 6,000 replays", no value such as "status 0", "`max_held_groups` 0" or "p is 0", none after "with", "about" or a verb such as "reached", "lost" or "let", none before its unit noun such as "1,279 groups", "L counters" or "8,000,000 kB" or before "or more", no number before a word other than a function word, such as "64 ended ones", no short parenthesis such as "(g below L)", no prose line that starts with a number or an id that holds a digit, other than a name such as "KCBS-2" or "L1", none that starts with a formula such as "E / 2", no parenthesis of four words or fewer split across lines, a code span counted as one word, no number and word split from their noun such as "69 complete groups", no dotted number split from the word after it such as "section 5.2 says", no range such as "from 0 to" or "W to 2^31" split after its first value, no word such as "Commit" or "workflow" split from its bare or parenthesised code-span id, no pair of code-span ids such as "`G10` and `M10`", no prose line that starts with a numeric code span or a commit id such as "`0x811C9DC5`", no one-letter or symbolic value split from "is" such as "L is" or "is W or more", no lower-case symbol or formula split from "is" such as "c is" or "H - x is", no one-letter symbol at line end before "at least", "at most" or "or more", no line outside the start of a sentence that starts with a symbol and "is" or with a starred formula such as "c* - H_old", no comparison word or preposition split from its symbol such as "less than W" or "ahead of H", no comparison split before "than" such as "more than 513", no symbol split from "to", "at least", "between" or a like word before it such as "to W" or "at least W", no short parenthesis with a link split across lines, no symbol and its gloss such as "T (`tombstone_groups`)", no product name with its version such as "Dream 2.2.4" and no standard number with its version split across two lines; no line that starts with a number and ")" outside a numbered list; every relative link resolves (78 of 78 links and anchors); no bold; straight quotes; no em dash. The checks of line starts, id lists and pairs of code-span ids leave out a code span that does not start with a digit, such as a file name or a command ("`L1-FORMAT.md`", "`git show 825d59b:<path>`"), and a list of such names split after a comma |
 
 ## Verification of the spec batch
 
@@ -614,7 +625,11 @@ the same paragraph misses a final group whose tombstone is no longer kept, as af
 second input's packets there are pooled, not late (SIM28-2). At the owner's request, agent A stopped after round 28 and
 applied only three corrections of this file (WR28-2 to WR28-4); the other round-28 findings are not applied. The
 verifiers' output of round 28 is kept in
-the [round-28 record](../../docs/upstream-spec-verification-round28-2026-12-13.md).
+the [round-28 record](../../docs/upstream-spec-verification-round28-2026-12-13.md). In the continuation session
+of 2026-12-13, with the owner's approval of the simplification plan, agent A replaced the derived n + x and held-groups
+claims in section 3.3 of `KCBSD-CLI.md` with direct pointers to `KCBS-ABI.md` sections 3.4, 4 and 5
+(resolving SIM28-1, SIM28-2, SIM28-3, L128-1 to L128-3, IN27-5, IN28-1, IN28-2 and WR28-5),
+and applied WR28-1 and WR28-6 to this file. Round 29 checks the changes since commit `1881fae`.
 
 ## Design advice weighed
 
@@ -747,10 +762,10 @@ and the limit-of-1 bullet count from the carrier (IN10-1). Taken from the writin
 points to the numbered conditions instead of restating them (WR10-3).
 
 In round 11 the simulation verifier found two more cases that the six lag conditions let through (SIM11-1 and SIM11-2)
-and checked that each of the six is needed. Since rounds 7 to 11 had each found such cases, a design workflow
-(`wf_55ce7a7c-54d`) sought a set of conditions with a proof. Three designers each wrote conditions, the claims they
-support and a proof, from one angle: breaks (restarts and false counters) more than the largest lag apart, seeded with
-agent A's reading that the receivers then send at most two counts at once; a fresh derivation with no seed; and the
+and checked that each of the six is needed. Since rounds 7 to 11 had each found such cases, a design
+workflow (`wf_55ce7a7c-54d`) sought a set of conditions with a proof. Three designers each wrote conditions, the claims
+they support and a proof, from one angle: breaks (restarts and false counters) more than the largest lag apart, seeded
+with agent A's reading that the receivers then send at most two counts at once; a fresh derivation with no seed; and the
 stream of groups that each receiver sends. An attacker of each design wrote the design's conditions as a scope predicate
 in a copy of the round-11 simulation verifier's model, ran between about 76,000 and 188,000 runs, tested whether each
 condition is needed and attacked the proof. All three designs were broken. The fresh design measured a receiver's lag
@@ -823,8 +838,8 @@ from H_old - L + p, less those less than W behind H, kept until p reaches 2L or 
 - S2 (between breaks): when H is a counter of the count being sent and not ahead of the broadcast, a true copy at time z
   has a counter of at least k(z - 1 - M), which is at least H - M - 1 and so at least H - L (condition 1). It starts no
   epoch and moves H only forward in that count. Only a restart (until its push) and a false counter (until the true
-  count passes f or escapes) leave this state, and condition 3 asks that each break find H set and in it: o
-  at least H_old at a restart, s at least 0 at a false counter.
+  count passes f or escapes) leave this state, and condition 3 asks that each break find H set and
+  in it: o at least H_old at a restart, s at least 0 at a false counter.
 - S3 (the lag paragraph of section 4.4): take a restart b with push tau. Until b + M, H moves only through counters of
   the new count: earlier counts are not offered (S0, S1), no false counter comes within M of b (condition 2), and the
   old count moves nothing (cases (a) and (b) below). So at a push at time z, p is at most z - b, which is at most M and
@@ -857,27 +872,27 @@ from H_old - L + p, less those less than W behind H, kept until p reaches 2L or 
   before tau, at a time z, has an index of at most that of the group that tau confirms plus M (P), so its counter is
   at most c* + M, which is at most H_old - E - 1 + M and so at most o - E - 1 + M. H at the push that pools the group,
   whose time is b or later, is at least H_b, since that push comes after every push whose time is before b and
-  between b and tau no push starts an epoch, and condition 3 puts H_b at least o - (E - W + 1 - M). So the counter is
-  W or more behind H at that push and closed by rule 1, unless the step back is nearly 2^31 and the counter is ahead
-  of H; after the epoch rule 1 closes all of those but the ones less than W behind c*, whose tombstones the epoch keeps:
-  the first case of the host rule. No push between b and tau starts an epoch: a false counter f confirmed there that
-  would start one sets H more than E behind its H_old, which is at o or behind it, since H_b is (condition 3) and
-  between b and that push only the old count moves H. H stays at f until the escape, which is tau, so at tau,
-  where H_old is f, the old count's last group is neither at H_old nor less than L ahead of it, and condition 3 fails.
-  This takes one false counter between b and tau; the proof does not treat two or more. (B) The push of a false counter
-  more than E behind H_old: a group pooled by t_f with later copies has an index of g_n or less, and each later copy is
-  in the band and, with f more than E behind, not less than W behind H (S5), so it is late. (C) An escape that starts an
-  epoch: a group with an index of g_n or less has no copy after the escape (S5). A group with a larger index was not
-  pooled before the escape, since its counter was in the band, or H_old + L or more and W to 2^31 behind f, so closed.
-  A counter less than W behind f is more than E - W counters after the escape's counter, and E - W is at least L, which
-  is at least M + 1, so its group is first sent after the escape. What remains is the carrier and the true group at f:
-  the second case of the host rule. A false counter that no push confirms moves nothing, but its carrier's records are
-  pooled at f, so the carrier and the true group f can also be handed out on either side of one of these epochs; case 2
-  of the host rule names it too (SIM12-2). The argument of (A) takes a copy's counter from its group's place in the
-  broadcast, which does not hold for f. So a record of the carrier that reads f and comes again after an epoch of any
-  kind can find counter f not closed and give the carrier a second hand-out at f with the EPOCH event between, whether
-  or not a push then confirms f: the second exception of the host rule (SIM24-1, SIM25-2). The proof bounds neither case
-  further.
+  between b and tau no push starts an epoch, and condition 3 puts H_b at least o - (E - W + 1 - M).
+  So the counter is W or more behind H at that push and closed by rule 1, unless the step back is nearly 2^31 and the
+  counter is ahead of H; after the epoch rule 1 closes all of those but the ones less than W behind c*, whose
+  tombstones the epoch keeps: the first case of the host rule. No push between b and tau starts an epoch: a false
+  counter f confirmed there that would start one sets H more than E behind its H_old, which is at o or behind it,
+  since H_b is (condition 3) and between b and that push only the old count moves H. H stays at f until the escape,
+  which is tau, so at tau, where H_old is f, the old count's last group is neither at H_old nor less than L ahead of
+  it, and condition 3 fails. This takes one false counter between b and tau; the proof does not treat two or more.
+  (B) The push of a false counter more than E behind H_old: a group pooled by t_f with later copies has an index
+  of g_n or less, and each later copy is in the band and, with f more than E behind, not less than W behind H (S5),
+  so it is late. (C) An escape that starts an epoch: a group with an index of g_n or less has no copy after the
+  escape (S5). A group with a larger index was not pooled before the escape, since its counter was in the band,
+  or H_old + L or more and W to 2^31 behind f, so closed. A counter less than W behind f is more than E - W counters
+  after the escape's counter, and E - W is at least L, which is at least M + 1, so its group is first sent after the
+  escape. What remains is the carrier and the true group at f: the second case of the host rule.
+  A false counter that no push confirms moves nothing, but its carrier's records are pooled at f, so the carrier and
+  the true group f can also be handed out on either side of one of these epochs; case 2 of the host rule names it too
+  (SIM12-2). The argument of (A) takes a copy's counter from its group's place in the broadcast, which does not hold
+  for f. So a record of the carrier that reads f and comes again after an epoch of any kind can find counter f
+  not closed and give the carrier a second hand-out at f with the EPOCH event between, whether or not a push then
+  confirms f: the second exception of the host rule (SIM24-1, SIM25-2). The proof bounds neither case further.
 
 The judge named these limits, which stay open. Step P fails when a rule-C window spans records that a host dropped
 without a gap in `seq`, across a backward step of the source, or across a restart inside the drop when the new count
@@ -1385,6 +1400,10 @@ accepts" (WR27-2); the late-conflict sentence of section 5.2 is split and says "
 "That need not hold where" in place of the proposed "The exception is"; the examples paragraph of section 4 says
 what L is (WR27-4); three exposure entries of round 26 are corrected (WR27-5); and the round-26 paragraph credits the
 reason for the count to the L1 verifier (WR27-6).
+
+In the continuation session of 2026-12-13, with the owner's approval, agent A simplified section 3.3 of `KCBSD-CLI.md`
+by cutting the derived n + x and held-groups claims down to what `KCBS-ABI.md` sections 3.4, 4 and 5 say, with
+pointers to those sections, rather than adding further scope conditions.
 
 ## Workflows of this session
 
@@ -3339,4 +3358,14 @@ the spec.
   those files. It saved the filtered and masked results in `docs/upstream-spec-verification-round28-2026-12-13.md`. It
   printed parts of `PROVENANCE.md`, of the docs index and of the 2026-12-11 brief, some without the filter; these hold
   no sealed path. It ran no oracle.
+- Agent A, round 29 (continuation session): it read the briefs, the round-28 record, the docs index, the spec pages and
+  headers, and prefixes of two `INDEX.json` files. Some git, `ls`, `head` and `grep` commands ran without the
+  sealed-path filter and held no sealed path; the `PROVENANCE.md` diff ran through the filter. A one-liner checking
+  line 135 of `docs/upstream-prep-plan-draft-2026-12-11.md` printed only token counts and lengths, never the line or the
+  excluded author handle. A first run of `check_cleanroom.py` printed a `RuntimeError` traceback of its own code only.
+  Its check scripts read `core/SPEC.md`, line 15 of the two role-1 reports and
+  `docs/upstream-prep-plan-draft-2026-12-11.md` by program, printing counts and booleans only (0 sealed paths, 0 e-mail
+  addresses, 0 frame headers, 0 occurrences of the excluded author handle, 0 shared 8-grams and 6-grams). It ran the
+  header compiles, `gen_vectors.py check`, `gen_formats.py check` and the index and writing checks; it ran no oracle and
+  opened no excluded file.
 

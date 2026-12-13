@@ -155,46 +155,33 @@ which does not depend on their order, except for the container error reported an
   records that the batch run over the same inputs drops as duplicate or backward records, and drop records that the
   batch run accepts. The result can then also hold what that batch result lacks.
 
-With `--finality horizon` in replay, the horizon passes the counters of the first input before the second is read. Let
-the first counter that the second input confirms be x counters before the first input's first counter (x is 0 when they
-are the same, and negative when the second input starts later), and let the first input span n counters, from its first
-counter to the horizon. When n + x is from 2 - 2^31 to 0, that counter is ahead of the horizon, its push moves the
-horizon to it (`KCBS-ABI.md` section 4.3), and no epoch starts. When n + x is
-from 1 to 513 (513 groups are about 10 min), that counter is at the horizon or 512 counters or fewer behind it
-(`kcbsd` keeps `epoch_backward` at 512), and its push starts no epoch. The second input's packets for the counters
-behind the horizon are then late (`KCBS-ABI.md` section 5). The exception is the counters at the horizon or
-less than W (`--horizon-groups`) behind it where the first input left no final group, either because its group there is
-still held or because it had none. There the second input's packets are pooled, unless the limit of held groups makes
-that group final before the second input reaches it. When `--max-held-groups` is not 0, a group that the second input
-starts where the first input had none counts towards that limit. When that group would make more than
-`--max-held-groups` groups held, the held group furthest behind the horizon other than that group, else the one at the
-horizon, else the one nearest ahead of it, becomes final (`KCBS-ABI.md` section 4.6). When n + x is
-from 514 to 2^31 + 1, that counter is more than 512 counters behind the horizon, and the push that confirms it starts an
-epoch (`KCBS-ABI.md` section 4.4). The second input's groups are then pooled and handed out after the `KCBS_EV_EPOCH`
-event, a second time where the first input had them. When n + x is 1 - 2^31 or less, that counter is behind the horizon,
-and when n + x is more than 2^31 + 1, it is ahead of the horizon (`KCBS-ABI.md` section 3.4). Horizon replay is for
-testing the live rules on one input.
+With `--finality horizon` in replay, the finality rules of `KCBS-ABI.md` sections 3.4, 4 and 5 run on each input in
+turn, before the next input is read. `kcbsd` keeps `epoch_backward` at 512 (about 10 min) and `tombstone_groups` at 512,
+passes `--horizon-groups` and `--max-held-groups` to the context, never calls `kcbs_finalize_through()`, and does not
+call `kcbs_flush()` between inputs (section 6). Each later input therefore starts with
+the horizon H (`KCBS-ABI.md` section 4.3), any old band, kept tombstones and held groups left by earlier inputs.
 
-Which groups the first input leaves held depends on the limit of held groups. The rest of this paragraph, with a limit
-or without one, is about a first input in which no epoch starts and all its groups lie within one run of 2^31
-consecutive counters (`KCBS-ABI.md` sections 3.4, 4.3 and 4.4). Such a run can cross the counter wrap. When no push of
-the first input confirms a counter, the horizon stays unset, and without a limit every group of the first input stays
-held. Without a limit (`--max-held-groups` 0), a first input that sets the horizon leaves held its groups at the horizon
-and at the W - 1 counters behind it, and any of its groups ahead of the horizon, such as one at an unconfirmed last
-counter (`KCBS-ABI.md` sections 4.2 and 4.3). If the first input started its groups in counter order and did not cross
-the counter wrap while the horizon was unset, a limit at least as large as the number of these groups leaves the same
-groups held at its end. A smaller `--max-held-groups` then leaves the last `--max-held-groups` of them held. When the
-horizon was unset while the first input crossed the wrap, a limit that is reached before the horizon is set makes final
-the group with the smallest counter (`KCBS-ABI.md` section 4.6). That can be a group after the wrap while older groups
-from before the wrap are still held. While the first input is read, more groups can be held at once than at its end. A
-push that starts a group holds it before its step 4 moves the horizon (`KCBS-ABI.md` section 4.8). A receiver that lags,
-a false counter that no push confirms (`KCBS-ABI.md` sections 4.2 and 4.4) or a step back of the counter can hold more.
-The limit can then make a group final earlier than the horizon would, and packets that come for it later are late, not
-pooled, while its counter is closed (`KCBS-ABI.md` section 4). Count the groups held just after each offer of a packet
-while the first input is read without a limit (`KCBS-ABI.md` sections 4.6 and 4.8). A limit at least as large as the
-largest such count makes no group final before the second input is read. That count can be larger than the largest
-`groups_held` after a push (`KCBS-ABI.md` section 8), by at most 2, since one push offers packets to at most two
-counters (`KCBS-ABI.md` section 4.8 and `L1-FORMAT.md` sections 5.3 to 5.5).
+A packet that any input offers to a counter closed by `KCBS-ABI.md` section 4 is late (`KCBS-ABI.md` section 5). A
+packet offered to a counter that no rule of `KCBS-ABI.md` section 4 closes is pooled, and starts a held group if none is
+held there. An earlier input may have made a group final at a counter that no rule of `KCBS-ABI.md` section 4 still
+closes, for example after an epoch or 512 later final groups dropped its tombstone
+(`KCBS-ABI.md` sections 4, 4.4 and 5.2). A packet offered there starts or joins a held group, so that counter is handed
+out a second time when that group becomes final (`KCBS-ABI.md` section 4). When a push confirms a
+counter c (`KCBS-ABI.md` section 4.2), its effect on H follows `KCBS-ABI.md` sections 3.4, 4.3 and 4.4:
+
+- If H is unset, or H is set and c is ahead of H (`(c - H) mod 2^32` from 1 to 2^31 - 1), H moves to c and no epoch
+  starts.
+- If H is set and c is at H or up to 512 counters behind H (`(H - c) mod 2^32` from 0 to 512), H does not move and no
+  epoch starts.
+- If H is set and c is more than 512 counters behind H (`(H - c) mod 2^32` from 513 to 2^31), the push starts an epoch
+  before packets are offered (`KCBS-ABI.md` sections 4.4 and 4.8): every held group becomes final, a `KCBS_EV_EPOCH`
+  event is emitted, H moves to c, and tombstones and the old band follow section 4.4.
+
+When `--max-held-groups` is not 0, the limit is checked at each packet offer during every input
+(`KCBS-ABI.md` sections 4.6 and 4.8) and can make a held group final earlier than the horizon would. Whenever an offer
+would make more than `--max-held-groups` groups held, the held group chosen by `KCBS-ABI.md` section 4.6, other than the
+group of the offer, becomes final before the offer (while H is unset, the held group with the smallest counter). Setting
+`--max-held-groups` 0 turns the limit off. Horizon replay is for testing the live rules on one input.
 
 In real-time mode the records are pushed in the order they arrive.
 
