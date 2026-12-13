@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # kcbs.h: the C interface of libkcbs-core, ABI v1
 
-Status: WIP (work in progress, unreviewed).
+Status: draft, accepted by the independent verifiers on 2026-12-13; not yet reviewed by the owner.
 
 This file specifies the behaviour behind [`kcbs.h`](kcbs.h), the C interface and application binary interface
 (ABI) of `libkcbs-core`: how a host pushes records from live receivers or dumps, when groups become final, what the

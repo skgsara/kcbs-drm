@@ -1,11 +1,12 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Provenance of the upstream spec and vectors (agent A)
 
-Status: WIP (work in progress, unreviewed). This is the provenance file of agent A, the spec side of the two-person
-clean room, as the [work plan](../../docs/upstream-prep-plan-draft-2026-12-11.md) defines it. It grows with each batch
-of the session of 2026-12-11. A section is final when the verifier of its batch accepts it. The section "Review of the
-work plan" was accepted with the plan in round 4. The other sections, written in step 2, await
-the verifier of the spec batch.
+Status: draft, accepted by the independent verifiers on 2026-12-13; not yet reviewed by the owner. This is the
+provenance file of agent A, the spec side of the two-person clean room, as the
+[work plan](../../docs/upstream-prep-plan-draft-2026-12-11.md) defines it. It grows with each batch of the
+session of 2026-12-11. A section is final when the verifier of its batch accepts it. The section
+"Review of the work plan" was accepted with the plan in round 4. The other sections, written in step 2, were accepted
+by the independent verifiers in rounds 29 and 30 on 2026-12-13 and await the owner's review.
 
 Terms and abbreviations are as in the plan's section
 [Terms](../../docs/upstream-prep-plan-draft-2026-12-11.md#terms). Owner decisions D1 to D8 are in section 10 of the M1
@@ -393,6 +394,7 @@ ran new check scripts in its own scratch folder; `KCBSD-CLI.md` has not changed 
 | 27 | `wf_52911144-d0b` | rejected: 1 must, 1 should, 3 nits | rejected: 2 must, 1 nit | accepted: 8 nits | rejected: 2 must |
 | 28 | `wf_31af6d69-de7` | accepted: 3 nits | rejected: 1 must, 1 should, 1 nit | accepted: 6 nits | rejected: 2 must, 1 nit |
 | 29 | Antigravity subagents (`8cc8cf89`, `feee762e`, `102ee67f`, `54faec1b`) | accepted: 0 findings | accepted: 0 findings | rejected: 1 must, 3 nits | accepted: 0 findings |
+| 30 | Antigravity subagent (`837964f6`) | not run (unchanged since round 29) | not run (unchanged since round 29) | accepted: 2 nits | not run (unchanged since round 29) |
 
 Commit `7e8435c` applied every finding of round 1, and commit `f1f3e92` every finding of round 2, four of them only in
 part (IN2-1, WR2-4, WR2-9 and L12-11), as round 3 found. The design-level findings of round 2 became items 23 and 24 of
@@ -638,7 +640,11 @@ finding (`WR29-1`) and three nits (`WR29-2` to `WR29-4`), because the Antigravit
 five check scripts in agent A's scratch folder. On 2026-12-13 the owner chose option A: waiving the programmatic
 transcript audit for this continuation session, recording item 31 in `README.md` section 5.2.
 Agent A applied `WR29-2` to `WR29-4`, recorded the runtime limit, and prepared round 30 with the `writing-cleanroom`
-lens only (with `sha256sum`-only access to the five named check scripts).
+lens only (with `sha256sum`-only access to the five named check scripts). Round 30 checked commit `84713af` against
+commit `7ae5182` and accepted the writing and clean-room lens with 0 must findings, 0 should findings and
+two nits (`WR30-1` and `WR30-2`). Because no must finding remained across rounds 29 and 30, agent A dropped the WIP
+labels across the twelve batch pages, the three headers and `docs/README.md`, and listed the two round-30 nits for
+the owner without applying them.
 
 ## Design advice weighed
 
@@ -1458,6 +1464,7 @@ pointers to those sections, rather than adding further scope conditions.
 | `wf_52911144-d0b` | verification of the spec batch, round 27, with the same four lenses | 4 |
 | `wf_31af6d69-de7` | verification of the spec batch, round 28, with the same four lenses | 4 |
 | `54faec1b343f7a27fd48f0cd25e0be78`, `8cc8cf899c1b2aca815936429da0d8b4`, `feee762e0f054a60db791cc67058bf81`, `102ee67f113828b1430c5032130e6a46` | verification of the spec batch, round 29, with the same four lenses | 4 |
+| `837964f6af4e1d902e2b688d29522ea0` | verification of the spec batch, round 30, writing and clean room | 1 |
 
 ## Accidental exposures
 
@@ -3392,4 +3399,14 @@ the spec.
   the round-29 summary in its scratch folder, updated `check_writing.py` and ran its five check scripts; some `ls` and
   `sha256sum` commands ran without the sealed-path filter and held no sealed path. It ran no oracle and opened no
   excluded file.
+- Verifier of round 30 (`writing-cleanroom`): it read permitted `upstream/` and `docs/` pages, read `core/SPEC.md`,
+  line 15 of the two role-1 reports and `docs/upstream-prep-plan-draft-2026-12-11.md` (with line 135 read in memory
+  only, never printed) by program, and ran `sha256sum` on only the five named check scripts in agent A's scratch folder
+  without opening or listing them. It ran path-limited git commands, `gen_formats.py check`, all 16 header compiles
+  and its own scratch checkers with `python3 -I -B`; a first run of `verify_cleanroom_and_meta.py` printed a `KeyError`
+  traceback of its own code only. It opened no excluded file, ran no oracle and changed nothing in the repository.
+- Agent A, after round 30: it saved the round-30 results in its scratch folder, dropped the WIP labels across the twelve
+  batch pages, the three headers and `docs/README.md`, recorded round 30 in this file, compiled the headers, and ran
+  `gen_vectors.py check`, `gen_formats.py check` and its index, clean-room and writing checks; it ran no oracle and
+  opened no excluded file.
 

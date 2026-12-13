@@ -2,7 +2,8 @@
 /*
  * kcbs.h - the C interface of libkcbs-core, ABI v1.
  *
- * Status: WIP (work in progress, unreviewed). The behaviour behind every declaration is in
+ * Status: draft, accepted by the independent verifiers on 2026-12-13; not yet
+ * reviewed by the owner. The behaviour behind every declaration is in
  * KCBS-ABI.md; the byte formats are in L1-FORMAT.md. Where this header and
  * KCBS-ABI.md differ, KCBS-ABI.md wins.
  *

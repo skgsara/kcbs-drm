@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Test harness output and vector files
 
-Status: WIP (work in progress, unreviewed).
+Status: draft, accepted by the independent verifiers on 2026-12-13; not yet reviewed by the owner.
 
 This file says what an implementation's test harness prints, so that its output can be compared with the vectors in
 [`../vectors/`](../vectors/). It also gives the digests that the vectors use and the form of the vector files. The

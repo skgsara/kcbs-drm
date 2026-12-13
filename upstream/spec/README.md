@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # KCBS-2 decoder specification: entry page
 
-Status: WIP (work in progress, unreviewed). Written by agent A, the spec side of the two-person clean room, in the
-session of 2026-12-11. No file here is final until an independent verifier accepts it and the owner has reviewed the
-spec.
+Status: draft, accepted by the independent verifiers on 2026-12-13; not yet reviewed by the owner. Written by agent A,
+the spec side of the two-person clean room, in the session of 2026-12-11. No file here is final until an independent
+verifier accepts it and the owner has reviewed the spec.
 
 This folder specifies `libkcbs-core`, a C library that turns the KCBS-2 data stream of a DRM (Digital Radio Mondiale)
 receiver into data units and EVS (Enhanced Voice Services) frames, and the programs and formats around it. KCBS-2 is
@@ -20,19 +20,19 @@ later specs.
 
 | File | Specifies | Licence | Status | Verifier's verdict |
 |---|---|---|---|---|
-| [`L1-FORMAT.md`](L1-FORMAT.md) | the cyclic redundancy check (CRC), packets, records, units, the dump container, detection, salvage, pooling, quarantine, groups, the report, the 60 words, G.192 and MIME (Multipurpose Internet Mail Extensions) output, L1 counters | GPL-2.0-or-later | WIP | pending |
-| [`KCBS-ABI.md`](KCBS-ABI.md) | the C interface, or application binary interface (ABI): platform model, live input, finality, late data, events, counters | GPL-2.0-or-later | WIP | pending |
-| [`kcbs.h`](kcbs.h) | the declarations of `KCBS-ABI.md` | GPL-2.0-or-later | WIP | pending |
-| [`KCBX.md`](KCBX.md) | KCBX, a wire format for records, units, signalling and groups | MIT | WIP | pending |
-| [`kcbx.h`](kcbx.h) | KCBX offsets and constants | MIT | WIP | pending |
-| [`STATUS-JSON.md`](STATUS-JSON.md) | the status output of `kcbsd` and `kcbs-receiver` in JSON (JavaScript Object Notation) | GPL-2.0-or-later | WIP | pending |
-| [`KCBSD-CLI.md`](KCBSD-CLI.md) | the command line of `kcbsd` | GPL-2.0-or-later | WIP | pending |
-| [`KCBS-RECEIVER.md`](KCBS-RECEIVER.md) | `kcbs-receiver`, which runs in Dream's place under OpenWebRX+ | GPL-2.0-or-later | WIP | pending |
-| [`EVS-PLUGIN.md`](EVS-PLUGIN.md) | the EVS plug-in ABI, version 1 | MIT | WIP | pending |
-| [`kcbs_evs.h`](kcbs_evs.h) | the declarations of `EVS-PLUGIN.md` | MIT | WIP | pending |
-| [`HARNESS.md`](HARNESS.md) | the output of an implementation's test harness, the vector files and digests, and the implementer's provenance file | GPL-2.0-or-later | WIP | pending |
-| [`PROVENANCE.md`](PROVENANCE.md) | what agent A read and ran to write this spec | GPL-2.0-or-later | WIP | pending |
-| `README.md` | this page | GPL-2.0-or-later | WIP | pending |
+| [`L1-FORMAT.md`](L1-FORMAT.md) | the cyclic redundancy check (CRC), packets, records, units, the dump container, detection, salvage, pooling, quarantine, groups, the report, the 60 words, G.192 and MIME (Multipurpose Internet Mail Extensions) output, L1 counters | GPL-2.0-or-later | draft | accepted (rounds 29 and 30) |
+| [`KCBS-ABI.md`](KCBS-ABI.md) | the C interface, or application binary interface (ABI): platform model, live input, finality, late data, events, counters | GPL-2.0-or-later | draft | accepted (rounds 29 and 30) |
+| [`kcbs.h`](kcbs.h) | the declarations of `KCBS-ABI.md` | GPL-2.0-or-later | draft | accepted (rounds 29 and 30) |
+| [`KCBX.md`](KCBX.md) | KCBX, a wire format for records, units, signalling and groups | MIT | draft | accepted (rounds 29 and 30) |
+| [`kcbx.h`](kcbx.h) | KCBX offsets and constants | MIT | draft | accepted (rounds 29 and 30) |
+| [`STATUS-JSON.md`](STATUS-JSON.md) | the status output of `kcbsd` and `kcbs-receiver` in JSON (JavaScript Object Notation) | GPL-2.0-or-later | draft | accepted (rounds 29 and 30) |
+| [`KCBSD-CLI.md`](KCBSD-CLI.md) | the command line of `kcbsd` | GPL-2.0-or-later | draft | accepted (rounds 29 and 30) |
+| [`KCBS-RECEIVER.md`](KCBS-RECEIVER.md) | `kcbs-receiver`, which runs in Dream's place under OpenWebRX+ | GPL-2.0-or-later | draft | accepted (rounds 29 and 30) |
+| [`EVS-PLUGIN.md`](EVS-PLUGIN.md) | the EVS plug-in ABI, version 1 | MIT | draft | accepted (rounds 29 and 30) |
+| [`kcbs_evs.h`](kcbs_evs.h) | the declarations of `EVS-PLUGIN.md` | MIT | draft | accepted (rounds 29 and 30) |
+| [`HARNESS.md`](HARNESS.md) | the output of an implementation's test harness, the vector files and digests, and the implementer's provenance file | GPL-2.0-or-later | draft | accepted (rounds 29 and 30) |
+| [`PROVENANCE.md`](PROVENANCE.md) | what agent A read and ran to write this spec | GPL-2.0-or-later | draft | accepted (rounds 29 and 30) |
+| `README.md` | this page | GPL-2.0-or-later | draft | accepted (rounds 29 and 30) |
 
 The licences are named by their SPDX (Software Package Data Exchange) identifiers: GPL-2.0-or-later is the GNU General
 Public License, version 2 or later, and MIT the MIT licence. Their texts are in the repository's `LICENSES` folder,

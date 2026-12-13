@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # upstream: code and specifications meant for other receiver projects
 
-Status: WIP (work in progress, unreviewed). The folder was started on 2026-12-11.
+Status: draft, accepted by the independent verifiers on 2026-12-13; not yet reviewed by the owner. The folder was
+started on 2026-12-11.
 
 This folder holds the work that this project plans to offer to open receiver projects (Dream, DecDRM, OpenWebRX and
 OpenWebRX+, KiwiSDR, OnAir): a C library that recovers the data units and EVS (Enhanced Voice Services) frames of

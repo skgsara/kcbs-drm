@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # The status JSON of kcbsd and kcbs-receiver
 
-Status: WIP (work in progress, unreviewed).
+Status: draft, accepted by the independent verifiers on 2026-12-13; not yet reviewed by the owner.
 
 `kcbsd` and `kcbs-receiver` (see [`KCBSD-CLI.md`](KCBSD-CLI.md) and [`KCBS-RECEIVER.md`](KCBS-RECEIVER.md)) report their
 state as JSON (JavaScript Object Notation) lines. The format is a superset of the status output of the Dream 2.2 fork
