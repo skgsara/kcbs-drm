@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # libkcbs-keys
 
-Status: verified by independent verifier (clean-room audit and development-group parity, 0 mismatches); pending owner review.
+Status: reviewed and confirmed by the owner on 2026-12-13; verified by independent verifier (clean-room audit and development-group parity, 0 mismatches).
 
 `libkcbs-keys` implements layer L2 of the KCBS-2 (Korean Central Broadcasting Station Digital Radio Mondiale, DRM, service) decoder in plain C99 ([`KCBS-KEYS-ABI.md`](../spec/KCBS-KEYS-ABI.md) and [`L2-FORMAT.md`](../spec/L2-FORMAT.md)).
 It is built only when `KCBS_ENABLE_KEYS=1` is set.

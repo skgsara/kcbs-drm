@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Provenance: libkcbs-keys (Step 5 port)
 
-Status: verified by independent verifier (clean-room audit and development-group parity, 0 mismatches); pending owner review.
+Status: reviewed and confirmed by the owner on 2026-12-13; verified by independent verifier (clean-room audit and development-group parity, 0 mismatches).
 
 ## 1. Files read
 
