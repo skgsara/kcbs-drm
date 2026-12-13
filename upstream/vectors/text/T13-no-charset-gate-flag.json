@@ -1,0 +1,59 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T13-no-charset-gate-flag",
+ "spec": "L2-FORMAT.md section 7.4",
+ "description": "KCBS_TEXT_NO_CHARSET_GATE admits empty, lone U+BBBB and emoji while rejecting unpaired UTF-16 surrogate",
+ "kind": "buffer",
+ "no_charset_gate": true,
+ "input_hex": "0000e2f0000000000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb0002bbbbc11800000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb00043dd800de8b000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb000400ac00d8fa610000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "known_hex": null,
+ "expected": {
+  "records": [
+   {
+    "offset": 0,
+    "size": 32,
+    "block_count": 2,
+    "header0": 0,
+    "header1": 0,
+    "header_hex": "0000",
+    "item_toggle": 0,
+    "final": false,
+    "sequence": 0,
+    "body_length": 0,
+    "utf8_bytes": 0,
+    "charset_gated": false,
+    "text": ""
+   },
+   {
+    "offset": 32,
+    "size": 32,
+    "block_count": 2,
+    "header0": 0,
+    "header1": 2,
+    "header_hex": "0002",
+    "item_toggle": 0,
+    "final": false,
+    "sequence": 0,
+    "body_length": 2,
+    "utf8_bytes": 3,
+    "charset_gated": false,
+    "text": "뮻"
+   },
+   {
+    "offset": 64,
+    "size": 32,
+    "block_count": 2,
+    "header0": 0,
+    "header1": 4,
+    "header_hex": "0004",
+    "item_toggle": 0,
+    "final": false,
+    "sequence": 0,
+    "body_length": 4,
+    "utf8_bytes": 4,
+    "charset_gated": false,
+    "text": "😀"
+   }
+  ]
+ }
+}

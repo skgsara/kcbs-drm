@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # kcbs-receiver: the process contract
 
-Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the independent verifiers (rounds 29 and 30).
+Status: layer-L1 contract and layer-L2 option additions (`KCBS_ENABLE_KEYS`) reviewed and confirmed by the owner on
+2026-12-13 (rounds 29 and 30; L2 rounds 1 and 2).
 
 `kcbs-receiver` is `kcbsd` ([`KCBSD-CLI.md`](KCBSD-CLI.md)) under another name, with a DRM (Digital Radio Mondiale)
 demodulator inside. It takes the command line, the input and the output that OpenWebRX+ gives the Dream receiver, so
@@ -61,7 +62,7 @@ A host can run it in two ways (an open question for the owner, [`README.md`](REA
 
 ## 3. Command line
 
-`kcbs-receiver` accepts exactly these options, in any order:
+`kcbs-receiver` accepts these options, in any order:
 
 | Option | Value |
 |---|---|
@@ -72,13 +73,13 @@ A host can run it in two ways (an open question for the owner, [`README.md`](REA
 | `-O` | `-` |
 | `--status-socket` | a path; optional |
 
-For testing it also accepts these options of `KCBSD-CLI.md` sections 4 and 6: `--g192`, `--mime`, `--kcbx-out`,
-`--kcbx-name` (default `kcbs-receiver`), `--status-file`, `--overwrite`, `--finality horizon`, `--horizon-groups`,
-`--max-held-groups` and `--deadline-ms`.
-None of its outputs may be `-`, because standard output carries the audio. It takes no input option: its only input is
-standard input. Any other option or value, and `-` for an output, is a usage error (exit status 2) with a message on
-standard error that names the option. Options of later layers (the sketch in `docs/upstream-hosts-2026-12-05.md`
-names `--evs-lib` and `--model`) come with their specs. [design]
+For testing and layer L2 it also accepts these options of `KCBSD-CLI.md` sections 4, 6 and 10: `--g192`, `--mime`,
+`--kcbx-out`, `--kcbx-name` (default `kcbs-receiver`), `--status-file`, `--overwrite`, `--finality horizon`,
+`--horizon-groups`, `--max-held-groups`, `--deadline-ms`, and (when built with `KCBS_ENABLE_KEYS`) `--model`,
+`--evs-lib`, `--text-out`, `--no-prev-unit` and `--no-text-charset-gate`. None of its outputs (`--text-out` included)
+may be `-`, because standard output carries the audio. It takes no input option other than standard input. Any other
+option or value, `-` for an output, or an L2 option in a build without `KCBS_ENABLE_KEYS`, is a usage error
+(exit status 2) with a message on standard error that names the option. [design]
 
 ## 4. Input and output
 
@@ -88,8 +89,9 @@ names `--evs-lib` and `--model`) come with their specs. [design]
 - Standard output: signed 16-bit little-endian integers, left then right, 48,000 pairs per second. For every pair read
   from standard input, one pair is written, after a fixed delay of at most 1 s; the delay is the same for the whole
   run. So OpenWebRX+'s audio chain never starves and never builds up a backlog. [design]
-- Until a later spec defines audio (the EVS (Enhanced Voice Services) plug-in, layer L3), every output pair is
-  silence (0, 0). With L1 alone no word is exact (`L1-FORMAT.md` section 10.1), so there is nothing to play. [design]
+- Until layer L3 specifies audio synthesis from the EVS (Enhanced Voice Services) plug-in, every output sample pair is
+  silence (0, 0). Layer L2 produces exact role-0 frames (`KCBS_WORD_EXACT`) for `--g192`, `--mime`, `--kcbx-out` and
+  text output (`--text-out`), without synthesising audio. [design]
 - When standard input ends, `kcbs-receiver` writes the output still owed, ends the run as `kcbsd` does at the end of
   input in real-time mode (`KCBSD-CLI.md` sections 5 and 6), and exits 0. [design]
 
@@ -124,11 +126,12 @@ Dream 2.2.4, it has no default path. [documented beyond permission: Dream's defa
 - `--help` writes the usage to standard error and exits 0. It holds a line that contains `--status-socket <s>`, so
   that OpenWebRX+'s feature test passes. [documented beyond permission: the test] [design]
 - `--version` writes, to standard output, the line `kcbs-receiver X.Y.Z; keys: yes|no; evs: yes|no; demod: yes|no`, with
-  the meaning of `KCBSD-CLI.md` section 8, then the output of `kcbs_version()`, then the version of the Dream build
-  inside (`none` in a build without it). It exits 0. `evs: yes` means that a configured EVS plug-in loads, which is what
-  the check `has_kcbs` asks, the check that `docs/upstream-hosts-2026-12-05.md` proposes for OpenWebRX+'s
-  `owrx/feature.py`: whether a user EVS build is present. It is not the existing feature test of section 1. [documented:
-  docs/upstream-hosts-2026-12-05.md, the first line and the OpenWebRX+ entry] [design: the `demod` field]
+  the meaning of `KCBSD-CLI.md` section 8, then the output of `kcbs_version()`, `kcbs_keys_version()` (when built with
+  `KCBS_ENABLE_KEYS`), and the version of the Dream build inside (`none` in a build without it). It exits 0.
+  `evs: yes` means that a configured EVS plug-in loads, which is what the check `has_kcbs` asks, the check that
+  `docs/upstream-hosts-2026-12-05.md` proposes for OpenWebRX+'s `owrx/feature.py`: whether a user EVS build is present.
+  It is not the existing feature test of section 1. [documented: docs/upstream-hosts-2026-12-05.md, the first line and
+  the OpenWebRX+ entry] [design: the `demod` field]
 - SIGTERM and SIGINT end the run within 1 s: `kcbs-receiver` stops reading, flushes the context, removes its status
   socket and exits 0. A second SIGINT or SIGTERM exits at once with status 130 or 143, as in `kcbsd`. A write to a
   closed standard output (SIGPIPE) also ends the run, with exit status 0. [design]

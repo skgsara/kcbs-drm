@@ -1,0 +1,44 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T09-known-bytes-map",
+ "spec": "L2-FORMAT.md section 7.3",
+ "description": "known-bytes map: unknown byte in non-final fill rejects it, while unknown byte in lookahead allows final",
+ "kind": "buffer",
+ "no_charset_gate": false,
+ "input_hex": "000448c555b118010000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb20025db0fd2900000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb000c00ac98b0e4b27cb7c8b914bcec9dbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "known_hex": "010101010101010101010101010101010101010101010101010101010101010001010101010101010101010101010101000101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101",
+ "expected": {
+  "records": [
+   {
+    "offset": 32,
+    "size": 16,
+    "block_count": 1,
+    "header0": 32,
+    "header1": 2,
+    "header_hex": "2002",
+    "item_toggle": 0,
+    "final": true,
+    "sequence": 0,
+    "body_length": 2,
+    "utf8_bytes": 3,
+    "charset_gated": true,
+    "text": "끝"
+   },
+   {
+    "offset": 64,
+    "size": 32,
+    "block_count": 2,
+    "header0": 0,
+    "header1": 12,
+    "header_hex": "000c",
+    "item_toggle": 0,
+    "final": false,
+    "sequence": 0,
+    "body_length": 12,
+    "utf8_bytes": 18,
+    "charset_gated": true,
+    "text": "가나다라마바"
+   }
+  ]
+ }
+}

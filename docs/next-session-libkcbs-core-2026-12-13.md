@@ -1,5 +1,9 @@
 # Next-session brief: libkcbs-core implementation and parity (written 2026-12-13 UTC)
 
+Status (added 2026-12-13): superseded by
+[`next-session-libkcbs-keys-2026-12-13.md`](next-session-libkcbs-keys-2026-12-13.md);
+steps 3 (`libkcbs-core`) and 4 (layer-L2 spec and vectors) are done and merged into `main`.
+
 This file replaces [`next-session-upstream-prep-2026-12-13.md`](next-session-upstream-prep-2026-12-13.md) as the
 current brief. Paste the prompt below into a new Antigravity session. The 2026-12-13 owner decisions are recorded in
 [`owner-decisions-2026-12-13.md`](owner-decisions-2026-12-13.md); the "Do not change" list, tests and fresh-container

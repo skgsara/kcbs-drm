@@ -1,0 +1,44 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T02-carousel-final-sequence",
+ "spec": "L2-FORMAT.md sections 7.2, 7.3 and 7.5",
+ "description": "item-final record followed directly by an item-toggled record with sequence 5",
+ "kind": "buffer",
+ "no_charset_gate": false,
+ "input_hex": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb2044abccf8c9297b0000000000000000805a58b4f8c920006dd5a9bacd2b0000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "known_hex": null,
+ "expected": {
+  "records": [
+   {
+    "offset": 16,
+    "size": 16,
+    "block_count": 1,
+    "header0": 32,
+    "header1": 68,
+    "header_hex": "2044",
+    "item_toggle": 0,
+    "final": true,
+    "sequence": 4,
+    "body_length": 4,
+    "utf8_bytes": 6,
+    "charset_gated": true,
+    "text": "첫째"
+   },
+   {
+    "offset": 32,
+    "size": 32,
+    "block_count": 2,
+    "header0": 128,
+    "header1": 90,
+    "header_hex": "805a",
+    "item_toggle": 1,
+    "final": false,
+    "sequence": 5,
+    "body_length": 10,
+    "utf8_bytes": 13,
+    "charset_gated": true,
+    "text": "둘째 항목"
+   }
+  ]
+ }
+}

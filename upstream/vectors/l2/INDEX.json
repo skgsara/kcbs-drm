@@ -1,0 +1,36 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "generator": "gen_l2_vectors.py",
+ "vectors": [
+  {
+   "id": "L201-idle-message",
+   "description": "idle message detection recovers the 16-byte key and rejects a corrupted idle CRC",
+   "spec": "L2-FORMAT.md section 3; KCBS-KEYS-ABI.md section 6",
+   "sha256": "934a2fffde4a4f0969c8120bff92e1ac9408dbd1822f33ab244c593843826ed0"
+  },
+  {
+   "id": "L202-rule-la-and-rule-rf",
+   "description": "Rule LA key acceptance precedence, float32 5.0 boundary and Rule RF M8-usable gating",
+   "spec": "L2-FORMAT.md section 5; KCBS-KEYS-ABI.md section 6",
+   "sha256": "c37f1556cb591a2869d15695858adf4c9b7562ea61875d4d2454f46eb3658277"
+  },
+  {
+   "id": "L203-unmasking-role0-and-role1-partial",
+   "description": "isolated role-0 audit slot layout, role-0 full unmasking and opt-in partial role-1 unmasking",
+   "spec": "L2-FORMAT.md section 6; KCBS-KEYS-ABI.md section 6",
+   "sha256": "b1e3e7dbb707d0f89974e05e13be6115876c5a8149f13ce2e2f2dc252e7e5a8d"
+  },
+  {
+   "id": "L204-kmtk-container-checks",
+   "description": "valid tiny synthetic KMTK v1 container and malformed variants rejected with KCBS_E_FORMAT (-6)",
+   "spec": "L2-FORMAT.md section 4.1; KCBS-KEYS-ABI.md section 2",
+   "sha256": "e68371fc7acb80b04455194aaf7285391b4c80da8e4724cf50510fb0044be953"
+  },
+  {
+   "id": "L205-tiny-model-solve-and-prev-unit",
+   "description": "single-group Viterbi solve (beam 8 and default beam 192), partial mask 0b011 and causal R_complete prev_unit",
+   "spec": "L2-FORMAT.md sections 4.1 to 4.3; KCBS-KEYS-ABI.md section 6",
+   "sha256": "af55bba158a30fb23cb7b80aaee581bf0e6f8feb93b276af93949077bb1d55f0"
+  }
+ ]
+}

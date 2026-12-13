@@ -1,0 +1,13 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T06-missing-fill-after-nonfinal",
+ "spec": "L2-FORMAT.md section 7.3",
+ "description": "non-final record without a complete trailing 0xBB fill block is rejected",
+ "kind": "buffer",
+ "no_charset_gate": false,
+ "input_hex": "000448c555b118010000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb00000448c555b118010000000000000000",
+ "known_hex": null,
+ "expected": {
+  "records": []
+ }
+}

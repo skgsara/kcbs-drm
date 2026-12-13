@@ -1,0 +1,19 @@
+{
+ "license": "SPDX-License-Identifier: MIT",
+ "id": "R22-text-bad-layout",
+ "spec": "KCBX.md sections 1 and 2",
+ "description": "a TEXT payload whose length does not equal 16 + utf8_bytes: dropped and counted",
+ "transport": "stream",
+ "input_hex": "4b434258010820002a000000c49e80480000000000000000000000000aef6f4d2823000001038112050112001b000000eca1b0ec84a0eca491ec9599ebb0a9ec86a1ec9e85eb8b88eb8b4b4342580105200004000000b411aa7602000000000000000000000081862b7901000000",
+ "expected": {
+  "records": [
+   "K05-end"
+  ],
+  "error": null,
+  "skipped_unknown": 0,
+  "dropped_crc": 0,
+  "dropped_datagrams": 0,
+  "dropped_layout": 1,
+  "truncated_bytes": 0
+ }
+}

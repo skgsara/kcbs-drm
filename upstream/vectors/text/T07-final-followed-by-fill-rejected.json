@@ -1,0 +1,13 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T07-final-followed-by-fill-rejected",
+ "spec": "L2-FORMAT.md section 7.3",
+ "description": "item-final record followed by a known 0xBB fill block is rejected under the base grammar",
+ "kind": "buffer",
+ "no_charset_gate": false,
+ "input_hex": "20025db0fd2900000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "known_hex": null,
+ "expected": {
+  "records": []
+ }
+}

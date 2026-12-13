@@ -45,6 +45,18 @@
    "sha256": "4bf0d5e699bc843ee24737b0d4fce23a251a40e9b1dc30b4f4f81855e6812668"
   },
   {
+   "id": "K08-text",
+   "description": "a TEXT record (kind 8) carrying a CRC-verified Korean scrolling text record",
+   "spec": "KCBX.md sections 2, 3.7 and 3.8",
+   "sha256": "bbacf9990ed40028f3097c92bd760cc40e5e80366f7824fae5c0d7ec65e46f6f"
+  },
+  {
+   "id": "K09-group-l2",
+   "description": "a GROUP record with layer-L2 flags (key accepted and M8 usable) and exact role-0 words",
+   "spec": "KCBX.md sections 2, 3.7 and 3.8",
+   "sha256": "513b3fa4892cba34a0fa70531335b869711f54fdda57f13f9113130e8d380370"
+  },
+  {
    "id": "R01-stream",
    "description": "HELLO, SERVICE, MSC and END on one byte stream",
    "spec": "KCBX.md sections 1 and 2",
@@ -163,6 +175,18 @@
    "description": "a datagram of 20 bytes, shorter than a header: dropped and counted",
    "spec": "KCBX.md sections 1 and 2",
    "sha256": "3dc6e51344474c877abd46c78a33f3936bb7ac04bb79b967a3a8e9dd23fd1b10"
+  },
+  {
+   "id": "R21-text-stream",
+   "description": "TEXT, L2 GROUP and END records on one byte stream",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "6e67b1d5172d4b0efbd2afcf4e82eb8723202521ee5342c8779f3c733175d61e"
+  },
+  {
+   "id": "R22-text-bad-layout",
+   "description": "a TEXT payload whose length does not equal 16 + utf8_bytes: dropped and counted",
+   "spec": "KCBX.md sections 1 and 2",
+   "sha256": "187d203e2abdff023fe5cb3de74d2d021886ed499d184fc7d550bf0e2388fe14"
   },
   {
    "id": "S01-source-ids",

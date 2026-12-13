@@ -1,0 +1,29 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T10-charset-gate-hangul-ascii-hanja-units",
+ "spec": "L2-FORMAT.md section 7.4",
+ "description": "mixed Hangul, tab, ASCII digits/letters, U+2103 Celsius, middle dot, CR+LF and Hanja pass charset gate",
+ "kind": "buffer",
+ "no_charset_gate": false,
+ "input_hex": "02081cc1b8c60900320035002e0033000321b7004e006500770073002000300031000d000a0071679e4eb56300000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "known_hex": null,
+ "expected": {
+  "records": [
+   {
+    "offset": 0,
+    "size": 64,
+    "block_count": 4,
+    "header0": 2,
+    "header1": 8,
+    "header_hex": "0208",
+    "item_toggle": 0,
+    "final": false,
+    "sequence": 0,
+    "body_length": 40,
+    "utf8_bytes": 31,
+    "charset_gated": true,
+    "text": "서울\t25.3℃·News 01\r\n東亞"
+   }
+  ]
+ }
+}

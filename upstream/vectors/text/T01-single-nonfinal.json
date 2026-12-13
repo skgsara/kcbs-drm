@@ -1,0 +1,29 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T01-single-nonfinal",
+ "spec": "L2-FORMAT.md sections 7.1 to 7.5",
+ "description": "leading fill block plus one non-final Korean record with trailing fill block",
+ "kind": "buffer",
+ "no_charset_gate": false,
+ "input_hex": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb000448c555b118010000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "known_hex": null,
+ "expected": {
+  "records": [
+   {
+    "offset": 16,
+    "size": 32,
+    "block_count": 2,
+    "header0": 0,
+    "header1": 4,
+    "header_hex": "0004",
+    "item_toggle": 0,
+    "final": false,
+    "sequence": 0,
+    "body_length": 4,
+    "utf8_bytes": 6,
+    "charset_gated": true,
+    "text": "안녕"
+   }
+  ]
+ }
+}

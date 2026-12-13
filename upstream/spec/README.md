@@ -1,38 +1,43 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # KCBS-2 decoder specification: entry page
 
-Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the independent verifiers (rounds 29 and 30).
-Written by agent A, the spec side of the two-person clean room, in the sessions of 2026-12-11 and 2026-12-13. No file
-here is final until an independent verifier accepts it and the owner has reviewed the spec.
+Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the independent verifiers (rounds 29 and 30; L2
+rounds 1 and 2). Written by agent A, the spec side of the two-person clean room, in the sessions of 2026-12-11 and
+2026-12-13. No file or layer revision is final until an independent verifier accepts it and the owner has reviewed it.
 
-This folder specifies `libkcbs-core`, a C library that turns the KCBS-2 data stream of a DRM (Digital Radio Mondiale)
-receiver into data units and EVS (Enhanced Voice Services) frames, and the programs and formats around it. KCBS-2 is
-the DRM shortwave service of North Korea's Korean Central Broadcasting Station (KCBS). The test vectors are in
+This folder specifies `libkcbs-core` (layer L1), `libkcbs-keys` (layer L2, behind `KCBS_ENABLE_KEYS`), a C library pair
+that turns the KCBS-2 data stream of a DRM (Digital Radio Mondiale) receiver into data units, decrypted keys, scrolling
+text records, and EVS (Enhanced Voice Services) frames, and the programs and formats around them. KCBS-2 is the DRM
+shortwave service of North Korea's Korean Central Broadcasting Station (KCBS). The test vectors are in
 [`../vectors/`](../vectors/). An implementer needs these two folders and nothing else.
 
-KCBS-2 is a data service of a shortwave DRM broadcast. Each 400 ms DRM frame carries one 728-byte record; three
-records form a group of 1.2 s, which holds 60 EVS frames, and 11 of the 33 bytes of each frame are masked
-(`L1-FORMAT.md` section 9). This spec covers layer L1, which needs no key and no codec: it recovers the records, units
-and groups and hands out the 60 words of each group with a state per word. Keys (layer L2) and audio (layer L3) are
-later specs.
+KCBS-2 is a data service of a shortwave DRM broadcast. Each 400 ms DRM frame carries one 728-byte record; three records
+form a group of 1.2 s, which holds 60 EVS frames, and 11 of the 33 bytes of each frame are masked (`L1-FORMAT.md`
+section 9). Layer L1 needs no key and no codec: it recovers the records, units and groups and hands out the 60 words of
+each group with a state per word. Layer L2 (`L2-FORMAT.md`, `KCBS-KEYS-ABI.md`) specifies key recovery from the 16-byte
+text tails, role-0 EVS syntax audit, key acceptance, unmasking and scrolling text records. Audio synthesis (layer L3)
+belongs to a later spec.
 
 ## 1. Files
 
 | File | Specifies | Licence | Status | Verifier's verdict |
 |---|---|---|---|---|
 | [`L1-FORMAT.md`](L1-FORMAT.md) | the cyclic redundancy check (CRC), packets, records, units, the dump container, detection, salvage, pooling, quarantine, groups, the report, the 60 words, G.192 and MIME (Multipurpose Internet Mail Extensions) output, L1 counters | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
-| [`KCBS-ABI.md`](KCBS-ABI.md) | the C interface, or application binary interface (ABI): platform model, live input, finality, late data, events, counters | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
+| [`KCBS-ABI.md`](KCBS-ABI.md) | the C interface of `libkcbs-core`, or application binary interface (ABI): platform model, live input, finality, late data, events, counters | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
 | [`kcbs.h`](kcbs.h) | the declarations of `KCBS-ABI.md` | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
-| [`KCBX.md`](KCBX.md) | KCBX, a wire format for records, units, signalling and groups | MIT | confirmed | accepted (rounds 29 and 30) |
-| [`kcbx.h`](kcbx.h) | KCBX offsets and constants | MIT | confirmed | accepted (rounds 29 and 30) |
-| [`STATUS-JSON.md`](STATUS-JSON.md) | the status output of `kcbsd` and `kcbs-receiver` in JSON (JavaScript Object Notation) | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
-| [`KCBSD-CLI.md`](KCBSD-CLI.md) | the command line of `kcbsd` | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
-| [`KCBS-RECEIVER.md`](KCBS-RECEIVER.md) | `kcbs-receiver`, which runs in Dream's place under OpenWebRX+ | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
-| [`EVS-PLUGIN.md`](EVS-PLUGIN.md) | the EVS plug-in ABI, version 1 | MIT | confirmed | accepted (rounds 29 and 30) |
-| [`kcbs_evs.h`](kcbs_evs.h) | the declarations of `EVS-PLUGIN.md` | MIT | confirmed | accepted (rounds 29 and 30) |
+| [`L2-FORMAT.md`](L2-FORMAT.md) | text tails, idle message, `KMTK` model container, Viterbi key solver, rule LA/RF acceptance, unmasking, scrolling text grammar, L2 counters | GPL-2.0-or-later | confirmed | accepted (L2 rounds 1 and 2) |
+| [`KCBS-KEYS-ABI.md`](KCBS-KEYS-ABI.md) | the C interface of `libkcbs-keys` behind `KCBS_ENABLE_KEYS`: model lifecycle, two-step audit flow, text polling, stateless helpers | GPL-2.0-or-later | confirmed | accepted (L2 rounds 1 and 2) |
+| [`kcbs_keys.h`](kcbs_keys.h) | the declarations of `KCBS-KEYS-ABI.md` | GPL-2.0-or-later | confirmed | accepted (L2 rounds 1 and 2) |
+| [`KCBX.md`](KCBX.md) | KCBX, a wire format for records, units, signalling, groups (L2 flags) and L2 `TEXT` records | MIT | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`kcbx.h`](kcbx.h) | KCBX offsets and constants | MIT | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`STATUS-JSON.md`](STATUS-JSON.md) | the status output of `kcbsd` and `kcbs-receiver` in JSON (`kcbs-status-1` for L1; `kcbs-status-2` for L2) | GPL-2.0-or-later | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`KCBSD-CLI.md`](KCBSD-CLI.md) | the command line of `kcbsd` (L1 and L2 behind `KCBS_ENABLE_KEYS`) | GPL-2.0-or-later | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`KCBS-RECEIVER.md`](KCBS-RECEIVER.md) | `kcbs-receiver`, which runs in Dream's place under OpenWebRX+ | GPL-2.0-or-later | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`EVS-PLUGIN.md`](EVS-PLUGIN.md) | the EVS plug-in ABI, version 1, including the optional `kcbs_evs_audit` entry | MIT | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`kcbs_evs.h`](kcbs_evs.h) | the declarations of `EVS-PLUGIN.md` | MIT | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
 | [`HARNESS.md`](HARNESS.md) | the output of an implementation's test harness, the vector files and digests, and the implementer's provenance file | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
-| [`PROVENANCE.md`](PROVENANCE.md) | what agent A read and ran to write this spec | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
-| `README.md` | this page | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
+| [`PROVENANCE.md`](PROVENANCE.md) | what agent A read and ran to write this spec | GPL-2.0-or-later | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| `README.md` | this page | GPL-2.0-or-later | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
 
 The licences are named by their SPDX (Software Package Data Exchange) identifiers: GPL-2.0-or-later is the GNU General
 Public License, version 2 or later, and MIT the MIT licence. Their texts are in the repository's `LICENSES` folder,
@@ -40,7 +45,8 @@ which an implementer does not need. `KCBX.md`, `kcbx.h`, `EVS-PLUGIN.md` and `kc
 any licence can implement them; the two MIT headers include only `<stdint.h>` and `<stddef.h>`. Where a GPL file and
 an MIT file describe the same layout, the GPL file refers to the MIT one.
 
-Reading order: this page, `L1-FORMAT.md`, `KCBS-ABI.md` with `kcbs.h`, `HARNESS.md`, then the rest as needed.
+Reading order: this page, `L1-FORMAT.md`, `KCBS-ABI.md` with `kcbs.h`, `L2-FORMAT.md`, `KCBS-KEYS-ABI.md` with
+`kcbs_keys.h`, `HARNESS.md`, then the rest as needed.
 
 ## 2. Evidence labels
 
@@ -54,10 +60,11 @@ Every rule carries one or more labels that say where it comes from:
   written.
 - [observed behaviour: run]: known from runs of the project's oracle, a batch tool, as a black box (runs B1 to B8: B2 on
   a bundled dump, the others on inputs built for the purpose), from B9, a run of agent A's own model on set `pool`
-  compared with the oracle's results, or from agent A's own reading of the bundled dumps (R1). Runs B1 to B9 and R1 are
-  defined in `PROVENANCE.md`, section "Black-box runs"; a vector id names the vector that pins the rule.
-- [design]: a choice made in this spec. No design rule is confirmed by the owner yet. Section 5.1 lists the choices
-  that have real alternatives; section 5.3 lists the other design rules by topic, so that the owner can review each.
+  compared with the oracle's results, from agent A's reading of the bundled dumps (`R1`, `R1-idle`), or from black-box
+  runs `T1` to `T6` on `scripts/parse_text_records.py` (default base mode, without `--extended`). Runs are defined in
+  `PROVENANCE.md`, section "Black-box runs"; a vector id names the vector that pins the rule.
+- [design]: a choice made in this spec. Both L1 and L2 design rules are confirmed by the owner on 2026-12-13. Sections
+  5.1 and 5.4 list the choices that have real alternatives; section 5.3 lists the other L1 design rules by topic.
 
 An implementer never needs a source named in a label: the rule itself is stated in full where it stands.
 
@@ -72,7 +79,7 @@ of that project was read for this spec. What was taken and what was left:
 | An input interface with a source id, a receive time, sequence and gap reporting, and end of stream versus disconnect | taken, as metadata per record | `KCBS-ABI.md` section 3; `KCBX.md` sections 2 and 3.6 |
 | A dynamic loader with local symbol binding, typed function pointers and clean degradation when the library is missing | taken, with `RTLD_NOW` instead of `RTLD_LAZY`, and a path the user gives instead of candidate names per operating system | `EVS-PLUGIN.md` section 1; `kcbs_evs.h` |
 | A `--list-backends` report of what the loader found | left: the `--version` line carries the same facts for a host | none |
-| A `--version` line `keys: yes/no; evs: yes/no` for host feature probes | taken, with a third field `demod`, and with `evs` meaning that a configured plug-in loads (always `no` in v1) | `KCBSD-CLI.md` section 8; `KCBS-RECEIVER.md` section 7 |
+| A `--version` line `keys: yes/no; evs: yes/no` for host feature probes | taken, with a third field `demod`, and with `evs` meaning that a configured plug-in loads | `KCBSD-CLI.md` section 8; `KCBS-RECEIVER.md` section 7 |
 | EVS build hygiene: `-ffp-contract=off`, local binding, hidden symbols, an export list | taken | `EVS-PLUGIN.md` section 7 |
 | Renaming EVS global tables to avoid clashes | left: the plug-in links the decoder in and exports only its own functions | `EVS-PLUGIN.md` section 7 |
 | Headless replay with blocking backpressure and one summary line; a pass criterion of golden-vector equality | taken | `KCBSD-CLI.md` sections 5, 7 and 8 |
@@ -81,10 +88,10 @@ of that project was read for this spec. What was taken and what was left:
 | Two queue policies: replay blocks, live input drops the oldest and counts drops | taken; the policy follows the mode (replay or real time), not the input type, and drops are counted per source | `KCBSD-CLI.md` section 5; `STATUS-JSON.md` section 4.4 |
 | Network I/Q (in-phase and quadrature) clients for UberSDR, KiwiSDR and `rtl_tcp` | left for later input adapters; the desk study `docs/upstream-onair-2026-12-11.md` recommends an UberSDR adapter | none in v1 |
 | A channel filter before Dream for wideband I/Q | left: `kcbs-receiver` takes OpenWebRX+'s channel at 48 kS/s | none |
-| A telemetry set, with the lesson that one "decoded" bit mixes exact, estimated and concealed frames | taken in part: separate word states, never shown as one bit; frame counts per mode, keyed-group counts per source, solve times per stage and a mode-byte timeline per frame left for L2 and L3 | `L1-FORMAT.md` section 9.1; `STATUS-JSON.md` section 4 |
-| Run-time switches per stage, with status saying which are active | taken for the status (stages listed with `active` and `default`); the switches belong to later layers | `STATUS-JSON.md` section 4.1 |
-| Latency p50, p95 and max per stage and end to end | taken for L1 (group finality and end to end) | `STATUS-JSON.md` section 4.3 |
-| A deadline per stage with fallback to concealment | left for the layers that have stages to time (L2 and L3); L1 has the horizon and the stall deadline | `KCBS-ABI.md` section 4.3; `KCBSD-CLI.md` section 6 |
+| A telemetry set, with the lesson that one "decoded" bit mixes exact, estimated and concealed frames | taken: separate word states (`L1-FORMAT.md` 9.1), plus L2 keyed counts, margins, decision statuses and stage latency | `STATUS-JSON.md` section 4 |
+| Run-time switches per stage, with status saying which are active | taken for stages (`salvage`, `pool`, `keys`, `text`) and L2 switches (`--no-prev-unit`, `--no-text-charset-gate`) | `STATUS-JSON.md` section 4.1; `KCBSD-CLI.md` section 10 |
+| Latency p50, p95 and max per stage and end to end | taken for L1 (`group_final`, `end_to_end`) and L2 (`keys`, `evs_audit`) | `STATUS-JSON.md` section 4.3 |
+| A deadline per stage with fallback to concealment | L1 has horizon and stall deadline; bounded Viterbi solver in L2 avoids unbounded searches | `KCBS-ABI.md` section 4.3; `L2-FORMAT.md` section 4.2 |
 | Build provenance from `git describe` | taken | `STATUS-JSON.md` section 4 (`build`) |
 | CI on three systems, DLL (dynamic-link library) closure packaging, a SHA-256 (Secure Hash Algorithm, 256 bits) digest per artifact | left for the implementation's build work | none |
 | A unit entry point that carries timing | taken, with a packet-OK mask and a source id | `KCBS-ABI.md` section 9 |
@@ -92,11 +99,13 @@ of that project was read for this spec. What was taken and what was left:
 | No FDK-AAC (the Fraunhofer decoder of AAC, Advanced Audio Coding) | kept: the Dream inside `kcbs-receiver` is built without FDK-AAC and EVS | `KCBS-RECEIVER.md` section 5 |
 | Licence lineage and the clean room | kept: this spec is written under the clean-room rules; `PROVENANCE.md` lists everything read | `PROVENANCE.md` |
 | Third-party notices in release packages | left for packaging; not part of the spec | none |
-| Models shipped separately with their data licences | not applicable to L1 | none |
+| Models shipped separately with their data licences | kept: `KMTK` binary containers load from outside the binary (`KCBS-KEYS-ABI.md` section 2) | `L2-FORMAT.md` section 4.1 |
 | The other project's results on this project's registered blocks are not independent | not applicable to the spec | none |
 | Verify TLS (Transport Layer Security) and reconnect with backoff in network clients | reconnect taken with a fixed 2 s retry, not a growing backoff, where `kcbsd` connects; TLS left for later adapters | `KCBSD-CLI.md` section 4.2 |
 
-## 4. For the implementer (agent B)
+## 4. For the implementer (agent B) and the layer-L2 porter
+
+### 4.1 For `libkcbs-core` and `kcbsd` (agent B)
 
 - Reading. You read `upstream/spec/` and `upstream/vectors/` at the commit your prompt names, and nothing else: no
   other file of this repository, no git history, no web page or code about KCBS-2 or a DRM receiver, and no one's
@@ -108,8 +117,8 @@ of that project was read for this spec. What was taken and what was left:
   mode, the oracle, or any other program of this repository outside your own output folder and `upstream/vectors/`.
 - Target. C99 (ISO/IEC 9899:1999) with no dependency beyond the C standard library. It must build without warnings with
   GCC (the GNU Compiler Collection) and Clang at `-std=c99 -Wall -Wextra -pedantic`; the public headers also compile as
-  C++11 with `-std=c++11 -Wall -Wextra -pedantic`. The three headers of this folder pass both checks, alone and together
-  (`PROVENANCE.md`, section "Checks").
+  C++11 with `-std=c++11 -Wall -Wextra -pedantic`. All public headers of this folder pass both checks, alone and
+  together (`PROVENANCE.md`, section "Checks").
 - Platform model. `KCBS-ABI.md` section 1: no threads, atomics, signals, dynamic loading, files, sockets or clocks
   in the library; bounded work per call; no global state.
 - SPDX line. The first line of every file you write is `SPDX-License-Identifier: GPL-2.0-or-later` in the file's
@@ -127,18 +136,35 @@ of that project was read for this spec. What was taken and what was left:
   to your work). When you cannot tell whether a recorder runs, ask the owner first. Never open
   `/home/user/quarantine` or the sealed folders your prompt names.
 
+### 4.2 For `libkcbs-keys` (step 5 porter)
+
+- Reading. Under the GPL-2.0-or-later sidecar grant of `scripts/group_text_keys.py.license`, the porter reads
+  `scripts/group_text_keys.py`, `upstream/spec/`, `upstream/vectors/` and `upstream/libkcbs-core/include/kcbs.h`. The
+  porter does NOT read `scripts/group_key_audit.py` beyond `write_g192`, any of the nine clean-room scripts (including
+  `scripts/parse_text_records.py`), any code in `core/`, PWxDev's data headers, or anything under `contrib/kcbsdrm/`.
+  `KMTK` model loading, scrolling text parsing, rule LA/RF acceptance, and unmasking are implemented strictly from
+  `L2-FORMAT.md` and `KCBS-KEYS-ABI.md`.
+- Output folder and build switch. `upstream/libkcbs-keys/`, built only when `KCBS_ENABLE_KEYS` is enabled. Include
+  `kcbs_keys.h` (matching [`kcbs_keys.h`](kcbs_keys.h) byte for byte) and follow the C99/C++11 and platform rules of
+  `KCBS-KEYS-ABI.md` section 1.
+- Vectors and parity. Every synthetic vector in `../vectors/text/` and `../vectors/l2/` must pass (`gen_l2_vectors.py
+  check` and `inputs`), plus development-group parity against `scripts/group_text_keys.py` via `blackbox.sh` (using no
+  sealed data). Record reading, commands, vectors and accidental exposures in `upstream/libkcbs-keys/PROVENANCE.md` and
+  `upstream/libkcbs-keys/PARITY-PROVENANCE.md`.
+
 ## 5. Open questions for the owner
 
-This section holds the decisions the owner reviewed on 2026-12-13: the design choices of this spec that have real
-alternatives (5.1), the points that the work plan (`docs/upstream-prep-plan-draft-2026-12-11.md`) marks as the session's
-reading or leaves open for the owner (5.2), and every other design rule by topic (5.3). On 2026-12-13 the owner
-confirmed the specification and every default in sections 5.1 to 5.3 as written, including item 14
-(`[documented beyond permission]`), stereo output and `demod: yes|no` in item 18, the current rules in item 23,
-GPL-2.0-or-later vector tools in item 26, synthetic generator access in item 29, the item 31 waiver,
-`IN7-4`, `IN8-1` and per-offer `max_held_groups`; item 17 remains deferred to layers L2 and L3 and the pending
-D1b (i) amendments ([`owner-decisions-2026-12-13.md`](../../docs/owner-decisions-2026-12-13.md)). Later on 2026-12-13, the
-owner approved clarifications to [`KCBS-ABI.md`](KCBS-ABI.md) answering agent B's questions Q1 to Q6 (Q1-A, Q2-A, Q3-A,
-Q4-A, Q5-A, and Q6-A); `kcbs.h`, `L1-FORMAT.md`, and `../vectors/` stayed unchanged from commit `4339b80`.
+This section holds the decisions the owner reviewed on 2026-12-13 for layer L1 (sections 5.1 to 5.3) and layer L2
+(section 5.4). On 2026-12-13 the owner first confirmed the L1 specification and every default in sections 5.1 to 5.3 as
+written, including item 14 (`[documented beyond permission]`), stereo output and `demod: yes|no` in item 18, the
+current rules in item 23, GPL-2.0-or-later vector tools in item 26, synthetic generator access in item 29, the item 31
+waiver, `IN7-4`, `IN8-1` and per-offer `max_held_groups`, while keeping item 17 deferred to layers L2 and L3 and the
+pending D1b (i) amendments ([`owner-decisions-2026-12-13.md`](../../docs/owner-decisions-2026-12-13.md)). Later on
+2026-12-13, the owner approved clarifications to [`KCBS-ABI.md`](KCBS-ABI.md) answering agent B's questions Q1 to Q6
+(Q1-A, Q2-A, Q3-A, Q4-A, Q5-A, and Q6-A); `kcbs.h`, `L1-FORMAT.md`, and `../vectors/` stayed unchanged from commit
+`4339b80`. After L2 verification rounds 1 and 2, the owner confirmed the Layer L2 specification, vectors, and all ten
+defaults in section 5.4 as written
+([`owner-decisions-l2-2026-12-13.md`](../../docs/owner-decisions-l2-2026-12-13.md)).
 
 ### 5.1 Design choices with alternatives
 
@@ -395,5 +421,49 @@ may still change any of them.
 | Status JSON | the `kcbs` object, the rules for `kcbsd`'s Dream keys, the cadence in each mode, latency, sources (the open ones and the 64 that ended last), the counters of each KCBX input | `STATUS-JSON.md` |
 | `kcbsd` | options, modes, the source name `file:` plus the base name of a dump, two dumps with one source id as a usage error, the rule against overwriting files, a queue of 64 records per input in real-time mode that drops the oldest, refused records dropped and counted, KCBX output with a 2 s retry, a `HELLO` at every connection and a `GROUP` `seq` that counts dropped records, verify mode, the `--version` line with its `demod` field, the summary line, signals, exit codes | `KCBSD-CLI.md` |
 | `kcbs-receiver` | the contract picked by the program's name, a build without the demodulator exiting with status 2, accepted options, silent stereo output with a fixed delay of at most 1 s, a Dream build without FDK-AAC and EVS, the record metadata (source name `kcbs-receiver`, `seq` counting DRM frames, `freq_hz` 0, `flags` 0), the end of the source at loss of synchronisation, no default status socket, `--help` on standard error, the `--version` line, signals and SIGPIPE, exit codes, KCBX output only to loopback, a Unix-domain socket or a file, no file written except its outputs | `KCBS-RECEIVER.md` |
-| EVS plug-in | loading (local binding, the ABI check, at most one plug-in per process), frames in MIME bit order, the four functions, return values, build rules | `EVS-PLUGIN.md` |
+| EVS plug-in | loading (local binding, the ABI check, at most one plug-in per process), frames in MIME bit order, the four required functions plus optional `kcbs_evs_audit`, return values, build rules | `EVS-PLUGIN.md` |
 | Harness | the result form, the digests, the equality rule, the vector file formats, the implementer's provenance file | `HARNESS.md` |
+
+### 5.4 Open questions for the owner (layer-L2 batch)
+
+All ten layer-L2 design defaults below were reviewed and confirmed by the owner on 2026-12-13
+([`owner-decisions-l2-2026-12-13.md`](../../docs/owner-decisions-l2-2026-12-13.md)):
+
+1. Portable binary model format (`L2-FORMAT.md` section 4.1). `libkcbs-keys` loads the `KMTK` version-1 little-endian
+   sparse CSR (compressed sparse row) binary container (1,830,384 bytes for `models/kcbs-text-keys-v1.npz` vs 144 MB
+   dense PMI) so C99 needs no zlib/ZIP reader or large allocation. Alternatives: read `.npz` directly via an external
+   unzip/zlib dependency, or store an uncompressed dense 144 MB array.
+2. Deterministic C99 charset gate (`L2-FORMAT.md` section 7.4). A small sorted BMP table (27 allowed ranges and 17
+   alphanumeric ranges verified as strict subsets of Python 3.12's `str.isprintable()` and `str.isalnum()`, avoiding
+   `U+3000`, `U+00A0` and `U+321F`) keeps parsing deterministic across platforms and locales, disabling supplementary
+   planes unless `--no-text-charset-gate` is given. Alternatives: bundle full Unicode character tables (~100 KB), or
+   leave charset gating off by default.
+3. Callback-free two-step API (`KCBS-KEYS-ABI.md` sections 1 and 4). `kcbs_keys_begin_group()` solves the key and sets
+   `needs_audit`, the host runs `kcbs_evs_audit()` if loaded, and `kcbs_keys_finish_group()` evaluates acceptance,
+   unmasks, and pushes text blocks. `libkcbs-keys` never loads dynamic libraries or invokes callbacks. Alternative: pass
+   an audit function pointer into `kcbs_keys_config`.
+4. `kcbs_evs_audit()` isolation (`EVS-PLUGIN.md` sections 4, 6 and 7). A plug-in exporting `kcbs_evs_audit()` keeps
+   `kcbs_evs_abi() == 1` and isolates its fresh temporary decoder instance from any open playback handle and from
+   earlier audit calls, while the host serialises all calls into the plug-in. Alternatives: bump
+   `KCBS_EVS_ABI_VERSION` to 2, or run the audit plug-in in a separate helper process whenever a 3GPP build has
+   non-isolated process-global state.
+5. KCBX kind `8` for `TEXT` (`KCBX.md` section 3 and 3.8). Assigning kind `8` keeps kind `7` reserved so version-1
+   reader vector `R08-unknown-kind` stays valid and unknown to both L1 and L2 readers. Alternative: use kind `7` and
+   move `R08` to another kind.
+6. Additive `kcbs-status-2` schema (`STATUS-JSON.md` section 4). Builds without `KCBS_ENABLE_KEYS` keep
+   `"kcbs-status-1"` unchanged with no `accepted` field; L2 builds emit `"kcbs-status-2"` adding `evs_audit`,
+   `model_sha256`, `text`, L2 stages/latency, and bounded recent `candidates` (`null` for non-finite idle margins).
+   Alternative: keep `"kcbs-status-1"` with optional keys.
+7. Causal `R_complete` `prev_unit` context by default (`L2-FORMAT.md` section 4.3). Pass-1 of consecutive complete
+   group `c - 1` supplies `prev_unit` to pass-2 of `c` in finality order without any wall-clock `150 ms` check inside
+   clock-free `libkcbs-keys`; switchable off with `--no-prev-unit`. Alternative: single-pass solving by default.
+8. Opt-in partial role-1 unmasking and unchanged role-1 fill policy (`L2-FORMAT.md` sections 1, 5.2 and 6.2).
+   `KCBS_KEYS_CFG_ENABLE_ROLE1_PARTIAL` is off by default and never enabled by `kcbsd` (`role1_partial: false`),
+   gating `ks[11..15]` on rule RF (`M8-usable`) while leaving role-1 states `KCBS_WORD_MASKED_UNKNOWN`. Role-1 fill is
+   not called supported, and both RR1 sentences appear verbatim in `L2-FORMAT.md` section 1 until the owner amends
+   M1 protocol section 1 (D2).
+9. Explicit exclusion of KoryoFront `--extended` grammar rules (`L2-FORMAT.md` sections 1, 7.3 and 7.4). Base grammar
+   only is specified (`U+3000`, trailing fill after final records, and `0x45 0xFC` metadata remain excluded under D6).
+10. Extending `--version` and `--evs-lib` probing (`KCBSD-CLI.md` sections 8 and 10). Adding `--evs-lib PATH` alongside
+    `--version` keeps the 3-field first line intact and adds `kcbs_keys_version()` on a third line when `keys: yes`.
+    Alternative: report L2 build details only in `STATUS-JSON.md`.
