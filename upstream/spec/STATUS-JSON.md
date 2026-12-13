@@ -2,7 +2,7 @@
 # The status JSON of kcbsd and kcbs-receiver
 
 Status: `kcbs-status-1` (layer L1) reviewed and confirmed by the owner on 2026-12-13 (rounds 29 and 30); layer-L2
-additions (`kcbs-status-2`) WIP (unreviewed).
+additions (`kcbs-status-2`) accepted by the independent verifier (L2 rounds 1 and 2); awaiting owner review.
 
 `kcbsd` and `kcbs-receiver` (see [`KCBSD-CLI.md`](KCBSD-CLI.md) and [`KCBS-RECEIVER.md`](KCBS-RECEIVER.md)) report their
 state as JSON (JavaScript Object Notation) lines. The format is a superset of the status output of the Dream 2.2 fork

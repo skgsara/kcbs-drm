@@ -2,7 +2,7 @@
 # KCBX: a wire format for KCBS-2 records
 
 Status: version-1 core reviewed and confirmed by the owner on 2026-12-13 (rounds 29 and 30); layer-L2 additions
-(`GROUP` flags and kind 8 `TEXT`) WIP (unreviewed).
+(`GROUP` flags and kind 8 `TEXT`) accepted by the independent verifier (L2 rounds 1 and 2); awaiting owner review.
 
 KCBX carries the records of KCBS-2, the Digital Radio Mondiale (DRM) shortwave service of North Korea's Korean Central
 Broadcasting Station, between programs: over pipes, TCP (Transmission Control Protocol) connections, UDP

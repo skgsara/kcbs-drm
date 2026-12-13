@@ -3475,10 +3475,34 @@ the spec.
   `gen_vectors.py check`, `libkcbs-core` (`check-abi`, `check-cpp`, `check-san`, `check-vectors`), and the writing,
   SPDX, 8-gram, RR1, link, `INDEX.json`, and frozen-file checks.
 
+### Independent verification (L2)
+
+- L2 round 1 (commit `3ecb49b`): independent verifier (`l2-spec-verifier`) audited the WIP batch without reading
+  `contrib/kcbsdrm/`, any of the nine clean-room scripts, `scripts/group_key_audit.py`, `core/` code, KoryoFront or
+  PWxDev files, `/home/user/quarantine`, `blackbox.sh` `stderr.txt`, `gen_l2_vectors.py`, or `gen_formats.py`. Writing
+  new verification code under `/tmp/l2-verifier/` from the specification prose alone, it independently reproduced
+  `L201` (2/2), `L202` (11/11), `L203` (audit slots, role-0 exact, role-1 partial), `L204` (`655,724`-byte `KMTK` v1
+  check and 6 invalid cases), `L205` (all 4 Viterbi solve cases matching `ks`, `provenance`, `score`, `margin5`,
+  `margin8`, and `column_margin`, plus parity with `scripts/group_text_keys.py`), `T01` to `T18` (including 16-block
+  FIFO wrap/lookahead/idle flush and Python 3.12 charset parity), KCBX `K08`/`K09`/`R21`/`R22`, all 141 `INDEX.json`
+  digests, 24/24 C99/C++11 header compiles, `libkcbs-core` checks (`check-abi`, `check-cpp`, `check-san`,
+  `check-vectors`), and clean-room/SPDX/8-gram/RR1/writing checks. Verdict: `accepted` (`0` must, `2` should, `4` note).
+- L2 round 2 (commit `02f66cc`): agent A fixed both `should` findings (restored `"handle, the"` in `EVS-PLUGIN.md`
+  section 4; documented `kcbs_key_solve_opts` fields, `out->counter`, `out->prev_unit_used`, and full unmask prototypes
+  in `KCBS-KEYS-ABI.md`; matched `has_prev_unit`/`has_next_unit` in `L2-FORMAT.md`) plus notes 1 and 2 (64-bit `KMTK`
+  size arithmetic and explicit `req_blocks` wait rule for `final == 0` and `final == 1` in `L2-FORMAT.md` section 7.6).
+  The verifier confirmed every fix, reproduced `T18` (`6/6`) plus a cross-group 4-group `L=126` (`12`-block peak FIFO)
+  edge case from the revised prose, re-ran clean-room, writing, link, and black-box vector checks, and returned
+  `VERDICT: accepted` (`0` must, `0` should, `2` non-blocking notes). Exposure count across both rounds: `0` sealed
+  or excluded files, handles, or `stderr.txt` contents; repository stayed read-only throughout verification.
+- Agent A after round 2: dropped `WIP (unreviewed)` across L2 specs, headers, and `../vectors/README.md`, updated this
+  section, `README.md`, `../README.md`, and `../../docs/README.md`, and ran the full final check suite.
+
 ### Accidental exposures (L2)
 
 - One benign `ValueError` traceback on permitted `GPL-2.0-or-later` `scripts/group_text_keys.py` line 64
   (`np.asarray(tails, np.uint8)`) while testing invalid-shape input handling; 0 lines of any clean-room script exposed.
 - 0 sealed paths (`contrib/kcbsdrm/reference` or `contrib/kcbsdrm/keys`) opened, listed, or printed; 0 KoryoFront or
   PWxDev source or data files read; 0 `stderr.txt` files opened; 0 occurrences of the excluded author handle.
+
 

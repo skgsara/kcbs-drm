@@ -2,9 +2,9 @@
 # KCBS-2 decoder specification: entry page
 
 Status: layer-L1 specification reviewed and confirmed by the owner on 2026-12-13 (rounds 29 and 30); layer-L2
-additions WIP (unreviewed). Written by agent A, the spec side of the two-person clean room, in the sessions of
-2026-12-11 and 2026-12-13. No file or layer revision is final until an independent verifier accepts it and the owner has
-reviewed it.
+additions accepted by the independent verifier (L2 rounds 1 and 2), awaiting owner review. Written by agent A, the
+spec side of the two-person clean room, in the sessions of 2026-12-11 and 2026-12-13. No file or layer revision is
+final until an independent verifier accepts it and the owner has reviewed it.
 
 This folder specifies `libkcbs-core` (layer L1), `libkcbs-keys` (layer L2, behind `KCBS_ENABLE_KEYS`), a C library pair
 that turns the KCBS-2 data stream of a DRM (Digital Radio Mondiale) receiver into data units, decrypted keys, scrolling
@@ -26,19 +26,19 @@ belongs to a later spec.
 | [`L1-FORMAT.md`](L1-FORMAT.md) | the cyclic redundancy check (CRC), packets, records, units, the dump container, detection, salvage, pooling, quarantine, groups, the report, the 60 words, G.192 and MIME (Multipurpose Internet Mail Extensions) output, L1 counters | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
 | [`KCBS-ABI.md`](KCBS-ABI.md) | the C interface of `libkcbs-core`, or application binary interface (ABI): platform model, live input, finality, late data, events, counters | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
 | [`kcbs.h`](kcbs.h) | the declarations of `KCBS-ABI.md` | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
-| [`L2-FORMAT.md`](L2-FORMAT.md) | text tails, idle message, `KMTK` model container, Viterbi key solver, rule LA/RF acceptance, unmasking, scrolling text grammar, L2 counters | GPL-2.0-or-later | WIP (unreviewed) | WIP (unreviewed) |
-| [`KCBS-KEYS-ABI.md`](KCBS-KEYS-ABI.md) | the C interface of `libkcbs-keys` behind `KCBS_ENABLE_KEYS`: model lifecycle, two-step audit flow, text polling, stateless helpers | GPL-2.0-or-later | WIP (unreviewed) | WIP (unreviewed) |
-| [`kcbs_keys.h`](kcbs_keys.h) | the declarations of `KCBS-KEYS-ABI.md` | GPL-2.0-or-later | WIP (unreviewed) | WIP (unreviewed) |
-| [`KCBX.md`](KCBX.md) | KCBX, a wire format for records, units, signalling, groups (L2 flags) and L2 `TEXT` records | MIT | L1 confirmed; L2 WIP (unreviewed) | L1 accepted (rounds 29 and 30); L2 pending |
-| [`kcbx.h`](kcbx.h) | KCBX offsets and constants | MIT | L1 confirmed; L2 WIP (unreviewed) | L1 accepted (rounds 29 and 30); L2 pending |
-| [`STATUS-JSON.md`](STATUS-JSON.md) | the status output of `kcbsd` and `kcbs-receiver` in JSON (`kcbs-status-1` for L1; `kcbs-status-2` for L2) | GPL-2.0-or-later | L1 confirmed; L2 WIP (unreviewed) | L1 accepted (rounds 29 and 30); L2 pending |
-| [`KCBSD-CLI.md`](KCBSD-CLI.md) | the command line of `kcbsd` (L1 and L2 behind `KCBS_ENABLE_KEYS`) | GPL-2.0-or-later | L1 confirmed; L2 WIP (unreviewed) | L1 accepted (rounds 29 and 30); L2 pending |
-| [`KCBS-RECEIVER.md`](KCBS-RECEIVER.md) | `kcbs-receiver`, which runs in Dream's place under OpenWebRX+ | GPL-2.0-or-later | L1 confirmed; L2 WIP (unreviewed) | L1 accepted (rounds 29 and 30); L2 pending |
-| [`EVS-PLUGIN.md`](EVS-PLUGIN.md) | the EVS plug-in ABI, version 1, including the optional `kcbs_evs_audit` entry | MIT | L1 confirmed; L2 WIP (unreviewed) | L1 accepted (rounds 29 and 30); L2 pending |
-| [`kcbs_evs.h`](kcbs_evs.h) | the declarations of `EVS-PLUGIN.md` | MIT | L1 confirmed; L2 WIP (unreviewed) | L1 accepted (rounds 29 and 30); L2 pending |
+| [`L2-FORMAT.md`](L2-FORMAT.md) | text tails, idle message, `KMTK` model container, Viterbi key solver, rule LA/RF acceptance, unmasking, scrolling text grammar, L2 counters | GPL-2.0-or-later | awaiting owner review | accepted (L2 rounds 1 and 2) |
+| [`KCBS-KEYS-ABI.md`](KCBS-KEYS-ABI.md) | the C interface of `libkcbs-keys` behind `KCBS_ENABLE_KEYS`: model lifecycle, two-step audit flow, text polling, stateless helpers | GPL-2.0-or-later | awaiting owner review | accepted (L2 rounds 1 and 2) |
+| [`kcbs_keys.h`](kcbs_keys.h) | the declarations of `KCBS-KEYS-ABI.md` | GPL-2.0-or-later | awaiting owner review | accepted (L2 rounds 1 and 2) |
+| [`KCBX.md`](KCBX.md) | KCBX, a wire format for records, units, signalling, groups (L2 flags) and L2 `TEXT` records | MIT | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`kcbx.h`](kcbx.h) | KCBX offsets and constants | MIT | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`STATUS-JSON.md`](STATUS-JSON.md) | the status output of `kcbsd` and `kcbs-receiver` in JSON (`kcbs-status-1` for L1; `kcbs-status-2` for L2) | GPL-2.0-or-later | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`KCBSD-CLI.md`](KCBSD-CLI.md) | the command line of `kcbsd` (L1 and L2 behind `KCBS_ENABLE_KEYS`) | GPL-2.0-or-later | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`KCBS-RECEIVER.md`](KCBS-RECEIVER.md) | `kcbs-receiver`, which runs in Dream's place under OpenWebRX+ | GPL-2.0-or-later | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`EVS-PLUGIN.md`](EVS-PLUGIN.md) | the EVS plug-in ABI, version 1, including the optional `kcbs_evs_audit` entry | MIT | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`kcbs_evs.h`](kcbs_evs.h) | the declarations of `EVS-PLUGIN.md` | MIT | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
 | [`HARNESS.md`](HARNESS.md) | the output of an implementation's test harness, the vector files and digests, and the implementer's provenance file | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
-| [`PROVENANCE.md`](PROVENANCE.md) | what agent A read and ran to write this spec | GPL-2.0-or-later | L1 confirmed; L2 WIP (unreviewed) | L1 accepted (rounds 29 and 30); L2 pending |
-| `README.md` | this page | GPL-2.0-or-later | L1 confirmed; L2 WIP (unreviewed) | L1 accepted (rounds 29 and 30); L2 pending |
+| [`PROVENANCE.md`](PROVENANCE.md) | what agent A read and ran to write this spec | GPL-2.0-or-later | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| `README.md` | this page | GPL-2.0-or-later | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
 
 The licences are named by their SPDX (Software Package Data Exchange) identifiers: GPL-2.0-or-later is the GNU General
 Public License, version 2 or later, and MIT the MIT licence. Their texts are in the repository's `LICENSES` folder,

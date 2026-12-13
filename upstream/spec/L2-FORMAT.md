@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Layer L2 format: text tails, keys, unmasking and scrolling text
 
-Status: WIP (unreviewed). Written by agent A in the session of 2026-12-13.
+Status: accepted by the independent verifier (L2 rounds 1 and 2); awaiting owner review. Written by agent A on
+2026-12-13.
 
 This page specifies layer L2 for KCBS-2, the Digital Radio Mondiale (DRM) shortwave service of North Korea's Korean
 Central Broadcasting Station (KCBS). Layer L1 ([`L1-FORMAT.md`](L1-FORMAT.md)) recovers 716-byte data units and

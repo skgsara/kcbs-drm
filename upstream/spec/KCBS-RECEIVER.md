@@ -2,7 +2,7 @@
 # kcbs-receiver: the process contract
 
 Status: layer-L1 contract reviewed and confirmed by the owner on 2026-12-13 (rounds 29 and 30); layer-L2 option
-additions (`KCBS_ENABLE_KEYS`) WIP (unreviewed).
+additions (`KCBS_ENABLE_KEYS`) accepted by the independent verifier (L2 rounds 1 and 2); awaiting owner review.
 
 `kcbs-receiver` is `kcbsd` ([`KCBSD-CLI.md`](KCBSD-CLI.md)) under another name, with a DRM (Digital Radio Mondiale)
 demodulator inside. It takes the command line, the input and the output that OpenWebRX+ gives the Dream receiver, so

@@ -8,7 +8,8 @@
  * includes kcbs.h or any 3GPP header.
  *
  * Status: version-1 core reviewed and confirmed by the owner on 2026-12-13
- * (rounds 29 and 30); layer-L2 audit additions WIP (unreviewed).
+ * (rounds 29 and 30); layer-L2 audit additions accepted by the
+ * independent verifier (L2 rounds 1 and 2); awaiting owner review.
  */
 #ifndef KCBS_EVS_H
 #define KCBS_EVS_H
