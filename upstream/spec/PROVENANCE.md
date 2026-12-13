@@ -3416,4 +3416,8 @@ the spec.
   and three headers, updated `upstream/spec/README.md` section 5 and this file, compiled the headers, ran
   `gen_vectors.py check`, `gen_formats.py check` and its index, clean-room, writing and 6-gram checks, and wrote the
   owner-decisions record; it ran no oracle and opened no excluded file.
-
+- `KCBS-ABI.md` clarification for agent B on 2026-12-13: agent B halted before writing C code and recorded six
+  questions (`Q1` to `Q6`) in its clean-room `PROVENANCE.md`. With the owner's approval on 2026-12-13 (`Q1-A`, `Q2-A`,
+  `Q3-A`, `Q4-A`, `Q5-A`, and `Q6-A`), the coordinator updated [`KCBS-ABI.md`](KCBS-ABI.md) sections 1, 3.1, 3.2, 3.3,
+  4.5, 5.1, 6, 7.1, 7.2, 8, and 11, [`README.md`](README.md) section 5, and this file; `kcbs.h`, `L1-FORMAT.md`, and
+  `../vectors/` stayed unchanged from commit `4339b80`. No excluded file was opened and no oracle was run.
