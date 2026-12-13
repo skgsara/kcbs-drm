@@ -15,10 +15,10 @@ written on 2026-12-11 by the readability pass and is kept up to date. Terms are 
    [`owner-decisions-2026-12-13.md`](owner-decisions-2026-12-13.md), and
    [`owner-decisions-l2-2026-12-13.md`](owner-decisions-l2-2026-12-13.md): the owner's decisions on the M1 report,
    licences, the order of work, and the confirmed L1 and L2 upstream specifications.
-5. [`next-session-libkcbs-keys-2026-12-13.md`](next-session-libkcbs-keys-2026-12-13.md): the current brief, with the
-   prompt for step 5 (`libkcbs-keys` in C99 under `KCBS_ENABLE_KEYS`, plus independent verification and
-   development-group parity). The rules on what may not be changed and fresh-container notes are in
-   [`next-session-upstream-prep-2026-12-11.md`](next-session-upstream-prep-2026-12-11.md).
+5. [`next-session-kcbsd-2026-12-13.md`](next-session-kcbsd-2026-12-13.md): the current brief, with the
+   prompt for step 6 (`kcbsd` for L1 and L2, the `kcbs-receiver` contract, the MIT EVS plug-in wrapper under
+   `upstream/evs-plugin/`, and independent verification). The rules on what may not be changed and fresh-container
+   notes are in [`next-session-upstream-prep-2026-12-11.md`](next-session-upstream-prep-2026-12-11.md).
 
 ## Status words
 
@@ -33,8 +33,8 @@ Records are not edited afterwards. The brief of 2026-12-11
 ([`next-session-upstream-prep-2026-12-11.md`](next-session-upstream-prep-2026-12-11.md), "Do not change") allows one
 exception: a short status line at the top, marked with the date it was added, where a reader would otherwise be misled.
 `next-session-2026-12-11.md`, `next-session-readability-2026-12-11.md` and `readability-review-2026-12-11.md` have one,
-and so do `next-session-upstream-prep-2026-12-11.md`, `next-session-upstream-prep-2026-12-13.md` and
-`next-session-libkcbs-core-2026-12-13.md`. Some records are
+and so do `next-session-upstream-prep-2026-12-11.md`, `next-session-upstream-prep-2026-12-13.md`,
+`next-session-libkcbs-core-2026-12-13.md` and `next-session-libkcbs-keys-2026-12-13.md`. Some records are
 hash-pinned: the M1 report's provenance table (section 11) holds the sha256 of the M1 protocol, the capture plan, the
 amendments and the owner decisions of 2026-12-06. Records cite each other by path, so none is renamed or moved. This
 index is where their status is kept.
@@ -44,7 +44,8 @@ index is where their status is kept.
 | File | Date | Status | What it holds |
 |---|---|---|---|
 | [`roadmap.md`](roadmap.md) | kept up to date | current | The top-level plan: the goal, the companion documents, the M1 status table as of 2026-12-11, the quality bar for each kind of content, and the remaining work. |
-| [`next-session-libkcbs-keys-2026-12-13.md`](next-session-libkcbs-keys-2026-12-13.md) | 2026-12-13 | current | The brief for the next Antigravity session (step 5 of the upstream plan): C99 port of `scripts/group_text_keys.py` and implementation of `libkcbs-keys` (`KMTK`, rule LA/RF, unmasking, scrolling text), plus independent verifier and development-group parity checks (no sealed data). |
+| [`next-session-kcbsd-2026-12-13.md`](next-session-kcbsd-2026-12-13.md) | 2026-12-13 | current | The brief for the next Antigravity session (step 6 of the upstream plan): clean-room agent B implementation of `upstream/kcbsd/` (`kcbsd` for L1 and L2 plus the `demod: no` `kcbs-receiver` contract), MIT `upstream/evs-plugin/` wrapper kept in this repository (owner decision D7), and independent verifier checks. |
+| [`next-session-libkcbs-keys-2026-12-13.md`](next-session-libkcbs-keys-2026-12-13.md) | 2026-12-13 | superseded by `next-session-kcbsd-2026-12-13.md` | The brief for step 5 of the upstream plan (`libkcbs-keys` in C99 under `KCBS_ENABLE_KEYS`, independent verification, and development-group parity; done, confirmed, and merged into `main` at `9484ed6`). |
 | [`owner-decisions-l2-2026-12-13.md`](owner-decisions-l2-2026-12-13.md) | 2026-12-13 | record | The owner's Layer L2 decisions of 2026-12-13: confirmation of the Layer L2 spec and vectors (`d2d94c9`, L2 rounds 1 and 2) and all ten section 5.4 defaults, merging to `main`, pushing, and moving step 5 (`libkcbs-keys`) to the next session. |
 | [`next-session-libkcbs-core-2026-12-13.md`](next-session-libkcbs-core-2026-12-13.md) | 2026-12-13 | superseded by `next-session-libkcbs-keys-2026-12-13.md` | The brief for step 3 of the upstream plan (`libkcbs-core` in C99 by clean-room agent B and parity against the black-box oracle by agent C; done and merged at `eaf1daf`). |
 | [`owner-decisions-2026-12-13.md`](owner-decisions-2026-12-13.md) | 2026-12-13 | record | The owner's decisions of 2026-12-13: simplification of `KCBSD-CLI.md` section 3.3, the option A transcript audit waiver (item 31), confirmation of the L1 specification and all section 5 defaults, and proceeding to step 3 (`libkcbs-core`). |
