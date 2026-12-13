@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # libkcbs-core
 
-Status: WIP (unreviewed); written by agent B from `upstream/spec/` and `upstream/vectors/` (commits `4339b80` and `fc16e11`); awaiting agent C parity and clean-room audit.
+Status: verified by agent C (clean-room audit and black-box parity, 0 mismatches); pending owner review.
 
 Clean-room C99 implementation of `kcbs.h` (ABI v1), per [`../spec/KCBS-ABI.md`](../spec/KCBS-ABI.md) and [`../spec/L1-FORMAT.md`](../spec/L1-FORMAT.md), together with the batch test harness described in [`../spec/HARNESS.md`](../spec/HARNESS.md) and live ABI and vector tests.
 
@@ -13,6 +13,7 @@ Clean-room C99 implementation of `kcbs.h` (ABI v1), per [`../spec/KCBS-ABI.md`](
 - `tests/`: live ABI v1 tests (`test_abi.c`), C99 vector runner (`test_vectors.c`), and C++11 header check (`test_cpp11.cpp`).
 - `Makefile`: reproducible build into `$(BUILD_DIR)` (defaults to `/tmp/kcbs-build` so no build artifacts are placed inside `upstream/`).
 - `PROVENANCE.md`: clean-room provenance log per `../spec/HARNESS.md` section 5.
+- `PARITY-PROVENANCE.md`: independent clean-room audit, ABI v1 verification, and black-box parity record by agent C.
 
 ## Building and testing
 
