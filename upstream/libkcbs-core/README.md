@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # libkcbs-core
 
-Status: verified by agent C (clean-room audit and black-box parity, 0 mismatches); pending owner review.
+Status: reviewed and confirmed by the owner on 2026-12-13; verified by agent C (clean-room audit and black-box parity, 0 mismatches).
 
 Clean-room C99 implementation of `kcbs.h` (ABI v1), per [`../spec/KCBS-ABI.md`](../spec/KCBS-ABI.md) and [`../spec/L1-FORMAT.md`](../spec/L1-FORMAT.md), together with the batch test harness described in [`../spec/HARNESS.md`](../spec/HARNESS.md) and live ABI and vector tests.
 

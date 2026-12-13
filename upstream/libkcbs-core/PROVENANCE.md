@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Provenance of libkcbs-core (agent B)
 
-Status: verified by agent C (clean-room audit and black-box parity, 0 mismatches); pending owner review.
+Status: reviewed and confirmed by the owner on 2026-12-13; verified by agent C (clean-room audit and black-box parity, 0 mismatches).
 
 This is the implementer provenance file required by `../spec/HARNESS.md` section 5 and `../spec/README.md` section 4.
 
