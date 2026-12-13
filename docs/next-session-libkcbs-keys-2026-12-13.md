@@ -1,5 +1,9 @@
 # Next-session brief: libkcbs-keys implementation and parity (written 2026-12-13 UTC)
 
+Status (added 2026-12-13): superseded by
+[`next-session-kcbsd-2026-12-13.md`](next-session-kcbsd-2026-12-13.md);
+step 5 (`libkcbs-keys`) is done, confirmed by the owner, and merged into `main` at `9484ed6`.
+
 This file replaces [`next-session-libkcbs-core-2026-12-13.md`](next-session-libkcbs-core-2026-12-13.md) as the
 current brief. Paste the prompt below into a new Antigravity session. The 2026-12-13 owner decisions are recorded in
 [`owner-decisions-2026-12-13.md`](owner-decisions-2026-12-13.md) and
