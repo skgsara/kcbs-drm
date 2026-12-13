@@ -260,10 +260,10 @@ the choice given here.
       apart, and the context's first push comes more than the largest lag after the last restart at or before it;
     - H was set before each such restart and false counter. At each such restart whose push starts an epoch, the last
       group of the old count is at H before the time of the restart (H after every push whose time is before it), or
-      ahead of it by at most E - W + 1 counters less the largest lag. At the push of each such restart, that group is at
-      H_old or ahead of it by fewer than L counters, and, when the push sets no band, it is not ahead of the H that the
-      push sets. At the push of a false counter, the group that the broadcast sends then is at H_old or ahead of it by
-      fewer than L - 1 counters less the largest lag.
+      ahead of it by at most E - W + 1 counters less the largest lag. At the push of each such restart, that group is
+      at H_old or ahead of it by fewer than L counters, and, when the push sets no band, it is not ahead of the H that
+      the push sets. At the push of a false counter, the group that the broadcast sends then is at H_old or ahead of it
+      by fewer than L - 1 counters less the largest lag.
 
     Neither the library nor a host checks them as it runs. Restarts show afterwards in a recording's counters, though a
     source that delivers its recording again looks the same; the largest lag follows from the receivers' buffering; and
@@ -308,11 +308,11 @@ the choice given here.
 
     - keep this;
     - (a) a band of G groups on each side (G at least W), from a new configuration field in `reserved[0]` of
-      `kcbs_config` (0 means E / 2), for example G = 64 (about 77 s). It lowers the loss in the band of a restart's
-      epoch to at most 2G groups and the lags it holds back to fewer than G groups. It leaves the band set by a move of
-      H at L counters on each side. If G also set the size of that band and how far a move must take H to set one, the
-      loss in such a band would fall to about E + 2G groups plus the largest lag by the same reasoning and under the
-      same condition on pushes. No simulation has tested that;
+      `kcbs_config` (0 means E / 2), for example G = 64 (about 77 s). It lowers the loss in the band of a
+      restart's epoch to at most 2G groups and the lags it holds back to fewer than G groups. It leaves the band set by
+      a move of H at L counters on each side. If G also set the size of that band and how far a move must take H to set
+      one, the loss in such a band would fall to about E + 2G groups plus the largest lag by the same reasoning and
+      under the same condition on pushes. No simulation has tested that;
     - (b) track per source whether it has confirmed a counter of the new count since the epoch, and treat the old count
       of a source that has not as late, instead of a band of counters: any lag is covered, for one bit per source slot
       and a rule for a source that never confirms one;

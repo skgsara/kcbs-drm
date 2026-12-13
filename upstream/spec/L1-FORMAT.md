@@ -158,8 +158,8 @@ delivers the start of its recording again. [observed behaviour: R1]
 
 ## 3. Dump container
 
-A dump file holds records one after another, each stored as a 4-byte length `n` (unsigned, little-endian) followed by
-`n` bytes. Normally `n` is 728. [documented: core/SPEC.md section 2.5; dumps/README.md] [observed behaviour: R1, B2]
+A dump file holds records one after another, each stored as a 4-byte length `n` (unsigned, little-endian) followed
+by `n` bytes. Normally `n` is 728. [documented: core/SPEC.md section 2.5; dumps/README.md] [observed behaviour: R1, B2]
 
 A reader takes the file from the start:
 
