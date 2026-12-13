@@ -248,13 +248,12 @@ the choice given here.
     nearly 2^31 counters; and E is at least 2W, so L is at least W. Without these two rules a rare group of the
     broadcast would be handed out a second time with a `KCBS_EV_EPOCH` event between its two `KCBS_EV_GROUP` events,
     which a host cannot tell from a counter that the new count uses again. With them, and while the lag conditions of
-    `KCBS-ABI.md` section 4.4 hold, that needs either such a step back and a small T, such as 0, or a record that reads
-    a false counter that no push confirms and comes again after the epoch (the two exceptions to the host rule of
-    `KCBS-ABI.md` section 4). Dropping the other tombstones near the new H lets a lagging receiver's copies of the new
-    count's first groups be pooled. The groups made final by one call come out oldest first, measured from H as it was
-    before the call made any of them final (or from the H that the call sets, when H was unset). While the three lag
-    conditions of `KCBS-ABI.md` section 4.4 hold, a lagging receiver cannot move H back to the count before the last
-    restart. The conditions are:
+    `KCBS-ABI.md` section 4.4 hold, that needs either such a step back and a small T, such as 0, or a record that comes
+    again after the epoch and reads a false counter (the two exceptions to the host rule of `KCBS-ABI.md` section 4).
+    Dropping the other tombstones near the new H lets a lagging receiver's copies of the new count's first groups be
+    pooled. The groups made final by one call come out oldest first, measured from H as it was before the call made any
+    of them final (or from the H that the call sets, when H was unset). While the three lag conditions of `KCBS-ABI.md`
+    section 4.4 hold, a lagging receiver cannot move H back to the count before the last restart. The conditions are:
 
     - the largest lag of any push, rounded up to whole groups, is below L (256 groups, about 5 min, at the defaults);
     - restarts after the context's first push, and false counters that a push confirms, come more than the largest lag
@@ -320,8 +319,9 @@ the choice given here.
     - (c) in at-flush mode, take pushes after `kcbs_flush()` and keep the tombstone of every final group until
       `kcbs_close()`, so that data for a group already final is always late; that memory grows with the input, as the
       pool's does;
-    - (d) a `kcbs_stats` counter of tombstones dropped while their counter is still open (a header change), so that the
-      library reports the risk that a group is handed out a second time, though not each such group.
+    - (d) a `kcbs_stats` counter of tombstones dropped while no other rule of `KCBS-ABI.md` section 4 closes their
+      counter (a header change), so that the library reports the risk that a group is handed out a second time, though
+      not each such group.
 24. KCBX senders and limits (`KCBSD-CLI.md` sections 3.2, 4.2 and 6). Senders are trusted for finality, since any sender
     can build an intact record that confirms any counter. `kcbsd` listens on loopback unless the command line names
     another address, ends a KCBX source after 10 s without an `MSC` or `UNIT` record (`--idle-ms`), takes
