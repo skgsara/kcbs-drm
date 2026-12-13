@@ -214,10 +214,10 @@ After the epoch, no rule of section 4 closes counter f while all of these hold:
 - f is at H, less than W behind it, or ahead of it;
 - no call of `kcbs_finalize_through()` or `kcbs_flush()` after the epoch has closed it.
 
-Two examples: an f that was L or more ahead of H before the epoch and is still ahead of the epoch's counter; and an f
-that was more than L behind H before the epoch and is ahead of the epoch's counter. The second can happen when every
-receiver loses reception for more than L groups: f lies just ahead of the H that the loss left stale, and H then moves
-ahead to the broadcast's counter, more than L ahead of f. [design]
+Two examples, where L is E / 2 rounded down (section 4.4): an f that was L or more ahead of H before the epoch and is
+still ahead of the epoch's counter; and an f that was more than L behind H before the epoch and is ahead of the
+epoch's counter. The second can happen when every receiver loses reception for more than L groups: f lies just ahead of
+the H that the loss left stale, and H then moves ahead to the broadcast's counter, more than L ahead of f. [design]
 
 ### 4.1 Two modes
 
@@ -535,8 +535,8 @@ What damage at f, a call of `kcbs_flush()` or `kcbs_finalize_through()`, a limit
   between W - 1 and W groups it loses only later records, of u or of the groups after it. The first receiver's copies of
   those groups came while H was f, and the lagging receiver's copies, or their later records, come W or more behind H
   once the first receiver moves H again.
-- A receiver whose copy of the carrier's phase-0 record is intact confirms the carrier's counter, which can move H to
-  W or more counters ahead of f before rule B gives f the carrier's other records; those are then late.
+- A receiver whose copy of the carrier's phase-0 record is intact confirms the carrier's counter, which can
+  move H to W or more counters ahead of f before rule B gives f the carrier's other records; those are then late.
 
 The loss bounds of the list by where f lies are for one receiver; this page states none for several. [design]
 
@@ -554,9 +554,9 @@ after the step back reach H, those groups are the old count of that second resta
 end behind H_old, lag condition 3 fails there, and this page makes no claim under the lag conditions for it. E should be
 at least twice the largest lag, a source's repeats included, plus 2 groups. Then L, which is E / 2 rounded down, is
 above the largest lag (condition 1). The old band holds back only receivers that lag by fewer than L groups, and a
-record from a receiver that lags by more than E groups starts an epoch. E is at least 2W (section 2), so L is at least
-W: when a count leaves a band and starts an epoch, its new H is then W or more ahead of the groups at and just behind
-the band's H_old, and rule 1 keeps them closed although the epoch drops their tombstones. A restart that
+record from a receiver that lags by more than E groups starts an epoch. E is at least 2W (section 2), so L is
+at least W: when a count leaves a band and starts an epoch, its new H is then W or more ahead of the groups at and just
+behind the band's H_old, and rule 1 keeps them closed although the epoch drops their tombstones. A restart that
 lands behind H is detected only when a push confirms a counter of the new count more than E behind H. When the first
 counter of the new count that a push confirms is E or fewer behind H, or ahead of it, that push does not detect it. The
 packets of the new count are then late while they are in a band or W or more behind H; at the last
@@ -675,10 +675,10 @@ windows offer (`L1-FORMAT.md` section 5.6) is classified, counted and reported a
 retracted: an EVS frame that has been played cannot be taken back. [design]
 
 A late conflict is the one contradiction of the batch result that the library reports at its coordinate: in a batch run
-the conflicting copy would have quarantined the coordinate (`L1-FORMAT.md` section 6.3), except where the late copy or
-the tombstone digest it differs from came from a record that was pushed after a `kcbs_end_source()` and whose packets a
-batch run does not pool at that coordinate (the two kinds of record below). The event tells the host that it happened.
-[design]
+the conflicting copy would have quarantined the coordinate (`L1-FORMAT.md` section 6.3). That need not hold where the
+late copy, or the tombstone digest that it differs from, came from a record that was pushed after a `kcbs_end_source()`
+and whose packets a batch run does not pool at that coordinate (the two kinds of record below). The event tells the host
+that it happened. [design]
 
 Live output can differ from the batch result in other ways, with no LATE event. A batch run pools packets that live
 output does not pool: late new and late unclassified packets; the packets of records that a window would have assigned

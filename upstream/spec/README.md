@@ -146,8 +146,8 @@ the choice given here.
    after 4 backward records. A consult on 2026-12-11 suggested 16 groups for the epoch threshold; this spec takes 512
    because every bundled dump steps back 66 to 243 counters, which 16 would treat as restarts, and then
    repeats 54 to 81 earlier groups, in which every packet that is good in both copies is equal
-   (`KCBS-ABI.md` section 4.4). E must be at least 2W, so that L, E / 2 rounded down, is at least
-   W (`KCBS-ABI.md` sections 2 and 4.4); `kcbsd` keeps E at 512, so its `--horizon-groups` is at most 256
+   (`KCBS-ABI.md` section 4.4). E must be at least 2W, so that L, E / 2 rounded down, is
+   at least W (`KCBS-ABI.md` sections 2 and 4.4); `kcbsd` keeps E at 512, so its `--horizon-groups` is at most 256
    (`KCBSD-CLI.md` section 6).
 4. The stall deadline of `kcbsd`. Default 4000 ms, applied on the host's monotonic clock in real-time mode, and not at
    all in replay (`KCBSD-CLI.md` section 6). The consult suggested running a deadline from the receive times in the

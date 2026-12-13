@@ -158,17 +158,17 @@ listed, hashed or searched.
 
 Agent A also read files of the session's scratch folder: the outside-facts report of the workflow `wf_d3f8ab0a-586` (its
 facts, and in round 2 its source and incident entries, with e-mail addresses filtered out), the text extract of G.192,
-the results of the plan reviews and verifications, and the results of the spec verification rounds 1 to 26. In
-round 3 it also read the contents entries and the text of clause 6.6.1.0 of the text extract of ETSI
-(European Telecommunications Standards Institute) ES (ETSI Standard) 201 980 V4.3.1 (for the label of `L1-FORMAT.md`
-section 2.2), which the permission covers, and listed its own `outside` folder with the names of the Dream and
-OpenWebRX+ folders filtered out. In round 4 it read the text of four of its own earlier commands in the session
-transcript, to save the one-off script of section "Black-box runs", and the results of the design panel of section
-"Design advice weighed": the three proposals, the judge's verdict and the judge's replacement text. From round 5 on, it
-read in each round the verification results of the round before. In round 7 it also searched its own session transcript
-by program for the "name.py:N" tokens that the round-6 writing verifier found there: those of `salvage_msc_packets.py`
-come from its reading of `examples/dec05/live-map/README.md` and from plan-review results that quote that file, and the
-one of `recover_carousel_keys.py` is part of the name `scripts/test_recover_carousel_keys.py` in
+the results of the plan reviews and verifications, rounds 1 to 27. In round 3 it also read the contents entries and the
+text of clause 6.6.1.0 of the text extract of ETSI (European Telecommunications Standards Institute) ES
+(ETSI Standard) 201 980 V4.3.1 (for the label of `L1-FORMAT.md` section 2.2), which the permission covers, and listed
+its own `outside` folder with the names of the Dream and OpenWebRX+ folders filtered out. In round 4 it read the text of
+four of its own earlier commands in the session transcript, to save the one-off script of section "Black-box runs", and
+the results of the design panel of section "Design advice weighed": the three proposals, the judge's verdict and the
+judge's replacement text. From round 5 on, it read in each round the verification results of the round before. In
+round 7 it also searched its own session transcript by program for the "name.py:N" tokens that
+the round-6 writing verifier found there: those of `salvage_msc_packets.py` come from its reading of
+`examples/dec05/live-map/README.md` and from plan-review results that quote that file, and the one of
+`recover_carousel_keys.py` is part of the name `scripts/test_recover_carousel_keys.py` in
 `docs/upstream-koryofront-licence-2026-12-05.md`; it printed the context of each token, through the sealed-path filter,
 and the commands that produced them. In round 12 it also read the results of the lag-condition design workflow of
 section "Design advice weighed": the three designs, the three attacks and the judge's choice and text. It also listed
@@ -335,7 +335,7 @@ good in both copies equal, and in the dump of R04 those two records have no good
 
 ## Checks
 
-Checks that agent A ran on the batch of round 27, after the changes that answer the round-26 findings, on 2026-12-13.
+Checks that agent A ran on the batch of round 28, after the changes that answer the round-27 findings, on 2026-12-13.
 The scripts named are in the session's scratch folder.
 
 | Check | Command or method | Result |
@@ -347,7 +347,7 @@ The scripts named are in the session's scratch folder.
 | Groups handed out | `model/l1model.py` on dump R01, counted by the definition of `L1-FORMAT.md` section 11 | 210 units, 211 rows, 69 complete groups, 0 reassembly failures, 0 conflicts; 71 counters handed out, as in the example of `STATUS-JSON.md` section 5 (71 groups, 4,260 words) |
 | Headers | each of `kcbs.h`, `kcbx.h` and `kcbs_evs.h` alone and the three together, with GCC (the GNU Compiler Collection) 13.3.0 and Clang 18.1.3, `-std=c99` and `-std=c++11`, each with `-Wall -Wextra -pedantic -Werror` | no warning, no error |
 | Shared wording with `core/SPEC.md` | `r2/ngram.py 8` (SHA-256 `cdd9cb070ca1243e329278121d7bf52b2abfbf125dcc5188f94f3df25cc3ec0e`) over every page and header of `upstream/spec/`, `upstream/README.md` and `upstream/vectors/README.md` | no run of 8 words shared with `core/SPEC.md` |
-| Writing | scripts for line width, links, bold, quote marks, dashes, the first use of abbreviations, references split before a number (a word such as "section" or "Bits" at the end of a line and a number at the start of the next), and ranges, pairs and tuples split after their first number or id ("sections 3.4" at the end of a line and "and 4.3" at the start of the next, "S2" and "to S5", "1-28 and" and "31-45", or "(10," and "40, 3)"), id lists split after a comma ("G10," and "G11"), values split from their noun ("(status" and "0)"), from a code span ("`max_held_groups`" and "0 or 1") or from a verb ("p is" and "0"), product names split from their version ("Dream" and "2.2.4"), name lists split after a comma ("CRC-16," and "CRC-32"), symbols split from their code-span gloss ("T" and "(`tombstone_groups`)"), values split from "with" ("With" and "0"), values split from their unit noun ("about 1,279" and "groups", "more than L" and "counters", "8,000,000" and "kB", "5" and "notes"), values split from "or more" ("W" and "or more counters"), values split from a verb or from "about" ("reached" and "1,035 groups", "(about" and "10 min)"), symbol ranges split after "between", "from" or "rules" ("between W - 1" and "and W groups", "rules A" and "and B"), "about" split from a symbolic value ("about" and "d + E groups"), values split from "is", "are", "was", "be" or "let" ("let" and "47 violations"), a number split from the word after it when that word is not a function word such as "and" or "of" ("64" and "ended ones"), count lists split before their last item, with items of any length ("40 should" and "and 5 notes", "ran 160,000 horizon and at-flush runs" and "and 6,000 replays"), pairs of ids with digits ("round-18" and "and round-19"), ranges of short names after "between" or "from" ("between b" and "and tau"), short parentheses ("(g below" and "L)"), lines that start with a number or an id that holds a digit, other than a name such as "KCBS-2" or "L1" ("bit" and "2", "on cases" and "S15"), lines that start with a formula ("L is" and "E / 2"), parentheses of four words or fewer split across lines, at any length and with a code span counted as one word ("(cyclic" and "redundancy check)", "(`KCBS-ABI.md`" and "section 4.4)"), a number and a word split from the noun after them ("and 69 complete" and "groups"), a dotted number split from a word that is not a function word ("section 5.2" and "says"), a range after "from" or "between" split after its first value ("from 0" and "to (c* - H_old)"), a range of symbols split after its first value ("counters W" and "to 2^31 behind H"), a word such as "Commit" split from a code span that holds a digit ("Commit" and "`bcfbbf9`"), pairs of code-span ids ("`G10`" and "and `M10`"), lines that start with a numeric code span or a commit id ("`0x811C9DC5`"), a one-letter symbol split from "is" ("where L" and "is E / 2"), a lower-case one-letter symbol or a formula split from "is" ("A counter c" and "is closed", "so H - x" and "is from 0"), a line that is not the start of a sentence and starts with a symbol and "is" or with a formula whose first symbol carries a star ("L is E / 2", "c* - H_old"), a comparison word or a preposition split from the symbol after it ("less than" and "W behind c", "far ahead of" and "H becomes final"), a comparison split before "than" ("more" and "than 513"), a parenthesis of four words or fewer that holds a link ("(it tests" and a link to `KCBX.md`), "is" split from "true" or "false", standard numbers split from their version, and lines that start with a number and ")" or "." outside a numbered list, then a list of every prose line that starts with a number, then reading | prose lines at most 120 characters, except the two RR1 sentences, which stay on one line each as in the plan; the checkers find no code span, no reference such as "section 4.4", no range or pair such as "sections 3.4 and 4.3", "S2 to S5", "W - 1 and W", "rules A and B", "round-18 and round-19" or "between b and tau", no tuple, no id list such as "G10, G11" or "CRC-16, CRC-32", no count list such as "13 must, 40 should and 5 notes" or "160,000 horizon and at-flush runs and 6,000 replays", no value such as "status 0", "`max_held_groups` 0" or "p is 0", none after "with", "about" or a verb such as "reached", "lost" or "let", none before its unit noun such as "1,279 groups", "L counters" or "8,000,000 kB" or before "or more", no number before a word other than a function word, such as "64 ended ones", no short parenthesis such as "(g below L)", no prose line that starts with a number or an id that holds a digit, other than a name such as "KCBS-2" or "L1", none that starts with a formula such as "E / 2", no parenthesis of four words or fewer split across lines, a code span counted as one word, no number and word split from their noun such as "69 complete groups", no dotted number split from the word after it such as "section 5.2 says", no range such as "from 0 to" or "W to 2^31" split after its first value, no word such as "Commit" split from its code-span id, no pair of code-span ids such as "`G10` and `M10`", no prose line that starts with a numeric code span or a commit id such as "`0x811C9DC5`", no one-letter symbol split from "is" such as "L is", no lower-case symbol or formula split from "is" such as "c is" or "H - x is", no line outside the start of a sentence that starts with a symbol and "is" or with a starred formula such as "c* - H_old", no comparison word or preposition split from its symbol such as "less than W" or "ahead of H", no comparison split before "than" such as "more than 513", no short parenthesis with a link split across lines, no symbol and its gloss such as "T (`tombstone_groups`)", no product name with its version such as "Dream 2.2.4" and no standard number with its version split across two lines; no line that starts with a number and ")" outside a numbered list; every relative link resolves; no bold; straight quotes; no em dash. The checks of line starts, id lists and pairs of code-span ids leave out a code span that does not start with a digit, such as a file name or a command ("`L1-FORMAT.md`", "`git show 825d59b:<path>`"), and a list of such names split after a comma |
+| Writing | scripts for line width, links, bold, quote marks, dashes, the first use of abbreviations, references split before a number (a word such as "section" or "Bits" at the end of a line and a number at the start of the next), and ranges, pairs and tuples split after their first number or id ("sections 3.4" at the end of a line and "and 4.3" at the start of the next, "S2" and "to S5", "1-28 and" and "31-45", or "(10," and "40, 3)"), id lists split after a comma ("G10," and "G11"), values split from their noun ("(status" and "0)"), from a code span ("`max_held_groups`" and "0 or 1") or from a verb ("p is" and "0"), product names split from their version ("Dream" and "2.2.4"), name lists split after a comma ("CRC-16," and "CRC-32"), symbols split from their code-span gloss ("T" and "(`tombstone_groups`)"), values split from "with" ("With" and "0"), values split from their unit noun ("about 1,279" and "groups", "more than L" and "counters", "8,000,000" and "kB", "5" and "notes"), values split from "or more" ("W" and "or more counters"), values split from a verb or from "about" ("reached" and "1,035 groups", "(about" and "10 min)"), symbol ranges split after "between", "from" or "rules" ("between W - 1" and "and W groups", "rules A" and "and B"), "about" split from a symbolic value ("about" and "d + E groups"), values split from "is", "are", "was", "be" or "let" ("let" and "47 violations"), a number split from the word after it when that word is not a function word such as "and" or "of" ("64" and "ended ones"), count lists split before their last item, with items of any length ("40 should" and "and 5 notes", "ran 160,000 horizon and at-flush runs" and "and 6,000 replays"), pairs of ids with digits ("round-18" and "and round-19"), ranges of short names after "between" or "from" ("between b" and "and tau"), short parentheses ("(g below" and "L)"), lines that start with a number or an id that holds a digit, other than a name such as "KCBS-2" or "L1" ("bit" and "2", "on cases" and "S15"), lines that start with a formula ("L is" and "E / 2"), parentheses of four words or fewer split across lines, at any length and with a code span counted as one word ("(cyclic" and "redundancy check)", "(`KCBS-ABI.md`" and "section 4.4)"), a number and a word split from the noun after them ("and 69 complete" and "groups"), a dotted number split from a word that is not a function word ("section 5.2" and "says"), a range after "from" or "between" split after its first value ("from 0" and "to (c* - H_old)"), a range of symbols split after its first value ("counters W" and "to 2^31 behind H"), a word such as "Commit" split from a code span that holds a digit ("Commit" and "`bcfbbf9`"), pairs of code-span ids ("`G10`" and "and `M10`"), lines that start with a numeric code span or a commit id ("`0x811C9DC5`"), a one-letter symbol split from "is" ("where L" and "is E / 2"), a lower-case one-letter symbol or a formula split from "is" ("A counter c" and "is closed", "so H - x" and "is from 0"), a line that is not the start of a sentence and starts with a symbol and "is" or with a formula whose first symbol carries a star ("L is E / 2", "c* - H_old"), a comparison word or a preposition split from the symbol after it ("less than" and "W behind c", "far ahead of" and "H becomes final"), a comparison split before "than" ("more" and "than 513"), a symbol split from "to", "between", "from", "within", "with", "past", "until", "into", "at least" or "at most" before it ("can move H to" and "W or more", "is at least" and "W"), a parenthesis of four words or fewer that holds a link ("(it tests" and a link to `KCBX.md`), "is" split from "true" or "false", standard numbers split from their version, and lines that start with a number and ")" or "." outside a numbered list, then a list of every prose line that starts with a number, then reading | prose lines at most 120 characters, except the two RR1 sentences, which stay on one line each as in the plan; the checkers find no code span, no reference such as "section 4.4", no range or pair such as "sections 3.4 and 4.3", "S2 to S5", "W - 1 and W", "rules A and B", "round-18 and round-19" or "between b and tau", no tuple, no id list such as "G10, G11" or "CRC-16, CRC-32", no count list such as "13 must, 40 should and 5 notes" or "160,000 horizon and at-flush runs and 6,000 replays", no value such as "status 0", "`max_held_groups` 0" or "p is 0", none after "with", "about" or a verb such as "reached", "lost" or "let", none before its unit noun such as "1,279 groups", "L counters" or "8,000,000 kB" or before "or more", no number before a word other than a function word, such as "64 ended ones", no short parenthesis such as "(g below L)", no prose line that starts with a number or an id that holds a digit, other than a name such as "KCBS-2" or "L1", none that starts with a formula such as "E / 2", no parenthesis of four words or fewer split across lines, a code span counted as one word, no number and word split from their noun such as "69 complete groups", no dotted number split from the word after it such as "section 5.2 says", no range such as "from 0 to" or "W to 2^31" split after its first value, no word such as "Commit" split from its code-span id, no pair of code-span ids such as "`G10` and `M10`", no prose line that starts with a numeric code span or a commit id such as "`0x811C9DC5`", no one-letter symbol split from "is" such as "L is", no lower-case symbol or formula split from "is" such as "c is" or "H - x is", no line outside the start of a sentence that starts with a symbol and "is" or with a starred formula such as "c* - H_old", no comparison word or preposition split from its symbol such as "less than W" or "ahead of H", no comparison split before "than" such as "more than 513", no symbol split from "to", "at least", "between" or a like word before it such as "to W" or "at least W", no short parenthesis with a link split across lines, no symbol and its gloss such as "T (`tombstone_groups`)", no product name with its version such as "Dream 2.2.4" and no standard number with its version split across two lines; no line that starts with a number and ")" outside a numbered list; every relative link resolves; no bold; straight quotes; no em dash. The checks of line starts, id lists and pairs of code-span ids leave out a code span that does not start with a digit, such as a file name or a command ("`L1-FORMAT.md`", "`git show 825d59b:<path>`"), and a list of such names split after a comma |
 
 ## Verification of the spec batch
 
@@ -379,6 +379,7 @@ The scripts named are in the session's scratch folder.
 | 24 | `wf_ca4d3855-992` | accepted: 1 should, 3 nits | accepted: 1 should, 2 nits | accepted: 2 should, 6 nits | rejected: 2 must |
 | 25 | `wf_ca2412e2-873` | accepted: 2 should, 3 nits | accepted: 1 should, 2 nits | accepted: 1 should, 7 nits | rejected: 3 must, 1 nit |
 | 26 | `wf_48872131-07e` | accepted: 5 nits | accepted: 1 should, 1 nit | accepted: 7 nits | rejected: 2 must, 1 should, 1 nit |
+| 27 | `wf_52911144-d0b` | rejected: 1 must, 1 should, 3 nits | rejected: 2 must, 1 nit | accepted: 8 nits | rejected: 2 must |
 
 Commit `7e8435c` applied every finding of round 1, and commit `f1f3e92` every finding of round 2, four of them only in
 part (IN2-1, WR2-4, WR2-9 and L12-11), as round 3 found. The design-level findings of round 2 became items 23 and 24 of
@@ -448,8 +449,8 @@ newest count loses up to L groups, which the page said needs a loss of reception
 of round 10, all as text: the lag conditions are six, t and the limit-of-1 bullet count from the carrier, and item 23 of
 `README.md` points to the numbered conditions instead of restating them. Round 11 accepted the interfaces lens, with two
 should findings and one nit, the L1 lens, with two nits, and the writing lens, with seven nits. The interfaces verifier
-found that f can lie between H_old and the carrier, so that the true group f comes before the records that went to
-f (IN11-1), and that `kcbsd` hands a second input's groups out again, after an epoch, when the first input spans
+found that f can lie between H_old and the carrier, so that the true group f comes before the records that went
+to f (IN11-1), and that `kcbsd` hands a second input's groups out again, after an epoch, when the first input spans
 more than 513 groups (IN11-3). The simulation verifier found two more cases that the six lag conditions let through
 (must): a count of one group between two restarts, which never moves H, hides the count before it from
 conditions 3 and 4 of the page then, which looked only at the old count (SIM11-1); and two false counters can come
@@ -595,7 +596,14 @@ and the held-groups sentences were false when an epoch starts while the first in
 stated the held-groups text for a first input in which no epoch starts and no push moves the horizon ahead by
 more than 2^31 - W + 1 counters, stated how the groups held at once are counted, applied the other findings of round 26
 as text, and rewrapped the lines that the extended split checker finds. Round 27 checks every change made after
-round 26.
+round 26. Round 27 accepted the writing lens, with eight nits. The interfaces lens rejected the batch with one must
+finding, one should finding and three nits, the L1 lens with two must findings and one nit, and the simulation lens with
+two must findings. In section 3.3 of `KCBSD-CLI.md`, the bound on a move of the horizon did not keep a group that the
+first input had already made final from coming to count as ahead of the horizon (SIM27-1, IN27-1, L127-2). The wrap
+sentence was false while no group after the wrap was held other than the group of the offer (SIM27-2, L127-1, IN27-2).
+The next commit stated the held-groups text for a first input in which no epoch starts and all groups lie within one run
+of 2^31 consecutive counters, narrowed the wrap sentence, applied the other findings of round 27 as text, and rewrapped
+the lines that the extended split checker finds. Round 28 checks every change made after round 27.
 
 ## Design advice weighed
 
@@ -804,8 +812,8 @@ from H_old - L + p, less those less than W behind H, kept until p reaches 2L or 
 - S2 (between breaks): when H is a counter of the count being sent and not ahead of the broadcast, a true copy at time z
   has a counter of at least k(z - 1 - M), which is at least H - M - 1 and so at least H - L (condition 1). It starts no
   epoch and moves H only forward in that count. Only a restart (until its push) and a false counter (until the true
-  count passes f or escapes) leave this state, and condition 3 asks that each break find H set and in it: o at least
-  H_old at a restart, s at least 0 at a false counter.
+  count passes f or escapes) leave this state, and condition 3 asks that each break find H set and in it: o
+  at least H_old at a restart, s at least 0 at a false counter.
 - S3 (the lag paragraph of section 4.4): take a restart b with push tau. Until b + M, H moves only through counters of
   the new count: earlier counts are not offered (S0, S1), no false counter comes within M of b (condition 2), and the
   old count moves nothing (cases (a) and (b) below). So at a push at time z, p is at most z - b, which is at most M and
@@ -835,21 +843,21 @@ from H_old - L + p, less those less than W behind H, kept until p reaches 2L or 
   event of a push at t_e between its two GROUP events. It was pooled by t_e and again after it, by g + 1 + M (P).
   By S2 to S5 the epoch is one of three kinds. (A) The push tau of a restart: a copy of the old count after tau is in
   the band and more than L ahead of H, since H_old - c* is more than E, so it is closed. A group of the new count pooled
-  before tau, at a time z, has an index of at most that of the group that tau confirms plus M (P), so its counter is at
-  most c* + M, which is at most H_old - E - 1 + M and so at most o - E - 1 + M. H at the push that pools the group,
-  whose time is b or later, is at least H_b, since that push comes after every push whose time is before b and between
-  b and tau no push starts an epoch, and condition 3 puts H_b at least o - (E - W + 1 - M). So the counter is W or more
-  behind H at that push and closed by rule 1, unless the step back is nearly 2^31 and the counter is ahead of H; after
-  the epoch rule 1 closes all of those but the ones less than W behind c*, whose tombstones the epoch keeps: the first
-  case of the host rule. No push between b and tau starts an epoch: a false counter f confirmed there that would start
-  one sets H more than E behind its H_old, which is at o or behind it, since H_b is (condition 3) and between b and that
-  push only the old count moves H. H stays at f until the escape, which is tau, so at tau, where H_old is f, the old
-  count's last group is neither at H_old nor less than L ahead of it, and condition 3 fails. This takes one false
-  counter between b and tau; the proof does not treat two or more. (B) The push of a false counter more than E
-  behind H_old: a group pooled by t_f with later copies has an index of g_n or less, and each later copy is in the band
-  and, with f more than E behind, not less than W behind H (S5), so it is late. (C) An escape that starts an epoch: a
-  group with an index of g_n or less has no copy after the escape (S5). A group with a larger index was not pooled
-  before the escape, since its counter was in the band, or H_old + L or more and W to 2^31 behind f, so closed.
+  before tau, at a time z, has an index of at most that of the group that tau confirms plus M (P), so its counter is
+  at most c* + M, which is at most H_old - E - 1 + M and so at most o - E - 1 + M. H at the push that pools the group,
+  whose time is b or later, is at least H_b, since that push comes after every push whose time is before b and
+  between b and tau no push starts an epoch, and condition 3 puts H_b at least o - (E - W + 1 - M). So the counter is
+  W or more behind H at that push and closed by rule 1, unless the step back is nearly 2^31 and the counter is ahead
+  of H; after the epoch rule 1 closes all of those but the ones less than W behind c*, whose tombstones the epoch keeps:
+  the first case of the host rule. No push between b and tau starts an epoch: a false counter f confirmed there that
+  would start one sets H more than E behind its H_old, which is at o or behind it, since H_b is (condition 3) and
+  between b and that push only the old count moves H. H stays at f until the escape, which is tau, so at tau,
+  where H_old is f, the old count's last group is neither at H_old nor less than L ahead of it, and condition 3 fails.
+  This takes one false counter between b and tau; the proof does not treat two or more. (B) The push of a false counter
+  more than E behind H_old: a group pooled by t_f with later copies has an index of g_n or less, and each later copy is
+  in the band and, with f more than E behind, not less than W behind H (S5), so it is late. (C) An escape that starts an
+  epoch: a group with an index of g_n or less has no copy after the escape (S5). A group with a larger index was not
+  pooled before the escape, since its counter was in the band, or H_old + L or more and W to 2^31 behind f, so closed.
   A counter less than W behind f is more than E - W counters after the escape's counter, and E - W is at least L, which
   is at least M + 1, so its group is first sent after the escape. What remains is the carrier and the true group at f:
   the second case of the host rule. A false counter that no push confirms moves nothing, but its carrier's records are
@@ -1297,29 +1305,74 @@ final (SIM26-3, L126-1). Taken from the simulation verifier: the held-groups tex
 in which no epoch starts (SIM26-2), and the wrap sentence is about a limit reached before the horizon is set (SIM26-1).
 Agent A also left out of that text a first input in which a push moves the horizon ahead by
 more than 2^31 - W + 1 counters, which makes final groups that are then ahead of the horizon
-(`KCBS-ABI.md` section 4.3); no verifier has tested that bound. For the later packets of a group that the limit made
-final, agent A wrote "while its counter is closed" in place of the proposed "unless an epoch has started since". Taken
-from the simulation and L1 verifiers: the text counts the groups held at once at each offer of a packet and says that
-this count can exceed `groups_held` after a push (SIM26-3, L126-1); agent A gave a push that starts a group before its
-step 4 as the reason that more groups can be held at once than at the end. Taken from the simulation, interfaces and
-writing verifiers: the list of conditions includes f at H, and the record starts or joins a held group
-f (SIM26-4, IN26-2, WR26-1). Taken from the interfaces verifier: both exceptions of section 5.2 name a record whose
-packets a batch run does not pool at that coordinate, and point to the two kinds of record (IN26-1); section 3.3 of
-`KCBSD-CLI.md` names a false counter that no push confirms, and its section 6 one that a push confirms by
-chance (IN26-3); section 4.4 says "exclusion" for the counters that the band leaves out (IN26-5, WR26-4); and this file
-no longer calls a counter open (IN26-4, WR26-4). Taken from the L1 verifier: the slot sentences of the max-sources
-bullet compare with the batch run over the same inputs and no longer cite section 5.2 (L126-2); agent A did not add the
-proposed sentence on when the result equals the batch result of section 5.2. Taken from the writing verifier: the
-paragraph on when no rule closes f is a list, names the epoch's counter one way and says how a loss of reception puts f
-more than L behind H (WR26-1); the sentence of section 4.3 is split, and the late-conflict sentence of section 5.2 has
-fewer commas (WR26-2); the END bullet names this page's section first, the held-groups text has a paragraph of its own
-after the n + x cases, and its phrases are reworded (WR26-3); the round-25 paragraph of this file credits conservation
-to the simulation verifier alone, gives the battery of 1,500 runs for invariant 2, and says that agent A wrote the
-paragraph on when no rule closes f (WR26-5); the exposure entries of round 25 and agent A's entry of round 26 are
-corrected (WR26-6); and the six places that it named are rewrapped, and the split checker also finds a comparison word
-or a preposition split from the symbol after it and a comparison split before "than", which found 20 more places, now
-rewrapped too (WR26-7). Agent A dropped the entry for two-word count lists from the Writing row, since the entry for
-count lists of any length covers it.
+(`KCBS-ABI.md` section 4.3); round 27 found that bound not enough (SIM27-1, IN27-1, L127-2). For the later packets of a
+group that the limit made final, agent A wrote "while its counter is closed" in place of the proposed "unless an epoch
+has started since". Taken from the simulation and L1 verifiers: the text counts the groups held at once at each offer of
+a packet and says that this count can exceed `groups_held` after a push (SIM26-3, L126-1). Taken from the L1 verifier: a
+push that starts a group before its step 4 is the reason that more groups can be held at once than at the end (L126-1).
+Taken from the simulation, interfaces and writing verifiers: the list of conditions includes f at H, and the record
+starts or joins a held group f (SIM26-4, IN26-2, WR26-1). Taken from the interfaces verifier: both exceptions of
+section 5.2 name a record whose packets a batch run does not pool at that coordinate, and point to the two kinds of
+record (IN26-1); section 3.3 of `KCBSD-CLI.md` names a false counter that no push confirms, and its section 6 one that a
+push confirms by chance (IN26-3); section 4.4 says "exclusion" for the counters that the band leaves
+out (IN26-5, WR26-4); and this file no longer calls a counter open (IN26-4, WR26-4). Taken from the L1 verifier: the
+slot sentences of the max-sources bullet compare with the batch run over the same inputs and no longer cite
+section 5.2 (L126-2); agent A did not add the proposed sentence on when the result equals the batch result of
+section 5.2. Taken from the writing verifier: the paragraph on when no rule closes f is a list, names the
+epoch's counter one way and says how a loss of reception puts f more than L behind H (WR26-1); the sentence of
+section 4.3 is split, and the late-conflict sentence of section 5.2 has fewer commas (WR26-2); the END bullet names this
+page's section first, the held-groups text has a paragraph of its own after the n + x cases, and its phrases are
+reworded (WR26-3); the round-25 paragraph of this file credits conservation to the simulation verifier alone, gives the
+battery of 1,500 runs for invariant 2, and says that agent A wrote the paragraph on when no rule closes f (WR26-5); the
+exposure entries of round 25 and agent A's entry of round 26 are corrected (WR26-6); and the six places that it named
+are rewrapped, and the split checker also finds a comparison word or a preposition split from the symbol after it and a
+comparison split before "than", which found 20 more places, now rewrapped too (WR26-7). Agent A dropped the entry for
+two-word count lists from the Writing row, since the entry for count lists of any length covers it.
+
+Round 27 (`wf_52911144-d0b`) checked the changes made after round 26. The simulation verifier wrote a new model from the
+page text and ran 11,999 first inputs of `kcbsd` replay, two batteries of 12,000 runs for the host rule and directed
+cases. Within the scope that agent A had set in round 26, the sentence of section 3.3 of `KCBSD-CLI.md` on the groups
+left held without a limit failed in 766 of 9,192 first inputs, each with groups that do not fit in 2^31 consecutive
+counters (SIM27-1). A group that rule 1 has made final counts as ahead of the horizon (`KCBS-ABI.md` section 3.4) once
+the horizon is more than 2^31 ahead of it. That happened after one move of the horizon by 2^31 - W + 1 counters or
+fewer, after a false counter read while the horizon was unset, and after several moves that add up. The interfaces
+verifier found the same in 451 of 4,237 first inputs (IN27-1), and the L1 verifier in 252 of 9,158 (L127-2); in the
+L1 verifier's sweep the sentence held in all 8,906 first inputs in which no final group came to lie ahead of the
+horizon. With the scope of all groups within one run of 2^31 consecutive counters, the simulation verifier
+found 0 failures of that sentence in 8,329 first inputs, 0 in 35,077 checks of "the same groups" and 0 in 13,438 checks
+of "the last `--max-held-groups`". The wrap sentence was false while no group after the wrap was held other than the
+group of the offer: in 3,000 first inputs that crossed the wrap with the horizon unset, 5,125 of 12,211 limit finals
+made final the oldest group, from before the wrap (SIM27-2, L127-1, IN27-2). The host rule held in 7,718 runs within the
+lag conditions, with 9,933 pairs of GROUP events at one counter and an EPOCH between; the 22 pairs that share a group of
+the broadcast all fall under the second exception. The list of conditions after an epoch agreed with the four rules
+at 2,118,070 offers. In the runs of the three verifiers that simulated the library, every difference between live output
+and the batch result was of a kind that section 5.2 names: 1,009,059 differing coordinates for the
+simulation verifier and 99,772 for the interfaces verifier, and every one of the L1 verifier's 550,849 LATE events was a
+conflict in the batch result or fell under the exception for a record pushed after an end. Invariant 2 held in
+all 1,233, 326 and 2,660 runs of the three where it applies, and conservation held in every run. A limit at least as
+large as the most groups held after an offer made no group final in 51,185 checks of the simulation
+verifier, 6,000 first inputs of the interfaces verifier and 29,150 checks of the L1 verifier. In 4,000 first inputs of
+the interfaces verifier, that count exceeded the largest `groups_held` after a push by 0 in 829, by 1 in 3,157 and by 2
+in 14 (IN27-4). The interfaces verifier found that the n + x cases of section 3.3 have no bounds near 2^31 (IN27-5).
+Taken from the simulation verifier: the held-groups text is about a first input in which all groups lie within one run
+of 2^31 consecutive counters (SIM27-1), and the wrap sentence says that the group with the smallest counter can be a
+group after the wrap while older groups from before the wrap are still held (SIM27-2). Agent A took this scope rather
+than the conditions on final groups that the interfaces and L1 verifiers proposed, since it is a property of the
+input's groups, and said in a sentence of its own that such a run can cross the counter wrap. Taken from the
+L1 verifier: without a limit every group stays held when no push of the first input confirms a counter (L127-3). Taken
+from the interfaces verifier: the first use of "false counter" in section 3.3 cites `KCBS-ABI.md` sections 4.2 and 4.4,
+and section 6 drops its second citation of them (IN27-3, IN26-3); the count of groups held after an offer exceeds
+`groups_held` after a push by at most 2, since one push offers packets to at most two counters (IN27-4); and
+the n + x cases have bounds (IN27-5). Agent A worked out the bounds 2 - 2^31 and 2^31 + 1, and the sentence on n + x
+outside them, from `KCBS-ABI.md` section 3.4; no verifier has tested them. Taken from the writing verifier: the count of
+groups held after each offer is worded as in its fix (WR26-3); the six splits after "to", "at least" or "between" are
+rewrapped, and the split checker also finds a symbol split from "to", "between", "from", "within", "with", "past",
+"until", "into", "at least" or "at most" (WR27-1); the two long sentences of section 3.3 are split, the scope sentence
+puts "with a limit or without one" first, and the slot sentence says "the batch run accepts" in place of the proposed
+"that batch run accepts" (WR27-2); the late-conflict sentence of section 5.2 is split and says "that it differs
+from" (WR27-3), with "That need not hold where" in place of the proposed "The exception is"; the examples paragraph of
+section 4 says what L is (WR27-4); three exposure entries of round 26 are corrected (WR27-5); and
+the round-26 paragraph credits the reason for the count to the L1 verifier (WR27-6).
 
 ## Workflows of this session
 
@@ -1361,6 +1414,7 @@ count lists of any length covers it.
 | `wf_ca4d3855-992` | verification of the spec batch, round 24, with the same four lenses | 4 |
 | `wf_ca2412e2-873` | verification of the spec batch, round 25, with the same four lenses | 4 |
 | `wf_48872131-07e` | verification of the spec batch, round 26, with the same four lenses | 4 |
+| `wf_52911144-d0b` | verification of the spec batch, round 27, with the same four lenses | 4 |
 
 ## Accidental exposures
 
@@ -3114,8 +3168,8 @@ the spec.
   It opened nothing under `contrib/kcbsdrm` or the quarantine folder, no clean-room script, no code in `core/`,
   `scripts/` or `examples/`, no earlier verifier's folder and no folder of agent A; it ran no oracle, fetched nothing
   and changed nothing in the repository.
-- Verifier of the interfaces, round 26: a background job that it started in the wrong folder wrote five small files into
-  the root of the repository, which said only that Python could not open its script, and a sixth that said "done"; it
+- Verifier of the interfaces, round 26: a background job that it started in the wrong folder wrote four small files into
+  the root of the repository, which said only that Python could not open its script, and a fifth that said "done"; it
   printed their first bytes through the filter and deleted them, and `git status` was empty again. No tracked file
   changed, and Python did not start there. Outputs of its own scratch scripts (battery tails, directed cases, listings
   and hashes of its folder, the compile loop) went without the sealed-path filter; they held only its own data and code.
@@ -3144,21 +3198,21 @@ the spec.
   code base's author handle, printed unmasked once, none opened. Its code then kept the handle in a scratch file of its
   own only to count it, printing its length and counts, and deleted that file. It printed the readability document's
   headings and Writing section. Its first git command printed the status, three commit subjects and the full HEAD hash
-  without the filter; its other git commands were path-limited and filtered, among them `git blame` of two lines of
+  without the filter; its other git commands were path-limited and filtered, among them `git blame` of three lines of
   `PROVENANCE.md`. From the round-25 results, through the filter and the e-mail mask, it printed the summary, per-lens
   flags, counts and ids, its own lens's findings, the issue and fix of twelve findings of other lenses, the incidents of
   all four lenses and snippets around figures; a first parse printed a traceback of its own code. Through the filter it
   printed parts of the batch pages, word diffs of all twelve pages and its checkers' output. It read line 15 of the
   two role-1 reports by path, printing booleans, lengths and hash prefixes, and `core/SPEC.md` by program, printing
   counts, line numbers and token classes. It read agent A's transcript by program, printing its size and line counts,
-  the two invented frame-header lines with their counts, workflow-id counts and line indices, tool-call counts and the
-  base names of the files that agent A's commands named. Its link checker read `docs/glossary.md` and the plan by
-  program, printing nothing. It searched with plain `grep` on named files and on the glob of the batch pages, and did
-  not use the search wrapper; it hashed the wrapper and seven named scripts without opening them. It ran
-  `gen_formats.py check` once; it ran no oracle and no clean-room script. Its small checkers ran without a memory limit,
-  each for seconds. Some outputs went without the filter (the first git command, counts, hashes and a listing of its own
-  folder); none held a sealed path. Agent A's task-list reminders appeared in its context. It created nothing in the
-  repository.
+  the two invented frame-header lines with their counts, workflow-id counts, four workflow ids and line indices,
+  tool-call counts and the base names of the files that agent A's commands named. Its link checker read
+  `docs/glossary.md` and the plan by program, printing nothing. It searched with plain `grep` on named files and on the
+  glob of the batch pages, and did not use the search wrapper; it hashed the wrapper and seven named scripts without
+  opening them. It ran `gen_formats.py check` once; it ran no oracle and no clean-room script. Its small checkers ran
+  without a memory limit, each for seconds. Some outputs went without the filter (the first git command, counts, hashes
+  and a listing of its own folder); none held a sealed path. Agent A's task-list reminders appeared in its context. It
+  created nothing in the repository.
 - Agent A, round 27: it read the round-26 verification results, which held no sealed path, no e-mail address and not the
   other excluded code base's author handle, counted by program. Its own script wrote the summaries, findings, checks and
   incidents of all four lenses to files of its own through the sealed-path filter, with e-mail addresses and the handle
@@ -3173,4 +3227,83 @@ the spec.
   addresses and that handle over every tracked file under `upstream/` and over its diff, printing counts only. It ran
   `gen_formats.py check` and `gen_vectors.py check`, its own KCBX reader and L1 model and the header compilations; it
   ran no oracle.
+- Verifier of the simulation of section 4, round 27: through the sealed-path filter it printed lines 121-330 of the plan
+  without line 135; they name the excluded material, none opened. Its first git commands, `git status --short` over the
+  whole working tree, which printed nothing, `git log --oneline -3`, which printed three commit subjects and no file
+  lists, and later `git rev-parse HEAD`, were not path-limited; its diffs were path-limited under `upstream/` and
+  filtered. Through the filter it printed its own lens of the round-26 results in full and eight findings of other
+  lenses. It read the batch pages in parts and ran plain `grep` on five named pages, filtered. Its first background
+  launch of a battery lost its jobs and left empty output files, and it ran them again. Its batteries ran under a memory
+  limit of 3 GiB, each for at most about 10 min; its small directed scripts ran without a limit, each for under about a
+  minute. It changed its own model and generator during the work and reports only the figures of the battery run after
+  the change. Its Python ran with `python3 -I -B`. It opened nothing under `contrib/kcbsdrm` or the quarantine folder,
+  no clean-room script, no code in `core/`, `scripts/` or `examples/`, no earlier verifier's folder and no folder of
+  agent A, and did not use, open or hash the search wrapper; it ran no oracle, fetched nothing and changed nothing in
+  the repository.
+- Verifier of the interfaces, round 27: through the filter it printed the plan's headings and
+  lines 121-340 without line 135, which name the excluded material, none opened. Through the filter and the e-mail mask
+  it printed every lens's findings and its own lens's summary, checks and incidents from the round-26 results, saved
+  that text in its folder and printed it again, and printed parts of `PROVENANCE.md` and of its diff. It read
+  `KCBS-ABI.md` and `KCBSD-CLI.md` in full and parts of six other pages and of `kcbs.h`, all through the filter, and ran
+  plain `grep` over several named pages in one command or loop, filtered; one `grep -c` for sealed paths over those
+  pages printed only counts, all 0. Its git commands were `status --short`, `log --oneline -3`, `rev-parse HEAD` and
+  path-limited diffs under `upstream/`, filtered. Outputs of its own scratch scripts (batteries, directed cases, sweeps,
+  the compile loop, a listing of its folder and hashes of eight of its scripts) went without the filter; they held only
+  its own data and code. It hashed the search wrapper and seven named scratch scripts without opening them. Its
+  batteries ran under memory and time limits, the longest for 83 s; its short scripts ran without a memory limit, each
+  for at most about 20 s. It opened nothing under `contrib/` or the quarantine folder, no code in `core/`, `scripts/` or
+  `examples/`, no earlier verifier's folder and no folder of agent A, ran no oracle, fetched nothing and changed nothing
+  in the repository.
+- Verifier of L1 and the vectors, round 27: its first command printed `git status --short`, which was empty, three
+  commit subjects and the full HEAD hash without the sealed-path filter; none holds a sealed path. One
+  `git diff --name-status` of header files was not limited to `upstream/`; it went through the filter and printed
+  nothing. Through the filter it printed the plan's headings and lines 121-330 without line 135, which name the excluded
+  material, none opened. Its own script wrote all four lenses of the round-26 results to files of its own through the
+  filter and the e-mail mask, and it printed parts of them; a first parse printed a traceback of its own code. The
+  harness saved one filtered output to a file, which it did not open. Through the filter it printed parts of eight batch
+  pages and of `PROVENANCE.md`, also e-mail masked, and searched only named files with plain `grep`. It read the six
+  dumps as bytes at the paths that the recorded vectors list, without listing `dumps/`, and checked their SHA-256 in the
+  same run that fed them to its model; all six matched. `pgrep -af` printed the command lines of its own jobs. Its
+  batteries and the generator checks ran with `python3 -I -B` under memory and time limits, each for up to about 2 min;
+  some short scripts ran without a memory limit, each for under about 5 s, and a few one-line edits of its own scripts
+  ran without `-I -B`, importing nothing from the repository. It ran no oracle and no clean-room script, read no code in
+  `core/`, `scripts/` or `examples/`, did not open the readability document, opened no earlier verifier's folder and no
+  folder of agent A, fetched nothing and changed nothing in the repository.
+- Verifier of writing and the clean room, round 27: through the sealed-path filter and the e-mail mask it printed the
+  plan's headings and lines 121-232 and 264-330 without line 135, and later lines 132-134 and 136-138; they name the
+  excluded material, none opened. For line 135 it printed only the shape of its letters; its code took the other
+  excluded code base's author handle from that line in memory and printed only that it was found, its length and counts.
+  It printed the readability document's headings and Writing section. Its first command printed `git status`, the short
+  HEAD hash and the branch name without the filter, and a later one three commit subjects of `git log` limited to
+  `upstream/`; `git blame` of two lines of `KCBS-ABI.md` and `git log -L` of one line of `L1-FORMAT.md` printed one hash
+  each. Its other git commands were path-limited under `upstream/` and filtered. Its filtered diff of `PROVENANCE.md`
+  was larger than the tool's output limit; the harness saved it to a file in agent A's session folder and showed a
+  filtered preview, and it did not open that file. From the round-26 results, through the filter and the e-mail mask, it
+  printed the top-level keys, the per-lens flags, counts and ids, the full text of eighteen findings, the incidents of
+  all four lenses and snippets around figures; two tracebacks of its own code and the Python standard library appeared.
+  Through the filter it printed parts of five batch pages, diffs and its checkers' output; one `grep` printed two lines
+  of `STATUS-JSON.md` that hold a dump file name with a host name. It read line 15 of the two role-1 reports by path,
+  printing booleans, lengths and hash prefixes, and `core/SPEC.md` by program, printing counts, line numbers and token
+  classes. It read agent A's transcript by program, printing its size and line counts, the two invented frame-header
+  lines with their counts and indices, workflow-id counts, the one missing workflow id, tool-call counts, booleans,
+  token classes and the base names of files that agent A read; one print listed single words of agent A's filter
+  commands. Its link checker read `docs/glossary.md` and the plan by program and printed nothing from them; a first run
+  of its index checker printed key names and base names of vector files. It searched with plain `grep` on named files
+  and on the glob of the batch pages, and did not use the search wrapper; it hashed the wrapper and seven named scripts
+  without opening them. It ran `gen_formats.py check` once; it ran no oracle and no clean-room script. Its small
+  checkers and transcript scans ran without a memory limit, each for seconds. Some outputs went without the filter (git
+  output, counts, hashes, transcript counts and a listing of its own folder); none held a sealed path. Agent A's
+  task-list reminders appeared in its context. It created nothing in the repository.
+- Agent A, round 28: it read the round-27 verification results, which held no sealed path, no e-mail address and not the
+  other excluded code base's author handle, counted by program. Its own script wrote the summaries, findings, checks and
+  incidents of all four lenses to files of its own through the sealed-path filter, with e-mail addresses and the handle
+  masked, and it read those files with the Read tool, which does not filter. These name the excluded material that the
+  plan names, the clean-room scripts, `core/SPEC.md`, earlier verifiers' scratch folders and files, agent A's scratch
+  files, transcript and session folder, the search wrapper and workflow ids, none opened. It printed parts of
+  `KCBS-ABI.md`, `KCBSD-CLI.md`, `L1-FORMAT.md` and `PROVENANCE.md` and the diff of `README.md` through the sealed-path
+  filter, and parts of its own edit, reflow and check scripts. It rewrapped paragraphs with a reflow script of its own,
+  and compared by hash the words of the pages whose changes are line breaks only, and of the others outside its intended
+  edits. Its own code counted sealed paths, e-mail addresses and that handle over every tracked file under `upstream/`
+  and over its diff, printing counts only. It ran `gen_formats.py check` and `gen_vectors.py check`, its own KCBX reader
+  and L1 model and the header compilations; it ran no oracle.
 
