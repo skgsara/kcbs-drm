@@ -1,0 +1,22 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "S31-first-error-swapped",
+ "spec": [
+  "L1-FORMAT 3"
+ ],
+ "description": "S30 with the sources in the other order: the error of the new source 0, a bad record length, is the result.",
+ "allow_truncated_tail": false,
+ "sources": [
+  {
+   "name": "s0.msc.bin",
+   "hex": "00000000"
+  },
+  {
+   "name": "s1.msc.bin",
+   "hex": "0102"
+  }
+ ],
+ "expected": {
+  "error": "bad_record_length"
+ }
+}

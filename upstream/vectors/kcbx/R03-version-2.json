@@ -1,0 +1,17 @@
+{
+ "license": "SPDX-License-Identifier: MIT",
+ "id": "R03-version-2",
+ "spec": "KCBX.md sections 1 and 2",
+ "description": "version 2 on a byte stream: the reader stops",
+ "transport": "stream",
+ "input_hex": "4b4342580205200004000000b411aa76000000000000000000000000d79f46c200000000",
+ "expected": {
+  "records": [],
+  "error": "bad_version",
+  "skipped_unknown": 0,
+  "dropped_crc": 0,
+  "dropped_datagrams": 0,
+  "dropped_layout": 0,
+  "truncated_bytes": 0
+ }
+}

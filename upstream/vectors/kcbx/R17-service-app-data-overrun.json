@@ -1,0 +1,19 @@
+{
+ "license": "SPDX-License-Identifier: MIT",
+ "id": "R17-service-app-data-overrun",
+ "spec": "KCBX.md sections 1 and 2",
+ "description": "a SERVICE whose app_data_len (50) runs past its payload: dropped and counted",
+ "transport": "stream",
+ "input_hex": "4b4342580103200018000000b411aa760000000000000000000000008abe001f0200a000000101000100b30000000000d8020000320000004b4342580105200004000000b411aa7602000000000000000000000081862b7901000000",
+ "expected": {
+  "records": [
+   "K05-end"
+  ],
+  "error": null,
+  "skipped_unknown": 0,
+  "dropped_crc": 0,
+  "dropped_datagrams": 0,
+  "dropped_layout": 1,
+  "truncated_bytes": 0
+ }
+}

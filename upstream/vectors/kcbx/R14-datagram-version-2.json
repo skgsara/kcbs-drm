@@ -1,0 +1,17 @@
+{
+ "license": "SPDX-License-Identifier: MIT",
+ "id": "R14-datagram-version-2",
+ "spec": "KCBX.md sections 1 and 2",
+ "description": "a datagram of version 2: dropped and counted; the reader goes on",
+ "transport": "datagram",
+ "input_hex": "4b4342580205200004000000b411aa76000000000000000000000000d79f46c200000000",
+ "expected": {
+  "records": [],
+  "error": null,
+  "skipped_unknown": 0,
+  "dropped_crc": 0,
+  "dropped_datagrams": 1,
+  "dropped_layout": 0,
+  "truncated_bytes": 0
+ }
+}

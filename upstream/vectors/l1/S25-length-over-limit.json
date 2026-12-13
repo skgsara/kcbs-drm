@@ -1,0 +1,18 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "S25-length-over-limit",
+ "spec": [
+  "L1-FORMAT 3"
+ ],
+ "description": "A record length of 1048577 is an error, also when truncated tails are allowed.",
+ "allow_truncated_tail": true,
+ "sources": [
+  {
+   "name": "s0.msc.bin",
+   "hex": "0100100000000000000000000000"
+  }
+ ],
+ "expected": {
+  "error": "bad_record_length"
+ }
+}

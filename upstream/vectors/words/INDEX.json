@@ -1,0 +1,36 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "generator": "gen_formats.py",
+ "vectors": [
+  {
+   "id": "W01-complete-group",
+   "description": "three units: every word masked-unknown, every byte known",
+   "spec": "L1-FORMAT.md section 9 and 9.1",
+   "sha256": "a8c5646d80d7282b018ac64beadeb49b1cbd9a02b549189ab75df2e70512fd6b"
+  },
+  {
+   "id": "W02-row-without-packet-2",
+   "description": "phase 1 has packets 0, 1 and 3 only: its words are partial, masked-unknown or lost by where their bytes lie",
+   "spec": "L1-FORMAT.md section 9 and 9.1",
+   "sha256": "82d0184384b3537a0f91d55e2ca94009213e85581798a8b1b383fd517e7bb910"
+  },
+  {
+   "id": "W03-phase-2-missing",
+   "description": "phase 2 has nothing: its 20 words are lost",
+   "spec": "L1-FORMAT.md section 9 and 9.1",
+   "sha256": "bb59dcde8cd7967a34047c4b6a9c3a9269730eee68eb0c0fb6efefdf04f07955"
+  },
+  {
+   "id": "W04-single-packets",
+   "description": "each phase has one packet only (0, 2, 3)",
+   "spec": "L1-FORMAT.md section 9 and 9.1",
+   "sha256": "3e620ebabd09cede8b7245903f8629e415f96f76e3aedeefacb103f662dd73ec"
+  },
+  {
+   "id": "W05-nothing",
+   "description": "no coordinate of the group has anything: 60 lost words",
+   "spec": "L1-FORMAT.md section 9 and 9.1",
+   "sha256": "9a6de9d8c1489cb5f77253d862c3ae0fa14b68e9beafb0c8d750b82022fd2421"
+  }
+ ]
+}

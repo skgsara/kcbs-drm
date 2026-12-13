@@ -1,0 +1,33 @@
+{
+ "license": "SPDX-License-Identifier: MIT",
+ "id": "S01-source-ids",
+ "spec": "KCBX.md section 4",
+ "description": "source ids of five names; the last name hashes to 0, so its source id is 1",
+ "expected": [
+  {
+   "name": "file:2026-03-16T19_49_43Z_3205-000__c000.msc.bin",
+   "fnv1a32": 1990857140,
+   "source_id": 1990857140
+  },
+  {
+   "name": "kiwi:example.org:8073/3205",
+   "fnv1a32": 3543571114,
+   "source_id": 3543571114
+  },
+  {
+   "name": "ubersdr:edo/6140",
+   "fnv1a32": 1478802376,
+   "source_id": 1478802376
+  },
+  {
+   "name": "",
+   "fnv1a32": 2166136261,
+   "source_id": 2166136261
+  },
+  {
+   "name": "file:zero-481232604",
+   "fnv1a32": 0,
+   "source_id": 1
+  }
+ ]
+}

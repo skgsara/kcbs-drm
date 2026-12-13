@@ -1,0 +1,63 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "R07-all-six-dumps",
+ "spec": [
+  "L1-FORMAT 3",
+  "L1-FORMAT 5",
+  "L1-FORMAT 6",
+  "L1-FORMAT 7"
+ ],
+ "description": "Bundled dumps, all six together of 2026-03-16 (3,205 kHz). Skip when a file is absent or its SHA-256 differs. Never proposed upstream.",
+ "allow_truncated_tail": false,
+ "sources": [
+  {
+   "path": "dumps/hl5ntr.ddns.net_2026-03-16T19_49_43Z_3205.000__c000.msc.bin",
+   "sha256": "e3b85c6538c9aaf9084edf3730ed2164e48bfc3f4634db944f693050ae1ce5a9"
+  },
+  {
+   "path": "dumps/hl5ntr.ddns.net_2026-03-16T19_51_14Z_3205.000__c000.msc.bin",
+   "sha256": "425c1366475179195a193a28b8b3bde0eb2cdf43544344000274ff42e96712f5"
+  },
+  {
+   "path": "dumps/hl5ntr.ddns.net_2026-03-16T19_53_42Z_3205.000__c000.msc.bin",
+   "sha256": "f25a3e9fbfb88bde3e80748638236982f8911ea6e1e27075dc263a8aacc0505b"
+  },
+  {
+   "path": "dumps/hl5ntr.ddns.net_2026-03-16T19_53_42Z_3205.000__c001.msc.bin",
+   "sha256": "241d63a6fa5b3b62b6eb6aaafc4b242d12f4db12f089861e74199161da9c778d"
+  },
+  {
+   "path": "dumps/hl5ntr.ddns.net_2026-03-16T19_53_42Z_3205.000__c002.msc.bin",
+   "sha256": "1abe947ad2a5d3db5b0b5cb6015edb0129ce176a9af0c0e78d3aeab8a85d799a"
+  },
+  {
+   "path": "dumps/hl5ntr.ddns.net_2026-03-16T19_53_42Z_3205.000__c003.msc.bin",
+   "sha256": "73add720cfd7d1644a3cfa5d53d0abd208f87a4c5954916049b3ec0e4b34d465"
+  }
+ ],
+ "expected": {
+  "report": {
+   "files": 6,
+   "records_read": 4267,
+   "records_assigned": 4073,
+   "units": 2646,
+   "packet_rows": 2672,
+   "complete_groups": 865,
+   "baseline_groups": 865,
+   "extra_groups": 0,
+   "missing_baseline": [],
+   "conflicts": [],
+   "reassembly_failures": 0,
+   "rejected": {
+    "bad_unit_crc": 0,
+    "unexpected_header": 0
+   },
+   "truncated_tails": []
+  },
+  "digests": {
+   "units": "d63710dfa2895e7b6badb4fab7bd881e2157eeb97999765f4856ef3c80e8a9ac",
+   "packet_rows": "847f229c605d5b912e7cf873d6a86ade34c8be323c7db1a9c8b8527c6fb50c9c",
+   "words": "fd2469759a41e02a4a91d49bad0f15d4e13a9a6d3c9b8bb6e5080ed8fd04b992"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "license": "SPDX-License-Identifier: MIT",
+ "id": "R20-datagram-short",
+ "spec": "KCBX.md sections 1 and 2",
+ "description": "a datagram of 20 bytes, shorter than a header: dropped and counted",
+ "transport": "datagram",
+ "input_hex": "4b4342580105200004000000b411aa7602000000",
+ "expected": {
+  "records": [],
+  "error": null,
+  "skipped_unknown": 0,
+  "dropped_crc": 0,
+  "dropped_datagrams": 1,
+  "dropped_layout": 0,
+  "truncated_bytes": 0
+ }
+}

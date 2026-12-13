@@ -1,0 +1,72 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "generator": "gen_formats.py",
+ "vectors": [
+  {
+   "id": "G01-one-group-masked",
+   "description": "one complete group from L1 alone: no word is exact, so 60 bad frames",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "3b4cf5cb64319c40c3640bbd09f3aa9e8846ce838b40056440f13d1de31cbc8c"
+  },
+  {
+   "id": "G02-three-exact-words",
+   "description": "words 0, 1 and 59 marked exact by a later stage: three good frames",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "bf6ac871615540da3fcfab5efef043c0b680e7b4c31381b10998db23043f7d1d"
+  },
+  {
+   "id": "G03-gap-of-two",
+   "description": "groups 7000 and 7003: groups 7001 and 7002 give 120 bad frames between them",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "925b4e7a0945a0c07527cb1823bcac8924df172ab2c2eff873fb6ee23fc29efe"
+  },
+  {
+   "id": "G04-counter-wrap",
+   "description": "groups 0xFFFFFFFF and 0 are consecutive: no fill",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "938d0831d4fb522d9223325dc6c2315a344527b80bc5ca417ce6732f79052833"
+  },
+  {
+   "id": "G05-jump-too-large",
+   "description": "groups 7000 and 7066: 65 missing groups exceed the fill limit of 64, so no fill",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "3d28b5b0c515def1f2b8e0675ed6f57778f5838e8eddb80c455c15cb4fc7898b"
+  },
+  {
+   "id": "G06-fill-limit",
+   "description": "groups 7000 and 7065: 64 missing groups are filled (3,840 bad frames)",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "7076b5998a32dc608c12574ac510d76ed852592b05611b3e814ed076beea000a"
+  },
+  {
+   "id": "G07-backward-step",
+   "description": "groups 7000 and 6990: a step backward inserts nothing",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "2bf2a47f17000c35390edc0816069a27d53ca8a9e815c0dbdfc137dacb541c28"
+  },
+  {
+   "id": "G08-same-counter",
+   "description": "groups 7000 and 7000 with different words: a group with the same counter as the last one inserts nothing, and its own frames are written",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "83d2e6101e714e9fa99d5f63110933d7d0d6588298c6e155cc874cc0dcf3836f"
+  },
+  {
+   "id": "G09-gap-across-wrap",
+   "description": "groups 0xFFFFFFFE and 1: groups 0xFFFFFFFF and 0 give 120 bad frames between them",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "99efbe4d68320a488aded667c76370532f7e0619068a1d1d1a2d309b1b81ccb8"
+  },
+  {
+   "id": "G10-step-back-then-forward",
+   "description": "groups 5, 7, 6 and 8: nothing before 5, one bad group before 7, nothing before the step backward to 6, and one bad group before 8, which is compared with 6",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "b5351e883a41bfe7596ba6c71485af8a3d1e5d9df0bca59253746bf017d716c9"
+  },
+  {
+   "id": "G11-new-count",
+   "description": "groups 7000, 7002 and 7004, the writer told before 7002 that a new count starts: nothing before 7002, and one bad group before 7004, which is compared with 7002",
+   "spec": "L1-FORMAT.md sections 10.1 and 10.2",
+   "sha256": "7cce9d67168abece8479b4317117a92b4668f71b6b814eeb77a9f35b9d066d14"
+  }
+ ]
+}

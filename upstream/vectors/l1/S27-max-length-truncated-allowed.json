@@ -1,0 +1,50 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "S27-max-length-truncated-allowed",
+ "spec": [
+  "L1-FORMAT 3"
+ ],
+ "description": "S26 with truncated tails allowed: the tail is ignored and listed.",
+ "allow_truncated_tail": true,
+ "sources": [
+  {
+   "name": "s0.msc.bin",
+   "hex": "0000100000000000000000000000"
+  }
+ ],
+ "expected": {
+  "report": {
+   "files": 1,
+   "records_read": 0,
+   "records_assigned": 0,
+   "units": 0,
+   "packet_rows": 0,
+   "complete_groups": 0,
+   "baseline_groups": 0,
+   "extra_groups": 0,
+   "missing_baseline": [],
+   "conflicts": [],
+   "reassembly_failures": 0,
+   "rejected": {
+    "bad_unit_crc": 0,
+    "unexpected_header": 0
+   },
+   "truncated_tails": [
+    {
+     "source": 0,
+     "record": 0,
+     "kind": "payload",
+     "declared": 1048576,
+     "bytes": 10
+    }
+   ]
+  },
+  "units": [],
+  "packet_rows": [],
+  "digests": {
+   "units": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "packet_rows": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "words": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "license": "SPDX-License-Identifier: MIT",
+ "id": "C01-crc32-check",
+ "spec": "KCBX.md section 5",
+ "description": "the CRC-32 of the ASCII bytes 123456789",
+ "input_hex": "313233343536373839",
+ "expected": {
+  "crc32": 3421780262
+ }
+}

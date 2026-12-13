@@ -1,0 +1,18 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "S26-max-length-truncated",
+ "spec": [
+  "L1-FORMAT 3"
+ ],
+ "description": "A record length of 1048576 with only 10 bytes after it is a truncated record.",
+ "allow_truncated_tail": false,
+ "sources": [
+  {
+   "name": "s0.msc.bin",
+   "hex": "0000100000000000000000000000"
+  }
+ ],
+ "expected": {
+  "error": "truncated_record"
+ }
+}
