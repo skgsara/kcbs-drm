@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # kcbs-receiver: the process contract
 
-Status: draft, accepted by the independent verifiers on 2026-12-13; not yet reviewed by the owner.
+Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the independent verifiers (rounds 29 and 30).
 
 `kcbs-receiver` is `kcbsd` ([`KCBSD-CLI.md`](KCBSD-CLI.md)) under another name, with a DRM (Digital Radio Mondiale)
 demodulator inside. It takes the command line, the input and the output that OpenWebRX+ gives the Dream receiver, so

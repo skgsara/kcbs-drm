@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 /*
  * kcbx.h - constants and the decoded header of the KCBX wire format,
- * version 1. Status: draft, accepted by the independent verifiers on
- * 2026-12-13; not yet reviewed by the owner. The format is defined in KCBX.md;
- * where this header and KCBX.md differ, KCBX.md wins.
+ * version 1. Status: reviewed and confirmed by the owner on 2026-12-13;
+ * accepted by the independent verifiers (rounds 29 and 30). The format is
+ * defined in KCBX.md; where this header and KCBX.md differ, KCBX.md wins.
  *
  * On the wire every integer is little-endian and no field is aligned:
  * read and write the fields byte by byte at the offsets below. The structs

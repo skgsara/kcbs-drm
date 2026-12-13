@@ -1,12 +1,12 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Provenance of the upstream spec and vectors (agent A)
 
-Status: draft, accepted by the independent verifiers on 2026-12-13; not yet reviewed by the owner. This is the
-provenance file of agent A, the spec side of the two-person clean room, as the
+Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the independent verifiers (rounds 29 and 30).
+This is the provenance file of agent A, the spec side of the two-person clean room, as the
 [work plan](../../docs/upstream-prep-plan-draft-2026-12-11.md) defines it. It grows with each batch of the
-session of 2026-12-11. A section is final when the verifier of its batch accepts it. The section
+sessions of 2026-12-11 and 2026-12-13. A section is final when the verifier of its batch accepts it. The section
 "Review of the work plan" was accepted with the plan in round 4. The other sections, written in step 2, were accepted
-by the independent verifiers in rounds 29 and 30 on 2026-12-13 and await the owner's review.
+by the independent verifiers in rounds 29 and 30 and confirmed by the owner on 2026-12-13.
 
 Terms and abbreviations are as in the plan's section
 [Terms](../../docs/upstream-prep-plan-draft-2026-12-11.md#terms). Owner decisions D1 to D8 are in section 10 of the M1
@@ -644,7 +644,10 @@ lens only (with `sha256sum`-only access to the five named check scripts). Round 
 commit `7ae5182` and accepted the writing and clean-room lens with 0 must findings, 0 should findings and
 two nits (`WR30-1` and `WR30-2`). Because no must finding remained across rounds 29 and 30, agent A dropped the WIP
 labels across the twelve batch pages, the three headers and `docs/README.md`, and listed the two round-30 nits for
-the owner without applying them.
+the owner without applying them. On 2026-12-13 the owner reviewed the specification, confirmed every default
+of section 5 as written ([owner decisions](../../docs/owner-decisions-2026-12-13.md)), left `WR30-1` and `WR30-2`
+unapplied and directed updating the status lines, merging to `main` and writing the next-session brief
+for step 3 (`libkcbs-core`).
 
 ## Design advice weighed
 
@@ -3409,4 +3412,8 @@ the spec.
   batch pages, the three headers and `docs/README.md`, recorded round 30 in this file, compiled the headers, and ran
   `gen_vectors.py check`, `gen_formats.py check` and its index, clean-room and writing checks; it ran no oracle and
   opened no excluded file.
+- Agent A, owner confirmation on 2026-12-13: it updated the status lines across the twelve batch pages
+  and three headers, updated `upstream/spec/README.md` section 5 and this file, compiled the headers, ran
+  `gen_vectors.py check`, `gen_formats.py check` and its index, clean-room, writing and 6-gram checks, and wrote the
+  owner-decisions record; it ran no oracle and opened no excluded file.
 

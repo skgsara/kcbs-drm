@@ -7,8 +7,8 @@
  * by name. This header includes only <stddef.h> and <stdint.h>; it never
  * includes kcbs.h or any 3GPP header.
  *
- * Status: draft, accepted by the independent verifiers on 2026-12-13; not yet
- * reviewed by the owner.
+ * Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the
+ * independent verifiers (rounds 29 and 30).
  */
 #ifndef KCBS_EVS_H
 #define KCBS_EVS_H
