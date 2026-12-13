@@ -345,6 +345,10 @@ the choice given here.
 30. Traceback checks by verifiers. A verifier prints each traceback frame header (file, line number and function
     name) and their count, which is more than the earlier fixer printed (line numbers and counts), and declares each
     printed line.
+31. Programmatic transcript audit in the continuation session. The Antigravity remote runtime does not write
+    `.system_generated/logs/transcript.jsonl` to disk, so the writing verifier could not audit agent A's transcript by
+    program in rounds 29 and 30 (`PROVENANCE.md`, section "Verification of the spec batch"). The owner waived the
+    transcript audit for this continuation session on 2026-12-13 (option A).
 
 ### 5.3 The other design rules, by topic
 
