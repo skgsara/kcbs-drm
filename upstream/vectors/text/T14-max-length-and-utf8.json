@@ -1,0 +1,44 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T14-max-length-and-utf8",
+ "spec": "L2-FORMAT.md section 7.2 and 7.4",
+ "description": "maximum L = 126 produces 189 UTF-8 bytes in 9 blocks (final) and 10 blocks (non-final)",
+ "kind": "buffer",
+ "no_charset_gate": false,
+ "input_hex": "070e00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac6e570000000000000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb270e00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac0e840000000000000000000000000000",
+ "known_hex": null,
+ "expected": {
+  "records": [
+   {
+    "offset": 0,
+    "size": 160,
+    "block_count": 10,
+    "header0": 7,
+    "header1": 14,
+    "header_hex": "070e",
+    "item_toggle": 0,
+    "final": false,
+    "sequence": 0,
+    "body_length": 126,
+    "utf8_bytes": 189,
+    "charset_gated": true,
+    "text": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가"
+   },
+   {
+    "offset": 160,
+    "size": 144,
+    "block_count": 9,
+    "header0": 39,
+    "header1": 14,
+    "header_hex": "270e",
+    "item_toggle": 0,
+    "final": true,
+    "sequence": 0,
+    "body_length": 126,
+    "utf8_bytes": 189,
+    "charset_gated": true,
+    "text": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가"
+   }
+  ]
+ }
+}

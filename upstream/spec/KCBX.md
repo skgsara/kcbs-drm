@@ -1,20 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # KCBX: a wire format for KCBS-2 records
 
-Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the independent verifiers (rounds 29 and 30).
+Status: version-1 core reviewed and confirmed by the owner on 2026-12-13 (rounds 29 and 30); layer-L2 additions
+(`GROUP` flags and kind 8 `TEXT`) WIP (unreviewed).
 
 KCBX carries the records of KCBS-2, the Digital Radio Mondiale (DRM) shortwave service of North Korea's Korean Central
 Broadcasting Station, between programs: over pipes, TCP (Transmission Control Protocol) connections, UDP
 (User Datagram Protocol) or files. A receiver adapter writes KCBX, and `kcbsd` reads it; `kcbsd` can also forward what
 it receives. This page and [`kcbx.h`](kcbx.h) are under the MIT licence, so that any host project can read and write
-KCBX whatever its own licence. The page is self-contained: it needs no other file of this folder. Where `kcbs.h` shares
-a field with KCBX, `kcbs.h` follows this page.
+KCBX whatever its own licence. The page is self-contained: it needs no other file of this folder. Where `kcbs.h` or
+`kcbs_keys.h` shares a field with KCBX, those headers follow this page.
 
 Every rule on this page is [design] (see [`README.md`](README.md) section 2); KCBX has no older
 implementation to observe. Its vectors are in [`../vectors/kcbx/`](../vectors/kcbx/).
 
-Terms: a record in KCBX is one header and one payload. An MSC record is the 728 bytes that a DRM receiver takes from the
-main service channel (MSC) for one 400 ms frame of the KCBS-2 data stream. A unit is the 716-byte data unit carried by
+Terms: a record in KCBX is one header and one payload. An MSC (main service channel) record is the 728 bytes that a DRM
+receiver takes from the MSC for one 400 ms frame of the KCBS-2 data stream. A unit is the 716-byte data unit carried by
 four packets. A source is one receiver, file or stream of records.
 
 ## 1. Byte order and framing
@@ -44,8 +45,10 @@ Every record starts with a 32-byte header:
 
 `seq` and `rx_time_us` have the meaning above in `MSC` and `UNIT` records only. In a `GROUP` record, `seq` counts the
 `GROUP` records that the same source produced before it, sent or not, from 0, so that a gap shows records a reader did
-not get, and `rx_time_us` is the receive time of the group's last record, or 0. In `SERVICE`, `HELLO` and `END` records
-both are 0 or the values of the source's latest `MSC` or `UNIT` record; a reader does not use them.
+not get, and `rx_time_us` is the receive time of the group's last record, or 0. In a `TEXT` record, `seq` counts the
+`TEXT` records that the same source produced before it, sent or not, from 0, and `rx_time_us` is the receive time of
+the last record of the group that completed the text record, or 0. In `SERVICE`, `HELLO` and `END` records both are 0 or
+the values of the source's latest `MSC` or `UNIT` record; a reader does not use them.
 
 A reader of version 1 takes each record through these steps, in order:
 
@@ -64,7 +67,8 @@ A reader of version 1 takes each record through these steps, in order:
 4. Kind. A record of an unknown kind is skipped by its `payload_bytes` and counted in `skipped_unknown`.
 5. Layout. A record of a known kind whose `payload_bytes` does not fit its layout (section 3) is dropped and counted in
    `dropped_layout`: `MSC` below 17 bytes; `UNIT` other than 736; `SERVICE` below 22, or below 22 plus its
-   `app_data_len`; `END` other than 4; `GROUP` other than 2,528. `HELLO` has no length rule.
+   `app_data_len`; `END` other than 4; `GROUP` other than 2,528; `TEXT` below 16, or other than 16 plus its
+   `utf8_bytes`. `HELLO` has no length rule.
 6. Otherwise the record is delivered.
 
 A byte stream that ends inside a record, with fewer than 32 bytes or fewer than `header_bytes + payload_bytes` bytes of
@@ -85,7 +89,9 @@ The vectors in [`../vectors/kcbx/`](../vectors/kcbx/) give a reader's result as 
 | 4 | `HELLO` | the source's name and description |
 | 5 | `END` | the end of a source |
 | 6 | `GROUP` | the 60 words of one group and their states |
-| 7 to 127 | | reserved for later versions of this page |
+| 7 | | reserved; kept unassigned in layer L2 so version-1 reader vector `R08-unknown-kind` stays unknown |
+| 8 | `TEXT` | one decoded scrolling text record (section 3.8) |
+| 9 to 127 | | reserved for later versions of this page |
 | 128 to 255 | | private use; never sent between projects |
 
 ### 3.1 The meta block
@@ -173,13 +179,34 @@ The words of one group, for hosts that want them without running the library:
 | Offset | Size | Field | Value |
 |---:|---:|---|---|
 | 0 | 4 | `counter` | the group counter |
-| 4 | 4 | `group_flags` | bit 0: complete; bit 1: baseline group |
+| 4 | 4 | `group_flags` | bit 0: complete; bit 1: baseline group; bit 2 (L2): key accepted; bit 3 (L2): eight-column margin usable (`M8-usable`); bit 4 (L2): idle-message provenance; bits 5 to 31: 0 |
 | 8 | 60 x 42 | words | for each word w = 0 to 59: 1 byte state, 33 bytes word, 8 bytes known mask |
 
 The word states are 0 lost, 1 exact, 2 masked-unknown, 3 partial and 4 estimated. Bit i of the known mask is set when
 byte i of the word is known. `payload_bytes` is 2,528. The header's `source_id` is that of the program that formed
 the group: a program that merges several sources, such as `kcbsd`, sends the groups under its own id and announces
-that id with `HELLO`.
+that id with `HELLO`. When bit 2 is clear, bits 3 and 4 are 0; when bit 3 is set, bit 2 is set as well.
+
+### 3.8 TEXT
+
+One CRC-verified scrolling text record produced by layer L2:
+
+| Offset | Size | Field | Value |
+|---:|---:|---|---|
+| 0 | 4 | `start_counter` | group counter of the first 16-byte block of the record |
+| 4 | 1 | `start_phase` | phase (0 to 2) of the first block within `start_counter` |
+| 5 | 1 | `block_count` | number of consecutive 16-byte blocks spanned by the record (1 to 10) |
+| 6 | 1 | `header0` | first header byte `b0` |
+| 7 | 1 | `header1` | second header byte `b1` |
+| 8 | 1 | `flags` | bit 0: `item_toggle` (`b0` bit 7); bit 1: `final` (`b0` bit 5); bit 2: `charset_gated`; bits 3 to 7: 0 |
+| 9 | 1 | `sequence` | sequence nibble `(b1 >> 4) & 0x0F` |
+| 10 | 2 | `body_length` | byte count of the UTF-16LE (16-bit UTF, little-endian) body (0 to 126, even) |
+| 12 | 2 | `utf8_bytes` | length in bytes of `text` (0 to 189) |
+| 14 | 2 | reserved | 0; a reader ignores it |
+| 16 | `utf8_bytes` | `text` | UTF-8 text payload, not terminated |
+
+`payload_bytes` is `16 + utf8_bytes`. When bit 2 of `flags` is set, the record passed the L2 charset gate (and
+`body_length` is at least 2); when clear, it was parsed without that gate.
 
 ## 4. Source id
 
@@ -198,20 +225,22 @@ checks its names for collisions when it starts them.
 polynomial `0xEDB88320`, initial value `0xFFFFFFFF`, final XOR `0xFFFFFFFF`. It is computed over the header with the
 `crc32` field set to zero, followed by the payload. The CRC of the nine ASCII bytes `123456789` is `0xCBF43926`.
 
-## 6. Mapping to kcbs.h
+## 6. Mapping to kcbs.h and kcbs_keys.h
 
-| KCBX | `kcbs.h` |
+| KCBX | C ABI |
 |---|---|
-| `MSC` record | `kcbs_push_msc()` with the record bytes |
-| `UNIT` record | `kcbs_push_unit()` with `unit` and `ok_mask` |
-| header and meta block | the fields of `kcbs_meta` with the same names; `kcbs_meta`'s reserved fields are 0 |
-| `SERVICE` record | the fields of `kcbs_sdc_info` with the same names; `service_id` masked to its low 24 bits; `kcbs_sdc_info`'s reserved field is 0 |
-| `END` record | `kcbs_end_source()` |
-| `GROUP` record | a `KCBS_EV_GROUP` event |
+| `MSC` record | `kcbs_push_msc()` with the record bytes (`kcbs.h`) |
+| `UNIT` record | `kcbs_push_unit()` with `unit` and `ok_mask` (`kcbs.h`) |
+| header and meta block | the fields of `kcbs_meta` with the same names; `kcbs_meta`'s reserved fields are 0 (`kcbs.h`) |
+| `SERVICE` record | the fields of `kcbs_sdc_info` with the same names; `service_id` masked to its low 24 bits; `kcbs_sdc_info`'s reserved field is 0 (`kcbs.h`) |
+| `END` record | `kcbs_end_source()` (`kcbs.h`) |
+| `GROUP` record | a `KCBS_EV_GROUP` event (`kcbs.h`), with L2 flag bits when `kcbs_keys.h` runs |
+| `TEXT` record | a `kcbs_text_event` from `kcbs_keys_poll_text()` (`kcbs_keys.h`) |
 
 `HELLO` has no counterpart in `kcbs.h`: the library knows sources only by id.
 
 ## 7. Versions
 
 A later version that keeps the meaning of every version-1 field keeps `version` 1 and may lengthen the header
-(section 2, step 1), add kinds from 7 to 127, and add keys to `HELLO`. Any other change sets `version` to 2.
+(section 2, step 1), add kinds from 7 to 127, and add keys to `HELLO`. Any other change sets `version` to 2. Layer L2
+keeps `version` 1, uses kind 8 for `TEXT` (keeping kind 7 reserved), and adds flag bits 2 to 4 on `GROUP`.

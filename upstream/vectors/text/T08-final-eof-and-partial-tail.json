@@ -1,0 +1,29 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T08-final-eof-and-partial-tail",
+ "spec": "L2-FORMAT.md section 7.3",
+ "description": "item-final record at end of input and another followed by 15 fill bytes both pass",
+ "kind": "buffer",
+ "no_charset_gate": false,
+ "input_hex": "20025db0fd2900000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb20025db0fd2900000000000000000000",
+ "known_hex": null,
+ "expected": {
+  "records": [
+   {
+    "offset": 0,
+    "size": 16,
+    "block_count": 1,
+    "header0": 32,
+    "header1": 2,
+    "header_hex": "2002",
+    "item_toggle": 0,
+    "final": true,
+    "sequence": 0,
+    "body_length": 2,
+    "utf8_bytes": 3,
+    "charset_gated": true,
+    "text": "끝"
+   }
+  ]
+ }
+}

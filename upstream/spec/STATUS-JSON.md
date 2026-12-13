@@ -1,14 +1,16 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # The status JSON of kcbsd and kcbs-receiver
 
-Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the independent verifiers (rounds 29 and 30).
+Status: `kcbs-status-1` (layer L1) reviewed and confirmed by the owner on 2026-12-13 (rounds 29 and 30); layer-L2
+additions (`kcbs-status-2`) WIP (unreviewed).
 
 `kcbsd` and `kcbs-receiver` (see [`KCBSD-CLI.md`](KCBSD-CLI.md) and [`KCBS-RECEIVER.md`](KCBS-RECEIVER.md)) report their
 state as JSON (JavaScript Object Notation) lines. The format is a superset of the status output of the Dream 2.2 fork
 that OpenWebRX+ uses, so that OpenWebRX+'s DRM (Digital Radio Mondiale) panel can show a receiver of KCBS-2, the DRM
 shortwave service of North Korea's Korean Central Broadcasting Station (KCBS), unchanged, and it adds one object,
-`kcbs`, for everything specific to KCBS-2. The library `libkcbs-core` writes no JSON; it gives the counters through
-`kcbs_get_stats()` ([`KCBS-ABI.md`](KCBS-ABI.md) section 8).
+`kcbs`, for everything specific to KCBS-2. The libraries write no JSON; `libkcbs-core` gives L1 counters through
+`kcbs_get_stats()` ([`KCBS-ABI.md`](KCBS-ABI.md) section 8) and `libkcbs-keys` gives L2 counters through
+`kcbs_keys_get_stats()` ([`KCBS-KEYS-ABI.md`](KCBS-KEYS-ABI.md) section 5).
 
 Evidence labels are as in [`README.md`](README.md) section 2. The key names of section 3 are [documented: the
 Dream 2.2.4 fork `github.com/wwek/dream` at commit `fddf0cc6`, `src/util/StatusBroadcast.cpp`], the one host source that
@@ -21,7 +23,8 @@ section 5.1, item 14, asks the owner about them. Everything under `kcbs` is [des
 - Each status is one JSON object in UTF-8 (8-bit Unicode Transformation Format) on one line, ended by one line feed
   (LF). No other line feeds appear in it. [documented beyond permission: Dream writes one object per line; OpenWebRX+
   splits on LF and parses each line]
-- Numbers are finite: a value that is not known is `null` or left out, never NaN or infinity. [design]
+- Numbers are finite: a value that is not known (or `+inf`, infinity) is `null` or left out, never NaN (not a number)
+  or infinity. [design]
 - With `--status-socket PATH`, the program is the server: it creates a Unix-domain stream socket at PATH (removing a
   stale file first), accepts any number of clients, sends every object to all of them, and removes the file when it
   exits. A client that cannot take a whole line is dropped, never sent a part of a line.
@@ -80,13 +83,16 @@ sent. [documented beyond permission: OpenWebRX+ `github.com/luarvique/openwebrx`
 
 ## 4. The kcbs object
 
-Always present. Keys:
+Always present. Builds without `KCBS_ENABLE_KEYS` emit `"kcbs-status-1"`. Builds compiled with `KCBS_ENABLE_KEYS` emit
+`"kcbs-status-2"`, which adds L2 build fields, `keys` acceptance fields, `text` event telemetry, and L2 latency fields.
+
+Keys:
 
 | Key | Type | Meaning |
 |---|---|---|
-| `schema` | string | `"kcbs-status-1"` |
+| `schema` | string | `"kcbs-status-1"` (L1 build) or `"kcbs-status-2"` (build with `KCBS_ENABLE_KEYS`) |
 | `cadence` | string | section 2 |
-| `build` | object | `library` (`kcbs_version()`), `program` (for example `"kcbsd 1.0.0"`), `git` (the `git describe` output of the build, or `null`), `keys`, `evs` and `demod` (booleans with the meaning of the `--version` line, `KCBSD-CLI.md` section 8: the build has the key layer; an EVS (Enhanced Voice Services) plug-in is configured and loads, never in v1; the build has the DRM demodulator) |
+| `build` | object | `library` (`kcbs_version()`), `program` (for example `"kcbsd 1.0.0"`), `git` (the `git describe` output of the build, or `null`), `keys`, `evs` and `demod` (booleans with the meaning of the `--version` line, `KCBSD-CLI.md` section 8: the build has the key layer; an EVS (Enhanced Voice Services) plug-in is configured and loads, never in L1; the build has the DRM demodulator); in `kcbs-status-2`, also `keys_library` (`kcbs_keys_version()`), `evs_audit` (boolean: plug-in exports `kcbs_evs_audit`), and `model_sha256` (model `pmi_sha256` hex or `null`) |
 | `service` | object | `id` (string, as in `service_list`, or `null`), `label` (string or `null`), `detected` (`"signalling"` when `kcbs_is_kcbs2()` matched, `"bytes"` when a unit with a right unit CRC arrived, `"unconfirmed"` otherwise; `L1-FORMAT.md` section 4) |
 | `stages` | array | one object per processing stage: `name`, `active` (boolean), `default` (boolean); section 4.1 |
 | `horizon` | object | `set` (boolean), `counter` (integer or `null`) |
@@ -94,6 +100,7 @@ Always present. Keys:
 | `words` | object | `exact`, `masked_unknown`, `partial`, `lost`, `estimated`: word counts over the groups handed out so far |
 | `last_group` | object or `null` | `counter`, `complete` (boolean), `words` (the five counts for this group alone) |
 | `keys` | object | section 4.2 |
+| `text` | object | `kcbs-status-2` only: `records` (integer, `text_records_emitted`), `charset_gate` (boolean), `last` (`null` or object with `start_counter`, `start_phase`, `block_count`, `sequence`, `item_toggle`, `final`, `body_length`, `text`); when `--model` is omitted, `{"records": 0, "charset_gate": true, "last": null}` |
 | `latency_ms` | object | section 4.3 |
 | `sources` | array | section 4.4 |
 | `drops` | integer | records dropped by `kcbsd`'s input queues (section 4.4) |
@@ -102,17 +109,34 @@ Always present. Keys:
 
 ### 4.1 Stages
 
-L1 defines two stages: `salvage` and `pool`, both active and on by default. Later specs add stage names (for the key
-layer, L2, and for audio). A stage that the build lacks is listed with `active` `false`. A host shows the list as it
-comes and does not assume names. [design]
+L1 defines two stages: `salvage` and `pool`, both active and on by default. Layer L2 (`kcbs-status-2`) adds `keys` and
+`text`, both with `default: true` and `active: true` when `--model` is loaded (otherwise `active: false`). A host reads
+the stage list as given and assumes no fixed stage count. [design]
 
 ### 4.2 Keys
 
-Until the specification of layer L2 exists, `keys` is `{"enabled": false}` in a build without the key layer, and
-`{"enabled": true, "candidates": [...]}` in a build with it, where each candidate is
-`{"counter": c, "margin": m}` with `m` the margin of the best key candidate for that group. The status never says that a
-key is accepted: there is no `accepted` key and no count of accepted keys in schema `kcbs-status-1`. [design, following
-the owner's answer on the EVS audit, plan section "Owner decisions on this plan"]
+In `kcbs-status-1` (L1 builds without `KCBS_ENABLE_KEYS`), `keys` is always `{"enabled": false}` and never includes an
+`accepted` key ([design], following the owner's rule "Reserve audit, L2 later").
+
+In `kcbs-status-2` (builds with `KCBS_ENABLE_KEYS`):
+
+- When no key model is loaded (`--model` omitted), `keys` is `{"enabled": false}`.
+- When a model is loaded, `keys` has:
+  - `enabled`: `true`;
+  - `evs_audit`: boolean (`true` when the loaded EVS plug-in exports `kcbs_evs_audit`);
+  - `model_sha256`: lowercase hex SHA-256 of the model's dense `pmi` matrix (`pmi_sha256`);
+  - `accept_margin`: `5.0`;
+  - `prev_unit_context`: boolean (`!KCBS_KEYS_CFG_NO_PREV_UNIT`);
+  - `role1_partial`: boolean (`false` in `kcbsd`);
+  - `counts`: object holding all 16 counters of `kcbs_keys_stats` by their names in `kcbs_keys.h` (`groups_seen` to
+    `prev_unit_hints_used`);
+  - `last`: object for the last finished group, or `null` before the first group: `counter`, `provenance` (`"text"`,
+    `"idle"`, or `null` if incomplete), `decision` (`"incomplete"`, `"no_audit"`, `"audit_error"`, `"audit_failed"`,
+    `"low_margin"`, `"accepted"`), `accepted` (boolean), `m8_usable` (boolean), `margin5` (finite number, or `null` for
+    idle provenance or incomplete group), `margin8` (finite number, or `null` for idle or incomplete), `audit_flags`
+    (integer when run or error code `< -1`, or `null` when skipped);
+  - `candidates`: array of at most the 16 most recent complete (`present_mask == 0x7u`) group entries, each with the
+    same fields as `last`. [design]
 
 ### 4.3 Latency
 
@@ -124,8 +148,10 @@ groups that became final in the last 60 s, or `null` when there are none:
 - `end_to_end`: from the receive time of the first record of a group to the host time when the last output for it
   was written.
 
-Both use the host clock and `rx_time_us`; they are `null` in replay and when the sources' receive times are unknown.
-Later specs add per-stage figures under the stage's name. [design]
+In `kcbs-status-2`, `latency_ms` adds `keys` (solver wall time per solved group in milliseconds) and `evs_audit`
+(isolated role-0 audit wall time per audited group in ms), both `{"p50", "p95", "max"}` or `null`. `group_final` and
+`end_to_end` require real-time mode with known `rx_time_us`; `keys` and `evs_audit` require real-time mode; all four
+are `null` in replay mode so replay output stays deterministic across runs. [design]
 
 ### 4.4 Sources
 
@@ -157,7 +183,7 @@ One object per `--kcbx` input, in the order of the command line; `[]` when there
 | Key | Type | Meaning |
 |---|---|---|
 | `spec` | string | the SPEC as the command line gives it |
-| `dropped_crc`, `dropped_datagrams`, `dropped_layout`, `skipped_unknown`, `truncated_bytes` | integers | the reader counters of `KCBX.md` section 2, summed over the byte streams or datagrams of this input; `skipped_unknown` also counts the `GROUP` records that `kcbsd` skips (`KCBSD-CLI.md` section 3.2) |
+| `dropped_crc`, `dropped_datagrams`, `dropped_layout`, `skipped_unknown`, `truncated_bytes` | integers | the reader counters of `KCBX.md` section 2, summed over the byte streams or datagrams of this input; `skipped_unknown` also counts `GROUP` and `TEXT` records that `kcbsd` skips (`KCBSD-CLI.md` section 3.2) |
 | `streams` | integer | byte streams opened on this input so far: 1 for a file or standard input, one per accepted connection on a listener, 0 for `udp:` |
 | `streams_stopped` | integer | byte streams that the reader stopped with an error (`KCBX.md` section 2) |
 
@@ -166,8 +192,8 @@ One object per `--kcbx` input, in the order of the command line; `[]` when there
 ## 5. Example
 
 The last status line of `kcbsd --dump hl5ntr.ddns.net_2026-03-16T19_49_43Z_3205.000__c000.msc.bin --status-file -`,
-a replay with the default at-flush finality, of the dump of recorded vector R01 (one line in the real output; wrapped
-here):
+a replay with the default at-flush finality, of the dump of recorded vector R01, on an L1 build (`kcbs-status-1`;
+one line in the real output, wrapped here):
 
 ```json
 {"timestamp": 0, "drm_time": {"valid": false},

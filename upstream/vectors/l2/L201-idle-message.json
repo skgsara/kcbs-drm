@@ -1,0 +1,31 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "L201-idle-message",
+ "spec": "L2-FORMAT.md section 3; KCBS-KEYS-ABI.md section 6",
+ "description": "idle message detection recovers the 16-byte key and rejects a corrupted idle CRC",
+ "cases": [
+  {
+   "name": "valid_idle",
+   "tails_hex": [
+    "dd7df03888f5fcc48ebead72e015f30f",
+    "4a725ba20f7e4e5e023233ea7aca6583",
+    "02f16aa913636d5c5f6f7c10d1ea0cf0"
+   ],
+   "expected": {
+    "is_idle": true,
+    "ks_hex": "22820fc7770a033b7141528d1fea0cf0"
+   }
+  },
+  {
+   "name": "bad_idle_crc",
+   "tails_hex": [
+    "dd7df03888f5fcc48ebead72e015f30f",
+    "4a725ba20f7e4e5e023233ea7aca6583",
+    "02f16aa913636d5c5f6f7c10d0ea0cf0"
+   ],
+   "expected": {
+    "is_idle": false
+   }
+  }
+ ]
+}

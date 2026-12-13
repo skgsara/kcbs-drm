@@ -1,0 +1,29 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T15-nested-record-advance",
+ "spec": "L2-FORMAT.md section 7.5",
+ "description": "scanner advances by record_size and does not re-parse a nested header inside an accepted body",
+ "kind": "buffer",
+ "no_charset_gate": true,
+ "input_hex": "010e00ac00ac00ac00ac00ac00ac00ac205448c555b1383b0000000000000000c2d90000000000000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "known_hex": null,
+ "expected": {
+  "records": [
+   {
+    "offset": 0,
+    "size": 64,
+    "block_count": 4,
+    "header0": 1,
+    "header1": 14,
+    "header_hex": "010e",
+    "item_toggle": 0,
+    "final": false,
+    "sequence": 0,
+    "body_length": 30,
+    "utf8_bytes": 37,
+    "charset_gated": false,
+    "text": "가가가가가가가吠안녕㬸\u0000\u0000\u0000\u0000"
+   }
+  ]
+ }
+}

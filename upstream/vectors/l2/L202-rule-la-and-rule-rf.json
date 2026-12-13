@@ -1,0 +1,184 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "L202-rule-la-and-rule-rf",
+ "spec": "L2-FORMAT.md section 5; KCBS-KEYS-ABI.md section 6",
+ "description": "Rule LA key acceptance precedence, float32 5.0 boundary and Rule RF M8-usable gating",
+ "cases": [
+  {
+   "name": "incomplete_no_accept",
+   "input": {
+    "present_mask": 5,
+    "provenance": 1,
+    "margin5": 8.0,
+    "margin8": 8.0,
+    "accept_margin": 5.0,
+    "audit_flags": 0
+   },
+   "expected": {
+    "decision": 0,
+    "accepted": 0,
+    "m8_usable": 0
+   }
+  },
+  {
+   "name": "complete_no_audit",
+   "input": {
+    "present_mask": 7,
+    "provenance": 1,
+    "margin5": 9.0,
+    "margin8": 9.0,
+    "accept_margin": 5.0,
+    "audit_flags": -1
+   },
+   "expected": {
+    "decision": 1,
+    "accepted": 0,
+    "m8_usable": 0
+   }
+  },
+  {
+   "name": "idle_no_audit",
+   "input": {
+    "present_mask": 7,
+    "provenance": 2,
+    "margin5": null,
+    "margin8": null,
+    "accept_margin": 5.0,
+    "audit_flags": -1
+   },
+   "expected": {
+    "decision": 1,
+    "accepted": 0,
+    "m8_usable": 0
+   }
+  },
+  {
+   "name": "low_margin_without_audit",
+   "input": {
+    "present_mask": 7,
+    "provenance": 1,
+    "margin5": 2.0,
+    "margin8": 2.0,
+    "accept_margin": 5.0,
+    "audit_flags": -1
+   },
+   "expected": {
+    "decision": 4,
+    "accepted": 0,
+    "m8_usable": 0
+   }
+  },
+  {
+   "name": "audit_error_code",
+   "input": {
+    "present_mask": 7,
+    "provenance": 1,
+    "margin5": 9.0,
+    "margin8": 9.0,
+    "accept_margin": 5.0,
+    "audit_flags": -5
+   },
+   "expected": {
+    "decision": 2,
+    "accepted": 0,
+    "m8_usable": 0
+   }
+  },
+  {
+   "name": "audit_failed_low_margin_priority",
+   "input": {
+    "present_mask": 7,
+    "provenance": 1,
+    "margin5": 2.0,
+    "margin8": 2.0,
+    "accept_margin": 5.0,
+    "audit_flags": 3
+   },
+   "expected": {
+    "decision": 3,
+    "accepted": 0,
+    "m8_usable": 0
+   }
+  },
+  {
+   "name": "idle_audit_failed",
+   "input": {
+    "present_mask": 7,
+    "provenance": 2,
+    "margin5": null,
+    "margin8": null,
+    "accept_margin": 5.0,
+    "audit_flags": 1
+   },
+   "expected": {
+    "decision": 3,
+    "accepted": 0,
+    "m8_usable": 0
+   }
+  },
+  {
+   "name": "low_margin_4_999999",
+   "input": {
+    "present_mask": 7,
+    "provenance": 1,
+    "margin5": 4.999999,
+    "margin8": 4.999999,
+    "accept_margin": 5.0,
+    "audit_flags": 0
+   },
+   "expected": {
+    "decision": 4,
+    "accepted": 0,
+    "m8_usable": 0
+   }
+  },
+  {
+   "name": "accepted_m8lo_exact_5",
+   "input": {
+    "present_mask": 7,
+    "provenance": 1,
+    "margin5": 5.0,
+    "margin8": 4.999999,
+    "accept_margin": 5.0,
+    "audit_flags": 0
+   },
+   "expected": {
+    "decision": 5,
+    "accepted": 1,
+    "m8_usable": 0
+   }
+  },
+  {
+   "name": "accepted_m8hi_exact_5",
+   "input": {
+    "present_mask": 7,
+    "provenance": 1,
+    "margin5": 6.2,
+    "margin8": 5.0,
+    "accept_margin": 5.0,
+    "audit_flags": 0
+   },
+   "expected": {
+    "decision": 5,
+    "accepted": 1,
+    "m8_usable": 1
+   }
+  },
+  {
+   "name": "accepted_idle",
+   "input": {
+    "present_mask": 7,
+    "provenance": 2,
+    "margin5": null,
+    "margin8": null,
+    "accept_margin": 5.0,
+    "audit_flags": 0
+   },
+   "expected": {
+    "decision": 5,
+    "accepted": 1,
+    "m8_usable": 1
+   }
+  }
+ ]
+}

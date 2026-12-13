@@ -1,0 +1,114 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "generator": "gen_l2_vectors.py",
+ "vectors": [
+  {
+   "id": "T01-single-nonfinal",
+   "description": "leading fill block plus one non-final Korean record with trailing fill block",
+   "spec": "L2-FORMAT.md sections 7.1 to 7.5",
+   "sha256": "9191b8a9397c67bc48028e4abeed860080831dea65c09d2649424fca16b30184"
+  },
+  {
+   "id": "T02-carousel-final-sequence",
+   "description": "item-final record followed directly by an item-toggled record with sequence 5",
+   "spec": "L2-FORMAT.md sections 7.2, 7.3 and 7.5",
+   "sha256": "f2e8b422c07f99a9da0d4efa84f147536111fe7f3158098e0db9b0a395920d19"
+  },
+  {
+   "id": "T03-b0-bits-and-long-body",
+   "description": "header with bits 3, 4 and 6 set and L = 110 bytes across 9 blocks",
+   "spec": "L2-FORMAT.md section 7.2",
+   "sha256": "ebcf60a7736afe901f87dae88e7dec312ff9f51acc6777cbcd955152c7128670"
+  },
+  {
+   "id": "T04-exact-block-zero-pad",
+   "description": "records of L = 12 and L = 28 where header + body + CRC fit exact 16-byte blocks with 0 padding",
+   "spec": "L2-FORMAT.md sections 7.2 and 7.3",
+   "sha256": "95e8853bebd182ed9788efe2fd539e0f19f880240359c731ed3c97422cf1fa8d"
+  },
+  {
+   "id": "T05-bad-crc-and-bad-pad",
+   "description": "invalid CRC and non-zero padding are skipped by 16 bytes so a following valid record still parses",
+   "spec": "L2-FORMAT.md sections 7.3 and 7.5",
+   "sha256": "a98b77478379cb3b6c8e200ad2ef47289261b70a359d90be1f38010f627a356f"
+  },
+  {
+   "id": "T06-missing-fill-after-nonfinal",
+   "description": "non-final record without a complete trailing 0xBB fill block is rejected",
+   "spec": "L2-FORMAT.md section 7.3",
+   "sha256": "d9b26ab6eb25dbc7d85857b29f62a1364e74d38333628ccac69001e717f09917"
+  },
+  {
+   "id": "T07-final-followed-by-fill-rejected",
+   "description": "item-final record followed by a known 0xBB fill block is rejected under the base grammar",
+   "spec": "L2-FORMAT.md section 7.3",
+   "sha256": "1a9467177c64b923317e9c8a773076cdd832b2866b2a38ddd2327165c24070bf"
+  },
+  {
+   "id": "T08-final-eof-and-partial-tail",
+   "description": "item-final record at end of input and another followed by 15 fill bytes both pass",
+   "spec": "L2-FORMAT.md section 7.3",
+   "sha256": "68d2ea41543151241d7bfb018441a8fdad753a3137ea894c15c33ce93de2d5cf"
+  },
+  {
+   "id": "T09-known-bytes-map",
+   "description": "known-bytes map: unknown byte in non-final fill rejects it, while unknown byte in lookahead allows final",
+   "spec": "L2-FORMAT.md section 7.3",
+   "sha256": "fc7b02355f934ebe65640fecb3b6786e229009d76440ba6665d3819aa16d6c16"
+  },
+  {
+   "id": "T10-charset-gate-hangul-ascii-hanja-units",
+   "description": "mixed Hangul, tab, ASCII digits/letters, U+2103 Celsius, middle dot, CR+LF and Hanja pass charset gate",
+   "spec": "L2-FORMAT.md section 7.4",
+   "sha256": "27478e956689970922acc335fcdab8086a4f000828a4d2598b2e0c74f6e2ef77"
+  },
+  {
+   "id": "T11-charset-gate-rejects-and-ubbbb-pair",
+   "description": "charset gate rejects empty, spaces/CR+LF/punctuation-only, U+00A0, U+321F and lone U+BBBB while allowing 가+U+BBBB",
+   "spec": "L2-FORMAT.md section 7.4",
+   "sha256": "c1296134e400f407e2ee971d0285a43900741861bc8df0a5e5abe6eb13394f9a"
+  },
+  {
+   "id": "T12-koryofront-extended-excluded",
+   "description": "KoryoFront --extended forms (U+3000 indent and final+fill) produce zero records in layer L2",
+   "spec": "L2-FORMAT.md sections 1, 7.3 and 7.4",
+   "sha256": "934d0b136c81d968cb0c07b047209760cae499ae370a3766f41c6b9a6d56f924"
+  },
+  {
+   "id": "T13-no-charset-gate-flag",
+   "description": "KCBS_TEXT_NO_CHARSET_GATE admits empty, lone U+BBBB and emoji while rejecting unpaired UTF-16 surrogate",
+   "spec": "L2-FORMAT.md section 7.4",
+   "sha256": "a3ad00c134f2f66323cacf28b3b370bb7e157837a8ccd27ac07c1ab4fe9a10ed"
+  },
+  {
+   "id": "T14-max-length-and-utf8",
+   "description": "maximum L = 126 produces 189 UTF-8 bytes in 9 blocks (final) and 10 blocks (non-final)",
+   "spec": "L2-FORMAT.md section 7.2 and 7.4",
+   "sha256": "23fcdee35b72ab99493422d42c92bb3a1b3019d39689f4061d2f9a7dd636b6cd"
+  },
+  {
+   "id": "T15-nested-record-advance",
+   "description": "scanner advances by record_size and does not re-parse a nested header inside an accepted body",
+   "spec": "L2-FORMAT.md section 7.5",
+   "sha256": "a5ae2507514c78a0084a0282d975da64a0d7ba1b494ee1a404df1fa9b0458fe2"
+  },
+  {
+   "id": "T16-unaligned-trailing-bytes",
+   "description": "unaligned 20-byte tail keeps a leading 16-byte final record and skips trailing partial bytes",
+   "spec": "L2-FORMAT.md sections 7.1 and 7.3",
+   "sha256": "db54443916f89b757c5181eea473d170fe18ba245b93f7e996e9f4cdd3c3e965"
+  },
+  {
+   "id": "T17-odd-length-rejected",
+   "description": "record with odd length L = 3 is rejected even when CRC, zero padding and fill match",
+   "spec": "L2-FORMAT.md section 7.2",
+   "sha256": "87efe8f4ead104360d43bc10b047d2b272b97380779f2d843154d6a58639dfc0"
+  },
+  {
+   "id": "T18-streaming-groups",
+   "description": "incremental sliding parser across 32-bit counter wrap, duplicate group break, unaccepted gap and idle flush",
+   "spec": "L2-FORMAT.md section 7.6; KCBS-KEYS-ABI.md section 4",
+   "sha256": "d68684260ec217c64de5c92f751282a83475c41fd186f1909d9bd7b92ea1748c"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T11-charset-gate-rejects-and-ubbbb-pair",
+ "spec": "L2-FORMAT.md section 7.4",
+ "description": "charset gate rejects empty, spaces/CR+LF/punctuation-only, U+00A0, U+321F and lone U+BBBB while allowing 가+U+BBBB",
+ "kind": "buffer",
+ "no_charset_gate": false,
+ "input_hex": "0000e2f0000000000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb000c2000200020002000200020007007bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb00040d000a00aea40000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb00082e002e002e002e00d71600000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb000600aca00098b01244000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb000600ac1f3298b09cbe000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb0002bbbbc11800000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb000400acbbbb64530000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "known_hex": null,
+ "expected": {
+  "records": [
+   {
+    "offset": 224,
+    "size": 32,
+    "block_count": 2,
+    "header0": 0,
+    "header1": 4,
+    "header_hex": "0004",
+    "item_toggle": 0,
+    "final": false,
+    "sequence": 0,
+    "body_length": 4,
+    "utf8_bytes": 6,
+    "charset_gated": true,
+    "text": "가뮻"
+   }
+  ]
+ }
+}

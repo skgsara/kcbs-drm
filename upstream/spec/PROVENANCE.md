@@ -3421,3 +3421,64 @@ the spec.
   `Q3-A`, `Q4-A`, `Q5-A`, and `Q6-A`), the coordinator updated [`KCBS-ABI.md`](KCBS-ABI.md) sections 1, 3.1, 3.2, 3.3,
   4.5, 5.1, 6, 7.1, 7.2, 8, and 11, [`README.md`](README.md) section 5, and this file; `kcbs.h`, `L1-FORMAT.md`, and
   `../vectors/` stayed unchanged from commit `4339b80`. No excluded file was opened and no oracle was run.
+
+## Layer L2 spec batch (2026-12-13)
+
+### Files read by agent A (L2)
+
+- `scripts/group_text_keys.py` (SHA-256 `104c501358cec749abf3ff2b2a585662363a4648915e9846360def97146e7b6e`,
+  `GPL-2.0-or-later`, explicitly permitted for roadmap steps 4 and 5).
+- `models/kcbs-text-keys-v1.npz` (schema, array shapes/dtypes, and `pmi` SHA-256
+  `45d877719cbabf7c1e76c7f7b8f4cf50f261c31ee2f14eb28a2a2a5f956c01c3`; file SHA-256
+  `a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321`) and `models/README.md`.
+- `examples/dec05/m1-capture/ROLE1-TRUTH-SPEC.md` and `examples/dec05/m1-capture/ANALYSIS-SPEC.md` (role-0 and role-1
+  masks, rule LA, rule RF, `R_complete`, role-0 syntax audit contract, audit claim note, and base text grammar).
+- `examples/dec05/m1-capture/results/role1/role1_report_3205.txt` and `role1_report_6140.txt` line 15 (both verbatim
+  RR1 sentences).
+- `docs/review-pwxdev-kcbs2-drm-player-2026-12-11.md`, `docs/upstream-prep-plan-draft-2026-12-11.md` (lines 1-134 and
+  136-331, loading line 135 in memory only for the check script and never printing it),
+  `docs/next-session-readability-2026-12-11.md`, `docs/upstream-koryofront-licence-2026-12-05.md`, and `docs/README.md`
+  (lines 30-80).
+- All specification pages and headers under `upstream/spec/`, all generators and README under `upstream/vectors/`,
+  `upstream/README.md`, and `upstream/libkcbs-core/Makefile`.
+
+### Script and model SHA-256 digests (L2)
+
+| File | SHA-256 | Access |
+|---|---|---|
+| `scripts/group_text_keys.py` | `104c501358cec749abf3ff2b2a585662363a4648915e9846360def97146e7b6e` | read (`GPL-2.0-or-later`) |
+| `scripts/parse_text_records.py` | `cb724e5c64413d41b2cfbd0289eebe075c9e0c8f336595d3a8ce0041be1be2f6` | hash and `blackbox.sh` only |
+| `scripts/native_text_records.py` | `a0249ac25dfd51c300482e830b3020029738931876109d6122279bc01383159` | hashed only |
+| `scripts/group_key_audit.py` | `595ec3b2c2965a975f1bb3e0a1ea10c1504ab3dd9dcdb22672aafd328918c2f6` | hash and `--help` via `blackbox.sh` |
+| `models/kcbs-text-keys-v1.npz` | `a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321` | schema and `pmi_sha256` read |
+
+### Black-box runs (L2)
+
+- `T1` to `T6`: black-box probes of `scripts/parse_text_records.py` (default base mode, without `--extended`) through
+  `upstream/vectors/blackbox.sh`, reading `stdout.txt` and `status.txt` only (never `stderr.txt`), confirming header
+  bits, zero padding, trailing fill block rules, strict UTF-16LE decoding, and C99 BMP charset gate boundaries, plus
+  `--help` confirming the KoryoFront `--extended` grammar exclusions.
+- `R1-idle`: black-box run of `IDLE_MESSAGE` check against bundled dump `R01` (`hl5ntr...3205.000__c000.msc.bin`),
+  confirming 69 idle groups with prefix `68 f0 TextMessage is sending...` + CRC-16 `0x9DCE` and `00 00 00` trailer.
+- `upstream/vectors/gen_l2_vectors.py oracle`: differential black-box verification through
+  `upstream/vectors/blackbox.sh` checking `T01` to `T17` against `scripts/parse_text_records.py` (base mode, status `0`
+  for non-empty and `1` for empty) and `L201` / `L205` against `scripts/group_text_keys.py` (`0` mismatches).
+
+### Self-checks (L2)
+
+- Charset table parity against Python 3.12 (`0` mismatches across the 27-range allowed BMP printable table excluding
+  `U+00A0`, `U+00AD`, `U+3000`, `U+321F`, and `0` mismatches across the 17-range alphanumeric table excluding `0xBBBB`).
+- 24 header compilations under `gcc -std=c99`, `clang -std=c99`, `g++ -std=c++11`, and `clang++ -std=c++11` with
+  `-Wall -Wextra -pedantic -Werror -I upstream/spec`, plus standalone MIT compiles of `kcbx.h` and `kcbs_evs.h` without
+  `upstream/spec` on `-I` (`24/24` passed).
+- Vector generators and verification: `gen_formats.py write/check`, `gen_l2_vectors.py write/check/oracle/inputs`,
+  `gen_vectors.py check`, `libkcbs-core` (`check-abi`, `check-cpp`, `check-san`, `check-vectors`), and the writing,
+  SPDX, 8-gram, RR1, link, `INDEX.json`, and frozen-file checks.
+
+### Accidental exposures (L2)
+
+- One benign `ValueError` traceback on permitted `GPL-2.0-or-later` `scripts/group_text_keys.py` line 64
+  (`np.asarray(tails, np.uint8)`) while testing invalid-shape input handling; 0 lines of any clean-room script exposed.
+- 0 sealed paths (`contrib/kcbsdrm/reference` or `contrib/kcbsdrm/keys`) opened, listed, or printed; 0 KoryoFront or
+  PWxDev source or data files read; 0 `stderr.txt` files opened; 0 occurrences of the excluded author handle.
+

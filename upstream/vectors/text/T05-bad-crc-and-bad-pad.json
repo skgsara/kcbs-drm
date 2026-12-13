@@ -1,0 +1,29 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T05-bad-crc-and-bad-pad",
+ "spec": "L2-FORMAT.md sections 7.3 and 7.5",
+ "description": "invalid CRC and non-zero padding are skipped by 16 bytes so a following valid record still parses",
+ "kind": "buffer",
+ "no_charset_gate": false,
+ "input_hex": "000424c658b9a0e40000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb000428d329b5bda00101010101010101bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb000448c555b118010000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "known_hex": null,
+ "expected": {
+  "records": [
+   {
+    "offset": 64,
+    "size": 32,
+    "block_count": 2,
+    "header0": 0,
+    "header1": 4,
+    "header_hex": "0004",
+    "item_toggle": 0,
+    "final": false,
+    "sequence": 0,
+    "body_length": 4,
+    "utf8_bytes": 6,
+    "charset_gated": true,
+    "text": "안녕"
+   }
+  ]
+ }
+}

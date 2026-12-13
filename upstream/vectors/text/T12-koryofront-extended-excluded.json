@@ -1,0 +1,13 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T12-koryofront-extended-excluded",
+ "spec": "L2-FORMAT.md sections 1, 7.3 and 7.4",
+ "description": "KoryoFront --extended forms (U+3000 indent and final+fill) produce zero records in layer L2",
+ "kind": "buffer",
+ "no_charset_gate": false,
+ "input_hex": "000600ac003098b03d97000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb20025db0fd2900000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb45fc003000ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac3aa1bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "known_hex": null,
+ "expected": {
+  "records": []
+ }
+}

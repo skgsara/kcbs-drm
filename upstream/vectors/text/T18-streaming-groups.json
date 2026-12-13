@@ -1,0 +1,174 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T18-streaming-groups",
+ "spec": "L2-FORMAT.md section 7.6; KCBS-KEYS-ABI.md section 4",
+ "description": "incremental sliding parser across 32-bit counter wrap, duplicate group break, unaccepted gap and idle flush",
+ "kind": "stream",
+ "no_charset_gate": false,
+ "groups": [
+  {
+   "counter": 4294967295,
+   "accepted": true,
+   "idle": false,
+   "plain_blocks": [
+    "00248dc1f4bc3c760000000000000000",
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "203444c6ccb804df0000000000000000"
+   ]
+  },
+  {
+   "counter": 0,
+   "accepted": true,
+   "idle": false,
+   "plain_blocks": [
+    "11111111111111111111111111111111",
+    "0004c4ac8dc16de80000000000000000",
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   ]
+  },
+  {
+   "counter": 1,
+   "accepted": true,
+   "idle": false,
+   "plain_blocks": [
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "2044bdacc4acf2d50000000000000000",
+    "22222222222222222222222222222222"
+   ]
+  },
+  {
+   "counter": 1,
+   "accepted": true,
+   "idle": false,
+   "plain_blocks": [
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "209811c9f5bc34bbdcc2f33c00000000",
+    "33333333333333333333333333333333"
+   ]
+  },
+  {
+   "counter": 2,
+   "accepted": false,
+   "idle": false,
+   "plain_blocks": [
+    "00000000000000000000000000000000",
+    "00000000000000000000000000000000",
+    "00000000000000000000000000000000"
+   ]
+  },
+  {
+   "counter": 5,
+   "accepted": true,
+   "idle": false,
+   "plain_blocks": [
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "2074c8b910ac717b0000000000000000"
+   ]
+  },
+  {
+   "counter": 6,
+   "accepted": true,
+   "idle": true,
+   "plain_blocks": [
+    "ffffffffffffffffffffffffffffffff",
+    "68f0546578744d657373616765206973",
+    "2073656e64696e672e2e2e9dce000000"
+   ]
+  }
+ ],
+ "expected": {
+  "events": [
+   {
+    "start_counter": 4294967295,
+    "start_phase": 0,
+    "block_count": 2,
+    "size": 32,
+    "header0": 0,
+    "header1": 36,
+    "item_toggle": 0,
+    "final": false,
+    "sequence": 2,
+    "body_length": 4,
+    "utf8_bytes": 6,
+    "charset_gated": true,
+    "text": "속보"
+   },
+   {
+    "start_counter": 4294967295,
+    "start_phase": 2,
+    "block_count": 1,
+    "size": 16,
+    "header0": 32,
+    "header1": 52,
+    "item_toggle": 0,
+    "final": true,
+    "sequence": 3,
+    "body_length": 4,
+    "utf8_bytes": 6,
+    "charset_gated": true,
+    "text": "완료"
+   },
+   {
+    "start_counter": 0,
+    "start_phase": 1,
+    "block_count": 2,
+    "size": 32,
+    "header0": 0,
+    "header1": 4,
+    "item_toggle": 0,
+    "final": false,
+    "sequence": 0,
+    "body_length": 4,
+    "utf8_bytes": 6,
+    "charset_gated": true,
+    "text": "계속"
+   },
+   {
+    "start_counter": 1,
+    "start_phase": 1,
+    "block_count": 1,
+    "size": 16,
+    "header0": 32,
+    "header1": 68,
+    "item_toggle": 0,
+    "final": true,
+    "sequence": 4,
+    "body_length": 4,
+    "utf8_bytes": 6,
+    "charset_gated": true,
+    "text": "경계"
+   },
+   {
+    "start_counter": 1,
+    "start_phase": 1,
+    "block_count": 1,
+    "size": 16,
+    "header0": 32,
+    "header1": 152,
+    "item_toggle": 0,
+    "final": true,
+    "sequence": 9,
+    "body_length": 8,
+    "utf8_bytes": 12,
+    "charset_gated": true,
+    "text": "중복무시"
+   },
+   {
+    "start_counter": 5,
+    "start_phase": 2,
+    "block_count": 1,
+    "size": 16,
+    "header0": 32,
+    "header1": 116,
+    "item_toggle": 0,
+    "final": true,
+    "sequence": 7,
+    "body_length": 4,
+    "utf8_bytes": 6,
+    "charset_gated": true,
+    "text": "마감"
+   }
+  ]
+ }
+}

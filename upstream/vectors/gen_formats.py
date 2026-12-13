@@ -264,6 +264,13 @@ def group_payload(counter, flags, words, states, masks):
     return out
 
 
+def text_payload(start_counter, start_phase, block_count, h0, h1, flags, seq, body_len, utf8_bytes):
+    return struct.pack(
+        '<IBBBBBBHHH',
+        start_counter, start_phase, block_count, h0, h1, flags, seq, body_len, len(utf8_bytes), 0
+    ) + utf8_bytes
+
+
 def kcbx_cases():
     name = 'file:2026-03-16T19_49_43Z_3205-000__c000.msc.bin'
     sid = source_id(name)
@@ -275,6 +282,13 @@ def kcbx_cases():
     hello = json.dumps({'name': name, 'host': 'kcbs vector generator', 'freq_hz': 3205000, 'clock': 'none'},
                        ensure_ascii=False, separators=(',', ':')).encode('utf-8')
     words, states, masks = group_words([('unit', K.make_unit(p, 9000, 'k')) for p in range(3)])
+    text_utf8 = '조선중앙방송입니다'.encode('utf-8')
+    l2_states = [EXACT if idx % 4 == 0 else st for idx, st in enumerate(states)]
+    l2_words = [
+        bytes([word[0]]) + bytes(b ^ ((j + 1) & 0xFF) if j % 3 == 0 else b for j, b in enumerate(word[1:]))
+        if idx % 4 == 0 else word
+        for idx, word in enumerate(words)
+    ]
 
     records = {
         'K01-msc': ('an MSC record of 728 bytes with its meta block', 1,
@@ -289,13 +303,19 @@ def kcbx_cases():
                       group_payload(9000, 0x3, words, states, masks), source_id('kcbsd'), 0, 0),
         'K07-msc-short': ('an MSC record of 100 bytes: carried unchanged', 1,
                           meta_block(meta) + rec[:100], sid, 3, 0),
+        'K08-text': ('a TEXT record (kind 8) carrying a CRC-verified Korean scrolling text record', 8,
+                     text_payload(9000, 1, 3, 0x81, 0x12, 0x5, 1, 18, text_utf8),
+                     source_id('kcbsd'), 0, 1773690584200000),
+        'K09-group-l2': ('a GROUP record with layer-L2 flags (key accepted and M8 usable) and exact role-0 words', 6,
+                         group_payload(9000, 0x0F, l2_words, l2_states, masks), source_id('kcbsd'), 1, 0),
     }
     out = []
     encoded = {}
     for rid, (desc, kind, payload, s, seq, t) in records.items():
         b = kcbx_record(kind, payload, s, seq, t)
         encoded[rid] = b
-        out.append({'license': MIT, 'id': rid, 'spec': 'KCBX.md sections 2 to 5', 'description': desc,
+        spec_ref = 'KCBX.md sections 2, 3.7 and 3.8' if rid in ('K08-text', 'K09-group-l2') else 'KCBX.md sections 2 to 5'
+        out.append({'license': MIT, 'id': rid, 'spec': spec_ref, 'description': desc,
                     'fields': {'kind': kind, 'source_id': s, 'seq': seq, 'rx_time_us': t,
                                'payload_bytes': len(payload), 'crc32': struct.unpack('<I', b[28:32])[0]},
                     'payload_hex': payload.hex(), 'record_hex': b.hex()})
@@ -369,6 +389,13 @@ def kcbx_cases():
            res(['K05-end'], dropped_layout=1))
     reader('R20-datagram-short', 'a datagram of 20 bytes, shorter than a header: dropped and counted', 'datagram',
            end[:20], res([], dropped_datagrams=1))
+    reader('R21-text-stream', 'TEXT, L2 GROUP and END records on one byte stream', 'stream',
+           encoded['K08-text'] + encoded['K09-group-l2'] + end,
+           res(['K08-text', 'K09-group-l2', 'K05-end']))
+    text_bad_len = kcbx_record(8, text_payload(9000, 1, 3, 0x81, 0x12, 0x5, 1, 18, text_utf8)[:-1],
+                               source_id('kcbsd'), 0, 0)
+    reader('R22-text-bad-layout', 'a TEXT payload whose length does not equal 16 + utf8_bytes: dropped and counted',
+           'stream', text_bad_len + end, res(['K05-end'], dropped_layout=1))
 
     names = [name, 'kiwi:example.org:8073/3205', 'ubersdr:edo/6140', '', 'file:zero-481232604']
     ids = [{'name': n, 'fnv1a32': fnv1a32(n.encode('utf-8')), 'source_id': source_id(n)} for n in names]
@@ -392,6 +419,10 @@ def check(sets):
     assert crc32(b'123456789') == 0xCBF43926
     assert fnv1a32(b'file:zero-481232604') == 0
     assert K.crc16(b'123456789') == 0xD64E
+    kmap = {v['id']: v for v in sets['kcbx']}
+    assert kmap['K08-text']['fields']['kind'] == 8
+    assert kmap['K08-text']['fields']['payload_bytes'] == 43
+    assert kmap['K09-group-l2']['fields']['payload_bytes'] == 2528
     o = {v['id']: v for v in sets['g192']}
     assert o['G01-one-group-masked']['expected']['bytes'] == 240
     assert o['G03-gap-of-two']['expected']['frames'] == 240

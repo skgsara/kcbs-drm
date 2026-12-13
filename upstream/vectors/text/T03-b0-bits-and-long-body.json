@@ -1,0 +1,29 @@
+{
+ "license": "SPDX-License-Identifier: GPL-2.0-or-later",
+ "id": "T03-b0-bits-and-long-body",
+ "spec": "L2-FORMAT.md section 7.2",
+ "description": "header with bits 3, 4 and 6 set and L = 110 bytes across 9 blocks",
+ "kind": "buffer",
+ "no_charset_gate": false,
+ "input_hex": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb5e2e00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00ac00acba630000000000000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "known_hex": null,
+ "expected": {
+  "records": [
+   {
+    "offset": 16,
+    "size": 144,
+    "block_count": 9,
+    "header0": 94,
+    "header1": 46,
+    "header_hex": "5e2e",
+    "item_toggle": 0,
+    "final": false,
+    "sequence": 2,
+    "body_length": 110,
+    "utf8_bytes": 165,
+    "charset_gated": true,
+    "text": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가"
+   }
+  ]
+ }
+}

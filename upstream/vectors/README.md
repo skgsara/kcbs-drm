@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Test vectors for libkcbs-core, kcbsd and KCBX
 
-Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the independent verifiers (rounds 29 and 30).
+Status: layer-L1 vectors reviewed and confirmed by the owner on 2026-12-13 (rounds 29 and 30); layer-L2 vectors
+(`text/`, `l2/`, and KCBX L2 cases `K08`, `K09`, `R21`, `R22`) WIP (unreviewed).
 
 This folder holds the test vectors of the specification in [`../spec/`](../spec/), the programs that make them, and
 the tables that say how each vector was checked. An implementer needs only `../spec/` and this folder. Vectors are
@@ -9,9 +10,10 @@ JSON (JavaScript Object Notation) files; digests are SHA-256 (Secure Hash Algori
 
 ## 1. Licences
 
-- The programs (`kcbsvec.py`, `gen_vectors.py`, `gen_formats.py`, `oracle_convert.py`, `blackbox.sh`) and this file:
-  GPL-2.0-or-later (the GNU General Public License, version 2 or later). Whether the part that makes MIT vectors should
-  itself be MIT is an open question ([`../spec/README.md`](../spec/README.md) section 5.2, item 26).
+- The programs (`kcbsvec.py`, `gen_vectors.py`, `gen_formats.py`, `gen_l2_vectors.py`, `oracle_convert.py`,
+  `blackbox.sh`) and this file: GPL-2.0-or-later (the GNU General Public License, version 2 or later). Whether the
+  part that makes MIT vectors should itself be MIT is an open question ([`../spec/README.md`](../spec/README.md)
+  section 5.2, item 26).
 - Each vector file carries the licence of the spec it tests in its `license` key: MIT for `kcbx/`
   (it tests [`KCBX.md`](../spec/KCBX.md)), GPL-2.0-or-later for the rest.
 
@@ -22,6 +24,7 @@ JSON (JavaScript Object Notation) files; digests are SHA-256 (Secure Hash Algori
 | `kcbsvec.py` | building blocks: the CRC-16 (cyclic redundancy check), packets, records, the dump container, the 60-word layout and the digests of [`HARNESS.md`](../spec/HARNESS.md) section 3; written from `L1-FORMAT.md`; standard library only |
 | `gen_vectors.py` | the L1 salvage vectors (`l1/`, `l1/sets/`, `recorded/`) |
 | `gen_formats.py` | the words, G.192, MIME (Multipurpose Internet Mail Extensions), detection and KCBX vectors |
+| `gen_l2_vectors.py` | the L2 scrolling text (`text/`) and key/acceptance/unmasking/solver (`l2/`) vectors |
 | `oracle_convert.py` | converts the output folder of the salvage oracle into the result form of `HARNESS.md` section 2 |
 | `blackbox.sh` | runs one command as a black box: standard output and standard error go to files, and only the exit status, an exception line or a command-line error line is printed |
 
@@ -30,24 +33,26 @@ JSON (JavaScript Object Notation) files; digests are SHA-256 (Secure Hash Algori
 Synthetic modes run nothing outside this folder and need only Python 3 and its standard library:
 
 ```
-python3 gen_vectors.py check                 # build S01 to S33; compare the case files, the set runs and l1/INDEX.json
-python3 gen_vectors.py inputs SET OUTDIR     # write the input files of set x3, x4, fuzz or pool
-python3 gen_formats.py check                 # build the format vectors and compare the stored files
-python3 gen_formats.py write                 # write words/, g192/, mime/, detect/ and kcbx/
+python3 -I -B gen_vectors.py check           # build S01 to S33; compare the case files, the set runs and l1/INDEX.json
+python3 -I -B gen_vectors.py inputs SET OUTDIR # write the input files of set x3, x4, fuzz or pool
+python3 -I -B gen_formats.py check           # build the format vectors and compare the stored files
+python3 -I -B gen_formats.py write           # write words/, g192/, mime/, detect/ and kcbx/
+python3 -I -B gen_l2_vectors.py check        # build text/ and l2/ vectors and compare the stored files
+python3 -I -B gen_l2_vectors.py write        # write text/ and l2/
+python3 -I -B gen_l2_vectors.py inputs OUTDIR # write the tiny synthetic KMTK model binary used by L205
 ```
 
-Differential modes run the salvage oracle of this repository (`scripts/salvage_msc_packets.py`) through
-`blackbox.sh` and convert its output with `oracle_convert.py`. They need the full repository, NumPy, and for the
-recorded vectors the bundled dumps; WORKDIR must not exist:
+Differential modes run repository scripts through `blackbox.sh` and need the full repository and NumPy:
 
 ```
-python3 gen_vectors.py oracle WORKDIR        # run the oracle on every case and compare with the intents
-python3 gen_vectors.py write WORKDIR         # as oracle; if all agree, also run the sets and the dumps and write
-                                             # l1/*.json, l1/sets/*.json, recorded/*.json and the indexes
+python3 -B gen_vectors.py oracle WORKDIR     # run salvage_msc_packets.py on L1 cases and compare with intents
+python3 -B gen_vectors.py write WORKDIR      # run L1 oracle across cases, sets and dumps and write l1/, recorded/
+python3 -B gen_l2_vectors.py oracle WORKDIR  # run parse_text_records.py (no --extended) on T01 to T17 and group_text_keys.py on L201/L205
 ```
 
-Only the spec side and the parity checker run the differential modes. An implementer needs `gen_vectors.py inputs`
-to rebuild the inputs of the sets in `l1/sets/` (`HARNESS.md` section 4.2), and no mode for the other vectors.
+Only the spec side and the parity checkers run differential modes. An implementer or porter needs `gen_vectors.py
+inputs` to rebuild `l1/sets/`, and `gen_l2_vectors.py inputs` (or `L204-kmtk-container-checks.json`) for the synthetic
+KMTK model binary.
 
 ## 3. Folders and file formats
 
@@ -64,7 +69,9 @@ digests of the set files are in `l1/INDEX.json`, under `sets`.
 | `words/` | the 60 words of a group and their states (`L1-FORMAT.md` section 9) | section 3.1 |
 | `g192/`, `mime/` | frame output (`L1-FORMAT.md` section 10) | section 3.2 |
 | `detect/` | the detection rule (`L1-FORMAT.md` section 4.2, `KCBS-ABI.md` section 10) | section 3.3 |
-| `kcbx/` | the KCBX wire format | section 3.4 |
+| `kcbx/` | the KCBX wire format (including L2 `TEXT` and `GROUP` flags) | section 3.4 |
+| `text/` | layer-L2 scrolling text-record grammar and streaming parser (`L2-FORMAT.md` section 7) | section 3.6 |
+| `l2/` | layer-L2 idle message, KMTK format, Viterbi solver, rule LA/RF acceptance and unmasking (`L2-FORMAT.md` sections 3 to 6) | section 3.7 |
 
 ### 3.1 Words
 
@@ -92,17 +99,19 @@ count at 7002, and 7004 is compared with 7002 (`L1-FORMAT.md` section 10.1).
 
 ### 3.4 KCBX
 
-- `K01` to `K07`: one record each. `fields` holds the header fields, `payload_hex` the payload and `record_hex` the
+- `K01` to `K09`: one record each. `fields` holds the header fields, `payload_hex` the payload and `record_hex` the
   whole record. A writer must produce `record_hex` from `fields` and the payload; a reader must decode `record_hex` to
-  `fields` and the payload. `K06` is a `GROUP` record sent by `kcbsd` under its own source id.
-- `R01` to `R20`: reader cases, by the reader steps of `KCBX.md` section 2. `transport` is `"stream"` or
-  `"datagram"`, and `input_hex` holds the bytes (on a datagram transport, one datagram). `expected` is the reader
-  result, with seven keys:
+  `fields` and the payload. `K06` is a L1 `GROUP` record, `K08` is a layer-L2 `TEXT` record (`kind = 8`), and `K09` is a
+  layer-L2 `GROUP` record with flags `0x0F` and exact role-0 words.
+- `R01` to `R22`: reader cases, by the reader steps of `KCBX.md` section 2. `transport` is `"stream"` or
+  `"datagram"`, and `input_hex` holds the bytes (on a datagram transport, one datagram). `R21` tests a stream of
+  `TEXT`, L2 `GROUP` and `END`; `R22` tests a malformed `TEXT` payload length. `expected` is the reader result, with
+  seven keys:
   - `records`: the records delivered in order, each a K vector id, or an object with the header fields and
     `payload_hex`;
   - `error`: `null`, or the reason a byte stream stopped (`bad_magic`, `bad_version`, `bad_header_bytes`,
     `bad_payload_bytes`, `bad_crc`);
-  - `skipped_unknown`: records of unknown kinds skipped;
+  - `skipped_unknown`: records of unknown kinds skipped (`R08` keeps kind 7 unknown);
   - `dropped_crc`: records dropped for a wrong CRC-32;
   - `dropped_datagrams`: datagrams dropped by the header or length checks;
   - `dropped_layout`: records dropped because their payload does not fit the layout of their kind;
@@ -148,13 +157,32 @@ packets whose CRC is right, in position order 0 to 3.
   repeats earlier records byte for byte. In 60 percent of runs one group is received with one bad packet per record in
   every source, at positions that vary between sources, so that only pooling can complete it.
 
+### 3.6 Scrolling text records (`text/`)
+
+`T01` to `T17` have `kind: "buffer"`, `input_hex`, `known_hex` (hex byte map or `null`), `no_charset_gate`, and
+`expected.records` matching `kcbs_text_parse_buffer()` and (for base-grammar parity) `scripts/parse_text_records.py`
+without `--extended`. `T18-streaming-groups` has `kind: "stream"` with a sequence of group tuples testing 32-bit
+counter wrap, duplicate hand-out breaks, unaccepted-group lookahead flush, and idle flush (`L2-FORMAT.md` section 7.6).
+
+### 3.7 Key model, acceptance, unmasking and solver (`l2/`)
+
+- `L201-idle-message`: idle key recovery and corrupted CRC rejection (`L2-FORMAT.md` section 3).
+- `L202-rule-la-and-rule-rf`: rule LA acceptance precedence, float32 `5.0f` boundary (`4.999999f` vs `5.0f`), and rule
+  RF `M8-usable` gating (`L2-FORMAT.md` section 5).
+- `L203-unmasking-role0-and-role1-partial`: 60-slot isolated EVS audit layout, role-0 full unmasking
+  (`KCBS_WORD_EXACT`), and opt-in role-1 `j = 0..4` partial unmasking keeping role-1 word states `2`
+  (`KCBS_WORD_MASKED_UNKNOWN`).
+- `L204-kmtk-container-checks`: valid tiny synthetic `KMTK` version-1 container and six invalid variants returning
+  `KCBS_E_FORMAT` (`-6`).
+- `L205-tiny-model-solve-and-prev-unit`: `kcbs_keys_solve_group()` on that synthetic `KMTK` model at explicit
+  `(beam=8, cycle_beam=4)`, missing phase `present_mask=3`, default `(beam=192, cycle_beam=32)`, and causal
+  `R_complete` `prev_unit` context (`L2-FORMAT.md` section 4).
+
 ## 4. How each spec item was checked
 
-"Oracle" means that the expected outputs are the oracle's outputs, converted by `oracle_convert.py`, and that
-`gen_vectors.py` compared each hand-written case with the intent the spec predicts. The converter computes
-`records_read` from the input files and the `words` digest from the units, because the oracle's own output has
-neither. "Vectors only" means that no tool of this repository checks the item: the expected outputs come from
-`gen_formats.py`, which computes them from the spec text, and a verifier reproduces them with code of its own.
+"Oracle" means the expected outputs are checked against `scripts/salvage_msc_packets.py` (L1) or `parse_text_records.py`
+(base mode) / `group_text_keys.py` (L2), run through `blackbox.sh`. "Vectors only" means the expected outputs come from
+the generator computing from the specification text and reproduced independently by verifiers.
 
 | Spec item | Checked by | Vectors |
 |---|---|---|
@@ -167,9 +195,11 @@ neither. "Vectors only" means that no tool of this repository checks the item: t
 | Words and word states (section 9) | vectors only | `words/` |
 | G.192 and MIME (section 10) | vectors only; the G.192 frame layout is taken from the project's G.192 writer (`L1-FORMAT.md` section 10.2) | `g192/`, `mime/` |
 | Detection (section 4, `KCBS-ABI.md` section 10) | vectors only | `detect/` |
-| KCBX (`KCBX.md`) | vectors only | `kcbx/` |
-| Live interface (`KCBS-ABI.md` sections 3 to 8) | vectors only; parity with the batch rules (its section 6) is tested by running the `l1/` and `recorded/` vectors through the live interface in at-flush mode | live call scripts: not yet written |
-| Status JSON, `kcbsd`, `kcbs-receiver`, EVS (Enhanced Voice Services) plug-in | none | none in v1 |
+| KCBX (`KCBX.md`, L1 and L2 `TEXT` / `GROUP`) | vectors only | `kcbx/` |
+| Live interface (`KCBS-ABI.md` sections 3 to 8) | verified by `libkcbs-core` agent C parity against batch rules | live call scripts: not yet written |
+| L2 scrolling text parser (`L2-FORMAT.md` section 7) | oracle (`parse_text_records.py`, no `--extended`, for `T01` to `T17`); vectors only (`T18` streaming) | `text/` |
+| L2 idle, acceptance, unmasking, KMTK and Viterbi solver (`L2-FORMAT.md` sections 3 to 6) | oracle (`group_text_keys.py` for `L201`, `L205`); vectors only (`L202` to `L204`) | `l2/` |
+| Status JSON, `kcbsd`, `kcbs-receiver`, EVS plug-in (`kcbs_evs_audit` stub tests) | none | none at spec stage |
 
 What the sets and the largest recorded vector cover, counted from their stored expected reports (runs with the item,
 and in brackets the total):
@@ -190,17 +220,18 @@ and in brackets the total):
 From the repository root:
 
 ```
-python3 upstream/vectors/gen_formats.py check
-python3 upstream/vectors/gen_vectors.py check
+python3 -I -B upstream/vectors/gen_formats.py check
+python3 -I -B upstream/vectors/gen_vectors.py check
+python3 -I -B upstream/vectors/gen_l2_vectors.py check
 ```
 
 `gen_vectors.py check` builds the 33 cases and their intents and compares each stored `l1/` case file with them; it also
 rebuilds the inputs of the four sets and compares every key of each run except `expected` (its id,
 `allow_truncated_tail`, `first` and `count` or `seed`, and `inputs_sha256`; `HARNESS.md` section 4.2) and the set file's
 other keys with the set file, and checks every digest of `l1/INDEX.json`. A missing or extra case or set file counts as
-a difference. It exits 0 when nothing differs. `gen_formats.py check` builds every format vector, checks the
-CRC-16, CRC-32 and FNV-1a check values and the frame counts, and compares every stored file of its five folders,
-`INDEX.json` included, with the built one byte for byte; it exits 0 when none differs. `gen_formats.py write` rewrites
-the five folders. The files of `l1/sets/` and `recorded/` come only from the differential mode; their `INDEX.json`
-digests let a reader check that a file is unchanged. The recorded runs of the differential mode are listed in
+a difference. It exits 0 when nothing differs. `gen_formats.py check` and `gen_l2_vectors.py check` build every format,
+text and L2 vector, verify check values, and compare every stored file (including `INDEX.json`) byte for byte, exiting 0
+when none differs. `gen_formats.py write` and `gen_l2_vectors.py write` rewrite their vector folders. The files of
+`l1/sets/` and `recorded/` come only from the differential mode; their `INDEX.json` digests let a reader check that a
+file is unchanged. The recorded runs of the differential mode are listed in
 [`../spec/PROVENANCE.md`](../spec/PROVENANCE.md), section "Black-box runs".
