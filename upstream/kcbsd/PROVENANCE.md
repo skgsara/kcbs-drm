@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Receiver implementation provenance
 
-Status: WIP (unreviewed)
+Status: [Independent verification](PARITY-PROVENANCE.md) passed.
+Owner review is pending.
 
 Agent B implemented the receiver and its tests on 2026-12-13 in the
 isolated directory `/tmp/kcbs-step6-B`. The output directory was

@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Enhanced Voice Services plug-in provenance
 
-Status: WIP (unreviewed)
+Status: [Independent verification](PARITY-PROVENANCE.md) passed with a mock decoder.
+Owner review is pending.
 
 Date of work: 2026-12-13
 

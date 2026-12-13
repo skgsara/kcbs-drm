@@ -2,8 +2,8 @@
 # upstream: code and specifications meant for other receiver projects
 
 Status: layer L1, `libkcbs-core`, layer-L2 specification and vectors, and `libkcbs-keys` reviewed and confirmed by the
-owner on 2026-12-13 (rounds 29 and 30, agent C parity audit, L2 rounds 1 and 2, Step 5 parity audit). The folder was
-started on 2026-12-11.
+owner on 2026-12-13 (rounds 29 and 30, agent C parity audit, L2 rounds 1 and 2, Step 5 parity audit). The independent
+verifier accepted the step 6 receiver and wrapper. Both await owner review. This folder was started on 2026-12-11.
 
 This folder holds the work that this project plans to offer to open receiver projects (Dream, DecDRM, OpenWebRX and
 OpenWebRX+, KiwiSDR, OnAir): a C library that recovers the data units and EVS (Enhanced Voice Services) frames of
@@ -17,8 +17,8 @@ contact needs the owner's approval, one by one.
 | [`vectors/`](vectors/) | the test vectors and the programs that make them | by the spec each vector tests; the programs GPL-2.0-or-later | confirmed by owner (L1 and L2); accepted by verifiers |
 | [`libkcbs-core/`](libkcbs-core/) | the library, written from `spec/` and `vectors/` only | GPL-2.0-or-later | confirmed by owner; verified by agent C (parity and clean-room audit) |
 | [`libkcbs-keys/`](libkcbs-keys/) | the key layer, behind `KCBS_ENABLE_KEYS` | GPL-2.0-or-later | confirmed by owner; verified by independent verifier (clean-room audit and development-group parity) |
-| `kcbsd/` | the command-line receiver and `kcbs-receiver` | GPL-2.0-or-later | not started |
-| `evs-plugin/` | the EVS plug-in wrapper that users build with the EVS decoder of the 3GPP (3rd Generation Partnership Project); never proposed upstream | MIT | not started |
+| [`kcbsd/`](kcbsd/README.md) | The command-line receiver reads dumps and KCBX streams. Build with `KCBS_ENABLE_KEYS=1` for layer L2. The `kcbs-receiver` and `dream` entry points report `demod: no`. | GPL-2.0-or-later | [Verified](kcbsd/PARITY-PROVENANCE.md), awaiting owner review |
+| [`evs-plugin/`](evs-plugin/README.md) | Users build the EVS wrapper locally with their own 3rd Generation Partnership Project (3GPP) decoder. This wrapper stays here and is never proposed upstream (D7). | MIT | [Verified with a mock decoder](evs-plugin/PARITY-PROVENANCE.md), awaiting owner review |
 | `adapters/<host>/` | glue for each host | the host's licence, decided per host | not started |
 
 The rules of the work, among them the two-person clean room and what each agent may read, are in the work plan
