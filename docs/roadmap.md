@@ -9,9 +9,13 @@ Nothing in the broadcast is decoded with a key from a receiver: the whole chain 
 words (one slot in four) come out exact wherever a group's text tail is recovered; the other 27 masked bytes
 per group are the research frontier. This file is the top-level plan. Depth is in two companion documents:
 
+- [Next-session brief: libkcbs-core implementation and parity, 2026-12-13](next-session-libkcbs-core-2026-12-13.md)
+  — **start here**: the prompt for the next Antigravity session (step 3: C99 implementation of `libkcbs-core` by
+  clean-room agent B from frozen commit `4339b80` and oracle parity by agent C), the road map and the standing
+  constraints.
 - [Next-session brief: upstream preparation, spec side, continued, 2026-12-13](next-session-upstream-prep-2026-12-13.md)
-  — **start here**: the prompt for the next session (apply the round-28 findings of the spec, then the owner's review),
-  the road map, the standing constraints and how to consult Mythos.
+  — superseded (spec rounds 29 and 30 accepted, WIP labels dropped, and confirmed in
+  [owner decisions of 2026-12-13](owner-decisions-2026-12-13.md) at commit `4339b80`).
 - [Next-session brief: upstream preparation, spec side, 2026-12-11](next-session-upstream-prep-2026-12-11.md) —
   superseded as the prompt; its sections on what the spec side may read, "Do not change", "Checks" and "Fresh
   container" still apply.
