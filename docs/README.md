@@ -11,12 +11,13 @@ written on 2026-12-11 by the readability pass and is kept up to date. Terms are 
    [milestone M1](glossary.md#m1), the bar for shipping the music path.
 3. [`M1-registered-report-2026-12-11.md`](M1-registered-report-2026-12-11.md): the M1 result (section 1 is the
    summary, section 10 the decisions).
-4. [`owner-decisions-2026-12-11.md`](owner-decisions-2026-12-11.md) and
-   [`owner-decisions-2026-12-13.md`](owner-decisions-2026-12-13.md): the owner's decisions on the M1 report, licences,
-   the order of work and the confirmed upstream specification.
-5. [`next-session-libkcbs-core-2026-12-13.md`](next-session-libkcbs-core-2026-12-13.md): the current brief, with the
-   prompt for the next Antigravity session (step 3: `libkcbs-core` in C99 by clean-room agent B and parity by agent C).
-   The rules on what may not be changed and fresh-container notes are in
+4. [`owner-decisions-2026-12-11.md`](owner-decisions-2026-12-11.md),
+   [`owner-decisions-2026-12-13.md`](owner-decisions-2026-12-13.md), and
+   [`owner-decisions-l2-2026-12-13.md`](owner-decisions-l2-2026-12-13.md): the owner's decisions on the M1 report,
+   licences, the order of work, and the confirmed L1 and L2 upstream specifications.
+5. [`next-session-libkcbs-keys-2026-12-13.md`](next-session-libkcbs-keys-2026-12-13.md): the current brief, with the
+   prompt for step 5 (`libkcbs-keys` in C99 under `KCBS_ENABLE_KEYS`, plus independent verification and
+   development-group parity). The rules on what may not be changed and fresh-container notes are in
    [`next-session-upstream-prep-2026-12-11.md`](next-session-upstream-prep-2026-12-11.md).
 
 ## Status words
@@ -54,6 +55,7 @@ index is where their status is kept.
 | [`upstream-prep-plan-draft-2026-12-11.md`](upstream-prep-plan-draft-2026-12-11.md) | 2026-12-11 | current (reviewed by the session; decided by the owner on 2026-12-11) | The plan for the upstream work: where new files go under `upstream/` and their licences, the two-person clean room (M1 report D6) with what no agent reads, verifiers of batches, the owner's answers to five questions on the plan, and eight steps from the onair desk study to a short proposal per host. The name keeps "draft" because other records cite it. |
 | [`../upstream/spec/README.md`](../upstream/spec/README.md) | 2026-12-11 to 2026-12-13 | current (L1 accepted rounds 29 and 30, confirmed at `4339b80` with `KCBS-ABI.md` Q1 to Q6 at `fc16e11`; L2 accepted L2 rounds 1 and 2, confirmed on 2026-12-13 at `d639b0f`) | The entry page of the upstream specification and test vectors (steps 2 and 4 of the plan): `libkcbs-core` (`kcbs.h`), `libkcbs-keys` (`kcbs_keys.h`, behind `KCBS_ENABLE_KEYS`), L1 and L2 formats, KCBX (including `TEXT` and L2 `GROUP`), status JSON (`kcbs-status-1` and `kcbs-status-2`), `kcbsd`, `kcbs-receiver`, the EVS plug-in ABI (with optional `kcbs_evs_audit`), the test-harness format, agent A's provenance file, and confirmed L1/L2 defaults. The vectors are in [`../upstream/vectors/`](../upstream/vectors/README.md). |
 | [`../upstream/libkcbs-core/README.md`](../upstream/libkcbs-core/README.md) | 2026-12-13 | current (verified by agent C; reviewed and confirmed by the owner on 2026-12-13) | The clean-room C99 implementation of `kcbs.h` (ABI v1, step 3 of the upstream plan), its batch test harness, unit and live ABI tests, [agent B's provenance](../upstream/libkcbs-core/PROVENANCE.md), and [agent C's parity record](../upstream/libkcbs-core/PARITY-PROVENANCE.md). |
+| [`../upstream/libkcbs-keys/README.md`](../upstream/libkcbs-keys/README.md) | 2026-12-13 | current (verified by independent verifier; reviewed and confirmed by the owner on 2026-12-13) | The C99 implementation of `kcbs_keys.h` (layer L2 behind `KCBS_ENABLE_KEYS`, step 5 of the upstream plan), `.npz` to `KMTK` converter, unit and synthetic vector tests, [porter provenance](../upstream/libkcbs-keys/PROVENANCE.md), and [parity record](../upstream/libkcbs-keys/PARITY-PROVENANCE.md). |
 | [`next-session-2026-12-11.md`](next-session-2026-12-11.md) | 2026-12-11 | superseded by `next-session-readability-2026-12-11.md` | The brief for the session that wrote the M1 Registered Report: the prompt, the stage 2 and 3 state, the standing of the six conditions, open owner items, and a later correction of two X1a slot counts that had added the two frequencies together (X1a is the condition-1 check against the policy table; see [X1a, X1b, X1c and step 7](glossary.md#x1a-x1b-x1c-and-step-7)). |
 | [`next-session-2026-12-06.md`](next-session-2026-12-06.md) | 2026-12-06 | superseded by `next-session-2026-12-11.md` | The brief for building M1 before the freeze: capture block state, stage-2 units and open owner items. Still the reference for the fresh-container rebuild recipe. |
 | [`iq-only-roadmap.md`](iq-only-roadmap.md) | 2026-11-30 to 2026-12-05 | record | The research log for the hidden key bytes: the week-1 decision gates (C, A1, A2) and dated result sections from December 1 to the December 5 overnight experiments, newest first, with the music experiments E1 to E3. A companion of `roadmap.md`. |
