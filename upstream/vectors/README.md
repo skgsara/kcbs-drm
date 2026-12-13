@@ -1,9 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Test vectors for libkcbs-core, kcbsd and KCBX
 
-Status: layer-L1 vectors reviewed and confirmed by the owner on 2026-12-13 (rounds 29 and 30); layer-L2 vectors
-(`text/`, `l2/`, and KCBX L2 cases `K08`, `K09`, `R21`, `R22`) accepted by the independent verifier (L2 rounds 1
-and 2), awaiting owner review.
+Status: layer-L1 and layer-L2 vectors (`text/`, `l2/`, and KCBX L2 cases `K08`, `K09`, `R21`, `R22`) reviewed and
+confirmed by the owner on 2026-12-13 (rounds 29 and 30; L2 rounds 1 and 2).
 
 This folder holds the test vectors of the specification in [`../spec/`](../spec/), the programs that make them, and
 the tables that say how each vector was checked. An implementer needs only `../spec/` and this folder. Vectors are

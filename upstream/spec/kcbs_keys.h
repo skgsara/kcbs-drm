@@ -2,8 +2,8 @@
 /*
  * kcbs_keys.h - the C interface of libkcbs-keys (layer L2), ABI v1.
  *
- * Status: accepted by the independent verifier (L2 rounds 1 and 2);
- * awaiting owner review. Built only when KCBS_ENABLE_KEYS is enabled.
+ * Status: reviewed and confirmed by the owner on 2026-12-13 (L2 rounds 1
+ * and 2). Built only when KCBS_ENABLE_KEYS is enabled.
  * The behaviour behind every declaration is in KCBS-KEYS-ABI.md; the byte
  * formats and algorithms are in L2-FORMAT.md. Where this header and the
  * Markdown specifications differ, KCBS-KEYS-ABI.md and L2-FORMAT.md win.

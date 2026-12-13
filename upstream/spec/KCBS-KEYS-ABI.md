@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # libkcbs-keys C ABI, version 1
 
-Status: accepted by the independent verifier (L2 rounds 1 and 2); awaiting owner review. Written by agent A on
-2026-12-13.
+Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the independent verifier (L2 rounds 1 and 2).
+Written by agent A on 2026-12-13.
 
 This file defines the C99 (ISO/IEC 9899:1999) application binary interface (ABI) of `libkcbs-keys`, layer L2. The
 declarations are in [`kcbs_keys.h`](kcbs_keys.h). The binary formats and mathematical rules behind every function live

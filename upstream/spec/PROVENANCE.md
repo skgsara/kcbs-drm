@@ -3497,6 +3497,13 @@ the spec.
   or excluded files, handles, or `stderr.txt` contents; repository stayed read-only throughout verification.
 - Agent A after round 2: dropped `WIP (unreviewed)` across L2 specs, headers, and `../vectors/README.md`, updated this
   section, `README.md`, `../README.md`, and `../../docs/README.md`, and ran the full final check suite.
+- Agent A, Layer L2 owner confirmation on 2026-12-13: on branch `antigravity/upstream-l2-spec` (commit `d2d94c9`), the
+  owner confirmed the Layer L2 specification, vectors, and all ten defaults in [`README.md`](README.md) section 5.4.
+  Agent A recorded the confirmation in
+  [`owner-decisions-l2-2026-12-13.md`](../../docs/owner-decisions-l2-2026-12-13.md), updated the status lines across
+  the L2 specs, headers, `../vectors/README.md`, and `../README.md`, wrote the step-5 brief
+  (`docs/next-session-libkcbs-keys-2026-12-13.md`), updated `docs/README.md` and `docs/roadmap.md`, re-ran checks,
+  merged to `main`, and pushed.
 
 ### Accidental exposures (L2)
 
@@ -3504,5 +3511,3 @@ the spec.
   (`np.asarray(tails, np.uint8)`) while testing invalid-shape input handling; 0 lines of any clean-room script exposed.
 - 0 sealed paths (`contrib/kcbsdrm/reference` or `contrib/kcbsdrm/keys`) opened, listed, or printed; 0 KoryoFront or
   PWxDev source or data files read; 0 `stderr.txt` files opened; 0 occurrences of the excluded author handle.
-
-

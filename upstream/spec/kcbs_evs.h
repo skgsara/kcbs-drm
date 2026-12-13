@@ -7,9 +7,9 @@
  * by name. This header includes only <stddef.h> and <stdint.h>; it never
  * includes kcbs.h or any 3GPP header.
  *
- * Status: version-1 core reviewed and confirmed by the owner on 2026-12-13
- * (rounds 29 and 30); layer-L2 audit additions accepted by the
- * independent verifier (L2 rounds 1 and 2); awaiting owner review.
+ * Status: version-1 core and layer-L2 audit additions reviewed and
+ * confirmed by the owner on 2026-12-13 (rounds 29 and 30; L2 rounds 1
+ * and 2).
  */
 #ifndef KCBS_EVS_H
 #define KCBS_EVS_H

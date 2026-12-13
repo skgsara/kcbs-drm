@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # kcbsd: the command-line contract
 
-Status: layer-L1 contract reviewed and confirmed by the owner on 2026-12-13 (rounds 29 and 30); layer-L2 additions
-(section 10, `KCBS_ENABLE_KEYS`) accepted by the independent verifier (L2 rounds 1 and 2); awaiting owner review.
+Status: layer-L1 contract and layer-L2 additions (section 10, `KCBS_ENABLE_KEYS`) reviewed and confirmed by the owner
+on 2026-12-13 (rounds 29 and 30; L2 rounds 1 and 2).
 
 `kcbsd` is the command-line receiver built on `libkcbs-core` (and `libkcbs-keys` when built with `KCBS_ENABLE_KEYS`).
 It reads records of KCBS-2, the DRM (Digital Radio Mondiale) shortwave service of North Korea's Korean Central

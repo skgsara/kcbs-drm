@@ -1,10 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # KCBS-2 decoder specification: entry page
 
-Status: layer-L1 specification reviewed and confirmed by the owner on 2026-12-13 (rounds 29 and 30); layer-L2
-additions accepted by the independent verifier (L2 rounds 1 and 2), awaiting owner review. Written by agent A, the
-spec side of the two-person clean room, in the sessions of 2026-12-11 and 2026-12-13. No file or layer revision is
-final until an independent verifier accepts it and the owner has reviewed it.
+Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the independent verifiers (rounds 29 and 30; L2
+rounds 1 and 2). Written by agent A, the spec side of the two-person clean room, in the sessions of 2026-12-11 and
+2026-12-13. No file or layer revision is final until an independent verifier accepts it and the owner has reviewed it.
 
 This folder specifies `libkcbs-core` (layer L1), `libkcbs-keys` (layer L2, behind `KCBS_ENABLE_KEYS`), a C library pair
 that turns the KCBS-2 data stream of a DRM (Digital Radio Mondiale) receiver into data units, decrypted keys, scrolling
@@ -26,19 +25,19 @@ belongs to a later spec.
 | [`L1-FORMAT.md`](L1-FORMAT.md) | the cyclic redundancy check (CRC), packets, records, units, the dump container, detection, salvage, pooling, quarantine, groups, the report, the 60 words, G.192 and MIME (Multipurpose Internet Mail Extensions) output, L1 counters | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
 | [`KCBS-ABI.md`](KCBS-ABI.md) | the C interface of `libkcbs-core`, or application binary interface (ABI): platform model, live input, finality, late data, events, counters | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
 | [`kcbs.h`](kcbs.h) | the declarations of `KCBS-ABI.md` | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
-| [`L2-FORMAT.md`](L2-FORMAT.md) | text tails, idle message, `KMTK` model container, Viterbi key solver, rule LA/RF acceptance, unmasking, scrolling text grammar, L2 counters | GPL-2.0-or-later | awaiting owner review | accepted (L2 rounds 1 and 2) |
-| [`KCBS-KEYS-ABI.md`](KCBS-KEYS-ABI.md) | the C interface of `libkcbs-keys` behind `KCBS_ENABLE_KEYS`: model lifecycle, two-step audit flow, text polling, stateless helpers | GPL-2.0-or-later | awaiting owner review | accepted (L2 rounds 1 and 2) |
-| [`kcbs_keys.h`](kcbs_keys.h) | the declarations of `KCBS-KEYS-ABI.md` | GPL-2.0-or-later | awaiting owner review | accepted (L2 rounds 1 and 2) |
-| [`KCBX.md`](KCBX.md) | KCBX, a wire format for records, units, signalling, groups (L2 flags) and L2 `TEXT` records | MIT | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
-| [`kcbx.h`](kcbx.h) | KCBX offsets and constants | MIT | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
-| [`STATUS-JSON.md`](STATUS-JSON.md) | the status output of `kcbsd` and `kcbs-receiver` in JSON (`kcbs-status-1` for L1; `kcbs-status-2` for L2) | GPL-2.0-or-later | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
-| [`KCBSD-CLI.md`](KCBSD-CLI.md) | the command line of `kcbsd` (L1 and L2 behind `KCBS_ENABLE_KEYS`) | GPL-2.0-or-later | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
-| [`KCBS-RECEIVER.md`](KCBS-RECEIVER.md) | `kcbs-receiver`, which runs in Dream's place under OpenWebRX+ | GPL-2.0-or-later | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
-| [`EVS-PLUGIN.md`](EVS-PLUGIN.md) | the EVS plug-in ABI, version 1, including the optional `kcbs_evs_audit` entry | MIT | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
-| [`kcbs_evs.h`](kcbs_evs.h) | the declarations of `EVS-PLUGIN.md` | MIT | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`L2-FORMAT.md`](L2-FORMAT.md) | text tails, idle message, `KMTK` model container, Viterbi key solver, rule LA/RF acceptance, unmasking, scrolling text grammar, L2 counters | GPL-2.0-or-later | confirmed | accepted (L2 rounds 1 and 2) |
+| [`KCBS-KEYS-ABI.md`](KCBS-KEYS-ABI.md) | the C interface of `libkcbs-keys` behind `KCBS_ENABLE_KEYS`: model lifecycle, two-step audit flow, text polling, stateless helpers | GPL-2.0-or-later | confirmed | accepted (L2 rounds 1 and 2) |
+| [`kcbs_keys.h`](kcbs_keys.h) | the declarations of `KCBS-KEYS-ABI.md` | GPL-2.0-or-later | confirmed | accepted (L2 rounds 1 and 2) |
+| [`KCBX.md`](KCBX.md) | KCBX, a wire format for records, units, signalling, groups (L2 flags) and L2 `TEXT` records | MIT | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`kcbx.h`](kcbx.h) | KCBX offsets and constants | MIT | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`STATUS-JSON.md`](STATUS-JSON.md) | the status output of `kcbsd` and `kcbs-receiver` in JSON (`kcbs-status-1` for L1; `kcbs-status-2` for L2) | GPL-2.0-or-later | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`KCBSD-CLI.md`](KCBSD-CLI.md) | the command line of `kcbsd` (L1 and L2 behind `KCBS_ENABLE_KEYS`) | GPL-2.0-or-later | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`KCBS-RECEIVER.md`](KCBS-RECEIVER.md) | `kcbs-receiver`, which runs in Dream's place under OpenWebRX+ | GPL-2.0-or-later | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`EVS-PLUGIN.md`](EVS-PLUGIN.md) | the EVS plug-in ABI, version 1, including the optional `kcbs_evs_audit` entry | MIT | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`kcbs_evs.h`](kcbs_evs.h) | the declarations of `EVS-PLUGIN.md` | MIT | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
 | [`HARNESS.md`](HARNESS.md) | the output of an implementation's test harness, the vector files and digests, and the implementer's provenance file | GPL-2.0-or-later | confirmed | accepted (rounds 29 and 30) |
-| [`PROVENANCE.md`](PROVENANCE.md) | what agent A read and ran to write this spec | GPL-2.0-or-later | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
-| `README.md` | this page | GPL-2.0-or-later | L1 confirmed; L2 awaiting owner review | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| [`PROVENANCE.md`](PROVENANCE.md) | what agent A read and ran to write this spec | GPL-2.0-or-later | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
+| `README.md` | this page | GPL-2.0-or-later | confirmed | L1 accepted (rounds 29 and 30); L2 accepted (L2 rounds 1 and 2) |
 
 The licences are named by their SPDX (Software Package Data Exchange) identifiers: GPL-2.0-or-later is the GNU General
 Public License, version 2 or later, and MIT the MIT licence. Their texts are in the repository's `LICENSES` folder,
@@ -64,9 +63,8 @@ Every rule carries one or more labels that say where it comes from:
   compared with the oracle's results, from agent A's reading of the bundled dumps (`R1`, `R1-idle`), or from black-box
   runs `T1` to `T6` on `scripts/parse_text_records.py` (default base mode, without `--extended`). Runs are defined in
   `PROVENANCE.md`, section "Black-box runs"; a vector id names the vector that pins the rule.
-- [design]: a choice made in this spec. No design rule of layer L2 is confirmed by the owner yet. Sections 5.1 and 5.4
-  list the choices that have real alternatives; section 5.3 lists the other L1 design rules by topic, so that the owner
-  can review each.
+- [design]: a choice made in this spec. Both L1 and L2 design rules are confirmed by the owner on 2026-12-13. Sections
+  5.1 and 5.4 list the choices that have real alternatives; section 5.3 lists the other L1 design rules by topic.
 
 An implementer never needs a source named in a label: the rule itself is stated in full where it stands.
 
@@ -156,16 +154,17 @@ of that project was read for this spec. What was taken and what was left:
 
 ## 5. Open questions for the owner
 
-This section holds the decisions the owner reviewed on 2026-12-13 for layer L1 (sections 5.1 to 5.3) and the open
-design choices of the layer-L2 batch (section 5.4). On 2026-12-13 the owner confirmed the L1 specification and every
-default in sections 5.1 to 5.3 as written, including item 14 (`[documented beyond permission]`), stereo output and
-`demod: yes|no` in item 18, the current rules in item 23, GPL-2.0-or-later vector tools in item 26, synthetic generator
-access in item 29, the item 31 waiver, `IN7-4`, `IN8-1` and per-offer `max_held_groups`; item 17 remains deferred to
-layers L2 and L3 and the pending D1b (i) amendments
-([`owner-decisions-2026-12-13.md`](../../docs/owner-decisions-2026-12-13.md)).
-Later on 2026-12-13, the owner approved clarifications to [`KCBS-ABI.md`](KCBS-ABI.md) answering agent B's questions
-Q1 to Q6 (Q1-A, Q2-A, Q3-A, Q4-A, Q5-A, and Q6-A); `kcbs.h`, `L1-FORMAT.md`, and `../vectors/` stayed unchanged from
-commit `4339b80`.
+This section holds the decisions the owner reviewed on 2026-12-13 for layer L1 (sections 5.1 to 5.3) and layer L2
+(section 5.4). On 2026-12-13 the owner first confirmed the L1 specification and every default in sections 5.1 to 5.3 as
+written, including item 14 (`[documented beyond permission]`), stereo output and `demod: yes|no` in item 18, the
+current rules in item 23, GPL-2.0-or-later vector tools in item 26, synthetic generator access in item 29, the item 31
+waiver, `IN7-4`, `IN8-1` and per-offer `max_held_groups`, while keeping item 17 deferred to layers L2 and L3 and the
+pending D1b (i) amendments ([`owner-decisions-2026-12-13.md`](../../docs/owner-decisions-2026-12-13.md)). Later on
+2026-12-13, the owner approved clarifications to [`KCBS-ABI.md`](KCBS-ABI.md) answering agent B's questions Q1 to Q6
+(Q1-A, Q2-A, Q3-A, Q4-A, Q5-A, and Q6-A); `kcbs.h`, `L1-FORMAT.md`, and `../vectors/` stayed unchanged from commit
+`4339b80`. After L2 verification rounds 1 and 2, the owner confirmed the Layer L2 specification, vectors, and all ten
+defaults in section 5.4 as written
+([`owner-decisions-l2-2026-12-13.md`](../../docs/owner-decisions-l2-2026-12-13.md)).
 
 ### 5.1 Design choices with alternatives
 
@@ -427,7 +426,8 @@ may still change any of them.
 
 ### 5.4 Open questions for the owner (layer-L2 batch)
 
-The design choices below have real alternatives for layer L2 and wait for the owner's review:
+All ten layer-L2 design defaults below were reviewed and confirmed by the owner on 2026-12-13
+([`owner-decisions-l2-2026-12-13.md`](../../docs/owner-decisions-l2-2026-12-13.md)):
 
 1. Portable binary model format (`L2-FORMAT.md` section 4.1). `libkcbs-keys` loads the `KMTK` version-1 little-endian
    sparse CSR (compressed sparse row) binary container (1,830,384 bytes for `models/kcbs-text-keys-v1.npz` vs 144 MB
