@@ -2,9 +2,10 @@
 /*
  * kcbs.h - the C interface of libkcbs-core, ABI v1.
  *
- * Status: WIP (work in progress, unreviewed). The behaviour behind every declaration is in
- * KCBS-ABI.md; the byte formats are in L1-FORMAT.md. Where this header and
- * KCBS-ABI.md differ, KCBS-ABI.md wins.
+ * Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the
+ * independent verifiers (rounds 29 and 30). The behaviour behind every
+ * declaration is in KCBS-ABI.md; the byte formats are in L1-FORMAT.md. Where
+ * this header and KCBS-ABI.md differ, KCBS-ABI.md wins.
  *
  * Plain C99. The library uses no threads, clocks, files or sockets and never
  * calls back into the host. One context belongs to one thread at a time.

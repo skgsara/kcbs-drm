@@ -72,21 +72,24 @@ records M1 as not met on the registered capture (owner decision D1a, 2026-12-11)
 
 ### What comes next
 
-The owner's decisions are in [owner-decisions-2026-12-11.md](docs/owner-decisions-2026-12-11.md) and report section
-10; the order of work is in the
-[road map of the next-session brief](docs/next-session-upstream-prep-2026-12-11.md#road-map). A readability pass on
-2026-12-11 wrote this page, the [docs index](docs/README.md), the glossary and the folder notes.
+The owner's decisions are in [owner-decisions-2026-12-11.md](docs/owner-decisions-2026-12-11.md),
+[owner-decisions-2026-12-13.md](docs/owner-decisions-2026-12-13.md) and report section 10; the order of work is in
+the [work plan](docs/upstream-prep-plan-draft-2026-12-11.md). A readability pass on 2026-12-11 wrote this page, the
+[docs index](docs/README.md), the glossary and the folder notes.
 
 1. Upstream preparation, which started on 2026-12-11 after the readability pass; it does not wait for M1 (D1b (iii)).
-   The steps are the onair desk study, an interface specification, a shared C99 core (`libkcbs-core`) written in a
-   two-person clean room, a specification of the key layer (L2), a port of the per-group key solver (`libkcbs-keys`), a
-   daemon (`kcbsd`) and thin adapters for the receiver projects. The first upstream contributions are codec-free and
-   key-free: key recovery and unmasking (the key layer) are offered as a separate build switch only after a maintainer
-   agrees, and no EVS code goes upstream (D7). The work plan, reviewed by the upstream-preparation session and decided
-   by the owner on 2026-12-11, is in
-   [upstream-prep-plan-draft-2026-12-11.md](docs/upstream-prep-plan-draft-2026-12-11.md). No upstream maintainer is
-   contacted until `libkcbs-core` and `kcbsd` exist and are tested in this repository and a short proposal per host is
-   drafted; then each contact needs the owner's approval, one by one (D8).
+   Step 1 (the OnAir desk study, [upstream-onair-2026-12-11.md](docs/upstream-onair-2026-12-11.md)) and step 2 (the L1,
+   ABI, KCBX, status JSON, `kcbsd`, `kcbs-receiver` and EVS plug-in specification in
+   [upstream/spec/](upstream/spec/README.md) and test vectors in [upstream/vectors/](upstream/vectors/README.md)) were
+   accepted by the independent verifiers (rounds 29 and 30) and confirmed by the owner on 2026-12-13 at commit
+   `4339b80`. Next is step 3: a shared C99 core (`libkcbs-core`) written in a two-person clean room (D6) and checked
+   for parity against the black-box oracle
+   ([next-session-libkcbs-core-2026-12-13.md](docs/next-session-libkcbs-core-2026-12-13.md)), followed by the key-layer
+   specification (L2), a port of the per-group key solver (`libkcbs-keys`), a daemon (`kcbsd`) and thin adapters for
+   the receiver projects. The first upstream contributions are codec-free and key-free: key recovery and unmasking (the
+   key layer) are offered as a separate build switch only after a maintainer agrees, and no EVS code goes upstream
+   (D7). No upstream maintainer is contacted until `libkcbs-core` and `kcbsd` exist and are tested in this repository
+   and a short proposal per host is drafted; then each contact needs the owner's approval, one by one (D8).
 2. When the owner asks: two numbered amendments for the music path (D1b (i)). The first turns
    [role-1 fill](docs/glossary.md#role-1-fill) and solved role-2/3 slots off inside music, with a definition of
    "inside music" that a live receiver can compute, so that the shipped audio equals conceal-only there. The second
@@ -102,8 +105,9 @@ The owner's decisions are in [owner-decisions-2026-12-11.md](docs/owner-decision
 |---|---|
 | Every document, with its status (current, record, superseded) | [docs/README.md](docs/README.md) |
 | A project term | [docs/glossary.md](docs/glossary.md) |
-| The M1 result, and the decisions on it | [M1 Registered Report](docs/M1-registered-report-2026-12-11.md), [owner decisions of 2026-12-11](docs/owner-decisions-2026-12-11.md) |
-| The plan and the current brief | [roadmap](docs/roadmap.md), [next-session brief](docs/next-session-upstream-prep-2026-12-11.md) |
+| The M1 result, and the decisions on it | [M1 Registered Report](docs/M1-registered-report-2026-12-11.md), [owner decisions of 2026-12-11](docs/owner-decisions-2026-12-11.md) and [2026-12-13](docs/owner-decisions-2026-12-13.md) |
+| The plan and the current brief | [roadmap](docs/roadmap.md), [next-session brief](docs/next-session-libkcbs-core-2026-12-13.md) |
+| Upstream specification and test vectors | [upstream/spec/README.md](upstream/spec/README.md), [upstream/vectors/README.md](upstream/vectors/README.md) |
 | Dated news entries that used to be on this page | [docs/news.md](docs/news.md) |
 | What each script does, and which are frozen | [scripts/README.md](scripts/README.md) |
 | Experiments and results, by date | [examples/README.md](examples/README.md) |

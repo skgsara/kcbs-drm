@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # EVS plug-in ABI, version 1
 
-Status: WIP (work in progress, unreviewed).
+Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the independent verifiers (rounds 29 and 30).
 
 This file specifies the application binary interface (ABI) between a host (`kcbsd`, or a receiver that embeds
 `libkcbs-core`) and an EVS (Enhanced Voice Services) plug-in. The declarations are in [`kcbs_evs.h`](kcbs_evs.h). Both

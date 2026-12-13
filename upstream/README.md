@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # upstream: code and specifications meant for other receiver projects
 
-Status: WIP (work in progress, unreviewed). The folder was started on 2026-12-11.
+Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the independent verifiers (rounds 29 and 30).
+The folder was started on 2026-12-11.
 
 This folder holds the work that this project plans to offer to open receiver projects (Dream, DecDRM, OpenWebRX and
 OpenWebRX+, KiwiSDR, OnAir): a C library that recovers the data units and EVS (Enhanced Voice Services) frames of
@@ -9,10 +10,10 @@ KCBS-2, the Digital Radio Mondiale (DRM) shortwave service of North Korea's Kore
 without a key or a codec, and the formats and programs around it. Nothing here has been offered to anyone yet; each
 contact needs the owner's approval, one by one.
 
-| Folder | Holds | Licence | State on 2026-12-11 |
+| Folder | Holds | Licence | State on 2026-12-13 |
 |---|---|---|---|
-| [`spec/`](spec/) | the specification; start at [`spec/README.md`](spec/README.md) | GPL-2.0-or-later (the GNU General Public License, version 2 or later), except four MIT files named there | written, under review |
-| [`vectors/`](vectors/) | the test vectors and the programs that make them | by the spec each vector tests; the programs GPL-2.0-or-later | written, under review |
+| [`spec/`](spec/) | the specification; start at [`spec/README.md`](spec/README.md) | GPL-2.0-or-later (the GNU General Public License, version 2 or later), except four MIT files named there | confirmed by owner; accepted by verifiers |
+| [`vectors/`](vectors/) | the test vectors and the programs that make them | by the spec each vector tests; the programs GPL-2.0-or-later | confirmed by owner; accepted by verifiers |
 | `libkcbs-core/` | the library, written from `spec/` and `vectors/` only | GPL-2.0-or-later | not started |
 | `kcbsd/` | the command-line receiver and `kcbs-receiver` | GPL-2.0-or-later | not started |
 | `libkcbs-keys/` | the key layer, behind a build switch | GPL-2.0-or-later | not started |

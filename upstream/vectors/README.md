@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Test vectors for libkcbs-core, kcbsd and KCBX
 
-Status: WIP (work in progress, unreviewed).
+Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the independent verifiers (rounds 29 and 30).
 
 This folder holds the test vectors of the specification in [`../spec/`](../spec/), the programs that make them, and
 the tables that say how each vector was checked. An implementer needs only `../spec/` and this folder. Vectors are

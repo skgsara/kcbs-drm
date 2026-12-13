@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # KCBS-2 L1 format
 
-Status: WIP (work in progress, unreviewed).
+Status: reviewed and confirmed by the owner on 2026-12-13; accepted by the independent verifiers (rounds 29 and 30).
 
 This file specifies layer L1 of the KCBS-2 decoder: the bytes of the stream, how records of one or more sources are
 turned into data units and groups, and the 60 words of a group. It is complete on its own: an implementer needs no other

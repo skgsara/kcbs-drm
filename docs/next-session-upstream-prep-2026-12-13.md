@@ -1,5 +1,9 @@
 # Next-session brief: upstream preparation, spec side, continued (written 2026-12-13 UTC)
 
+> Superseded (added later on 2026-12-13). Rounds 29 and 30 accepted the spec, the WIP labels were dropped, and the
+> owner confirmed the spec on 2026-12-13 ([`owner-decisions-2026-12-13.md`](owner-decisions-2026-12-13.md)). The next
+> brief is [`next-session-libkcbs-core-2026-12-13.md`](next-session-libkcbs-core-2026-12-13.md).
+
 This file replaces [`next-session-upstream-prep-2026-12-11.md`](next-session-upstream-prep-2026-12-11.md) as the
 current brief. Paste the prompt below into a new session. The 2026-12-11 brief still holds the detail that this file
 does not repeat: where the M1 work stands, what the spec side may read and run, the "do not change" list, the checks
