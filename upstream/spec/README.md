@@ -136,7 +136,9 @@ confirmed the specification and every default in sections 5.1 to 5.3 as written,
 (`[documented beyond permission]`), stereo output and `demod: yes|no` in item 18, the current rules in item 23,
 GPL-2.0-or-later vector tools in item 26, synthetic generator access in item 29, the item 31 waiver,
 `IN7-4`, `IN8-1` and per-offer `max_held_groups`; item 17 remains deferred to layers L2 and L3 and the pending
-D1b (i) amendments ([`owner-decisions-2026-12-13.md`](../../docs/owner-decisions-2026-12-13.md)).
+D1b (i) amendments ([`owner-decisions-2026-12-13.md`](../../docs/owner-decisions-2026-12-13.md)). Later on 2026-12-13, the
+owner approved clarifications to [`KCBS-ABI.md`](KCBS-ABI.md) answering agent B's questions Q1 to Q6 (Q1-A, Q2-A, Q3-A,
+Q4-A, Q5-A, and Q6-A); `kcbs.h`, `L1-FORMAT.md`, and `../vectors/` stayed unchanged from commit `4339b80`.
 
 ### 5.1 Design choices with alternatives
 
@@ -368,11 +370,11 @@ may still change any of them.
 | Word states | values 0 to 4, value 4 reserved; unknown bytes handed out as 0; states of a packet row's words from its known mask | `L1-FORMAT.md` 9.1 |
 | Good frames | only exact words are good, so with L1 alone every G.192 and MIME frame is bad | `L1-FORMAT.md` 10.1 |
 | L1 counters | `records_odd_length`, `packets_good`, `packets_bad` and the `words_*` counters added to the report's; the groups that the `words_*` counters run over: every counter at which the pool holds a body, quarantined or not, so that a coordinate with no unit and no row gives 20 lost words | `L1-FORMAT.md` 11 |
-| Platform model | plain C99, no threads, clocks, files, sockets or global state; memory fixed at open when a limit is set; bounded work per call; event pointers valid until the next call | `KCBS-ABI.md` 1 |
+| Platform model | plain C99, no threads, clocks, files, sockets or global state; memory fixed at open when a limit is set, with `kcbs_poll()` drained between mutating calls; bounded work per call; event pointers valid until the next call | `KCBS-ABI.md` 1 |
 | Configuration | defaults and ranges; at-flush needs `max_held_groups` 0; `struct_size` rules; `kcbs_close(NULL)` | `KCBS-ABI.md` 2 |
 | Source slots | `max_sources` slots; the slot of the source that ended longest ago is reused; a source reopens with its counters | `KCBS-ABI.md` 3.1 |
 | Windows and sequence numbers | `seq` = record index for dumps; a gap clears the window; duplicates and backward records are dropped and not counted in `records_read`; the cases are tried in order; resync after N backward records, a duplicate not ending the run; a first record is accepted whatever its `seq` | `KCBS-ABI.md` 3.2 |
-| Source flags | bit 2 turns rule B off for that record | `KCBS-ABI.md` 3.3 |
+| Source flags | bit 2 suppresses rule B for any window that holds a flagged record; `reserved0` and `reserved1` must be 0; `robustness` passes through | `KCBS-ABI.md` 3.1 and 3.3 |
 | Counter comparison | unsigned, with "ahead" meaning a difference from 1 to 2^31 - 1 | `KCBS-ABI.md` 3.4 |
 | Finality modes | horizon and at-flush | `KCBS-ABI.md` 4.1 |
 | Confirmation | four conditions; only confirmed counters move H or start an epoch | `KCBS-ABI.md` 4.2 |
@@ -382,12 +384,12 @@ may still change any of them.
 | Limit of held groups | at each offer that would hold one group too many, the held group first in the order of `KCBS-ABI.md` section 7.2 becomes final, with B from H as it stands then (0 while H is unset): the one furthest behind H, else the one at H, else the one nearest ahead of H; the group being added is not a candidate | `KCBS-ABI.md` 4.6 |
 | End of a source, flush | the window's unassigned records stay unassigned; ending an unknown or ended id does nothing, and id 0 is an error; flush makes every held group final and, in horizon mode with H set, closes the counters at or behind H; in at-flush mode a push after the flush returns `KCBS_E_STATE` | `KCBS-ABI.md` 4.7 |
 | Order of work in a push | sequence checks, epoch check, window rules and offers (records oldest first, packets 0 to 3 within a record), confirmation | `KCBS-ABI.md` 4.8 |
-| Late data | tombstones with 64-bit FNV-1a (Fowler-Noll-Vo, variant 1a) digests of the bodies, kept for the last T groups by order of finality, which within one call can differ from the order of their events; four late classes; a packet that two windows offer is classified, counted and reported at each offer | `KCBS-ABI.md` 5 |
+| Late data | tombstones with 64-bit FNV-1a (Fowler-Noll-Vo, variant 1a) digests of the bodies, kept for the last T groups by order of finality, which within one call can differ from the order of their events; four late classes; a packet that two windows offer is classified, counted and reported at each offer; a late rule-B window does not mark `baseline_groups` | `KCBS-ABI.md` 5 |
 | Parity | the three invariants, and which counters invariant 1 compares | `KCBS-ABI.md` 6 |
-| Events | six types, their contents, the rule bits, `n_sources`, and their order | `KCBS-ABI.md` 7 |
-| Counters | the live and per-source counters | `KCBS-ABI.md` 8 |
+| Events | six types, their contents, the rule bits, `n_sources` bitset and `departed_sources` tracking, and their order | `KCBS-ABI.md` 7 |
+| Counters | the live and per-source counters; assembly-derived finality counters and `units_contributed` update in `kcbs_poll()` | `KCBS-ABI.md` 8 |
 | Units instead of records | `kcbs_push_unit()` equals a push of the record built from the unit | `KCBS-ABI.md` 9 |
-| Helpers and return values | `kcbs_is_kcbs2()`, `kcbs_crc16()`, `kcbs_source_id()`, `kcbs_version()`, `kcbs_strerror()`; the error codes | `KCBS-ABI.md` 10 and 11 |
+| Helpers and return values | `kcbs_is_kcbs2()`, `kcbs_crc16()`, `kcbs_source_id()`, `kcbs_version()`, `kcbs_strerror()`; the error codes and validation precedence | `KCBS-ABI.md` 10 and 11 |
 | Versioning | what a later ABI may add; a frame clock is not in v1 | `KCBS-ABI.md` 12 |
 | KCBX | byte order, header, kinds and payloads, reader steps (a datagram under 32 bytes is dropped), source id hash, CRC-32, the mapping to `kcbs.h`, versions | `KCBX.md` |
 | Status JSON | the `kcbs` object, the rules for `kcbsd`'s Dream keys, the cadence in each mode, latency, sources (the open ones and the 64 that ended last), the counters of each KCBX input | `STATUS-JSON.md` |

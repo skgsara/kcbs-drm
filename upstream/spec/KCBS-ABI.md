@@ -21,11 +21,20 @@ says what was taken and what was left.
   dynamic loading, files, sockets or clocks. [design]
 - One context (`kcbs_ctx`) belongs to one thread at a time. The library has no global state, so separate contexts can
   run in separate threads. It never calls back into the host. [design]
-- With a limit of held groups (`max_held_groups` above 0), it allocates memory only in `kcbs_open` and frees it only
-  in `kcbs_close`, and the limits of section 2 bound all its memory. With no limit, as at-flush mode needs, the pool
-  grows in push calls; a push that cannot allocate returns `KCBS_E_NOMEM` and changes nothing. [design]
-- Every call does bounded work. `kcbs_push_*` applies the window rules and the pool insert for one record. Assembly
-  of final groups and the building of events happen in `kcbs_poll`, one event per call. [design]
+- With a limit of held groups (`max_held_groups` above 0), `kcbs_open()` pre-allocates fixed space for `max_held_groups`
+  held groups, per-coordinate source bitsets of `max_sources` bits, and one call's worst-case pending output (separate
+  storage for up to `max_held_groups + 2` finalized groups awaiting `kcbs_poll()`, 1 `KCBS_EV_EPOCH` event, and 12
+  `KCBS_EV_LATE` events); it frees memory only in `kcbs_close()`, and the limits of section 2 bound all its memory.
+  When `max_held_groups` is above 0, the host drains `kcbs_poll()` until it returns `KCBS_OK` before calling
+  `kcbs_push_msc()`, `kcbs_push_unit()`, `kcbs_finalize_through()`, or `kcbs_flush()`; calling any of those four
+  functions while unpolled events remain returns `KCBS_E_STATE` and changes nothing (`kcbs_end_source()`,
+  `kcbs_poll()`, `kcbs_get_stats()`, `kcbs_get_source_stats()`, and `kcbs_close()` remain allowed). With
+  `max_held_groups` 0 (including at-flush mode), the pool and pending event queues grow dynamically; a call that
+  cannot allocate returns `KCBS_E_NOMEM` and changes nothing. [design]
+- Every call does bounded work. `kcbs_push_*` applies the window rules, updates pool state, and records tombstones for
+  any group that becomes final (so subsequent offers in the same or a later push are classified). Assembly of finalized
+  groups, building of events, and updates to assembly-derived finality counters (section 8) happen in `kcbs_poll()`, one
+  event per call. [design]
 - Pointers inside an event stay valid until the next call on the same context. The host copies what it keeps.
   [design]
 - The library never reads a clock. Receive times in the metadata pass through unchanged. Finality comes only from
@@ -77,15 +86,21 @@ Every push carries a `kcbs_meta`:
 | `rx_time_us` | receive time, microseconds since 1970-01-01 in Coordinated Universal Time (UTC); 0 when unknown; passed through only |
 | `freq_hz` | tuned frequency in Hz; 0 when unknown |
 | `snr_cdb` | signal-to-noise ratio in hundredths of a dB; `INT16_MIN` when unknown |
-| `robustness` | DRM robustness mode, 0 to 3 for A to D; 255 when unknown |
+| `robustness` | DRM robustness mode, 0 to 3 for A to D; 255 when unknown; passes through unchanged without error |
 | `flags` | section 3.3 |
+
+The fixed fields `reserved0` and `reserved1` in `kcbs_meta` must be 0; a non-zero value returns `KCBS_E_UNSUPPORTED` and
+changes nothing.
 
 A source is open from its first push until `kcbs_end_source()`. The context has `max_sources` slots, and a slot holds
 one source, open or ended, with its counters:
 
 - A push for an id that holds no slot takes a free slot, or else the slot of the source that ended longest ago, whose
-  counters are then forgotten. When every slot holds an open source, the push returns `KCBS_E_LIMIT` and changes
-  nothing.
+  counters are then forgotten. Reusing a slot for a different `source_id` also clears that slot's contributor bit
+  across all held and not-yet-polled finalized coordinates, incrementing each affected coordinate's `departed_sources`
+  count by 1 (section 7.1), so the new occupant does not inherit `units_contributed` and a later reopen of the old
+  `source_id` starts a new source lifetime. When every slot holds an open source, the push returns `KCBS_E_LIMIT` and
+  changes nothing.
 - A push for an ended source that still holds its slot opens it again. Its counters go on from where they were; its
   sequence state starts afresh (section 3.2).
 - `kcbs_get_source_stats()` fills the counters of any id that holds a slot, open or ended, and returns `KCBS_E_ARG`
@@ -106,7 +121,8 @@ When a record arrives at a source whose last accepted record had sequence `s`:
 - `seq = s`: a duplicate. The record is dropped and `seq_duplicates` grows by 1.
 - `seq` behind `s`: a backward record. It is dropped and `seq_backward` grows by 1. After `resync_backward`
   consecutive backward records, the source resyncs: its window is cleared, the last of those records is accepted
-  as the new start, and `seq_resyncs` grows by 1.
+  as the new start, and `seq_resyncs` grows by 1. That `resync_backward`-th record still increments `seq_backward` by 1
+  as well as `seq_resyncs` by 1 and `records_read` by 1.
 
 The cases are tried in the order listed, so `seq = s + 2^31`, which is both ahead of `s + 1` and behind `s`, is a gap.
 The run of backward records counts the backward records since the last accepted record; a duplicate does not end it.
@@ -124,8 +140,9 @@ Dropped records (duplicate or backward, except the one that completes a resync) 
 | 1 | `KCBS_META_FROM_FILE` | the source is a recording |
 | 2 | `KCBS_META_SEQ_NOT_FRAME_ACCURATE` | `seq` does not count lost frames reliably |
 
-The first two bits are passed through. With bit 2 set on a push, rule B (`L1-FORMAT.md` section 5.4) does not assign
-that record or any window that ends with it; rules A and C still apply. Rule C is safe while the source delivers the
+The first two bits are passed through. Rule B (`L1-FORMAT.md` section 5.4) does not apply to any three-record window
+(`r0`, `r1`, `r2`) in which any of `r0`, `r1`, or `r2` has bit 2 set: rule B assigns none of the three records and does
+not mark `counter(r0)` as a baseline group. Rules A and C still apply. Rule C is safe while the source delivers the
 records of one count in broadcast order, because its two counters then fix the span of the window. Rule B is not: if a
 host drops records without a gap in `seq`, phases 0 and 1 of one group and phase 2 of a later group look like one intact
 group, and the phase-2 unit gets the wrong counter. A rule-C window can also span records dropped without a gap in `seq`
@@ -582,7 +599,9 @@ the new count more than E behind H and so start the epoch later; the groups lost
 among them becomes final, in the order of section 7.2. B is `H - 2^31` when H is set and 0 when it is not, as in
 section 7.2, so with H set the counters up to 2^31 behind H count as below it, and with H unset the comparison is
 numeric. The context keeps F, the c of the last call that did something (rule 2 of section 4). Calls are monotonic:
-while the context keeps F, a call whose c gives a smaller `(c - B) mod 2^32` than F does nothing. [design]
+while the context keeps F, a call whose c gives a smaller `(c - B) mod 2^32` than F does nothing. Any call not
+ignored by this monotonicity check updates F to c (when F is unset or `(c - B) mod 2^32 >= (F - B) mod 2^32`), even
+when no held group exists at or before c, and then runs the after-call forget check below. [design]
 
 The context forgets F by these checks, made after each call and after each move of H. When H is first set, it forgets F,
 since a call made while H was unset compares counters by number. After a call, it forgets F when `(H - F) mod 2^32` is
@@ -642,7 +661,12 @@ steps 3 and 4 made final. [design]
 
 A packet offered (`L1-FORMAT.md` section 5.6) to a closed counter (section 4) is late. It is never pooled and never
 changes an emitted event. A window can assign a record to a group that became final while the window waited for its
-later records; its packets are then late too. [design]
+later records; its packets are then late too. Rule B marks a counter as a baseline group (`L1-FORMAT.md` section 6.5)
+only when that counter is not closed at the time of the offer; the mark is kept on the held group and reflected in
+`KCBS_EV_GROUP.group_flags` (`KCBS_GROUP_BASELINE`) and in `baseline_groups`, `extra_groups` and `missing_baseline`
+when the final group is emitted by `kcbs_poll()` (section 8). When a rule-B window matches a counter that is already
+closed, its packets are offered as late (section 5.2), and `baseline_groups`, `extra_groups` and `missing_baseline` are
+unchanged. [design]
 
 ### 5.2 Tombstones
 
@@ -726,7 +750,8 @@ These invariants tie the live interface to `L1-FORMAT.md` and its vectors. [desi
 
 1. At-flush mode. Push a set of dump files with `seq` = record index, one `source_id` per file and no flag bit 2, in
    any interleaving of the files' records, with `max_sources` at least the number of files open at once, then call
-   `kcbs_flush()`. Then the UNIT, ROW and CONFLICT events, sorted by counter and phase, give the batch result of
+   `kcbs_flush()` and drain `kcbs_poll()` until it returns `KCBS_OK`. Then the UNIT, ROW and CONFLICT events, sorted by
+   counter and phase, give the batch result of
    `L1-FORMAT.md` section 7 for the same files: its units are the UNIT events; its packet rows are the ROW events plus
    one row with `ok = 15` per UNIT event; its conflicts are the CONFLICT events. These counters equal the report fields
    of the same names: `records_read`, `records_assigned`, `units`, `packet_rows`, `complete_groups`,
@@ -770,10 +795,16 @@ An event never names a counter that is not final, except EPOCH.
 
 A coordinate that failed reassembly (`L1-FORMAT.md` section 6.4) gives no coordinate event; it is counted. `rules` has
 bit 0 when rule A, bit 1 when rule B and bit 2 when rule C assigned a record whose packets were pooled at the
-coordinate; other bits are reserved and 0. `n_sources` is the number of distinct sources that offered at least one
-packet that was pooled at the coordinate, copies equal to a body already held included, so it does not depend on the
-order of arrival. `group_flags` has bit 0 when the group is complete and bit 1 when it is a baseline group. Hosts ignore
-event types they do not know. [design]
+coordinate; other bits are reserved and 0. `n_sources` counts the sources that offered at least one packet pooled at
+the coordinate, copies equal to a body already held included, so it does not depend on the order of arrival. To keep
+memory bounded at `kcbs_open()` (section 1), each held coordinate tracks a `max_sources`-bit bitset (one bit per source
+slot) plus a `departed_sources` counter. When a source slot is reused by another `source_id` before a coordinate is
+polled (section 3.1), its bit is cleared on every held and not-yet-polled finalized coordinate where it was set and
+`departed_sources` increases by 1. At event emission, `n_sources` equals the number of set bits in that bitset plus
+`departed_sources`. When no contributing slot is reused before finality, `n_sources` is the exact count of distinct
+sources; if a source whose slot was reused later reopens and contributes again to the same still-held coordinate, it is
+counted as a new source lifetime. `group_flags` has bit 0 when the group is complete and bit 1 when it is a baseline
+group. Hosts ignore event types they do not know. [design]
 
 ### 7.2 Order
 
@@ -792,12 +823,22 @@ Events come out in this order:
 4. An EPOCH event comes after the events of the groups that the new epoch made final, and before any LATE event of
    the same push.
 
-The order of events does not depend on when the host polls. [design]
+When `max_held_groups` is 0 (where event queues grow dynamically), the order of events does not depend on when the host
+polls. When `max_held_groups` is above 0, the host drains `kcbs_poll()` until it returns `KCBS_OK` before calling
+`kcbs_push_msc()`, `kcbs_push_unit()`, `kcbs_finalize_through()`, or `kcbs_flush()` (section 1). [design]
 
 ## 8. Counters
 
 `kcbs_get_stats()` fills a `kcbs_stats` with the L1 counters of `L1-FORMAT.md` section 11 plus the following, all since
 the context was opened. `kcbs_get_source_stats()` fills the per-source ones for one source. [design]
+
+Update timing: `groups_held`, `groups_final`, `groups_final_by_limit`, `epochs`, `horizon`, `horizon_set`,
+`counters_confirmed`, `packets_offered`, `packets_pooled`, `late_*`, `records_read`, `records_assigned`, `rejected_*`,
+`records_odd_length`, `packets_good`, `packets_bad`, and per-source `records_read`, `records_assigned`, and `seq_*`
+update during `kcbs_push_*()`, `kcbs_finalize_through()`, and `kcbs_flush()`. Assembly-derived finality counters
+(`units`, `packet_rows`, `conflicts`, `reassembly_failures`, `complete_groups`, `baseline_groups`, `extra_groups`,
+`missing_baseline`, `words_lost`, `words_masked_unknown`, `words_partial`, and per-source `units_contributed`) update as
+`kcbs_poll()` assembles and emits each finalized group. [design]
 
 | Counter | Meaning |
 |---|---|
@@ -807,7 +848,7 @@ the context was opened. `kcbs_get_source_stats()` fills the per-source ones for 
 | `epochs`, `groups_final_by_limit` | sections 4.4 and 4.6 |
 | `horizon`, `horizon_set` | H and whether it is set |
 | `counters_confirmed` | pushes that confirmed at least one counter (section 4.2) |
-| per source: `records_read`, `records_assigned`, `seq_gaps`, `seq_frames_lost`, `seq_duplicates`, `seq_backward`, `seq_resyncs`, `units_contributed` | section 3.2; `units_contributed` counts the UNIT events at whose coordinate this source offered at least one pooled packet, with the rule of `n_sources` (section 7.1) |
+| per source: `records_read`, `records_assigned`, `seq_gaps`, `seq_frames_lost`, `seq_duplicates`, `seq_backward`, `seq_resyncs`, `units_contributed` | section 3.2; when `kcbs_poll()` emits a `KCBS_EV_UNIT` event, only source slots whose contributor bit is still set for that coordinate (section 7.1) increment `units_contributed` (a source whose slot was reused and forgotten does not receive `units_contributed` for packets offered before reuse) |
 
 ## 9. Units instead of records
 
@@ -865,12 +906,27 @@ None of them needs a context. [design]
 | 0 | `KCBS_OK` | success (for `kcbs_poll`: no event) |
 | 1 | `KCBS_EVENT` | `kcbs_poll` filled an event |
 | -1 | `KCBS_E_ARG` | a null pointer, a record length of 0 or above 1,048,576, a `source_id` of 0 (also for `kcbs_end_source()`), an out-of-range limit, at-flush mode with `max_held_groups` other than 0, an `ok_mask` above 15, a `struct_size` below the v1 size of `kcbs_event`, `kcbs_stats` or `kcbs_source_stats` (section 2), an unknown id for `kcbs_get_source_stats()` |
-| -2 | `KCBS_E_UNSUPPORTED` | an unknown ABI, flag, finality mode or reserved field, or a `kcbs_config` whose `struct_size` is below the v1 size |
+| -2 | `KCBS_E_UNSUPPORTED` | an unknown ABI, flag (`kcbs_config.flags` or `kcbs_meta.flags` bits 3 to 31), finality mode or reserved field (`kcbs_config.reserved`, `kcbs_meta.reserved0` or `kcbs_meta.reserved1`), or a `kcbs_config` whose `struct_size` is below the v1 size |
 | -3 | `KCBS_E_NOMEM` | memory could not be allocated (section 1) |
 | -4 | `KCBS_E_LIMIT` | every source slot holds an open source (3.1) |
-| -5 | `KCBS_E_STATE` | a call that the mode does not allow: `kcbs_finalize_through()` in at-flush mode (4.5), and a push after `kcbs_flush()` in at-flush mode, whatever its other arguments (4.7) |
+| -5 | `KCBS_E_STATE` | a call that the state or mode does not allow: `kcbs_finalize_through()` in at-flush mode (4.5), a push after `kcbs_flush()` in at-flush mode (4.7), or `kcbs_push_msc()`, `kcbs_push_unit()`, `kcbs_finalize_through()`, or `kcbs_flush()` while unpolled events wait and `max_held_groups` is above 0 (section 1) |
 
-A push that returns an error changes nothing. A record of any length from 1 to 1,048,576 is accepted; one whose length
+When multiple error conditions hold, checks run in this order:
+
+1. NULL context pointer (`ctx == NULL`), or NULL `cfg` or `out` in `kcbs_open()` returns `KCBS_E_ARG` (`kcbs_close(NULL)`
+   does nothing; `kcbs_is_kcbs2(NULL)` returns 0).
+2. Context state checks on a valid `ctx` return `KCBS_E_STATE` (post-flush push in at-flush mode, `kcbs_finalize_through()`
+   in at-flush mode, or `kcbs_push_msc()`, `kcbs_push_unit()`, `kcbs_finalize_through()`, or `kcbs_flush()` while
+   unpolled events wait with `max_held_groups` above 0; takes precedence over all other arguments on a valid `ctx`).
+3. Other required NULL pointer arguments (`meta`, `rec`, `du`, `ev`, `st`) return `KCBS_E_ARG`.
+4. Unsupported ABI, `kcbs_config.struct_size` below v1 size, unknown flags, unknown finality mode, or non-zero
+   reserved fields (`kcbs_config.reserved`, `kcbs_meta.reserved0`, `kcbs_meta.reserved1`) return `KCBS_E_UNSUPPORTED`.
+5. Value or range errors (`struct_size` below v1 size for `kcbs_event`, `kcbs_stats`, or `kcbs_source_stats`,
+   `source_id` 0, `len` 0 or above 1,048,576, `ok_mask` above 15, out-of-range limits, at-flush mode with
+   `max_held_groups` other than 0, or an unknown `source_id` in `kcbs_get_source_stats()`) return `KCBS_E_ARG`.
+6. Resource or capacity checks return `KCBS_E_LIMIT` (all source slots open) or `KCBS_E_NOMEM` (allocation failure).
+
+A call that returns an error changes nothing. A record of any length from 1 to 1,048,576 is accepted; one whose length
 is not 728 is unusable (`L1-FORMAT.md` section 5.2). [design]
 
 ## 12. Versioning

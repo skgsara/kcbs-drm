@@ -14,7 +14,7 @@ contact needs the owner's approval, one by one.
 |---|---|---|---|
 | [`spec/`](spec/) | the specification; start at [`spec/README.md`](spec/README.md) | GPL-2.0-or-later (the GNU General Public License, version 2 or later), except four MIT files named there | confirmed by owner; accepted by verifiers |
 | [`vectors/`](vectors/) | the test vectors and the programs that make them | by the spec each vector tests; the programs GPL-2.0-or-later | confirmed by owner; accepted by verifiers |
-| `libkcbs-core/` | the library, written from `spec/` and `vectors/` only | GPL-2.0-or-later | not started |
+| [`libkcbs-core/`](libkcbs-core/) | the library, written from `spec/` and `vectors/` only | GPL-2.0-or-later | confirmed by owner; verified by agent C (parity and clean-room audit) |
 | `kcbsd/` | the command-line receiver and `kcbs-receiver` | GPL-2.0-or-later | not started |
 | `libkcbs-keys/` | the key layer, behind a build switch | GPL-2.0-or-later | not started |
 | `evs-plugin/` | the EVS plug-in wrapper that users build with the EVS decoder of the 3GPP (3rd Generation Partnership Project); never proposed upstream | MIT | not started |
