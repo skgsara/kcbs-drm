@@ -13,8 +13,9 @@ written on 2026-12-11 by the readability pass and is kept up to date. Terms are 
    summary, section 10 the decisions).
 4. [`owner-decisions-2026-12-11.md`](owner-decisions-2026-12-11.md): the owner's decisions on that report, on licences
    and on the order of work.
-5. [`next-session-upstream-prep-2026-12-11.md`](next-session-upstream-prep-2026-12-11.md): the current brief, with the
-   prompt for the next session, the road map and the rules on what may not be changed.
+5. [`next-session-upstream-prep-2026-12-13.md`](next-session-upstream-prep-2026-12-13.md): the current brief, with the
+   prompt for the next session and the round-28 findings to apply. The rules on what may not be changed are in the
+   brief of 2026-12-11 that it points to.
 
 ## Status words
 
@@ -25,23 +26,25 @@ written on 2026-12-11 by the readability pass and is kept up to date. Terms are 
 - superseded: replaced by a later page, named in the table. Read the later page instead. A superseded page is still a
   dated record and is not edited.
 
-Records are not edited afterwards. The current brief
+Records are not edited afterwards. The brief of 2026-12-11
 ([`next-session-upstream-prep-2026-12-11.md`](next-session-upstream-prep-2026-12-11.md), "Do not change") allows one
-exception: a short status line at the top, marked with the date it was added, where a reader would otherwise be
-misled. `next-session-2026-12-11.md`, `next-session-readability-2026-12-11.md` and `readability-review-2026-12-11.md`
-have one. Some records are hash-pinned: the M1 report's provenance table (section 11) holds the sha256 of the M1
-protocol, the capture plan, the amendments and the owner decisions of 2026-12-06. Records cite each other by path, so
-none is renamed or moved. This index is where their status is kept.
+exception: a short status line at the top, marked with the date it was added, where a reader would otherwise be misled.
+`next-session-2026-12-11.md`, `next-session-readability-2026-12-11.md` and `readability-review-2026-12-11.md` have one,
+and so does `next-session-upstream-prep-2026-12-11.md`. Some records are hash-pinned: the M1 report's provenance table
+(section 11) holds the sha256 of the M1 protocol, the capture plan, the amendments and the owner decisions
+of 2026-12-06. Records cite each other by path, so none is renamed or moved. This index is where their status is kept.
 
 ## Plan, status and briefs
 
 | File | Date | Status | What it holds |
 |---|---|---|---|
 | [`roadmap.md`](roadmap.md) | kept up to date | current | The top-level plan: the goal, the companion documents, the M1 status table as of 2026-12-11, the quality bar for each kind of content, and the remaining work. |
-| [`next-session-upstream-prep-2026-12-11.md`](next-session-upstream-prep-2026-12-11.md) | 2026-12-11 | current | The brief for the first upstream-preparation session (spec side of the two-person clean room): the prompt, where the project stands, the road map, what the spec side may read, the "do not change" list, the checks and the fresh-container notes. |
+| [`next-session-upstream-prep-2026-12-13.md`](next-session-upstream-prep-2026-12-13.md) | 2026-12-13 | current | The brief for the next upstream-preparation session (spec side): the prompt, what the session of 2026-12-11 to 2026-12-13 did, the round-28 findings to apply, how to drop the WIP labels, the open questions for the owner's review and how the verification rounds were run. |
+| [`upstream-spec-verification-round28-2026-12-13.md`](upstream-spec-verification-round28-2026-12-13.md) | 2026-12-13 | record | The output of the last verification round of the upstream spec (round 28, commit `24ac13c`), filtered and masked: two lenses accepted, two rejected; its findings are not yet applied. |
+| [`next-session-upstream-prep-2026-12-11.md`](next-session-upstream-prep-2026-12-11.md) | 2026-12-11 | superseded by `next-session-upstream-prep-2026-12-13.md` (its rules on reading, "Do not change", checks and fresh container still apply) | The brief for the first upstream-preparation session (spec side of the two-person clean room): the prompt, where the project stands, the road map, what the spec side may read, the "do not change" list, the checks and the fresh-container notes. |
 | [`next-session-readability-2026-12-11.md`](next-session-readability-2026-12-11.md) | 2026-12-11 | superseded by `next-session-upstream-prep-2026-12-11.md` | The brief for the readability pass: the prompt, where the project stands, the road map, the "do not change" list, the writing rules and the checks. Its writing rules still apply. |
 | [`upstream-prep-plan-draft-2026-12-11.md`](upstream-prep-plan-draft-2026-12-11.md) | 2026-12-11 | current (reviewed by the session; decided by the owner on 2026-12-11) | The plan for the upstream work: where new files go under `upstream/` and their licences, the two-person clean room (M1 report D6) with what no agent reads, verifiers of batches, the owner's answers to five questions on the plan, and eight steps from the onair desk study to a short proposal per host. The name keeps "draft" because other records cite it. |
-| [`../upstream/spec/README.md`](../upstream/spec/README.md) | 2026-12-11 | current (WIP, not yet verified or reviewed by the owner) | The entry page of the upstream specification and test vectors (step 2 of the plan): the C interface of `libkcbs-core` and its live semantics, the L1 format, KCBX, the status JSON, `kcbsd`, `kcbs-receiver`, the EVS plug-in ABI, the test-harness format, agent A's provenance file and the open questions for the owner. The vectors are in [`../upstream/vectors/`](../upstream/vectors/README.md). |
+| [`../upstream/spec/README.md`](../upstream/spec/README.md) | 2026-12-11 to 2026-12-13 | current (WIP: 28 verification rounds, the last rejected; not yet reviewed by the owner) | The entry page of the upstream specification and test vectors (step 2 of the plan): the C interface of `libkcbs-core` and its live semantics, the L1 format, KCBX, the status JSON, `kcbsd`, `kcbs-receiver`, the EVS plug-in ABI, the test-harness format, agent A's provenance file and the open questions for the owner. The vectors are in [`../upstream/vectors/`](../upstream/vectors/README.md). |
 | [`next-session-2026-12-11.md`](next-session-2026-12-11.md) | 2026-12-11 | superseded by `next-session-readability-2026-12-11.md` | The brief for the session that wrote the M1 Registered Report: the prompt, the stage 2 and 3 state, the standing of the six conditions, open owner items, and a later correction of two X1a slot counts that had added the two frequencies together (X1a is the condition-1 check against the policy table; see [X1a, X1b, X1c and step 7](glossary.md#x1a-x1b-x1c-and-step-7)). |
 | [`next-session-2026-12-06.md`](next-session-2026-12-06.md) | 2026-12-06 | superseded by `next-session-2026-12-11.md` | The brief for building M1 before the freeze: capture block state, stage-2 units and open owner items. Still the reference for the fresh-container rebuild recipe. |
 | [`iq-only-roadmap.md`](iq-only-roadmap.md) | 2026-11-30 to 2026-12-05 | record | The research log for the hidden key bytes: the week-1 decision gates (C, A1, A2) and dated result sections from December 1 to the December 5 overnight experiments, newest first, with the music experiments E1 to E3. A companion of `roadmap.md`. |

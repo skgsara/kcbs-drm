@@ -9,10 +9,12 @@ Nothing in the broadcast is decoded with a key from a receiver: the whole chain 
 words (one slot in four) come out exact wherever a group's text tail is recovered; the other 27 masked bytes
 per group are the research frontier. This file is the top-level plan. Depth is in two companion documents:
 
+- [Next-session brief: upstream preparation, spec side, continued, 2026-12-13](next-session-upstream-prep-2026-12-13.md)
+  — **start here**: the prompt for the next session (apply the round-28 findings of the spec, then the owner's review),
+  the road map, the standing constraints and how to consult Mythos.
 - [Next-session brief: upstream preparation, spec side, 2026-12-11](next-session-upstream-prep-2026-12-11.md) —
-  **start here**: the prompt for the next session (the onair desk study and the interface specification, spec side of
-  the two-person clean room), the road map (Upstream Preparation, then the D1b (i) amendments and D4 when the owner
-  asks), the standing constraints and how to consult Mythos.
+  superseded as the prompt; its sections on what the spec side may read, "Do not change", "Checks" and "Fresh
+  container" still apply.
 - [Next-session brief: readability pass, 2026-12-11](next-session-readability-2026-12-11.md) — superseded; the brief
   for the readability pass, whose record is [readability-review-2026-12-11.md](readability-review-2026-12-11.md).
 - [Upstream work plan, 2026-12-11](upstream-prep-plan-draft-2026-12-11.md) — reviewed by the upstream-preparation

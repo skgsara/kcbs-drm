@@ -1,5 +1,9 @@
 # Next-session brief: upstream preparation, spec side (written 2026-12-11 UTC)
 
+Status (added 2026-12-13): superseded as the prompt by
+[`next-session-upstream-prep-2026-12-13.md`](next-session-upstream-prep-2026-12-13.md). Its sections "What the spec
+side may read and run", "Do not change", "Checks" and "Fresh container" still apply.
+
 This file replaces [`next-session-readability-2026-12-11.md`](next-session-readability-2026-12-11.md), the brief for
 the readability pass. That pass is done; its record is
 [`readability-review-2026-12-11.md`](readability-review-2026-12-11.md). Paste the prompt below into a new session. The

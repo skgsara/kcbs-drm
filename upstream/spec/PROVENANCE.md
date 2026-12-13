@@ -158,17 +158,17 @@ listed, hashed or searched.
 
 Agent A also read files of the session's scratch folder: the outside-facts report of the workflow `wf_d3f8ab0a-586` (its
 facts, and in round 2 its source and incident entries, with e-mail addresses filtered out), the text extract of G.192,
-the results of the plan reviews and verifications, rounds 1 to 27. In round 3 it also read the contents entries and the
-text of clause 6.6.1.0 of the text extract of ETSI (European Telecommunications Standards Institute) ES
-(ETSI Standard) 201 980 V4.3.1 (for the label of `L1-FORMAT.md` section 2.2), which the permission covers, and listed
-its own `outside` folder with the names of the Dream and OpenWebRX+ folders filtered out. In round 4 it read the text of
-four of its own earlier commands in the session transcript, to save the one-off script of section "Black-box runs", and
-the results of the design panel of section "Design advice weighed": the three proposals, the judge's verdict and the
-judge's replacement text. From round 5 on, it read in each round the verification results of the round before. In
-round 7 it also searched its own session transcript by program for the "name.py:N" tokens that
-the round-6 writing verifier found there: those of `salvage_msc_packets.py` come from its reading of
-`examples/dec05/live-map/README.md` and from plan-review results that quote that file, and the one of
-`recover_carousel_keys.py` is part of the name `scripts/test_recover_carousel_keys.py` in
+the results of the plan reviews and verifications, and the results of the spec verification rounds 1 to 28. In
+round 3 it also read the contents entries and the text of clause 6.6.1.0 of the text extract of ETSI
+(European Telecommunications Standards Institute) ES (ETSI Standard) 201 980 V4.3.1 (for the label of `L1-FORMAT.md`
+section 2.2), which the permission covers, and listed its own `outside` folder with the names of the Dream and
+OpenWebRX+ folders filtered out. In round 4 it read the text of four of its own earlier commands in the session
+transcript, to save the one-off script of section "Black-box runs", and the results of the design panel of section
+"Design advice weighed": the three proposals, the judge's verdict and the judge's replacement text. From round 5 on, it
+read in each round the verification results of the round before. In round 7 it also searched its own session transcript
+by program for the "name.py:N" tokens that the round-6 writing verifier found there: those of `salvage_msc_packets.py`
+come from its reading of `examples/dec05/live-map/README.md` and from plan-review results that quote that file, and the
+one of `recover_carousel_keys.py` is part of the name `scripts/test_recover_carousel_keys.py` in
 `docs/upstream-koryofront-licence-2026-12-05.md`; it printed the context of each token, through the sealed-path filter,
 and the commands that produced them. In round 12 it also read the results of the lag-condition design workflow of
 section "Design advice weighed": the three designs, the three attacks and the judge's choice and text. It also listed
@@ -380,6 +380,7 @@ The scripts named are in the session's scratch folder.
 | 25 | `wf_ca2412e2-873` | accepted: 2 should, 3 nits | accepted: 1 should, 2 nits | accepted: 1 should, 7 nits | rejected: 3 must, 1 nit |
 | 26 | `wf_48872131-07e` | accepted: 5 nits | accepted: 1 should, 1 nit | accepted: 7 nits | rejected: 2 must, 1 should, 1 nit |
 | 27 | `wf_52911144-d0b` | rejected: 1 must, 1 should, 3 nits | rejected: 2 must, 1 nit | accepted: 8 nits | rejected: 2 must |
+| 28 | `wf_31af6d69-de7` | accepted: 3 nits | rejected: 1 must, 1 should, 1 nit | accepted: 6 nits | rejected: 2 must, 1 nit |
 
 Commit `7e8435c` applied every finding of round 1, and commit `f1f3e92` every finding of round 2, four of them only in
 part (IN2-1, WR2-4, WR2-9 and L12-11), as round 3 found. The design-level findings of round 2 became items 23 and 24 of
@@ -541,9 +542,9 @@ epoch (SIM19-4, IN19-3). The text did not say from which move d counts when a la
 new count's first counter (SIM19-2). The next commit applied the findings of round 19, all as text, and rewrapped the
 lines that split a value from its unit noun (WR19-8). Round 20 checks every change made after round 19.
 Round 20 accepted all four lenses: the interfaces lens with one should finding and two nits, the L1 lens with one should
-finding and four nits, the writing lens with eight nits and the simulation lens with three nits. The interfaces and L1
-verifiers found that the sentence of section 5.2 on two groups with one counter named only quarantine. A batch run also
-joins the copies where one fills positions that another left empty (IN20-1, L120-1). The next commit applied the
+finding and four nits, the writing lens with eight nits and the simulation lens with three nits. The interfaces and
+L1 verifiers found that the sentence of section 5.2 on two groups with one counter named only quarantine. A batch run
+also joins the copies where one fills positions that another left empty (IN20-1, L120-1). The next commit applied the
 findings of round 20, all as text. Round 21 checks every change made after round 20. Round 21 accepted the interfaces
 lens, with one should finding and four nits, the L1 lens, with six nits, and the writing lens, with four nits. The
 simulation lens rejected the batch with two must findings and four nits. Section 5.2 of `KCBS-ABI.md` said that in the
@@ -603,7 +604,17 @@ first input had already made final from coming to count as ahead of the horizon 
 sentence was false while no group after the wrap was held other than the group of the offer (SIM27-2, L127-1, IN27-2).
 The next commit stated the held-groups text for a first input in which no epoch starts and all groups lie within one run
 of 2^31 consecutive counters, narrowed the wrap sentence, applied the other findings of round 27 as text, and rewrapped
-the lines that the extended split checker finds. Round 28 checks every change made after round 27.
+the lines that the extended split checker finds. Round 28 checks every change made after round 27. Round 28 accepted the
+interfaces lens, with three nits, and the writing lens, with six nits. The L1 lens rejected the batch with one must
+finding, one should finding and one nit, and the simulation lens with two must findings and one nit. The verifiers found
+the new scope of the held-groups paragraph of section 3.3 of `KCBSD-CLI.md` right and enough. Agent A's sentence
+on n + x outside the bounds of the three cases is false when n + x is above 2^32, which a first input with an epoch or
+with moves of the horizon that add up past 2^31 gives (SIM28-1, L128-1, IN27-5, WR28-5). The older exception sentence of
+the same paragraph misses a final group whose tombstone is no longer kept, as after an epoch or 512 later finals; the
+second input's packets there are pooled, not late (SIM28-2). At the owner's request, agent A stopped after round 28 and
+applied only three corrections of this file (WR28-2 to WR28-4); the other round-28 findings are not applied. The
+verifiers' output of round 28 is kept in
+the [round-28 record](../../docs/upstream-spec-verification-round28-2026-12-13.md).
 
 ## Design advice weighed
 
@@ -1341,38 +1352,39 @@ L1 verifier's sweep the sentence held in all 8,906 first inputs in which no fina
 horizon. With the scope of all groups within one run of 2^31 consecutive counters, the simulation verifier
 found 0 failures of that sentence in 8,329 first inputs, 0 in 35,077 checks of "the same groups" and 0 in 13,438 checks
 of "the last `--max-held-groups`". The wrap sentence was false while no group after the wrap was held other than the
-group of the offer: in 3,000 first inputs that crossed the wrap with the horizon unset, 5,125 of 12,211 limit finals
-made final the oldest group, from before the wrap (SIM27-2, L127-1, IN27-2). The host rule held in 7,718 runs within the
-lag conditions, with 9,933 pairs of GROUP events at one counter and an EPOCH between; the 22 pairs that share a group of
-the broadcast all fall under the second exception. The list of conditions after an epoch agreed with the four rules
-at 2,118,070 offers. In the runs of the three verifiers that simulated the library, every difference between live output
-and the batch result was of a kind that section 5.2 names: 1,009,059 differing coordinates for the
-simulation verifier and 99,772 for the interfaces verifier, and every one of the L1 verifier's 550,849 LATE events was a
-conflict in the batch result or fell under the exception for a record pushed after an end. Invariant 2 held in
-all 1,233, 326 and 2,660 runs of the three where it applies, and conservation held in every run. A limit at least as
-large as the most groups held after an offer made no group final in 51,185 checks of the simulation
-verifier, 6,000 first inputs of the interfaces verifier and 29,150 checks of the L1 verifier. In 4,000 first inputs of
-the interfaces verifier, that count exceeded the largest `groups_held` after a push by 0 in 829, by 1 in 3,157 and by 2
-in 14 (IN27-4). The interfaces verifier found that the n + x cases of section 3.3 have no bounds near 2^31 (IN27-5).
-Taken from the simulation verifier: the held-groups text is about a first input in which all groups lie within one run
-of 2^31 consecutive counters (SIM27-1), and the wrap sentence says that the group with the smallest counter can be a
-group after the wrap while older groups from before the wrap are still held (SIM27-2). Agent A took this scope rather
-than the conditions on final groups that the interfaces and L1 verifiers proposed, since it is a property of the
-input's groups, and said in a sentence of its own that such a run can cross the counter wrap. Taken from the
-L1 verifier: without a limit every group stays held when no push of the first input confirms a counter (L127-3). Taken
-from the interfaces verifier: the first use of "false counter" in section 3.3 cites `KCBS-ABI.md` sections 4.2 and 4.4,
-and section 6 drops its second citation of them (IN27-3, IN26-3); the count of groups held after an offer exceeds
-`groups_held` after a push by at most 2, since one push offers packets to at most two counters (IN27-4); and
-the n + x cases have bounds (IN27-5). Agent A worked out the bounds 2 - 2^31 and 2^31 + 1, and the sentence on n + x
-outside them, from `KCBS-ABI.md` section 3.4; no verifier has tested them. Taken from the writing verifier: the count of
-groups held after each offer is worded as in its fix (WR26-3); the six splits after "to", "at least" or "between" are
-rewrapped, and the split checker also finds a symbol split from "to", "between", "from", "within", "with", "past",
-"until", "into", "at least" or "at most" (WR27-1); the two long sentences of section 3.3 are split, the scope sentence
-puts "with a limit or without one" first, and the slot sentence says "the batch run accepts" in place of the proposed
-"that batch run accepts" (WR27-2); the late-conflict sentence of section 5.2 is split and says "that it differs
-from" (WR27-3), with "That need not hold where" in place of the proposed "The exception is"; the examples paragraph of
-section 4 says what L is (WR27-4); three exposure entries of round 26 are corrected (WR27-5); and
-the round-26 paragraph credits the reason for the count to the L1 verifier (WR27-6).
+group of the offer: in 3,000 first inputs that crossed the wrap with the horizon unset, 5,125 of 12,211 groups that the
+limit made final made final the oldest group, from before the wrap (SIM27-2, L127-1, IN27-2). The host rule held
+in 7,718 runs within the lag conditions, with 9,933 pairs of GROUP events at one counter and an EPOCH between;
+the 22 pairs that share a group of the broadcast all fall under the second exception. The list of conditions after an
+epoch agreed with the four rules at 2,118,070 offers. In the runs of the three verifiers that simulated the library,
+every difference between live output and the batch result was of a kind that
+section 5.2 names: 1,009,059 differing coordinates for the simulation verifier and 99,772 for the interfaces verifier,
+and every one of the L1 verifier's 550,849 LATE events was a conflict in the batch result or fell under the exception
+for a record pushed after an end. Invariant 2 held in all 1,233, 326 and 2,660 runs of the three where it applies, and
+conservation held in every run. A limit at least as large as the most groups held after an offer made no group final
+in 51,185 checks of the simulation verifier, 6,000 first inputs of the interfaces verifier and 29,150 checks of the
+L1 verifier. In 4,000 first inputs of the interfaces verifier, that count exceeded the largest `groups_held` after a
+push by 0 in 829, by 1 in 3,157 and by 2 in 14 (IN27-4). The interfaces verifier found that the n + x cases of
+section 3.3 have no bounds near 2^31 (IN27-5). Taken from the simulation verifier: the held-groups text is about a first
+input in which all groups lie within one run of 2^31 consecutive counters (SIM27-1), and the wrap sentence says that the
+group with the smallest counter can be a group after the wrap while older groups from before the wrap are still
+held (SIM27-2). Agent A took this scope rather than the conditions on final groups that the interfaces and L1 verifiers
+proposed, since it is a property of the input's groups, and said in a sentence of its own that such a run can cross the
+counter wrap. Taken from the L1 verifier: without a limit every group stays held when no push of the first input
+confirms a counter (L127-3). Taken from the interfaces verifier: the first use of "false counter" in section 3.3 cites
+`KCBS-ABI.md` sections 4.2 and 4.4, and section 6 drops its second citation of them (IN27-3, IN26-3); the count of
+groups held after an offer exceeds `groups_held` after a push by at most 2, since one push offers packets to at most two
+counters (IN27-4); and the n + x cases have bounds (IN27-5). Agent A worked out the bounds 2 - 2^31 and 2^31 + 1, and
+the sentence on n + x outside them, from `KCBS-ABI.md` section 3.4; round 28 found the three bounded cases right and
+that sentence false above 2^32 (SIM28-1, L128-1). Taken from the writing verifier: the count of groups held after each
+offer is worded as in its fix (WR26-3); the six splits after "to", "at least" or "between" are rewrapped, and the split
+checker also finds a symbol split from "to", "between", "from", "within", "with", "past", "until", "into", "at least" or
+"at most" (WR27-1); the two long sentences of section 3.3 are split, the scope sentence puts "with a limit or without
+one" first, and the slot sentence says "the batch run accepts" in place of the proposed "that batch run
+accepts" (WR27-2); the late-conflict sentence of section 5.2 is split and says "that it differs from" (WR27-3), with
+"That need not hold where" in place of the proposed "The exception is"; the examples paragraph of section 4 says
+what L is (WR27-4); three exposure entries of round 26 are corrected (WR27-5); and the round-26 paragraph credits the
+reason for the count to the L1 verifier (WR27-6).
 
 ## Workflows of this session
 
@@ -1415,6 +1427,7 @@ the round-26 paragraph credits the reason for the count to the L1 verifier (WR27
 | `wf_ca2412e2-873` | verification of the spec batch, round 25, with the same four lenses | 4 |
 | `wf_48872131-07e` | verification of the spec batch, round 26, with the same four lenses | 4 |
 | `wf_52911144-d0b` | verification of the spec batch, round 27, with the same four lenses | 4 |
+| `wf_31af6d69-de7` | verification of the spec batch, round 28, with the same four lenses | 4 |
 
 ## Accidental exposures
 
@@ -3234,12 +3247,12 @@ the spec.
   filtered. Through the filter it printed its own lens of the round-26 results in full and eight findings of other
   lenses. It read the batch pages in parts and ran plain `grep` on five named pages, filtered. Its first background
   launch of a battery lost its jobs and left empty output files, and it ran them again. Its batteries ran under a memory
-  limit of 3 GiB, each for at most about 10 min; its small directed scripts ran without a limit, each for under about a
-  minute. It changed its own model and generator during the work and reports only the figures of the battery run after
-  the change. Its Python ran with `python3 -I -B`. It opened nothing under `contrib/kcbsdrm` or the quarantine folder,
-  no clean-room script, no code in `core/`, `scripts/` or `examples/`, no earlier verifier's folder and no folder of
-  agent A, and did not use, open or hash the search wrapper; it ran no oracle, fetched nothing and changed nothing in
-  the repository.
+  limit of 3 GiB, each for at most about 10 min; `p3bat.py`, `t_nx.py` and its small directed scripts ran without a
+  limit, each for under about a minute. It changed its own model and generator during the work and reports only the
+  figures of the battery run after the change. Its Python ran with `python3 -I -B`. It opened nothing under
+  `contrib/kcbsdrm` or the quarantine folder, no clean-room script, no code in `core/`, `scripts/` or `examples/`, no
+  earlier verifier's folder and no folder of agent A, and did not use, open or hash the search wrapper; it ran no
+  oracle, fetched nothing and changed nothing in the repository.
 - Verifier of the interfaces, round 27: through the filter it printed the plan's headings and
   lines 121-340 without line 135, which name the excluded material, none opened. Through the filter and the e-mail mask
   it printed every lens's findings and its own lens's summary, checks and incidents from the round-26 results, saved
@@ -3260,7 +3273,7 @@ the spec.
   nothing. Through the filter it printed the plan's headings and lines 121-330 without line 135, which name the excluded
   material, none opened. Its own script wrote all four lenses of the round-26 results to files of its own through the
   filter and the e-mail mask, and it printed parts of them; a first parse printed a traceback of its own code. The
-  harness saved one filtered output to a file, which it did not open. Through the filter it printed parts of eight batch
+  harness saved one filtered output to a file, which it did not open. Through the filter it printed parts of seven batch
   pages and of `PROVENANCE.md`, also e-mail masked, and searched only named files with plain `grep`. It read the six
   dumps as bytes at the paths that the recorded vectors list, without listing `dumps/`, and checked their SHA-256 in the
   same run that fed them to its model; all six matched. `pgrep -af` printed the command lines of its own jobs. Its
@@ -3301,9 +3314,29 @@ the spec.
   plan names, the clean-room scripts, `core/SPEC.md`, earlier verifiers' scratch folders and files, agent A's scratch
   files, transcript and session folder, the search wrapper and workflow ids, none opened. It printed parts of
   `KCBS-ABI.md`, `KCBSD-CLI.md`, `L1-FORMAT.md` and `PROVENANCE.md` and the diff of `README.md` through the sealed-path
-  filter, and parts of its own edit, reflow and check scripts. It rewrapped paragraphs with a reflow script of its own,
-  and compared by hash the words of the pages whose changes are line breaks only, and of the others outside its intended
-  edits. Its own code counted sealed paths, e-mail addresses and that handle over every tracked file under `upstream/`
-  and over its diff, printing counts only. It ran `gen_formats.py check` and `gen_vectors.py check`, its own KCBX reader
-  and L1 model and the header compilations; it ran no oracle.
+  filter, some of them, at three commands, without that filter; those outputs hold no sealed path. It printed parts of
+  its own edit, reflow and check scripts, and one run of its reflow script printed a traceback of its own code. It
+  rewrapped paragraphs with a reflow script of its own, and compared by hash the words of the pages whose changes are
+  line breaks only, and of the others outside its intended edits. Its own code counted sealed paths, e-mail addresses
+  and that handle over every tracked file under `upstream/` and over its diff, printing counts only. It ran
+  `gen_formats.py check` and `gen_vectors.py check`, its own KCBX reader and L1 model and the header compilations; it
+  ran no oracle.
+- Verifiers of round 28 (simulation, interfaces, L1 and the vectors, writing and the clean room): their incidents are
+  kept as they declared them, filtered and masked, in `docs/upstream-spec-verification-round28-2026-12-13.md`. None
+  opened, listed or searched anything under `contrib/` or the quarantine folder, read a clean-room source or code in
+  `core/`, `scripts/` or `examples/`, or ran the oracle, and none changed the repository. Each printed the
+  plan's lines 121-340 at most, without line 135, through the sealed-path filter; those lines name the excluded
+  material, none opened. The harness blocked one foreground `sleep` of the simulation verifier. The L1 verifier's
+  scratch code printed two tracebacks of its own. The writing verifier's first git command and some counts, hashes and
+  listings went without the filter and held no sealed path; it read agent A's transcript by program, printing counts,
+  indices and booleans; and one of its n-gram classifiers printed, lower-cased, the shared 8-token runs of
+  `core/SPEC.md` for 9 older batch lines, where the brief asked for counts and line numbers only (the spec side may read
+  `core/SPEC.md`).
+- Agent A, after round 28: the workflow's completion notice printed the start of the raw round-28 results without the
+  sealed-path filter; the results hold no sealed path, no e-mail address and not the other excluded code base's author
+  handle, counted by program. Its own script wrote the results to files of its own through the filter, with e-mail
+  addresses and the handle masked, and it printed the finding headers, issues and fixes and grepped the incidents from
+  those files. It saved the filtered and masked results in `docs/upstream-spec-verification-round28-2026-12-13.md`. It
+  printed parts of `PROVENANCE.md`, of the docs index and of the 2026-12-11 brief, some without the filter; these hold
+  no sealed path. It ran no oracle.
 
