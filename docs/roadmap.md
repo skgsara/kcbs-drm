@@ -202,8 +202,9 @@ In priority order; the research detail and gates are in the [IQ-only roadmap](iq
 
 The music path waits for [milestone M1](M1-registered-report-2026-12-11.md). Recognition, export and
 salvage can proceed under D1b (iii) and D7. The [step 7 record](upstream-adapter-checks.md)
-gives the pinned revisions, owner-selected licences, test results and limits. The next session covers
-one short local proposal per host in the same order. OpenWebRX+ and OnAir have equal priority.
+gives the pinned revisions, owner-selected licences, test results and limits.
+The [six local proposals for step 8](upstream-proposal-checks.md) passed independent review and
+await owner review. OpenWebRX+ and OnAir have equal priority. Nothing has been sent.
 
 The [shared core](../upstream/libkcbs-core/README.md) pools packets from multiple sources.
 [`kcbsd`](../upstream/kcbsd/README.md) reads dumps and KCBX streams and writes status, groups and frames.
