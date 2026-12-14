@@ -82,7 +82,8 @@ the [work plan](docs/upstream-prep-plan-draft-2026-12-11.md). A readability pass
    [`kcbsd`](upstream/kcbsd/README.md) now run here. The receiver accepts dumps and KCBX streams. Its
    `kcbs-receiver` and `dream` entry points report `demod: no`. The [EVS wrapper](upstream/evs-plugin/README.md)
    stays in this repository. Its tests used mock decoders.
-   Step 7 covers thin adapters in this repository. The owner chooses each host's licence before drafting.
+   [Step 7](docs/next-session-adapters-2026-12-14.md) covers thin adapters in this repository.
+   The owner chooses each host's licence before drafting.
    The first contributions are codec-free and key-free. A maintainer must agree before the optional key layer
    is offered (D7). Step 8 covers a short proposal for each host. Each contact needs separate owner approval (D8).
 2. When the owner asks: two numbered amendments for the music path (D1b (i)). The first turns
@@ -101,7 +102,7 @@ the [work plan](docs/upstream-prep-plan-draft-2026-12-11.md). A readability pass
 | Every document, with its status (current, record, superseded) | [docs/README.md](docs/README.md) |
 | A project term | [docs/glossary.md](docs/glossary.md) |
 | The M1 result, and the decisions on it | [M1 Registered Report](docs/M1-registered-report-2026-12-11.md), [owner decisions of 2026-12-11](docs/owner-decisions-2026-12-11.md) and [2026-12-13](docs/owner-decisions-2026-12-13.md) |
-| The plan and current status | [Roadmap](docs/roadmap.md), [step 6 confirmation](docs/owner-decisions-step6-2026-12-14.md) |
+| The plan and the current brief | [Roadmap](docs/roadmap.md), [step 7 prompt](docs/next-session-adapters-2026-12-14.md#prompt-to-paste) |
 | Upstream specification and test vectors | [upstream/spec/README.md](upstream/spec/README.md), [upstream/vectors/README.md](upstream/vectors/README.md) |
 | Dated news entries that used to be on this page | [docs/news.md](docs/news.md) |
 | What each script does, and which are frozen | [scripts/README.md](scripts/README.md) |
