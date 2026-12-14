@@ -77,19 +77,14 @@ The owner's decisions are in [owner-decisions-2026-12-11.md](docs/owner-decision
 the [work plan](docs/upstream-prep-plan-draft-2026-12-11.md). A readability pass on 2026-12-11 wrote this page, the
 [docs index](docs/README.md), the glossary and the folder notes.
 
-1. Upstream preparation, which started on 2026-12-11 after the readability pass; it does not wait for M1 (D1b (iii)).
-   Step 1 (the OnAir desk study, [upstream-onair-2026-12-11.md](docs/upstream-onair-2026-12-11.md)) and step 2 (the L1,
-   ABI, KCBX, status JSON, `kcbsd`, `kcbs-receiver` and EVS plug-in specification in
-   [upstream/spec/](upstream/spec/README.md) and test vectors in [upstream/vectors/](upstream/vectors/README.md)) were
-   accepted by the independent verifiers (rounds 29 and 30) and confirmed by the owner on 2026-12-13 at commit
-   `4339b80`. Next is step 3: a shared C99 core (`libkcbs-core`) written in a two-person clean room (D6) and checked
-   for parity against the black-box oracle
-   ([next-session-libkcbs-core-2026-12-13.md](docs/next-session-libkcbs-core-2026-12-13.md)), followed by the key-layer
-   specification (L2), a port of the per-group key solver (`libkcbs-keys`), a daemon (`kcbsd`) and thin adapters for
-   the receiver projects. The first upstream contributions are codec-free and key-free: key recovery and unmasking (the
-   key layer) are offered as a separate build switch only after a maintainer agrees, and no EVS code goes upstream
-   (D7). No upstream maintainer is contacted until `libkcbs-core` and `kcbsd` exist and are tested in this repository
-   and a short proposal per host is drafted; then each contact needs the owner's approval, one by one (D8).
+1. The owner [confirmed step 6](docs/owner-decisions-step6-2026-12-14.md) of [upstream preparation](upstream/README.md).
+   The shared [C99 core](upstream/libkcbs-core/README.md), optional [key layer](upstream/libkcbs-keys/README.md) and
+   [`kcbsd`](upstream/kcbsd/README.md) now run here. The receiver accepts dumps and KCBX streams. Its
+   `kcbs-receiver` and `dream` entry points report `demod: no`. The [EVS wrapper](upstream/evs-plugin/README.md)
+   stays in this repository. Its tests used mock decoders.
+   Step 7 covers thin adapters in this repository. The owner chooses each host's licence before drafting.
+   The first contributions are codec-free and key-free. A maintainer must agree before the optional key layer
+   is offered (D7). Step 8 covers a short proposal for each host. Each contact needs separate owner approval (D8).
 2. When the owner asks: two numbered amendments for the music path (D1b (i)). The first turns
    [role-1 fill](docs/glossary.md#role-1-fill) and solved role-2/3 slots off inside music, with a definition of
    "inside music" that a live receiver can compute, so that the shipped audio equals conceal-only there. The second
@@ -106,7 +101,7 @@ the [work plan](docs/upstream-prep-plan-draft-2026-12-11.md). A readability pass
 | Every document, with its status (current, record, superseded) | [docs/README.md](docs/README.md) |
 | A project term | [docs/glossary.md](docs/glossary.md) |
 | The M1 result, and the decisions on it | [M1 Registered Report](docs/M1-registered-report-2026-12-11.md), [owner decisions of 2026-12-11](docs/owner-decisions-2026-12-11.md) and [2026-12-13](docs/owner-decisions-2026-12-13.md) |
-| The plan and the current brief | [roadmap](docs/roadmap.md), [next-session brief](docs/next-session-libkcbs-core-2026-12-13.md) |
+| The plan and current status | [Roadmap](docs/roadmap.md), [step 6 confirmation](docs/owner-decisions-step6-2026-12-14.md) |
 | Upstream specification and test vectors | [upstream/spec/README.md](upstream/spec/README.md), [upstream/vectors/README.md](upstream/vectors/README.md) |
 | Dated news entries that used to be on this page | [docs/news.md](docs/news.md) |
 | What each script does, and which are frozen | [scripts/README.md](scripts/README.md) |
@@ -967,7 +962,7 @@ GPL-2.0-or-later`, at the recipient's option, as recorded in its sidecar notice
 edited. The second licence lets GPL-2.0-or-later hosts such as Dream carry a port of it
 ([owner decision, 2026-12-11](docs/owner-decisions-2026-12-11.md)). It does not extend to the
 key models or to any other file. New shared-decoder code (`libkcbs-core`, `libkcbs-keys`, `kcbsd`) is
-to be GPL-2.0-or-later, and the EVS plug-in wrapper and the KCBX wire format are to be MIT.
+GPL-2.0-or-later. The EVS plug-in wrapper and the KCBX wire format are MIT-licensed.
 The rest of the project's original code stays `GPL-3.0-only`; third-party and contributed parts keep their own
 notices (see above).
 

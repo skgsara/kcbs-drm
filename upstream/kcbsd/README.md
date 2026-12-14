@@ -1,6 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # kcbsd
 
+The [owner confirmed step 6](../../docs/owner-decisions-step6-2026-12-14.md) on 2026-12-14 UTC.
+See the [independent checks](PARITY-PROVENANCE.md) for results and limits.
+
 `kcbsd` reads records from the KCBS-2 data service of the Korean Central
 Broadcasting Station (KCBS). It uses [libkcbs-core](../spec/KCBS-ABI.md) for
 layer 1 (L1). Layer 2 (L2) adds [libkcbs-keys](../spec/KCBS-KEYS-ABI.md) for

@@ -1545,8 +1545,9 @@ Formal definition:
 
 ### Upstream preparation
 
-The planned codec-free and key-free work toward upstream (D1b (iii), D7): the onair desk study, an interface
-specification, libkcbs-core, the libkcbs-keys port, kcbsd and thin adapters. It starts after the readability pass.
+The [work toward contributions](../upstream/README.md) to other receivers. It started on 2026-12-11
+with the OnAir study. The [owner confirmed step 6](owner-decisions-step6-2026-12-14.md) on 2026-12-14 UTC.
+Step 7 covers local adapter drafts. Step 8 covers a short proposal per host.
 
 Also called: Upstream Preparation.\
 Formal definition:
@@ -1556,10 +1557,11 @@ and
 
 ### Layers L0 to L4
 
-The planned architecture, one decoder with thin adapters. L0 is the host, which demodulates DRM and hands over the
-728-octet MSC record. L1 is libkcbs-core, L2 libkcbs-keys, and L3 the EVS stage that each user builds; L4, the heavy
-and research stages, stays in this repository. The EVS plug-in wrapper, the one file that would link against the
-user-built EVS decoder, is to be MIT-licensed (D6).
+Layer 0 (L0) is the host that demodulates [DRM](#drm) and hands over
+[main service channel records](#msc-msc-record-and-packet). L1 is [libkcbs-core](#libkcbs-core).
+L2 is [libkcbs-keys](#libkcbs-keys). L3 covers audio synthesis with a user-built [EVS](#evs) decoder.
+The [MIT wrapper](../upstream/evs-plugin/README.md) stays in this repository. L4 covers research stages
+that also stay here.
 
 Also called: EVS plug-in wrapper.\
 Formal definition:
@@ -1569,39 +1571,38 @@ and
 
 ### libkcbs-core
 
-A planned shared C99 library under GPL-2.0-or-later: packet and data-unit CRCs, phase and counter, salvage,
-multi-source merge, extraction of the 60 words, a G.192 writer and status counters. Its planned C interface is
-`kcbs.h`. It is to be written in a two-person clean room and does not exist yet.
+The C99 library that checks packet and data-unit checksums, recovers damaged records, pools packets
+from several sources and extracts the 60 words of each group. Its public interface is `kcbs.h`.
+The [command-line receiver](#kcbsd) writes the frame files.
 
 Formal definition:
-[docs/upstream-hosts-2026-12-05.md section "Recommended architecture"](upstream-hosts-2026-12-05.md#recommended-architecture).
+[libkcbs-core](../upstream/libkcbs-core/README.md) and [the C interface](../upstream/spec/KCBS-ABI.md).
 
 ### libkcbs-keys
 
-A planned library: the text-tail key solver ported from `scripts/group_text_keys.py`, role-0 unmasking, and parsing
-and checking of text records. It would sit behind its own build switch, `KCBS_ENABLE_KEYS`, and go upstream only after
-a maintainer agrees (D7).
+The optional C99 library for text-tail key recovery, role-0 unmasking and scrolling text.
+Build it with `KCBS_ENABLE_KEYS=1`. The character model is a separate file.
 
 Formal definition:
-[docs/upstream-hosts-2026-12-05.md section "Recommended architecture"](upstream-hosts-2026-12-05.md#recommended-architecture).
+[libkcbs-keys](../upstream/libkcbs-keys/README.md) and [the key interface](../upstream/spec/KCBS-KEYS-ABI.md).
 
 ### kcbsd
 
-A planned daemon in this repository: a live receiver that would take input from many kinds of source and merge any
-number of receivers at packet level. It would output PCM (pulse-code modulation) audio, text, status JSON and KCBX
-records.
+A command-line receiver that accepts dumps or [KCBX](#kcbx) streams and pools packets across sources.
+It writes frame files, group records and status. Layer 2 adds scrolling text. When invoked as
+`kcbs-receiver` or `dream`, the current build reports `demod: no`. It cannot demodulate raw [I/Q](#iq-and-iq-only)
+or synthesize audio.
 
 Formal definition:
-[docs/upstream-hosts-2026-12-05.md section "Recommended architecture"](upstream-hosts-2026-12-05.md#recommended-architecture).
+[Receiver guide](../upstream/kcbsd/README.md) and [command-line contract](../upstream/spec/KCBSD-CLI.md).
 
 ### KCBX
 
-A planned wire format that carries the records of the planned C interface `kcbs.h` ([libkcbs-core](#libkcbs-core))
-over pipes, TCP, UDP or files: little-endian, with a 32-byte header that starts with the magic "KCBX". Its header and
-spec are to be MIT-licensed (D6).
+The MIT-licensed wire format for KCBS-2 records. It uses little-endian fields and a 32-byte version 1 header
+starting with `KCBX`. It carries records over files, pipes, stream sockets and datagrams.
 
 Formal definition:
-[docs/upstream-hosts-2026-12-05.md section "Interface sketch", item 2](upstream-hosts-2026-12-05.md#interface-sketch).
+[Wire format](../upstream/spec/KCBX.md) and [header](../upstream/spec/kcbx.h).
 
 ### onair and the onair desk study
 

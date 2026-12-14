@@ -1,6 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Enhanced Voice Services plug-in
 
+The [owner confirmed step 6](../../docs/owner-decisions-step6-2026-12-14.md) on 2026-12-14 UTC.
+See the [independent checks](PARITY-PROVENANCE.md) for results and limits.
+
 This C99 wrapper implements version 1 of the [Enhanced Voice Services (EVS)
 application binary interface (ABI)](../spec/EVS-PLUGIN.md). The Massachusetts
 Institute of Technology (MIT) licence permits reuse of the wrapper with its

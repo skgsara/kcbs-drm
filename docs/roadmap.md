@@ -7,13 +7,12 @@ OpenWebRX+, KiwiSDR, and onair.
 
 Nothing in the broadcast is decoded with a key from a receiver: the whole chain runs from the I/Q. Role-0 EVS
 words (one slot in four) come out exact wherever a group's text tail is recovered; the other 27 masked bytes
-per group are the research frontier. This file is the top-level plan. Depth is in two companion documents:
+per group are the research frontier. The records below describe the work behind this plan.
 
-- [Next-session brief: kcbsd, kcbs-receiver, and evs-plugin, 2026-12-13](next-session-kcbsd-2026-12-13.md)
-  -- **start here**: the prompt for the next Antigravity session (step 6: clean-room agent B implementation of
-  `upstream/kcbsd/` for `kcbsd` and the `demod: no` `kcbs-receiver` contract, MIT `upstream/evs-plugin/` wrapper kept
-  in this repository, and independent verification from frozen commits `d639b0f`, `eaf1daf`, and `9484ed6`), the road
-  map and the standing constraints.
+- The [owner confirmed step 6](owner-decisions-step6-2026-12-14.md) on 2026-12-14 UTC. The
+  [receiver](../upstream/kcbsd/README.md) and [local EVS wrapper](../upstream/evs-plugin/README.md) passed
+  independent verification. The [step 6 brief](next-session-kcbsd-2026-12-13.md) records their scope.
+  Step 7 covers local adapter drafts for the receiver projects.
 - [Next-session brief: libkcbs-keys implementation and parity, 2026-12-13](next-session-libkcbs-keys-2026-12-13.md)
   -- superseded (step 5 `libkcbs-keys` confirmed by the owner on 2026-12-13 and merged into `main` at `9484ed6`).
 - [Next-session brief: libkcbs-core implementation and parity, 2026-12-13](next-session-libkcbs-core-2026-12-13.md)
@@ -74,8 +73,8 @@ Decided by the owner on 2026-12-11 (report section 10): M1 not met on this captu
 through a prospective amendment that turns role-1 fill and solved role-2/3 slots off inside music, plus the
 listening-rule amendment it needs, both frozen before a fresh registered capture (D1b (i)); meanwhile the codec-free
 and key-free upstream preparation goes ahead (D1b (iii), D7), after a readability pass over the docs and code that the
-owner put first on 2026-12-11 (done the same day: [record](readability-review-2026-12-11.md); the next session starts
-the upstream work: [brief](next-session-upstream-prep-2026-12-11.md)); the role-1 fill row stays unchanged for this
+owner put first on 2026-12-11 (done the same day: [record](readability-review-2026-12-11.md), followed by
+[upstream preparation](../upstream/README.md)); the role-1 fill row stays unchanged for this
 registration, and role-1 fill is never called "supported" (D2, RR1); the VALID session stands with the sitting gap
 recorded (D3); the honest label is signed off, its revised wording confirmed (D5); shared-core licence
 GPL-2.0-or-later with MIT at the EVS wrapper and KCBX (D6); no maintainer contact before `libkcbs-core` and `kcbsd`
@@ -196,25 +195,25 @@ In priority order; the research detail and gates are in the [IQ-only roadmap](iq
 
 ## Upstream contribution
 
-Music must be covered (bar M1) before the music path goes upstream; the codec-free, key-free parts
-(recognition, export, salvage, role-0 text) can go sooner. The architecture is **one shared decoder, thin
-per-host adapters**, handing over at the raw 728-byte MSC frame, with EVS always built by the user (its
-reference code has no redistribution licence). Recommended order and the per-host licence, reach and
-acceptance analysis are in the [upstream desk study](upstream-hosts-2026-12-05.md); the summary:
+The music path waits for [milestone M1](M1-registered-report-2026-12-11.md). Recognition, export and salvage
+can proceed now. First drafts have no codec or key dependency. The [host study](upstream-hosts-2026-12-05.md)
+describes longer-term options as well. The owner chooses each host licence before its adapter is written.
 
-1. **Shared core + `kcbsd`** in this repository first (no upstream change): `libkcbs-core` (transport, salvage,
-   merge, group/word extraction, G.192/MIME) and `libkcbs-keys` (text-tail solver), plus a source-agnostic
-   live receiver that merges any number of receivers at packet level and feeds a user-built EVS stage.
+1. The [shared core](../upstream/libkcbs-core/README.md) pools packets from multiple sources.
+   [`kcbsd`](../upstream/kcbsd/README.md) reads dumps and KCBX streams and writes status, groups and frames.
+   [Key recovery](../upstream/libkcbs-keys/README.md) is optional. The [EVS wrapper](../upstream/evs-plugin/README.md)
+   stays in this repository. Live Dream demodulation and audio synthesis remain separate work.
 2. **KiwiSDR** — recognise KCBS-2 and show a panel notice instead of dead air; fix the DPRK station-list
    entries; a `--drm-rsci` option for kiwiclient. Largest reach near Korea. [jks-prv/KiwiSDR](https://github.com/jks-prv/KiwiSDR)
-3. **DecDRM** — codec-free group assembly, key solver, Korean text, status and G.192 export in-tree; an EVS
-   loader only if the maintainer agrees. [CasualArclamp/DecDRM](https://github.com/CasualArclamp/DecDRM)
-4. **Dream** — a generic data-unit/stream export and offline finite-file input upstream, then an out-of-tree
-   KCBS plug-in (the shared core plus the user's EVS). Dream is also the demodulator the others embed.
+3. **DecDRM** — start with data export, group assembly and status. A later key layer needs maintainer agreement.
+   [CasualArclamp/DecDRM](https://github.com/CasualArclamp/DecDRM)
+4. **Dream** — a generic, opt-in export of data units or streams. Offline finite-file input is a later option.
+   Dream is also the demodulator that other hosts embed.
    [Drm-tools/dream](https://github.com/Drm-tools/dream) (the GitHub repository now exists;
    [SourceForge](https://sourceforge.net/projects/drm/))
 5. **OpenWebRX+ / OpenWebRX** — a new `kcbs` mode modelled on TETRA, with an external user-installed
-   `kcbs-receiver` binary and an optional once-per-frequency background service.
+   `kcbs-receiver` binary and an optional once-per-frequency background service. The feature check must
+   keep this mode unavailable when the receiver reports `demod: no`.
    [luarvique/openwebrx](https://github.com/luarvique/openwebrx), [jketterl/openwebrx](https://github.com/jketterl/openwebrx)
 6. **onair** (OnAir, [adswill/OnAir](https://github.com/adswill/OnAir)) — the desk study of 2026-12-11
    ([record](upstream-onair-2026-12-11.md)) finds it a source and recognition host (a source of I/Q recordings and a
@@ -226,8 +225,8 @@ acceptance analysis are in the [upstream desk study](upstream-hosts-2026-12-05.m
 7. **SDRangel** — optional fifth host: a `modemdrm` KCBS component with an optional `find_package` for the
    shared core and a user EVS build.
 
-For every host, report the service ID, text-checksum results, and the number of EVS frames supplied to the
-audio decoder. The November examples provide reference packets, frame counts and audio for comparison.
+For each host, report the service identifier, text-checksum results and number of frames sent to the audio decoder.
+Mark any stage that did not run. The November examples provide reference packets, frame counts and audio for comparison.
 [Reference decodes](november-2026.md)
 
 Owner decisions of 2026-12-11 ([record](owner-decisions-2026-12-11.md); M1 report D6 to D8): the shared core

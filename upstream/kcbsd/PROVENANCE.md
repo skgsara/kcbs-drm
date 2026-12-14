@@ -2,7 +2,7 @@
 # Receiver implementation provenance
 
 Status: [Independent verification](PARITY-PROVENANCE.md) passed.
-Owner review is pending.
+The [owner confirmed step 6](../../docs/owner-decisions-step6-2026-12-14.md) on 2026-12-14 UTC.
 
 Agent B implemented the receiver and its tests on 2026-12-13 in the
 isolated directory `/tmp/kcbs-step6-B`. The output directory was

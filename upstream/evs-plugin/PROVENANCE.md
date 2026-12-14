@@ -2,7 +2,7 @@
 # Enhanced Voice Services plug-in provenance
 
 Status: [Independent verification](PARITY-PROVENANCE.md) passed with a mock decoder.
-Owner review is pending.
+The [owner confirmed step 6](../../docs/owner-decisions-step6-2026-12-14.md) on 2026-12-14 UTC.
 
 Date of work: 2026-12-13
 
