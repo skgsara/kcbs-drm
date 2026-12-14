@@ -15,8 +15,10 @@ written on 2026-12-11 by the readability pass and is kept up to date. Terms are 
    [`owner-decisions-2026-12-13.md`](owner-decisions-2026-12-13.md), and
    [`owner-decisions-l2-2026-12-13.md`](owner-decisions-l2-2026-12-13.md): the owner's decisions on the M1 report,
    licences, the order of work, and the confirmed L1 and L2 upstream specifications.
-5. The [step 6 confirmation](owner-decisions-step6-2026-12-14.md) covers the [command-line receiver](../upstream/kcbsd/README.md)
-   and the [Enhanced Voice Services (EVS) wrapper](../upstream/evs-plugin/README.md). Step 7 covers local adapter drafts.
+5. [Start the next session with the step 7 prompt](next-session-adapters-2026-12-14.md#prompt-to-paste).
+   It covers local host adapters, the licence decisions needed before drafting and how to test each draft.
+6. The [step 6 confirmation](owner-decisions-step6-2026-12-14.md) covers the [command-line receiver](../upstream/kcbsd/README.md)
+   and the [Enhanced Voice Services (EVS) wrapper](../upstream/evs-plugin/README.md). The step 6 merge is `3bb0208`.
    The [upstream preparation brief](next-session-upstream-prep-2026-12-11.md) lists the files that must stay unchanged
    and the setup steps for a fresh container.
 
@@ -44,8 +46,9 @@ index is where their status is kept.
 | File | Date | Status | What it holds |
 |---|---|---|---|
 | [`roadmap.md`](roadmap.md) | kept up to date | current | The top-level plan: the goal, the companion documents, the M1 status table as of 2026-12-11, the quality bar for each kind of content, and the remaining work. |
+| [`next-session-adapters-2026-12-14.md`](next-session-adapters-2026-12-14.md) | 2026-12-14 UTC | current | Step 7 prompt, project goal, road map, host choices, licence checks, local drafts and independent verification. |
 | [`owner-decisions-step6-2026-12-14.md`](owner-decisions-step6-2026-12-14.md) | 2026-12-14 UTC | record | The owner confirmed the receiver and EVS wrapper at `ad3fc53`. Each host licence still needs a decision. |
-| [`next-session-kcbsd-2026-12-13.md`](next-session-kcbsd-2026-12-13.md) | 2026-12-13 | record | The step 6 brief for the command-line receiver and the local EVS wrapper. The [receiver checks](../upstream/kcbsd/PARITY-PROVENANCE.md) and [mock decoder checks](../upstream/evs-plugin/PARITY-PROVENANCE.md) passed. The [owner confirmed step 6](owner-decisions-step6-2026-12-14.md). |
+| [`next-session-kcbsd-2026-12-13.md`](next-session-kcbsd-2026-12-13.md) | 2026-12-13 | superseded by `next-session-adapters-2026-12-14.md` | The step 6 brief for the command-line receiver and the local EVS wrapper. The [receiver checks](../upstream/kcbsd/PARITY-PROVENANCE.md) and [mock decoder checks](../upstream/evs-plugin/PARITY-PROVENANCE.md) passed. The [owner confirmed step 6](owner-decisions-step6-2026-12-14.md). |
 | [`next-session-libkcbs-keys-2026-12-13.md`](next-session-libkcbs-keys-2026-12-13.md) | 2026-12-13 | superseded by `next-session-kcbsd-2026-12-13.md` | The brief for step 5 of the upstream plan (`libkcbs-keys` in C99 under `KCBS_ENABLE_KEYS`, independent verification, and development-group parity; done, confirmed, and merged into `main` at `9484ed6`). |
 | [`owner-decisions-l2-2026-12-13.md`](owner-decisions-l2-2026-12-13.md) | 2026-12-13 | record | The owner's Layer L2 decisions of 2026-12-13: confirmation of the Layer L2 spec and vectors (`d2d94c9`, L2 rounds 1 and 2) and all ten section 5.4 defaults, merging to `main`, pushing, and moving step 5 (`libkcbs-keys`) to the next session. |
 | [`next-session-libkcbs-core-2026-12-13.md`](next-session-libkcbs-core-2026-12-13.md) | 2026-12-13 | superseded by `next-session-libkcbs-keys-2026-12-13.md` | The brief for step 3 of the upstream plan (`libkcbs-core` in C99 by clean-room agent B and parity against the black-box oracle by agent C; done and merged at `eaf1daf`). |

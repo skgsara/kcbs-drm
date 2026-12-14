@@ -20,7 +20,7 @@ contact needs the owner's approval, one by one.
 | [`libkcbs-keys/`](libkcbs-keys/) | the key layer, behind `KCBS_ENABLE_KEYS` | GPL-2.0-or-later | confirmed by owner; verified by independent verifier (clean-room audit and development-group parity) |
 | [`kcbsd/`](kcbsd/README.md) | The command-line receiver reads dumps and KCBX streams. Build with `KCBS_ENABLE_KEYS=1` for layer L2. The `kcbs-receiver` and `dream` entry points report `demod: no`. | GPL-2.0-or-later | [Verified](kcbsd/PARITY-PROVENANCE.md), confirmed by owner |
 | [`evs-plugin/`](evs-plugin/README.md) | Users build the EVS wrapper locally with their own 3rd Generation Partnership Project (3GPP) decoder. This wrapper stays here and is never proposed upstream (D7). | MIT | [Verified with a mock decoder](evs-plugin/PARITY-PROVENANCE.md), confirmed by owner |
-| `adapters/<host>/` | Local adapter drafts for each host | The owner chooses each licence before drafting | Step 7 is next |
+| `adapters/<host>/` | Local adapter drafts for each host | The owner chooses each licence before drafting | [Step 7 brief](../docs/next-session-adapters-2026-12-14.md) |
 
 The rules of the work, among them the two-person clean room and what each agent may read, are in the work plan
 [`../docs/upstream-prep-plan-draft-2026-12-11.md`](../docs/upstream-prep-plan-draft-2026-12-11.md). No EVS source or

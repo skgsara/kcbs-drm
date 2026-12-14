@@ -9,10 +9,12 @@ Nothing in the broadcast is decoded with a key from a receiver: the whole chain 
 words (one slot in four) come out exact wherever a group's text tail is recovered; the other 27 masked bytes
 per group are the research frontier. The records below describe the work behind this plan.
 
+- [Start the next session with the step 7 prompt](next-session-adapters-2026-12-14.md#prompt-to-paste).
+  It covers local adapter drafts and the owner decisions needed for each host.
 - The [owner confirmed step 6](owner-decisions-step6-2026-12-14.md) on 2026-12-14 UTC. The
   [receiver](../upstream/kcbsd/README.md) and [local EVS wrapper](../upstream/evs-plugin/README.md) passed
   independent verification. The [step 6 brief](next-session-kcbsd-2026-12-13.md) records their scope.
-  Step 7 covers local adapter drafts for the receiver projects.
+  The step 6 merge into `main` is `3bb0208`.
 - [Next-session brief: libkcbs-keys implementation and parity, 2026-12-13](next-session-libkcbs-keys-2026-12-13.md)
   -- superseded (step 5 `libkcbs-keys` confirmed by the owner on 2026-12-13 and merged into `main` at `9484ed6`).
 - [Next-session brief: libkcbs-core implementation and parity, 2026-12-13](next-session-libkcbs-core-2026-12-13.md)
