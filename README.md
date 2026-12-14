@@ -82,10 +82,12 @@ the [work plan](docs/upstream-prep-plan-draft-2026-12-11.md). A readability pass
    [`kcbsd`](upstream/kcbsd/README.md) now run here. The receiver accepts dumps and KCBX streams. Its
    `kcbs-receiver` and `dream` entry points report `demod: no`. The [EVS wrapper](upstream/evs-plugin/README.md)
    stays in this repository. Its tests used mock decoders.
-   [Step 7](docs/next-session-adapters-2026-12-14.md) covers thin adapters in this repository.
-   The owner chooses each host's licence before drafting.
-   The first contributions are codec-free and key-free. A maintainer must agree before the optional key layer
-   is offered (D7). Step 8 covers a short proposal for each host. Each contact needs separate owner approval (D8).
+   The [owner accepted step 7](docs/owner-decisions-step7-2026-12-14.md) at `b9e2aaa`.
+   The [six local adapters](docs/upstream-adapter-checks.md) passed independent checks with synthetic
+   inputs and selected host interfaces. No complete host or live receiver ran.
+   [Step 8](docs/next-session-proposals-2026-12-14.md#prompt-to-paste) is a short local proposal for each host.
+   First contributions are codec-free and key-free. A maintainer must agree before the optional key layer
+   is offered (D7). Each contact needs separate owner approval (D8).
 2. When the owner asks: two numbered amendments for the music path (D1b (i)). The first turns
    [role-1 fill](docs/glossary.md#role-1-fill) and solved role-2/3 slots off inside music, with a definition of
    "inside music" that a live receiver can compute, so that the shipped audio equals conceal-only there. The second
@@ -102,7 +104,7 @@ the [work plan](docs/upstream-prep-plan-draft-2026-12-11.md). A readability pass
 | Every document, with its status (current, record, superseded) | [docs/README.md](docs/README.md) |
 | A project term | [docs/glossary.md](docs/glossary.md) |
 | The M1 result, and the decisions on it | [M1 Registered Report](docs/M1-registered-report-2026-12-11.md), [owner decisions of 2026-12-11](docs/owner-decisions-2026-12-11.md) and [2026-12-13](docs/owner-decisions-2026-12-13.md) |
-| The plan and the current brief | [Roadmap](docs/roadmap.md), [step 7 prompt](docs/next-session-adapters-2026-12-14.md#prompt-to-paste) |
+| The plan and the current brief | [Roadmap](docs/roadmap.md), [step 8 prompt](docs/next-session-proposals-2026-12-14.md#prompt-to-paste) |
 | Upstream specification and test vectors | [upstream/spec/README.md](upstream/spec/README.md), [upstream/vectors/README.md](upstream/vectors/README.md) |
 | Dated news entries that used to be on this page | [docs/news.md](docs/news.md) |
 | What each script does, and which are frozen | [scripts/README.md](scripts/README.md) |

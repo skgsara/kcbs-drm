@@ -4,7 +4,8 @@
 Status: layer L1, `libkcbs-core`, layer-L2 specification and vectors, and `libkcbs-keys` reviewed and confirmed by the
 owner on 2026-12-13 (rounds 29 and 30, agent C parity audit, L2 rounds 1 and 2, Step 5 parity audit). The independent
 verifier accepted the step 6 receiver and wrapper. The [owner confirmed step 6](../docs/owner-decisions-step6-2026-12-14.md)
-on 2026-12-14 UTC. This folder was started on 2026-12-11.
+on 2026-12-14 UTC and [accepted the six local step 7 drafts](../docs/owner-decisions-step7-2026-12-14.md)
+at `b9e2aaa`. This folder was started on 2026-12-11.
 
 This folder holds the work that this project plans to offer to open receiver projects (Dream, DecDRM, OpenWebRX and
 OpenWebRX+, KiwiSDR, OnAir): a C library that recovers the data units and EVS (Enhanced Voice Services) frames of
@@ -20,7 +21,11 @@ contact needs the owner's approval, one by one.
 | [`libkcbs-keys/`](libkcbs-keys/) | the key layer, behind `KCBS_ENABLE_KEYS` | GPL-2.0-or-later | confirmed by owner; verified by independent verifier (clean-room audit and development-group parity) |
 | [`kcbsd/`](kcbsd/README.md) | The command-line receiver reads dumps and KCBX streams. Build with `KCBS_ENABLE_KEYS=1` for layer L2. The `kcbs-receiver` and `dream` entry points report `demod: no`. | GPL-2.0-or-later | [Verified](kcbsd/PARITY-PROVENANCE.md), confirmed by owner |
 | [`evs-plugin/`](evs-plugin/README.md) | Users build the EVS wrapper locally with their own 3rd Generation Partnership Project (3GPP) decoder. This wrapper stays here and is never proposed upstream (D7). | MIT | [Verified with a mock decoder](evs-plugin/PARITY-PROVENANCE.md), confirmed by owner |
-| `adapters/<host>/` | Local adapter drafts for each host | The owner chooses each licence before drafting | [Step 7 brief](../docs/next-session-adapters-2026-12-14.md) |
+| [`adapters/`](adapters/) | Local drafts for six hosts. No live receiver or full host build. | The owner chose [terms per host](../docs/upstream-adapter-checks.md#decisions-and-test-scope). | [Independently verified for step 7](../docs/upstream-adapter-checks.md#independent-results), confirmed by owner |
+
+[Step 8](../docs/next-session-proposals-2026-12-14.md#prompt-to-paste) is a separate session.
+Draft one short proposal per host here in the repository. Keep the first contribution codec-free and
+key-free. No proposal has been sent. Each contact needs its own owner approval.
 
 The rules of the work, among them the two-person clean room and what each agent may read, are in the work plan
 [`../docs/upstream-prep-plan-draft-2026-12-11.md`](../docs/upstream-prep-plan-draft-2026-12-11.md). No EVS source or

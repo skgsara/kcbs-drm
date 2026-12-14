@@ -9,8 +9,11 @@ Nothing in the broadcast is decoded with a key from a receiver: the whole chain 
 words (one slot in four) come out exact wherever a group's text tail is recovered; the other 27 masked bytes
 per group are the research frontier. The records below describe the work behind this plan.
 
-- [Start the next session with the step 7 prompt](next-session-adapters-2026-12-14.md#prompt-to-paste).
-  It covers local adapter drafts and the owner decisions needed for each host.
+- [Start the next session with the step 8 prompt](next-session-proposals-2026-12-14.md#prompt-to-paste).
+  Draft six short proposals locally. Each maintainer contact needs separate owner approval.
+- The [owner accepted step 7](owner-decisions-step7-2026-12-14.md) at `b9e2aaa`.
+  The [independent checks](upstream-adapter-checks.md#independent-results) used selected host
+  interfaces and simulations. The [step 7 brief](next-session-adapters-2026-12-14.md) records the scope.
 - The [owner confirmed step 6](owner-decisions-step6-2026-12-14.md) on 2026-12-14 UTC. The
   [receiver](../upstream/kcbsd/README.md) and [local EVS wrapper](../upstream/evs-plugin/README.md) passed
   independent verification. The [step 6 brief](next-session-kcbsd-2026-12-13.md) records their scope.
@@ -197,35 +200,28 @@ In priority order; the research detail and gates are in the [IQ-only roadmap](iq
 
 ## Upstream contribution
 
-The music path waits for [milestone M1](M1-registered-report-2026-12-11.md). Recognition, export and salvage
-can proceed now. First drafts have no codec or key dependency. The [host study](upstream-hosts-2026-12-05.md)
-describes longer-term options as well. The owner chooses each host licence before its adapter is written.
+The music path waits for [milestone M1](M1-registered-report-2026-12-11.md). Recognition, export and
+salvage can proceed under D1b (iii) and D7. The [step 7 record](upstream-adapter-checks.md)
+gives the pinned revisions, owner-selected licences, test results and limits. The next session covers
+one short local proposal per host in the same order. OpenWebRX+ and OnAir have equal priority.
 
-1. The [shared core](../upstream/libkcbs-core/README.md) pools packets from multiple sources.
-   [`kcbsd`](../upstream/kcbsd/README.md) reads dumps and KCBX streams and writes status, groups and frames.
-   [Key recovery](../upstream/libkcbs-keys/README.md) is optional. The [EVS wrapper](../upstream/evs-plugin/README.md)
-   stays in this repository. Live Dream demodulation and audio synthesis remain separate work.
-2. **KiwiSDR** — recognise KCBS-2 and show a panel notice instead of dead air; fix the DPRK station-list
-   entries; a `--drm-rsci` option for kiwiclient. Largest reach near Korea. [jks-prv/KiwiSDR](https://github.com/jks-prv/KiwiSDR)
-3. **DecDRM** — start with data export, group assembly and status. A later key layer needs maintainer agreement.
-   [CasualArclamp/DecDRM](https://github.com/CasualArclamp/DecDRM)
-4. **Dream** — a generic, opt-in export of data units or streams. Offline finite-file input is a later option.
-   Dream is also the demodulator that other hosts embed.
-   [Drm-tools/dream](https://github.com/Drm-tools/dream) (the GitHub repository now exists;
-   [SourceForge](https://sourceforge.net/projects/drm/))
-5. **OpenWebRX+ / OpenWebRX** — a new `kcbs` mode modelled on TETRA, with an external user-installed
-   `kcbs-receiver` binary and an optional once-per-frequency background service. The feature check must
-   keep this mode unavailable when the receiver reports `demod: no`.
-   [luarvique/openwebrx](https://github.com/luarvique/openwebrx), [jketterl/openwebrx](https://github.com/jketterl/openwebrx)
-6. **onair** (OnAir, [adswill/OnAir](https://github.com/adswill/OnAir)) — the desk study of 2026-12-11
-   ([record](upstream-onair-2026-12-11.md)) finds it a source and recognition host (a source of I/Q recordings and a
-   place for a recognition notice, not a decoding host). It has its own DRM receiver and no RSCI (receiver status and
-   control interface) output, and, by code reading, a data-service filter that passes only four known user
-   applications, so KCBS-2 packets are not even counted; its SDC (service description channel) application-domain
-   coding is also inverted. The study recommends placing it level with OpenWebRX+; the owner decides the order. The
-   same record recommends a `kcbsd` input adapter for UberSDR first and a host entry at low priority.
-7. **SDRangel** — optional fifth host: a `modemdrm` KCBS component with an optional `find_package` for the
-   shared core and a user EVS build.
+The [shared core](../upstream/libkcbs-core/README.md) pools packets from multiple sources.
+[`kcbsd`](../upstream/kcbsd/README.md) reads dumps and KCBX streams and writes status, groups and frames.
+[Key recovery](../upstream/libkcbs-keys/README.md) is optional. The [EVS wrapper](../upstream/evs-plugin/README.md)
+stays here. Live Dream demodulation and audio synthesis remain separate work.
+
+| Local draft | Scope and limits |
+|---|---|
+| [KiwiSDR](../upstream/adapters/kiwisdr/README.md) | Recognise the service from signalling and simulate a panel notice. The glue licence is unresolved. The station list stays separate. |
+| [DecDRM](../upstream/adapters/decdrm/README.md) | Observe raw frames before packet filtering. The optional exporter preserves the packet bytes and marks unreliable sequence numbers. |
+| [Dream](../upstream/adapters/dream/README.md) | Export an unsupported packet stream only when requested. Retain the raw application bytes. |
+| [OpenWebRX+](../upstream/adapters/openwebrx-plus/README.md) | Add a separate mode with a 48 kHz stereo process interface and a status socket. |
+| [OnAir](../upstream/adapters/onair/README.md) | Use raw domain 1 for recognition and opt-in logical frame export. Callback order cannot establish a reliable frame sequence. |
+| [Original OpenWebRX](../upstream/adapters/openwebrx/README.md) | Use its own mode and mono conversion after the stereo process. The draft omits the optional status socket. |
+
+Both OpenWebRX modes stay unavailable with the current `demod: no` receiver. Ordinary DRM keeps Dream.
+The [host study](upstream-hosts-2026-12-05.md) and [OnAir study](upstream-onair-2026-12-11.md)
+also discuss longer-term options. SDRangel and UberSDR are outside this batch.
 
 For each host, report the service identifier, text-checksum results and number of frames sent to the audio decoder.
 Mark any stage that did not run. The November examples provide reference packets, frame counts and audio for comparison.
@@ -237,5 +233,5 @@ out `contrib/kcbsdrm` and anything derived from KoryoFront is recommended, repor
 format are MIT; the existing research code stays GPL-3.0-only, except that `scripts/group_text_keys.py` is also
 offered under GPL-2.0-or-later. The first upstream contributions are codec-free and key-free. No maintainer is
 contacted, and no external issue or PR is opened, until the core and `kcbsd` are tested here and a short proposal
-per host is drafted; then each contact is approved by the owner one by one. The remaining questions are in the
-[desk study](upstream-hosts-2026-12-05.md#open-questions-for-user).
+per host is drafted. The owner then approves each contact separately. See the
+[decisions and remaining limits](upstream-adapter-checks.md#decisions-and-test-scope).
