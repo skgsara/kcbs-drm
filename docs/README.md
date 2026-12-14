@@ -15,10 +15,12 @@ written on 2026-12-11 by the readability pass and is kept up to date. Terms are 
    [`owner-decisions-2026-12-13.md`](owner-decisions-2026-12-13.md), and
    [`owner-decisions-l2-2026-12-13.md`](owner-decisions-l2-2026-12-13.md): the owner's decisions on the M1 report,
    licences, the order of work, and the confirmed L1 and L2 upstream specifications.
-5. [Start the next session with the step 8 prompt](next-session-proposals-2026-12-14.md#prompt-to-paste).
+5. [Start the offline Dream integration session](next-session-dream-2026-12-14.md#prompt-to-paste).
+   The [owner accepted step 8](owner-decisions-step8-2026-12-14.md) at `41af022`.
+   The [six local proposals](upstream-proposal-checks.md) passed independent review.
+   Nothing has been sent. Each contact needs separate owner approval under D8.
    The [owner accepted step 7](owner-decisions-step7-2026-12-14.md) at `b9e2aaa`.
-   The [adapter checks](upstream-adapter-checks.md) cover six pinned hosts, licence choices,
-   local test results and limits. Draft each proposal locally. Contact needs separate approval.
+   The [adapter checks](upstream-adapter-checks.md) give the host revisions, licences and test limits.
 6. The [step 6 confirmation](owner-decisions-step6-2026-12-14.md) covers the [command-line receiver](../upstream/kcbsd/README.md)
    and the [Enhanced Voice Services (EVS) wrapper](../upstream/evs-plugin/README.md). The step 6 merge is `3bb0208`.
    The [upstream preparation brief](next-session-upstream-prep-2026-12-11.md) lists the files that must stay unchanged
@@ -48,7 +50,10 @@ index is where their status is kept.
 | File | Date | Status | What it holds |
 |---|---|---|---|
 | [`roadmap.md`](roadmap.md) | kept up to date | current | The top-level plan: the goal, the companion documents, the M1 status table as of 2026-12-11, the quality bar for each kind of content, and the remaining work. |
-| [`next-session-proposals-2026-12-14.md`](next-session-proposals-2026-12-14.md) | 2026-12-14 UTC | current | Step 8 prompt for six short local proposals, independent review and an owner decision before each contact. |
+| [`next-session-dream-2026-12-14.md`](next-session-dream-2026-12-14.md) | 2026-12-14 UTC | current | Build and verify a local Dream demodulator for `kcbs-receiver` with offline in-phase and quadrature samples. Keep keys and codecs disabled. No maintainer contact. |
+| [`owner-decisions-step8-2026-12-14.md`](owner-decisions-step8-2026-12-14.md) | 2026-12-14 UTC | record | The owner accepted all six local proposals at `41af022`. Each contact still needs separate approval. |
+| [`upstream-proposal-checks.md`](upstream-proposal-checks.md) | 2026-12-14 UTC | current | The drafts start with [KiwiSDR](proposals/kiwisdr.md), [DecDRM](proposals/decdrm.md) and [Dream](proposals/dream.md). [OpenWebRX+](proposals/openwebrx-plus.md) and [OnAir](proposals/onair.md) share fourth place. [Original OpenWebRX](proposals/openwebrx.md) comes last. The owner accepted all six. |
+| [`next-session-proposals-2026-12-14.md`](next-session-proposals-2026-12-14.md) | 2026-12-14 UTC | record | Step 8 instructions for drafting and checking local proposals. Each contact still needs a separate decision. |
 | [`owner-decisions-step7-2026-12-14.md`](owner-decisions-step7-2026-12-14.md) | 2026-12-14 UTC | record | The owner accepted the six local drafts at `b9e2aaa`. The later instruction to merge and push step 7 applies only to this repository. |
 | [`upstream-adapter-checks.md`](upstream-adapter-checks.md) | 2026-12-14 UTC | current | Step 7 local drafts for KiwiSDR, DecDRM, Dream, OpenWebRX+, OnAir and original OpenWebRX. Independent checks passed within the stated limits. The owner confirmed step 7. |
 | [`next-session-adapters-2026-12-14.md`](next-session-adapters-2026-12-14.md) | 2026-12-14 UTC | superseded by `next-session-proposals-2026-12-14.md` | Step 7 prompt, project goal, road map, host choices, licence checks, local drafts and independent verification. |
