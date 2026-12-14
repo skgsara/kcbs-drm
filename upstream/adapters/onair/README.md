@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 # OnAir recognition and optional export
 
-[Independently verified](PARITY-PROVENANCE.md) for local tests. Owner review pending.
+[Independently verified](PARITY-PROVENANCE.md) for local tests.
+The [owner accepted step 7](../../../docs/owner-decisions-step7-2026-12-14.md) at `b9e2aaa`.
 
 This local C++20 draft targets
 [OnAir 5.1](https://github.com/adswill/OnAir-SDR/tree/751283019b2ab804daacdc9c9b4c2beae42cc704).

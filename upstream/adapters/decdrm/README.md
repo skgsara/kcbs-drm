@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # DecDRM raw frame export
 
-[Independently verified](PARITY-PROVENANCE.md) for local tests. Owner review pending.
+[Independently verified](PARITY-PROVENANCE.md) for local tests.
+The [owner accepted step 7](../../../docs/owner-decisions-step7-2026-12-14.md) at `b9e2aaa`.
 
 Local draft for [DecDRM 0.7.1 on main](https://github.com/CasualArclamp/DecDRM/tree/7ab4895f4c757bb70038442fce96e737a7963111).
 The [checks](PROVENANCE.md) simulate the DecDRM interface and run a real keys-disabled

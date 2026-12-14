@@ -1,7 +1,8 @@
 # Local adapter checks for step 7
 
 Two independent verifiers accepted the six local drafts within the
-[limits below](#independent-results). Owner review of step 7 is pending.
+[limits below](#independent-results). The [owner accepted step 7](owner-decisions-step7-2026-12-14.md)
+at `b9e2aaa`.
 No host has received a proposal or a patch.
 
 The owner chose the order and licences below during

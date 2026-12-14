@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # KiwiSDR service notice
 
-[Independently verified](PARITY-PROVENANCE.md) for local tests. Owner review pending.
+[Independently verified](PARITY-PROVENANCE.md) for local tests.
+The [owner accepted step 7](../../../docs/owner-decisions-step7-2026-12-14.md) at `b9e2aaa`.
 
 [Target and licence evidence](PROVENANCE.md).
 The [KCBS-2](../../../docs/glossary.md#kcbs-2) notice runs in a simulated

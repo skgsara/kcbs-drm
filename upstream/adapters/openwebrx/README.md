@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # OpenWebRX external receiver mode
 
-[Independently verified](PARITY-PROVENANCE.md) for local tests. Owner review pending.
+[Independently verified](PARITY-PROVENANCE.md) for local tests.
+The [owner accepted step 7](../../../docs/owner-decisions-step7-2026-12-14.md) at `b9e2aaa`.
 
 This local draft targets [the original OpenWebRX](https://github.com/jketterl/openwebrx/tree/640c5b0b3e19b10d823a7ee703f2a683ec848eac)
 at `640c5b0b3e19b10d823a7ee703f2a683ec848eac`. The owner chose the GNU

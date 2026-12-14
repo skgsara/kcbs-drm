@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Dream data export
 
-[Independently verified](PARITY-PROVENANCE.md) for local tests. Owner review pending.
+[Independently verified](PARITY-PROVENANCE.md) for local tests.
+The [owner accepted step 7](../../../docs/owner-decisions-step7-2026-12-14.md) at `b9e2aaa`.
 
 Local draft for
 [Drm-tools/dream main at 7b38ce5](https://github.com/Drm-tools/dream/tree/7b38ce59637a588960f7f379ca36f1851f68ce6e).
