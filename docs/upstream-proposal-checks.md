@@ -1,7 +1,7 @@
 # Local proposals for step 8
 
-Six independent reviewers accepted the drafts for local owner review.
-Nothing has been sent.
+Six independent reviewers checked the proposals. The [owner accepted all six](owner-decisions-step8-2026-12-14.md)
+at `41af022`. Nothing has been sent.
 Only the text under "Proposed message" is for the maintainer. The links below
 lead to the [step 7 evidence](upstream-adapter-checks.md#decisions-and-test-scope)
 for the [six adapters the owner accepted](owner-decisions-step7-2026-12-14.md).
@@ -24,8 +24,8 @@ Existing host files keep their own terms.
 
 ## Decisions still open
 
-- Review the six messages locally. Under [D8](owner-decisions-2026-12-11.md),
-  each future contact needs separate owner approval, even after review.
+- Under [D8](owner-decisions-2026-12-11.md), each future contact still
+  needs separate owner approval.
 - Leave KiwiSDR's two glue files alone until their terms are clear.
   Station data and export are separate work.
 - Keep the Dream hook here. Before showing any hook outside the repository,

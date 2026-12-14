@@ -1,6 +1,6 @@
 # KiwiSDR service notice
 
-Local draft. Independently checked. Awaiting owner review. Unsent.
+Local draft. Independently checked. [Accepted by the owner](../owner-decisions-step8-2026-12-14.md). Unsent.
 [Scope and evidence](../upstream-proposal-checks.md#drafts-and-licence-evidence) ·
 [KCBS-2](../glossary.md#kcbs-2)
 

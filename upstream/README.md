@@ -23,10 +23,10 @@ contact needs the owner's approval, one by one.
 | [`evs-plugin/`](evs-plugin/README.md) | Users build the EVS wrapper locally with their own 3rd Generation Partnership Project (3GPP) decoder. This wrapper stays here and is never proposed upstream (D7). | MIT | [Verified with a mock decoder](evs-plugin/PARITY-PROVENANCE.md), confirmed by owner |
 | [`adapters/`](adapters/) | Local drafts for six hosts. No live receiver or full host build. | The owner chose [terms per host](../docs/upstream-adapter-checks.md#decisions-and-test-scope). | [Independently verified for step 7](../docs/upstream-adapter-checks.md#independent-results), confirmed by owner |
 
-The [six step 8 proposals](../docs/upstream-proposal-checks.md) passed independent review and
-await owner review. They need no keys or codec. No proposal has been sent. Each contact needs
-separate owner approval under D8. Both OpenWebRX modes reject the current `demod: no` build.
-Ordinary DRM still selects Dream.
+The [owner accepted step 8](../docs/owner-decisions-step8-2026-12-14.md) at `41af022` after independent
+review of the [six local proposals](../docs/upstream-proposal-checks.md). They need no keys or codec.
+No proposal has been sent. Each contact needs separate owner approval under D8.
+Both OpenWebRX modes reject the current `demod: no` build. Ordinary DRM still selects Dream.
 
 The rules of the work, among them the two-person clean room and what each agent may read, are in the work plan
 [`../docs/upstream-prep-plan-draft-2026-12-11.md`](../docs/upstream-prep-plan-draft-2026-12-11.md). No EVS source or
