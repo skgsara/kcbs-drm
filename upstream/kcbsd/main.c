@@ -9,10 +9,10 @@ static void stop(int sig)
 {
     if (stopping) {
         if (sig == SIGINT) {
-            (void)write(2, "second SIGINT\n", 14);
+            if (write(2, "second SIGINT\n", 14) < 0) {}
             _exit(130);
         }
-        (void)write(2, "second SIGTERM\n", 15);
+        if (write(2, "second SIGTERM\n", 15) < 0) {}
         _exit(143);
     }
     stopping = 1;
@@ -39,13 +39,19 @@ static void version(Run *r, bool receiver)
 #else
     (void)r;
 #endif
-    printf("%s " VERSION "; keys: %s; evs: %s; demod: no\n%s\n",
+    printf("%s " VERSION "; keys: %s; evs: %s; demod: %s\n%s\n",
            receiver ? "kcbs-receiver" : "kcbsd", KCBS_ENABLE_KEYS ? "yes" : "no",
-           evs ? "yes" : "no", kcbs_version());
+           evs ? "yes" : "no", KCBS_ENABLE_DEMOD ? "yes" : "no", kcbs_version());
 #if KCBS_ENABLE_KEYS
     puts(kcbs_keys_version());
 #endif
-    if (receiver) puts("none");
+    if (receiver) {
+#if KCBS_ENABLE_DEMOD
+        puts(kcbs_demod_version());
+#else
+        puts("none");
+#endif
+    }
 }
 
 static void usage(void)
@@ -124,9 +130,13 @@ int parse(Run *r, int argc, char **argv)
     int i, stdouts = 0;
     kcbs_config *c = &r->config;
     if (!strcmp(base, "dream") || !strcmp(base, "kcbs-receiver")) {
+#if KCBS_ENABLE_DEMOD
+        return receiver_parse(r, argc, argv);
+#else
         if (argc == 2 && !strcmp(argv[1], "--version")) { version(r, true); return 0; }
         fprintf(stderr, "kcbs-receiver: this build has no DRM demodulator\n");
         return 2;
+#endif
     }
     kcbs_config_default(c);
     r->inputs = resize(NULL, (size_t)argc * sizeof(Input));
@@ -269,6 +279,10 @@ void cleanup(Run *r)
     kcbs_close(r->ctx);
 #if KCBS_ENABLE_KEYS
     close_keys(r);
+#endif
+#if KCBS_ENABLE_DEMOD
+    kcbs_demod_close(r->demod);
+    r->demod = NULL;
 #endif
     for (i = 0; i < METRICS; ++i) free(r->latency[i].v);
     free(r->timing);
