@@ -9,10 +9,16 @@ Nothing in the broadcast is decoded with a key from a receiver: the whole chain 
 words (one slot in four) come out exact wherever a group's text tail is recovered; the other 27 masked bytes
 per group are the research frontier. The records below describe the work behind this plan.
 
-- The [owner confirmed offline Dream demodulation](owner-decisions-dream-2026-12-20.md) at `021ee37`
-  ([`upstream/kcbs-dream/`](../upstream/kcbs-dream/README.md), [brief](next-session-dream-2026-12-14.md)).
-  The [owner accepted the six step 8 proposals](owner-decisions-step8-2026-12-14.md) at `41af022` (recorded at `3a41717`).
-  All six messages remain unsent; each maintainer contact needs separate owner approval under D8.
+- [Next-session brief for maintainer outreach, 2026-12-20 UTC](next-session-outreach-2026-12-20.md) — current. The
+  owner decided on 2026-12-20 UTC to start maintainer outreach one by one under D8 (KiwiSDR first, then DecDRM) before
+  building additional local offline host integrations, to defer the milestone M1 follow-up to a dedicated session, and to
+  keep `STATUS-JSON.md`, `kcbs-receiver`, `upstream/adapters/openwebrx-plus/kcbs.py`, intra-epoch `seq` counting, and
+  the `KCBS_ENABLE_KEYS=1` plus `KCBS_ENABLE_DEMOD=1` guard unchanged.
+- The [owner confirmed offline Dream demodulation](owner-decisions-dream-2026-12-20.md) at `021ee37` (merged into `main`
+  at `df7ad90`; [`upstream/kcbs-dream/`](../upstream/kcbs-dream/README.md),
+  [brief](next-session-dream-2026-12-14.md)). The [owner accepted the six step 8 proposals](owner-decisions-step8-2026-12-14.md)
+  at `41af022` (recorded at `3a41717`). All six messages remain unsent; each maintainer contact needs separate owner
+  approval under D8.
 - The [owner accepted step 7](owner-decisions-step7-2026-12-14.md) at `b9e2aaa`.
   The [independent checks](upstream-adapter-checks.md#independent-results) used selected host
   interfaces and simulations. The [step 7 brief](next-session-adapters-2026-12-14.md) records the scope.
@@ -212,7 +218,9 @@ Nothing has been sent. Each maintainer contact still needs separate owner approv
 The [shared core](../upstream/libkcbs-core/README.md) pools packets from multiple sources.
 [`kcbsd`](../upstream/kcbsd/README.md) reads dumps and KCBX streams and writes status, groups and frames.
 [Key recovery](../upstream/libkcbs-keys/README.md) is optional. The [EVS wrapper](../upstream/evs-plugin/README.md)
-stays here. Live Dream demodulation and audio synthesis remain separate work.
+stays here. The optional local offline Dream demodulator in [`upstream/kcbs-dream/`](../upstream/kcbs-dream/README.md)
+is confirmed at `021ee37` (`KCBS_ENABLE_KEYS=0`, codec-free, merged at `df7ad90`); live radio frequency (RF) reception
+and audio synthesis remain separate work.
 
 | Local draft | Scope and limits |
 |---|---|
@@ -223,7 +231,8 @@ stays here. Live Dream demodulation and audio synthesis remain separate work.
 | [OnAir](../upstream/adapters/onair/README.md) | Use raw domain 1 for recognition and opt-in logical frame export. Callback order cannot establish a reliable frame sequence. |
 | [Original OpenWebRX](../upstream/adapters/openwebrx/README.md) | Use its own mode and mono conversion after the stereo process. The draft omits the optional status socket. |
 
-Both OpenWebRX modes stay unavailable with the current `demod: no` receiver. Ordinary DRM keeps Dream.
+Both OpenWebRX modes stay unavailable with the default `demod: no` receiver and select `Kcbs` only against the optional
+local `demod: yes` Dream build; ordinary DRM keeps Dream. OpenWebRX+ indicator remapping waits for OpenWebRX+ outreach.
 The [host study](upstream-hosts-2026-12-05.md) and [OnAir study](upstream-onair-2026-12-11.md)
 also discuss longer-term options. SDRangel and UberSDR are outside this batch.
 

@@ -77,17 +77,18 @@ The owner's decisions are in [owner-decisions-2026-12-11.md](docs/owner-decision
 the [work plan](docs/upstream-prep-plan-draft-2026-12-11.md). A readability pass on 2026-12-11 wrote this page, the
 [docs index](docs/README.md), the glossary and the folder notes.
 
-1. The owner [confirmed step 6](docs/owner-decisions-step6-2026-12-14.md) of [upstream preparation](upstream/README.md).
-   The shared [C99 core](upstream/libkcbs-core/README.md), optional [key layer](upstream/libkcbs-keys/README.md) and
-   [`kcbsd`](upstream/kcbsd/README.md) now run here. The receiver accepts dumps and KCBX streams. Its
-   `kcbs-receiver` and `dream` entry points report `demod: no`. The [EVS wrapper](upstream/evs-plugin/README.md)
-   stays in this repository. Its tests used mock decoders.
-   The [owner accepted step 7](docs/owner-decisions-step7-2026-12-14.md) at `b9e2aaa`.
-   The [six local adapters](docs/upstream-adapter-checks.md) passed independent checks with synthetic
-   inputs and selected host interfaces. No complete host or live receiver ran.
-   [Step 8](docs/next-session-proposals-2026-12-14.md#prompt-to-paste) is a short local proposal for each host.
-   First contributions are codec-free and key-free. A maintainer must agree before the optional key layer
-   is offered (D7). Each contact needs separate owner approval (D8).
+1. The owner [confirmed step 6](docs/owner-decisions-step6-2026-12-14.md) of [upstream preparation](upstream/README.md)
+   (`3bb0208`). The shared [C99 core](upstream/libkcbs-core/README.md), optional [key layer](upstream/libkcbs-keys/README.md),
+   and [`kcbsd`](upstream/kcbsd/README.md) run here on dumps and KCBX streams; default `kcbs-receiver` and `dream` builds
+   report `demod: no`. The [EVS wrapper](upstream/evs-plugin/README.md) stays in this repository under D7; its tests used
+   mock decoders. The [owner accepted step 7](docs/owner-decisions-step7-2026-12-14.md) at `b9e2aaa`
+   ([adapter checks](docs/upstream-adapter-checks.md)) and [step 8](docs/owner-decisions-step8-2026-12-14.md) at
+   `41af022` ([six local proposals](docs/upstream-proposal-checks.md), all unsent under D8). The owner also
+   [confirmed the optional local offline Dream demodulator](docs/owner-decisions-dream-2026-12-20.md) in
+   [`upstream/kcbs-dream/`](upstream/kcbs-dream/README.md) at `021ee37` (merged at `df7ad90`; `KCBS_ENABLE_KEYS=0`,
+   codec-free). The next step is [maintainer outreach](docs/next-session-outreach-2026-12-20.md#prompt-to-paste), one host
+   at a time under D8, starting with KiwiSDR and DecDRM. First contributions are codec-free and key-free; the optional
+   key layer waits for maintainer agreement (D7).
 2. When the owner asks: two numbered amendments for the music path (D1b (i)). The first turns
    [role-1 fill](docs/glossary.md#role-1-fill) and solved role-2/3 slots off inside music, with a definition of
    "inside music" that a live receiver can compute, so that the shipped audio equals conceal-only there. The second
@@ -104,7 +105,7 @@ the [work plan](docs/upstream-prep-plan-draft-2026-12-11.md). A readability pass
 | Every document, with its status (current, record, superseded) | [docs/README.md](docs/README.md) |
 | A project term | [docs/glossary.md](docs/glossary.md) |
 | The M1 result, and the decisions on it | [M1 Registered Report](docs/M1-registered-report-2026-12-11.md), [owner decisions of 2026-12-11](docs/owner-decisions-2026-12-11.md) and [2026-12-13](docs/owner-decisions-2026-12-13.md) |
-| The plan and the current brief | [Roadmap](docs/roadmap.md), [step 8 prompt](docs/next-session-proposals-2026-12-14.md#prompt-to-paste) |
+| The plan and the current brief | [Roadmap](docs/roadmap.md), [maintainer outreach brief](docs/next-session-outreach-2026-12-20.md#prompt-to-paste) |
 | Upstream specification and test vectors | [upstream/spec/README.md](upstream/spec/README.md), [upstream/vectors/README.md](upstream/vectors/README.md) |
 | Dated news entries that used to be on this page | [docs/news.md](docs/news.md) |
 | What each script does, and which are frozen | [scripts/README.md](scripts/README.md) |
