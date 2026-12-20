@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Offline Dream demodulator for `kcbs-receiver`
 
-Status: verified by independent verifier ([PARITY-PROVENANCE.md](PARITY-PROVENANCE.md)); awaiting owner review.
+Status: confirmed by owner ([owner-decisions-dream-2026-12-20.md](../../docs/owner-decisions-dream-2026-12-20.md)); verified by independent verifier ([PARITY-PROVENANCE.md](PARITY-PROVENANCE.md)).
 
 `upstream/kcbs-dream/` builds a local, offline Digital Radio Mondiale (DRM) demodulator backend for `kcbs-receiver` using an external pinned checkout of `Drm-tools/dream`. It reads 48 kHz signed 16-bit little-endian (CS16 LE) in-phase and quadrature (I/Q) pairs on standard input, emits one-to-one silent stereo frames on standard output, feeds raw decoded main service channel (MSC) records directly to `libkcbs-core` (`upstream/libkcbs-core/include/kcbs.h`), and serves `kcbs-status-1` JavaScript Object Notation (JSON) telemetry over `--status-socket`.
 

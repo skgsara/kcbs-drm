@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Provenance for `upstream/kcbs-dream/`
 
-Status: verified by independent verifier ([PARITY-PROVENANCE.md](PARITY-PROVENANCE.md)); awaiting owner review.
+Status: confirmed by owner ([owner-decisions-dream-2026-12-20.md](../../docs/owner-decisions-dream-2026-12-20.md)); verified by independent verifier ([PARITY-PROVENANCE.md](PARITY-PROVENANCE.md)).
 
 Starting branch and commit: `offline-dream-demod` at `cbb997e7f69e8d2d413acba77d4175be2f144d91` (with `main` at `cbb997e7f69e8d2d413acba77d4175be2f144d91`).
 Licence: `GPL-2.0-or-later` (GNU General Public License, version 2 or later) on line 1 of every authored file in `upstream/kcbs-dream/` and every added or edited file in `upstream/kcbsd/`.
