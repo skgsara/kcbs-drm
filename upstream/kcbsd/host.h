@@ -9,6 +9,9 @@
 #include "kcbs_keys.h"
 #include "kcbs_evs.h"
 #endif
+#if KCBS_ENABLE_DEMOD
+#include "demod.h"
+#endif
 
 #define VERSION "1.0.0"
 #define PROGRAM "kcbsd " VERSION
@@ -179,6 +182,11 @@ struct Run {
 #if KCBS_ENABLE_KEYS
     Keys keys;
 #endif
+#if KCBS_ENABLE_DEMOD
+    bool is_receiver;
+    KcbsDemod *demod;
+    KcbsDemodStatus demod_status;
+#endif
 };
 
 extern volatile sig_atomic_t stopping;
@@ -227,5 +235,9 @@ void close_keys(Run *);
 void solve(Run *, Group *, Timing);
 void text_events(Run *);
 void key_status(Run *, Buffer *);
+#endif
+#if KCBS_ENABLE_DEMOD
+int receiver_parse(Run *, int, char **);
+void receiver_status_prefix(Run *, Buffer *, int64_t, int);
 #endif
 #endif

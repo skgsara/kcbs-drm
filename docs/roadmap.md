@@ -9,8 +9,10 @@ Nothing in the broadcast is decoded with a key from a receiver: the whole chain 
 words (one slot in four) come out exact wherever a group's text tail is recovered; the other 27 masked bytes
 per group are the research frontier. The records below describe the work behind this plan.
 
-- [Start the next session with the step 8 prompt](next-session-proposals-2026-12-14.md#prompt-to-paste).
-  Draft six short proposals locally. Each maintainer contact needs separate owner approval.
+- The [owner confirmed offline Dream demodulation](owner-decisions-dream-2026-12-20.md) at `021ee37`
+  ([`upstream/kcbs-dream/`](../upstream/kcbs-dream/README.md), [brief](next-session-dream-2026-12-14.md)).
+  The [owner accepted the six step 8 proposals](owner-decisions-step8-2026-12-14.md) at `41af022` (recorded at `3a41717`).
+  All six messages remain unsent; each maintainer contact needs separate owner approval under D8.
 - The [owner accepted step 7](owner-decisions-step7-2026-12-14.md) at `b9e2aaa`.
   The [independent checks](upstream-adapter-checks.md#independent-results) used selected host
   interfaces and simulations. The [step 7 brief](next-session-adapters-2026-12-14.md) records the scope.

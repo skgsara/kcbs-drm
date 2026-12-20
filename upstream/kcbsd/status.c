@@ -151,7 +151,12 @@ static void build(Run *r, Buffer *b)
     format(b, "\"schema\":\"kcbs-status-%u\",\"cadence\":\"%s\",\"build\":{\"library\":",
            KCBS_ENABLE_KEYS ? 2u : 1u, r->realtime ? "host-500ms" : "group");
     string(b, kcbs_version());
+#if KCBS_ENABLE_DEMOD
+    format(b, ",\"program\":\"%s " VERSION "\",\"git\":null,\"demod\":true",
+           r->is_receiver ? "kcbs-receiver" : "kcbsd");
+#else
     format(b, ",\"program\":\"" PROGRAM "\",\"git\":null,\"demod\":false");
+#endif
 #if KCBS_ENABLE_KEYS
     format(b, ",\"keys\":true,\"evs\":%s,\"evs_audit\":%s,\"keys_library\":",
            BOOL(r->keys.handle), BOOL(r->keys.audit));
@@ -185,6 +190,10 @@ void status(Run *r)
               ? -1 : r->has_unit ? 0 : 1;
     if (r->socket_fd < 0 && r->out[STATUS].fd < 0) return;
     library_error(r, kcbs_get_stats(r->ctx, &r->stats));
+#if KCBS_ENABLE_DEMOD
+    if (r->is_receiver) receiver_status_prefix(r, &b, seconds, msc);
+    else
+#endif
     format(&b, "{\"timestamp\":%" PRId64 ",\"drm_time\":{\"valid\":false},"
            "\"status\":{\"io\":-1,\"time\":-1,\"frame\":-1,\"fac\":-1,\"sdc\":-1,\"msc\":%d},"
            "\"signal\":{\"if_level_db\":0.0,\"snr_db\":%.12g},"
